@@ -9,13 +9,33 @@
 (require "utilities.rkt")
 (provide (all-defined-out))
 
+;book(Uniquify):
+; (define (uniquify_exp env)
+;    (lambda (e)
+;       (match e
+;          [(Var x) ___]
+;          [(Int n) (Int n)]
+;          [(Let x e body) ___]
+;          [(Prim op es)
+;             (Prim op (for/list ([e es]) ((uniquify_exp env) e)))])))
+; (define (uniquify p)
+;    (match p
+;       [(Program '() e) (Program '() ((uniquify_exp '()) e))]))
+;; TODO: this function currently does nothing. Your code goes here
 
-(define (uniquify-exp env)    ;; TODO: this function currently does nothing. Your code goes here
+(define (uniquify-exp env)   
   (lambda (e)
     (match e
-      [(Var x) (Var x)]
+      [(Var x) (Var (dict-ref env x))]
       [(Int n) (Int n)]
-      [(Let x e body) (Let x e body)]
+      [(Let x e body)
+        (let ([new-x (gensym x)])
+          (let ([new-env (dict-set env x new-x)])
+            (Let 
+              new-x 
+              ((uniquify-exp env) e) 
+              ((uniquify-exp new-env) body)
+            )))]
       [(Prim op es)
        (Prim op (for/list ([e es]) ((uniquify-exp env) e)))])))
 

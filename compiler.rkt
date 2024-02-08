@@ -52,11 +52,106 @@
 
 ;; remove-complex-opera* : Lvar -> Lvar^mon
 
+;; (rco-atom exp1) -> returns a 2 values 
+;;               ->(<atm exp> pair (<temp_var>,<mapped exp>) >)
 
+(define (atomic? e)
+  (match e
+    [(Var x) #t]
+    [(Int n) #t]
+    [_ #f]))
+
+(define (split-where pred lst)
+  (match lst
+    ['() (values '() '())]
+    ;; If the list is not empty, destructure it into head (a) and tail (d).
+    [(cons a d)
+     (if (pred a)
+         (values '() lst)
+         (let-values ([(before-split after-split) (split-where pred d)])
+           (values (cons a before-split) after-split)))]))
+           
+(define (rco-atom exp1) 
+  (match exp1
+    [(Var x) (values (Var x) '())]
+    [(Int n) (values (Int n) '())]
+    [(Let x e body)
+     (let ([temp-name (gensym 'tmp)])
+       (values 
+          temp-name 
+          (list 
+              temp-name 
+              (rco-exp (Let x e body))
+            )
+        ))]
+    [(Prim op es)
+     (let ([temp-name (gensym 'tmp)])
+       (values 
+          temp-name
+          (list
+              temp-name 
+              (rco-exp (Prim op es))
+            )
+        ))]
+  ))
+
+;; (rco-exp exp1) -> returns a monadic expression
+
+(define (rco-exp exp1) 
+  (match exp1
+    [(Var x) (Var x)]
+    [(Int n) (Int n)]
+    [(Let x e body)
+     (Let x (rco-exp e) (rco-exp body))]
+    [(Prim op es)
+      (let-values
+         ([(atomic-front complex-back)
+           (split-where (lambda (e) (not (atomic? e))) es)])
+        (match complex-back
+          ['() (Prim op es)]
+          [(cons complex-first complex-rest)
+            (let-values ([(atm-exp bindings) (rco-atom complex-first)])
+              (let-values ([(temp-var temp-bound-expr) (values (car bindings) (cadr bindings))])
+                (let ([new-es (append atomic-front (list (Var temp-var)) complex-rest)])
+                  (Let atm-exp temp-bound-expr (rco-exp (Prim op new-es)))
+                )))
+          ]))
+    ]))
+
+
+
+
+  ;    (let ([output 
+  ;           (map (lambda (operand) 
+  ;             (let-values (((atom_exp map_list) (rco_atom operand)))
+  ;               (values atom_exp map_list)))
+  ;             es)
+  ;           ])
+  ;       (let ([out-es (map (lambda (lst_elem) (car lst_elem)) output)])
+  ;         (let ([out-map (map (lambda (lst_elem) (cadr lst_elem)) output)])
+
+  ;       )))
+    
+  ;           ])
+  ;         )
+          
+  ;      (values 
+  ;         temp-name
+  ;         (list (list
+  ;             temp-name 
+  ;             (rco_exp (Prim op es))
+  ;           ))
+  ;       ))]
+  ; ))
+
+;; (rco-at exp1) -> returns a 2 values 
+;;               ->(<atm exp> <List of pair (<temp_var>,<mapped exp>) >)
 
 ;; remove-complex-opera* : Lvar -> Lvar^mon
 (define (remove-complex-opera* p)
-  (error "TODO: code goes here (remove-complex-opera*)"))
+  (match p [(Program info e) (Program info (rco-exp e))]))
+; (define (remove-complex-opera* p)
+;   (error "TODO: code goes here (remove-complex-opera*)"))
 
 ;----------------------------------------------------------------
 
@@ -95,7 +190,7 @@
   `(
      ;; Uncomment the following passes as you finish them.
      ("uniquify" ,uniquify ,interp-Lvar ,type-check-Lvar)
-     ;; ("remove complex opera*" ,remove-complex-opera* ,interp-Lvar ,type-check-Lvar)
+     ("remove complex opera*" ,remove-complex-opera* ,interp-Lvar ,type-check-Lvar)
      ;; ("explicate control" ,explicate-control ,interp-Cvar ,type-check-Cvar)
      ;; ("instruction selection" ,select-instructions ,interp-x86-0)
      ;; ("assign homes" ,assign-homes ,interp-x86-0)

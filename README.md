@@ -1,30 +1,5 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-24ddc0f5d75046c5622901739e7c5dd533143b0c8e959d652212380cedb1ea36.svg)](https://classroom.github.com/a/ycm7-Tkm)
 
-# Assignments:
-
-## Assignment - 2
-
-### Exercise 2.1:
-
-Complete the `uniquify` pass by filling in the blanks in figure 2.14; that
-is, implement the cases for variables and for the `let` form in the file `compiler.rkt` in the support code.
-
-```racket
-(define (uniquify_exp env)
-   (lambda (e)
-      (match e
-         [(Var x) ___]
-         [(Int n) (Int n)]
-         [(Let x e body) ___]
-         [(Prim op es)
-            (Prim op (for/list ([e es]) ((uniquify_exp env) e)))])))
-(define (uniquify p)
-   (match p
-      [(Program '() e) (Program '() ((uniquify_exp '()) e))]))
-```
-
-### Exercises 2.2:
-
 ## Homework instructions
 
 For your homework exercises, you will be expected to implement various

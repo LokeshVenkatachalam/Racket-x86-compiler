@@ -9,6 +9,10 @@
 (require "utilities.rkt")
 (provide (all-defined-out))
 
+;----------------------------------------------------------------
+
+;; uniquify : Lvar -> Lvar
+
 ;book(Uniquify):
 ; (define (uniquify_exp env)
 ;    (lambda (e)
@@ -44,13 +48,26 @@
   (match p
     [(Program info e) (Program info ((uniquify-exp '()) e))]))
 
+;----------------------------------------------------------------
+
+;; remove-complex-opera* : Lvar -> Lvar^mon
+
+
+
 ;; remove-complex-opera* : Lvar -> Lvar^mon
 (define (remove-complex-opera* p)
   (error "TODO: code goes here (remove-complex-opera*)"))
 
+;----------------------------------------------------------------
+
+;; explicate-control : Lvar^mon -> Cvar
+
 ;; explicate-control : Lvar^mon -> Cvar
 (define (explicate-control p)
   (error "TODO: code goes here (explicate-control)"))
+
+;----------------------------------------------------------------
+
 
 ;; select-instructions : Cvar -> x86var
 (define (select-instructions p)
@@ -68,6 +85,9 @@
 (define (prelude-and-conclusion p)
   (error "TODO: code goes here (prelude-and-conclusion)"))
 
+;----------------------------------------------------------------
+
+
 ;; Define the compiler passes to be used by interp-tests and the grader
 ;; Note that your compiler file (the file that defines the passes)
 ;; must be named "compiler.rkt"
@@ -82,3 +102,5 @@
      ;; ("patch instructions" ,patch-instructions ,interp-x86-0)
      ;; ("prelude-and-conclusion" ,prelude-and-conclusion ,interp-x86-0)
      ))
+
+;----------------------------------------------------------------

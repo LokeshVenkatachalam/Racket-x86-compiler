@@ -1,3 +1,4 @@
+; Uniquify Test 4
 (let ([x 1]) 
     (let ([y x]) 
         (let ([x (+ x x)]) 

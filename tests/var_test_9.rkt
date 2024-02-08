@@ -1,2 +1,3 @@
-(let ([x (+ 42 (- 10))])
-(+ x 10))
+;Sample Uniquify
+(let ([x 32])
+(+ (let ([x 10]) x) x))

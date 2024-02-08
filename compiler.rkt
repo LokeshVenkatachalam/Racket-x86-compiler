@@ -61,14 +61,13 @@
     [(Int n) #t]
     [_ #f]))
 
-(define (split-where pred lst)
+(define (split-atomic pred lst)
   (match lst
     ['() (values '() '())]
-    ;; If the list is not empty, destructure it into head (a) and tail (d).
     [(cons a d)
      (if (pred a)
          (values '() lst)
-         (let-values ([(before-split after-split) (split-where pred d)])
+         (let-values ([(before-split after-split) (split-atomic pred d)])
            (values (cons a before-split) after-split)))]))
            
 (define (rco-atom exp1) 
@@ -106,7 +105,7 @@
     [(Prim op es)
       (let-values
          ([(atomic-front complex-back)
-           (split-where (lambda (e) (not (atomic? e))) es)])
+           (split-atomic (lambda (e) (not (atomic? e))) es)])
         (match complex-back
           ['() (Prim op es)]
           [(cons complex-first complex-rest)
@@ -118,48 +117,37 @@
           ]))
     ]))
 
-
-
-
-  ;    (let ([output 
-  ;           (map (lambda (operand) 
-  ;             (let-values (((atom_exp map_list) (rco_atom operand)))
-  ;               (values atom_exp map_list)))
-  ;             es)
-  ;           ])
-  ;       (let ([out-es (map (lambda (lst_elem) (car lst_elem)) output)])
-  ;         (let ([out-map (map (lambda (lst_elem) (cadr lst_elem)) output)])
-
-  ;       )))
-    
-  ;           ])
-  ;         )
-          
-  ;      (values 
-  ;         temp-name
-  ;         (list (list
-  ;             temp-name 
-  ;             (rco_exp (Prim op es))
-  ;           ))
-  ;       ))]
-  ; ))
-
-;; (rco-at exp1) -> returns a 2 values 
-;;               ->(<atm exp> <List of pair (<temp_var>,<mapped exp>) >)
-
 ;; remove-complex-opera* : Lvar -> Lvar^mon
 (define (remove-complex-opera* p)
   (match p [(Program info e) (Program info (rco-exp e))]))
-; (define (remove-complex-opera* p)
-;   (error "TODO: code goes here (remove-complex-opera*)"))
 
 ;----------------------------------------------------------------
 
 ;; explicate-control : Lvar^mon -> Cvar
 
-;; explicate-control : Lvar^mon -> Cvar
+(define (explicate_tail e)
+  (match e
+    [(Var x) (Return (Var x))]
+    [(Int n) (Return (Int n))]
+    [(Let x rhs body) (explicate_assign rhs x (explicate_tail body))]
+    [(Prim op es) (Return (Prim op es))]
+    [else (error 'explicate_tail "unexpected expression")]))
+
+(define(explicate_assign e y cont)
+  (match e
+    [(Var x) (Seq (Assign (Var y) (Var x)) cont)]
+    [(Int n) (Seq (Assign (Var y) (Int n)) cont)]
+    [(Let x rhs body) (explicate_assign rhs x (explicate_assign body y cont))]
+    [(Prim op es) (Seq (Assign (Var y) (Prim op es)) cont)]
+    [else (error 'explicate_assign "unexpected expression")]))
+
 (define (explicate-control p)
-  (error "TODO: code goes here (explicate-control)"))
+  (match p
+    [(Program info e) (CProgram info (list (cons 'start (explicate_tail e))))]))
+
+;; explicate-control : Lvar^mon -> Cvar
+; (define (explicate-control p)
+;   (error "TODO: code goes here (explicate-control)"))
 
 ;----------------------------------------------------------------
 
@@ -191,7 +179,7 @@
      ;; Uncomment the following passes as you finish them.
      ("uniquify" ,uniquify ,interp-Lvar ,type-check-Lvar)
      ("remove complex opera*" ,remove-complex-opera* ,interp-Lvar ,type-check-Lvar)
-     ;; ("explicate control" ,explicate-control ,interp-Cvar ,type-check-Cvar)
+     ("explicate control" ,explicate-control ,interp-Cvar ,type-check-Cvar)
      ;; ("instruction selection" ,select-instructions ,interp-x86-0)
      ;; ("assign homes" ,assign-homes ,interp-x86-0)
      ;; ("patch instructions" ,patch-instructions ,interp-x86-0)

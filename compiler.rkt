@@ -9,6 +9,10 @@
 (require "utilities.rkt")
 (provide (all-defined-out))
 
+;----------------------------------------------------------------
+
+;; uniquify : Lvar -> Lvar
+
 ;book(Uniquify):
 ; (define (uniquify_exp env)
 ;    (lambda (e)
@@ -44,13 +48,109 @@
   (match p
     [(Program info e) (Program info ((uniquify-exp '()) e))]))
 
+;----------------------------------------------------------------
+
+;; remove-complex-opera* : Lvar -> Lvar^mon
+
+;; (rco-atom exp1) -> returns a 2 values 
+;;               ->(<atm exp> pair (<temp_var>,<mapped exp>) >)
+
+(define (atomic? e)
+  (match e
+    [(Var x) #t]
+    [(Int n) #t]
+    [_ #f]))
+
+(define (split-atomic pred lst)
+  (match lst
+    ['() (values '() '())]
+    [(cons a d)
+     (if (pred a)
+         (values '() lst)
+         (let-values ([(before-split after-split) (split-atomic pred d)])
+           (values (cons a before-split) after-split)))]))
+           
+(define (rco-atom exp1) 
+  (match exp1
+    [(Var x) (values (Var x) '())]
+    [(Int n) (values (Int n) '())]
+    [(Let x e body)
+     (let ([temp-name (gensym 'tmp)])
+       (values 
+          temp-name 
+          (list 
+              temp-name 
+              (rco-exp (Let x e body))
+            )
+        ))]
+    [(Prim op es)
+     (let ([temp-name (gensym 'tmp)])
+       (values 
+          temp-name
+          (list
+              temp-name 
+              (rco-exp (Prim op es))
+            )
+        ))]
+  ))
+
+;; (rco-exp exp1) -> returns a monadic expression
+
+(define (rco-exp exp1) 
+  (match exp1
+    [(Var x) (Var x)]
+    [(Int n) (Int n)]
+    [(Let x e body)
+     (Let x (rco-exp e) (rco-exp body))]
+    [(Prim op es)
+      (let-values
+         ([(atomic-front complex-back)
+           (split-atomic (lambda (e) (not (atomic? e))) es)])
+        (match complex-back
+          ['() (Prim op es)]
+          [(cons complex-first complex-rest)
+            (let-values ([(atm-exp bindings) (rco-atom complex-first)])
+              (let-values ([(temp-var temp-bound-expr) (values (car bindings) (cadr bindings))])
+                (let ([new-es (append atomic-front (list (Var temp-var)) complex-rest)])
+                  (Let atm-exp temp-bound-expr (rco-exp (Prim op new-es)))
+                )))
+          ]))
+    ]))
+
 ;; remove-complex-opera* : Lvar -> Lvar^mon
 (define (remove-complex-opera* p)
-  (error "TODO: code goes here (remove-complex-opera*)"))
+  (match p [(Program info e) (Program info (rco-exp e))]))
+
+;----------------------------------------------------------------
 
 ;; explicate-control : Lvar^mon -> Cvar
+
+(define (explicate_tail e)
+  (match e
+    [(Var x) (Return (Var x))]
+    [(Int n) (Return (Int n))]
+    [(Let x rhs body) (explicate_assign rhs x (explicate_tail body))]
+    [(Prim op es) (Return (Prim op es))]
+    [else (error 'explicate_tail "unexpected expression")]))
+
+(define(explicate_assign e y cont)
+  (match e
+    [(Var x) (Seq (Assign (Var y) (Var x)) cont)]
+    [(Int n) (Seq (Assign (Var y) (Int n)) cont)]
+    [(Let x rhs body) (explicate_assign rhs x (explicate_assign body y cont))]
+    [(Prim op es) (Seq (Assign (Var y) (Prim op es)) cont)]
+    [else (error 'explicate_assign "unexpected expression")]))
+
 (define (explicate-control p)
-  (error "TODO: code goes here (explicate-control)"))
+  (match p
+    [(Program info e) (CProgram info (list (cons 'start (explicate_tail e))))]))
+
+;; explicate-control : Lvar^mon -> Cvar
+; (define (explicate-control p)
+;   (error "TODO: code goes here (explicate-control)"))
+
+;----------------------------------------------------------------
+
 
 ;; select-instructions : Cvar -> x86var
 (define (select-instructions p)
@@ -68,6 +168,9 @@
 (define (prelude-and-conclusion p)
   (error "TODO: code goes here (prelude-and-conclusion)"))
 
+;----------------------------------------------------------------
+
+
 ;; Define the compiler passes to be used by interp-tests and the grader
 ;; Note that your compiler file (the file that defines the passes)
 ;; must be named "compiler.rkt"
@@ -75,10 +178,12 @@
   `(
      ;; Uncomment the following passes as you finish them.
      ("uniquify" ,uniquify ,interp-Lvar ,type-check-Lvar)
-     ;; ("remove complex opera*" ,remove-complex-opera* ,interp-Lvar ,type-check-Lvar)
-     ;; ("explicate control" ,explicate-control ,interp-Cvar ,type-check-Cvar)
+     ("remove complex opera*" ,remove-complex-opera* ,interp-Lvar ,type-check-Lvar)
+     ("explicate control" ,explicate-control ,interp-Cvar ,type-check-Cvar)
      ;; ("instruction selection" ,select-instructions ,interp-x86-0)
      ;; ("assign homes" ,assign-homes ,interp-x86-0)
      ;; ("patch instructions" ,patch-instructions ,interp-x86-0)
      ;; ("prelude-and-conclusion" ,prelude-and-conclusion ,interp-x86-0)
      ))
+
+;----------------------------------------------------------------

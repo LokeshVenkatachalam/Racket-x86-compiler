@@ -1563,6 +1563,358 @@ expected-result:
 
 type checker output: @ utilities.rkt:2054
 (strip-has-type tsexp):
+(Program
+ '()
+ (Prim
+  '+
+  (list (Prim 'read '()) (Prim '- (list (Prim 'read '()) (Prim 'read '()))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_18"
+
+expected-result:
+50
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Prim
+  '+
+  (list (Prim 'read '()) (Prim '- (list (Prim 'read '()) (Prim 'read '()))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Prim
+  '+
+  (list (Prim 'read '()) (Prim '- (list (Prim 'read '()) (Prim 'read '()))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+50
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_18"
+
+expected-result:
+50
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'tmp14389
+  (Prim 'read '())
+  (Let
+   'tmp14390
+   (Let
+    'tmp14391
+    (Prim 'read '())
+    (Let
+     'tmp14392
+     (Prim 'read '())
+     (Prim '- (list (Var 'tmp14391) (Var 'tmp14392)))))
+   (Prim '+ (list (Var 'tmp14389) (Var 'tmp14390))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'tmp14389
+  (Prim 'read '())
+  (Let
+   'tmp14390
+   (Let
+    'tmp14391
+    (Prim 'read '())
+    (Let
+     'tmp14392
+     (Prim 'read '())
+     (Prim '- (list (Var 'tmp14391) (Var 'tmp14392)))))
+   (Prim '+ (list (Var 'tmp14389) (Var 'tmp14390))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+50
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_18"
+
+expected-result:
+50
+
+
+running pass: explicate control @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(CProgram
+ '()
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 'tmp14389) (Prim 'read '()))
+    (Seq
+     (Assign (Var 'tmp14391) (Prim 'read '()))
+     (Seq
+      (Assign (Var 'tmp14392) (Prim 'read '()))
+      (Seq
+       (Assign
+        (Var 'tmp14390)
+        (Prim '- (list (Var 'tmp14391) (Var 'tmp14392))))
+       (Return (Prim '+ (list (Var 'tmp14389) (Var 'tmp14390)))))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(CProgram
+ '((locals-types
+    (tmp14392 . Integer)
+    (tmp14390 . Integer)
+    (tmp14391 . Integer)
+    (tmp14389 . Integer)))
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 'tmp14389) (Prim 'read '()))
+    (Seq
+     (Assign (Var 'tmp14391) (Prim 'read '()))
+     (Seq
+      (Assign (Var 'tmp14392) (Prim 'read '()))
+      (Seq
+       (Assign
+        (Var 'tmp14390)
+        (Prim '- (list (Var 'tmp14391) (Var 'tmp14392))))
+       (Return (Prim '+ (list (Var 'tmp14389) (Var 'tmp14390)))))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+50
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_18"
+
+expected-result:
+50
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Prim
+  '+
+  (list
+   (Prim '- (list (Prim 'read '())))
+   (Prim '- (list (Prim 'read '()) (Prim '- (list (Prim 'read '()))))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_19"
+
+expected-result:
+50
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Prim
+  '+
+  (list
+   (Prim '- (list (Prim 'read '())))
+   (Prim '- (list (Prim 'read '()) (Prim '- (list (Prim 'read '()))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Prim
+  '+
+  (list
+   (Prim '- (list (Prim 'read '())))
+   (Prim '- (list (Prim 'read '()) (Prim '- (list (Prim 'read '()))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+50
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_19"
+
+expected-result:
+50
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'tmp14397
+  (Let 'tmp14398 (Prim 'read '()) (Prim '- (list (Var 'tmp14398))))
+  (Let
+   'tmp14399
+   (Let
+    'tmp14400
+    (Prim 'read '())
+    (Let
+     'tmp14401
+     (Let 'tmp14402 (Prim 'read '()) (Prim '- (list (Var 'tmp14402))))
+     (Prim '- (list (Var 'tmp14400) (Var 'tmp14401)))))
+   (Prim '+ (list (Var 'tmp14397) (Var 'tmp14399))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'tmp14397
+  (Let 'tmp14398 (Prim 'read '()) (Prim '- (list (Var 'tmp14398))))
+  (Let
+   'tmp14399
+   (Let
+    'tmp14400
+    (Prim 'read '())
+    (Let
+     'tmp14401
+     (Let 'tmp14402 (Prim 'read '()) (Prim '- (list (Var 'tmp14402))))
+     (Prim '- (list (Var 'tmp14400) (Var 'tmp14401)))))
+   (Prim '+ (list (Var 'tmp14397) (Var 'tmp14399))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+50
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_19"
+
+expected-result:
+50
+
+
+running pass: explicate control @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(CProgram
+ '()
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 'tmp14398) (Prim 'read '()))
+    (Seq
+     (Assign (Var 'tmp14397) (Prim '- (list (Var 'tmp14398))))
+     (Seq
+      (Assign (Var 'tmp14400) (Prim 'read '()))
+      (Seq
+       (Assign (Var 'tmp14402) (Prim 'read '()))
+       (Seq
+        (Assign (Var 'tmp14401) (Prim '- (list (Var 'tmp14402))))
+        (Seq
+         (Assign
+          (Var 'tmp14399)
+          (Prim '- (list (Var 'tmp14400) (Var 'tmp14401))))
+         (Return (Prim '+ (list (Var 'tmp14397) (Var 'tmp14399)))))))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(CProgram
+ '((locals-types
+    (tmp14400 . Integer)
+    (tmp14401 . Integer)
+    (tmp14398 . Integer)
+    (tmp14399 . Integer)
+    (tmp14397 . Integer)
+    (tmp14402 . Integer)))
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 'tmp14398) (Prim 'read '()))
+    (Seq
+     (Assign (Var 'tmp14397) (Prim '- (list (Var 'tmp14398))))
+     (Seq
+      (Assign (Var 'tmp14400) (Prim 'read '()))
+      (Seq
+       (Assign (Var 'tmp14402) (Prim 'read '()))
+       (Seq
+        (Assign (Var 'tmp14401) (Prim '- (list (Var 'tmp14402))))
+        (Seq
+         (Assign
+          (Var 'tmp14399)
+          (Prim '- (list (Var 'tmp14400) (Var 'tmp14401))))
+         (Return (Prim '+ (list (Var 'tmp14397) (Var 'tmp14399)))))))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+50
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_19"
+
+expected-result:
+50
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
 (Program '() (Prim '+ (list (Int 20) (Int 22))))
 
 
@@ -1659,6 +2011,176 @@ expected-result:
 
 type checker output: @ utilities.rkt:2054
 (strip-has-type tsexp):
+(Program
+ '()
+ (Prim
+  '-
+  (list
+   (Prim '+ (list (Int 2) (Prim '- (list (Int 5)))))
+   (Prim '+ (list (Int 23) (Prim '- (list (Int 17) (Int 5))))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_20"
+
+expected-result:
+-38
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Prim
+  '-
+  (list
+   (Prim '+ (list (Int 2) (Prim '- (list (Int 5)))))
+   (Prim '+ (list (Int 23) (Prim '- (list (Int 17) (Int 5))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Prim
+  '-
+  (list
+   (Prim '+ (list (Int 2) (Prim '- (list (Int 5)))))
+   (Prim '+ (list (Int 23) (Prim '- (list (Int 17) (Int 5))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+-38
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_20"
+
+expected-result:
+-38
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'tmp14411
+  (Let
+   'tmp14412
+   (Prim '- (list (Int 5)))
+   (Prim '+ (list (Int 2) (Var 'tmp14412))))
+  (Let
+   'tmp14413
+   (Let
+    'tmp14414
+    (Prim '- (list (Int 17) (Int 5)))
+    (Prim '+ (list (Int 23) (Var 'tmp14414))))
+   (Prim '- (list (Var 'tmp14411) (Var 'tmp14413))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'tmp14411
+  (Let
+   'tmp14412
+   (Prim '- (list (Int 5)))
+   (Prim '+ (list (Int 2) (Var 'tmp14412))))
+  (Let
+   'tmp14413
+   (Let
+    'tmp14414
+    (Prim '- (list (Int 17) (Int 5)))
+    (Prim '+ (list (Int 23) (Var 'tmp14414))))
+   (Prim '- (list (Var 'tmp14411) (Var 'tmp14413))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+-38
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_20"
+
+expected-result:
+-38
+
+
+running pass: explicate control @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(CProgram
+ '()
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 'tmp14412) (Prim '- (list (Int 5))))
+    (Seq
+     (Assign (Var 'tmp14411) (Prim '+ (list (Int 2) (Var 'tmp14412))))
+     (Seq
+      (Assign (Var 'tmp14414) (Prim '- (list (Int 17) (Int 5))))
+      (Seq
+       (Assign (Var 'tmp14413) (Prim '+ (list (Int 23) (Var 'tmp14414))))
+       (Return (Prim '- (list (Var 'tmp14411) (Var 'tmp14413)))))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(CProgram
+ '((locals-types
+    (tmp14414 . Integer)
+    (tmp14412 . Integer)
+    (tmp14413 . Integer)
+    (tmp14411 . Integer)))
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 'tmp14412) (Prim '- (list (Int 5))))
+    (Seq
+     (Assign (Var 'tmp14411) (Prim '+ (list (Int 2) (Var 'tmp14412))))
+     (Seq
+      (Assign (Var 'tmp14414) (Prim '- (list (Int 17) (Int 5))))
+      (Seq
+       (Assign (Var 'tmp14413) (Prim '+ (list (Int 23) (Var 'tmp14414))))
+       (Return (Prim '- (list (Var 'tmp14411) (Var 'tmp14413)))))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+-38
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_20"
+
+expected-result:
+-38
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
 (Program '() (Let 'x (Int 41) (Prim '+ (list (Var 'x) (Int 1)))))
 
 
@@ -1674,14 +2196,14 @@ running pass: uniquify @ utilities.rkt:2084
 
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
-(Program '() (Let 'x14393 (Int 41) (Prim '+ (list (Var 'x14393) (Int 1)))))
+(Program '() (Let 'x14419 (Int 41) (Prim '+ (list (Var 'x14419) (Int 1)))))
 
 
 type checking... @ utilities.rkt:2089
 
 type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
-(Program '() (Let 'x14393 (Int 41) (Prim '+ (list (Var 'x14393) (Int 1)))))
+(Program '() (Let 'x14419 (Int 41) (Prim '+ (list (Var 'x14419) (Int 1)))))
 
 
 output:  @ utilities.rkt:2099
@@ -1701,14 +2223,14 @@ running pass: remove complex opera* @ utilities.rkt:2084
 
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
-(Program '() (Let 'x14393 (Int 41) (Prim '+ (list (Var 'x14393) (Int 1)))))
+(Program '() (Let 'x14419 (Int 41) (Prim '+ (list (Var 'x14419) (Int 1)))))
 
 
 type checking... @ utilities.rkt:2089
 
 type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
-(Program '() (Let 'x14393 (Int 41) (Prim '+ (list (Var 'x14393) (Int 1)))))
+(Program '() (Let 'x14419 (Int 41) (Prim '+ (list (Var 'x14419) (Int 1)))))
 
 
 output:  @ utilities.rkt:2099
@@ -1734,8 +2256,8 @@ pass output:  @ utilities.rkt:2087
   (cons
    'start
    (Seq
-    (Assign (Var 'x14393) (Int 41))
-    (Return (Prim '+ (list (Var 'x14393) (Int 1))))))))
+    (Assign (Var 'x14419) (Int 41))
+    (Return (Prim '+ (list (Var 'x14419) (Int 1))))))))
 
 
 type checking... @ utilities.rkt:2089
@@ -1743,13 +2265,13 @@ type checking... @ utilities.rkt:2089
 type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (CProgram
- '((locals-types (x14393 . Integer)))
+ '((locals-types (x14419 . Integer)))
  (list
   (cons
    'start
    (Seq
-    (Assign (Var 'x14393) (Int 41))
-    (Return (Prim '+ (list (Var 'x14393) (Int 1))))))))
+    (Assign (Var 'x14419) (Int 41))
+    (Return (Prim '+ (list (Var 'x14419) (Int 1))))))))
 
 
 output:  @ utilities.rkt:2099
@@ -1787,9 +2309,9 @@ pass output:  @ utilities.rkt:2087
 (Program
  '()
  (Let
-  'x14398
+  'x14424
   (Int 1)
-  (Prim '+ (list (Let 'x14399 (Int 2) (Var 'x14399)) (Var 'x14398)))))
+  (Prim '+ (list (Let 'x14425 (Int 2) (Var 'x14425)) (Var 'x14424)))))
 
 
 type checking... @ utilities.rkt:2089
@@ -1799,9 +2321,9 @@ type-check output:  @ utilities.rkt:2092
 (Program
  '()
  (Let
-  'x14398
+  'x14424
   (Int 1)
-  (Prim '+ (list (Let 'x14399 (Int 2) (Var 'x14399)) (Var 'x14398)))))
+  (Prim '+ (list (Let 'x14425 (Int 2) (Var 'x14425)) (Var 'x14424)))))
 
 
 output:  @ utilities.rkt:2099
@@ -1824,12 +2346,12 @@ pass output:  @ utilities.rkt:2087
 (Program
  '()
  (Let
-  'x14398
+  'x14424
   (Int 1)
   (Let
-   'tmp14400
-   (Let 'x14399 (Int 2) (Var 'x14399))
-   (Prim '+ (list (Var 'tmp14400) (Var 'x14398))))))
+   'tmp14426
+   (Let 'x14425 (Int 2) (Var 'x14425))
+   (Prim '+ (list (Var 'tmp14426) (Var 'x14424))))))
 
 
 type checking... @ utilities.rkt:2089
@@ -1839,12 +2361,12 @@ type-check output:  @ utilities.rkt:2092
 (Program
  '()
  (Let
-  'x14398
+  'x14424
   (Int 1)
   (Let
-   'tmp14400
-   (Let 'x14399 (Int 2) (Var 'x14399))
-   (Prim '+ (list (Var 'tmp14400) (Var 'x14398))))))
+   'tmp14426
+   (Let 'x14425 (Int 2) (Var 'x14425))
+   (Prim '+ (list (Var 'tmp14426) (Var 'x14424))))))
 
 
 output:  @ utilities.rkt:2099
@@ -1870,12 +2392,12 @@ pass output:  @ utilities.rkt:2087
   (cons
    'start
    (Seq
-    (Assign (Var 'x14398) (Int 1))
+    (Assign (Var 'x14424) (Int 1))
     (Seq
-     (Assign (Var 'x14399) (Int 2))
+     (Assign (Var 'x14425) (Int 2))
      (Seq
-      (Assign (Var 'tmp14400) (Var 'x14399))
-      (Return (Prim '+ (list (Var 'tmp14400) (Var 'x14398))))))))))
+      (Assign (Var 'tmp14426) (Var 'x14425))
+      (Return (Prim '+ (list (Var 'tmp14426) (Var 'x14424))))))))))
 
 
 type checking... @ utilities.rkt:2089
@@ -1883,17 +2405,17 @@ type checking... @ utilities.rkt:2089
 type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (CProgram
- '((locals-types (tmp14400 . Integer) (x14398 . Integer) (x14399 . Integer)))
+ '((locals-types (x14424 . Integer) (x14425 . Integer) (tmp14426 . Integer)))
  (list
   (cons
    'start
    (Seq
-    (Assign (Var 'x14398) (Int 1))
+    (Assign (Var 'x14424) (Int 1))
     (Seq
-     (Assign (Var 'x14399) (Int 2))
+     (Assign (Var 'x14425) (Int 2))
      (Seq
-      (Assign (Var 'tmp14400) (Var 'x14399))
-      (Return (Prim '+ (list (Var 'tmp14400) (Var 'x14398))))))))))
+      (Assign (Var 'tmp14426) (Var 'x14425))
+      (Return (Prim '+ (list (Var 'tmp14426) (Var 'x14424))))))))))
 
 
 output:  @ utilities.rkt:2099
@@ -1940,15 +2462,15 @@ pass output:  @ utilities.rkt:2087
 (Program
  '()
  (Let
-  'x14405
+  'x14431
   (Int 1)
   (Let
-   'y14406
-   (Prim '+ (list (Var 'x14405) (Var 'x14405)))
+   'y14432
+   (Prim '+ (list (Var 'x14431) (Var 'x14431)))
    (Let
-    'x14407
-    (Prim '+ (list (Var 'y14406) (Var 'y14406)))
-    (Prim '+ (list (Var 'x14407) (Var 'y14406)))))))
+    'x14433
+    (Prim '+ (list (Var 'y14432) (Var 'y14432)))
+    (Prim '+ (list (Var 'x14433) (Var 'y14432)))))))
 
 
 type checking... @ utilities.rkt:2089
@@ -1958,15 +2480,15 @@ type-check output:  @ utilities.rkt:2092
 (Program
  '()
  (Let
-  'x14405
+  'x14431
   (Int 1)
   (Let
-   'y14406
-   (Prim '+ (list (Var 'x14405) (Var 'x14405)))
+   'y14432
+   (Prim '+ (list (Var 'x14431) (Var 'x14431)))
    (Let
-    'x14407
-    (Prim '+ (list (Var 'y14406) (Var 'y14406)))
-    (Prim '+ (list (Var 'x14407) (Var 'y14406)))))))
+    'x14433
+    (Prim '+ (list (Var 'y14432) (Var 'y14432)))
+    (Prim '+ (list (Var 'x14433) (Var 'y14432)))))))
 
 
 output:  @ utilities.rkt:2099
@@ -1989,15 +2511,15 @@ pass output:  @ utilities.rkt:2087
 (Program
  '()
  (Let
-  'x14405
+  'x14431
   (Int 1)
   (Let
-   'y14406
-   (Prim '+ (list (Var 'x14405) (Var 'x14405)))
+   'y14432
+   (Prim '+ (list (Var 'x14431) (Var 'x14431)))
    (Let
-    'x14407
-    (Prim '+ (list (Var 'y14406) (Var 'y14406)))
-    (Prim '+ (list (Var 'x14407) (Var 'y14406)))))))
+    'x14433
+    (Prim '+ (list (Var 'y14432) (Var 'y14432)))
+    (Prim '+ (list (Var 'x14433) (Var 'y14432)))))))
 
 
 type checking... @ utilities.rkt:2089
@@ -2007,15 +2529,15 @@ type-check output:  @ utilities.rkt:2092
 (Program
  '()
  (Let
-  'x14405
+  'x14431
   (Int 1)
   (Let
-   'y14406
-   (Prim '+ (list (Var 'x14405) (Var 'x14405)))
+   'y14432
+   (Prim '+ (list (Var 'x14431) (Var 'x14431)))
    (Let
-    'x14407
-    (Prim '+ (list (Var 'y14406) (Var 'y14406)))
-    (Prim '+ (list (Var 'x14407) (Var 'y14406)))))))
+    'x14433
+    (Prim '+ (list (Var 'y14432) (Var 'y14432)))
+    (Prim '+ (list (Var 'x14433) (Var 'y14432)))))))
 
 
 output:  @ utilities.rkt:2099
@@ -2041,12 +2563,12 @@ pass output:  @ utilities.rkt:2087
   (cons
    'start
    (Seq
-    (Assign (Var 'x14405) (Int 1))
+    (Assign (Var 'x14431) (Int 1))
     (Seq
-     (Assign (Var 'y14406) (Prim '+ (list (Var 'x14405) (Var 'x14405))))
+     (Assign (Var 'y14432) (Prim '+ (list (Var 'x14431) (Var 'x14431))))
      (Seq
-      (Assign (Var 'x14407) (Prim '+ (list (Var 'y14406) (Var 'y14406))))
-      (Return (Prim '+ (list (Var 'x14407) (Var 'y14406))))))))))
+      (Assign (Var 'x14433) (Prim '+ (list (Var 'y14432) (Var 'y14432))))
+      (Return (Prim '+ (list (Var 'x14433) (Var 'y14432))))))))))
 
 
 type checking... @ utilities.rkt:2089
@@ -2054,17 +2576,17 @@ type checking... @ utilities.rkt:2089
 type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (CProgram
- '((locals-types (y14406 . Integer) (x14407 . Integer) (x14405 . Integer)))
+ '((locals-types (y14432 . Integer) (x14433 . Integer) (x14431 . Integer)))
  (list
   (cons
    'start
    (Seq
-    (Assign (Var 'x14405) (Int 1))
+    (Assign (Var 'x14431) (Int 1))
     (Seq
-     (Assign (Var 'y14406) (Prim '+ (list (Var 'x14405) (Var 'x14405))))
+     (Assign (Var 'y14432) (Prim '+ (list (Var 'x14431) (Var 'x14431))))
      (Seq
-      (Assign (Var 'x14407) (Prim '+ (list (Var 'y14406) (Var 'y14406))))
-      (Return (Prim '+ (list (Var 'x14407) (Var 'y14406))))))))))
+      (Assign (Var 'x14433) (Prim '+ (list (Var 'y14432) (Var 'y14432))))
+      (Return (Prim '+ (list (Var 'x14433) (Var 'y14432))))))))))
 
 
 output:  @ utilities.rkt:2099
@@ -2111,15 +2633,15 @@ pass output:  @ utilities.rkt:2087
 (Program
  '()
  (Let
-  'x14412
+  'x14438
   (Int 1)
   (Let
-   'y14413
-   (Prim '+ (list (Var 'x14412) (Var 'x14412)))
+   'y14439
+   (Prim '+ (list (Var 'x14438) (Var 'x14438)))
    (Let
-    'x14414
-    (Prim '+ (list (Var 'x14412) (Var 'x14412)))
-    (Prim '+ (list (Var 'x14414) (Var 'y14413)))))))
+    'x14440
+    (Prim '+ (list (Var 'x14438) (Var 'x14438)))
+    (Prim '+ (list (Var 'x14440) (Var 'y14439)))))))
 
 
 type checking... @ utilities.rkt:2089
@@ -2129,15 +2651,15 @@ type-check output:  @ utilities.rkt:2092
 (Program
  '()
  (Let
-  'x14412
+  'x14438
   (Int 1)
   (Let
-   'y14413
-   (Prim '+ (list (Var 'x14412) (Var 'x14412)))
+   'y14439
+   (Prim '+ (list (Var 'x14438) (Var 'x14438)))
    (Let
-    'x14414
-    (Prim '+ (list (Var 'x14412) (Var 'x14412)))
-    (Prim '+ (list (Var 'x14414) (Var 'y14413)))))))
+    'x14440
+    (Prim '+ (list (Var 'x14438) (Var 'x14438)))
+    (Prim '+ (list (Var 'x14440) (Var 'y14439)))))))
 
 
 output:  @ utilities.rkt:2099
@@ -2160,15 +2682,15 @@ pass output:  @ utilities.rkt:2087
 (Program
  '()
  (Let
-  'x14412
+  'x14438
   (Int 1)
   (Let
-   'y14413
-   (Prim '+ (list (Var 'x14412) (Var 'x14412)))
+   'y14439
+   (Prim '+ (list (Var 'x14438) (Var 'x14438)))
    (Let
-    'x14414
-    (Prim '+ (list (Var 'x14412) (Var 'x14412)))
-    (Prim '+ (list (Var 'x14414) (Var 'y14413)))))))
+    'x14440
+    (Prim '+ (list (Var 'x14438) (Var 'x14438)))
+    (Prim '+ (list (Var 'x14440) (Var 'y14439)))))))
 
 
 type checking... @ utilities.rkt:2089
@@ -2178,15 +2700,15 @@ type-check output:  @ utilities.rkt:2092
 (Program
  '()
  (Let
-  'x14412
+  'x14438
   (Int 1)
   (Let
-   'y14413
-   (Prim '+ (list (Var 'x14412) (Var 'x14412)))
+   'y14439
+   (Prim '+ (list (Var 'x14438) (Var 'x14438)))
    (Let
-    'x14414
-    (Prim '+ (list (Var 'x14412) (Var 'x14412)))
-    (Prim '+ (list (Var 'x14414) (Var 'y14413)))))))
+    'x14440
+    (Prim '+ (list (Var 'x14438) (Var 'x14438)))
+    (Prim '+ (list (Var 'x14440) (Var 'y14439)))))))
 
 
 output:  @ utilities.rkt:2099
@@ -2212,12 +2734,12 @@ pass output:  @ utilities.rkt:2087
   (cons
    'start
    (Seq
-    (Assign (Var 'x14412) (Int 1))
+    (Assign (Var 'x14438) (Int 1))
     (Seq
-     (Assign (Var 'y14413) (Prim '+ (list (Var 'x14412) (Var 'x14412))))
+     (Assign (Var 'y14439) (Prim '+ (list (Var 'x14438) (Var 'x14438))))
      (Seq
-      (Assign (Var 'x14414) (Prim '+ (list (Var 'x14412) (Var 'x14412))))
-      (Return (Prim '+ (list (Var 'x14414) (Var 'y14413))))))))))
+      (Assign (Var 'x14440) (Prim '+ (list (Var 'x14438) (Var 'x14438))))
+      (Return (Prim '+ (list (Var 'x14440) (Var 'y14439))))))))))
 
 
 type checking... @ utilities.rkt:2089
@@ -2225,17 +2747,17 @@ type checking... @ utilities.rkt:2089
 type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (CProgram
- '((locals-types (x14414 . Integer) (x14412 . Integer) (y14413 . Integer)))
+ '((locals-types (x14440 . Integer) (x14438 . Integer) (y14439 . Integer)))
  (list
   (cons
    'start
    (Seq
-    (Assign (Var 'x14412) (Int 1))
+    (Assign (Var 'x14438) (Int 1))
     (Seq
-     (Assign (Var 'y14413) (Prim '+ (list (Var 'x14412) (Var 'x14412))))
+     (Assign (Var 'y14439) (Prim '+ (list (Var 'x14438) (Var 'x14438))))
      (Seq
-      (Assign (Var 'x14414) (Prim '+ (list (Var 'x14412) (Var 'x14412))))
-      (Return (Prim '+ (list (Var 'x14414) (Var 'y14413))))))))))
+      (Assign (Var 'x14440) (Prim '+ (list (Var 'x14438) (Var 'x14438))))
+      (Return (Prim '+ (list (Var 'x14440) (Var 'y14439))))))))))
 
 
 output:  @ utilities.rkt:2099
@@ -2288,21 +2810,21 @@ pass output:  @ utilities.rkt:2087
 (Program
  '()
  (Let
-  'x14419
+  'x14445
   (Int 1)
   (Let
-   'y14420
-   (Var 'x14419)
+   'y14446
+   (Var 'x14445)
    (Let
-    'x14421
-    (Prim '+ (list (Var 'x14419) (Var 'x14419)))
+    'x14447
+    (Prim '+ (list (Var 'x14445) (Var 'x14445)))
     (Let
-     'y14422
+     'y14448
      (Let
-      'x14423
-      (Prim '+ (list (Var 'x14421) (Var 'x14421)))
-      (Prim '+ (list (Var 'x14423) (Var 'x14423))))
-     (Prim '+ (list (Var 'y14422) (Var 'x14421))))))))
+      'x14449
+      (Prim '+ (list (Var 'x14447) (Var 'x14447)))
+      (Prim '+ (list (Var 'x14449) (Var 'x14449))))
+     (Prim '+ (list (Var 'y14448) (Var 'x14447))))))))
 
 
 type checking... @ utilities.rkt:2089
@@ -2312,21 +2834,21 @@ type-check output:  @ utilities.rkt:2092
 (Program
  '()
  (Let
-  'x14419
+  'x14445
   (Int 1)
   (Let
-   'y14420
-   (Var 'x14419)
+   'y14446
+   (Var 'x14445)
    (Let
-    'x14421
-    (Prim '+ (list (Var 'x14419) (Var 'x14419)))
+    'x14447
+    (Prim '+ (list (Var 'x14445) (Var 'x14445)))
     (Let
-     'y14422
+     'y14448
      (Let
-      'x14423
-      (Prim '+ (list (Var 'x14421) (Var 'x14421)))
-      (Prim '+ (list (Var 'x14423) (Var 'x14423))))
-     (Prim '+ (list (Var 'y14422) (Var 'x14421))))))))
+      'x14449
+      (Prim '+ (list (Var 'x14447) (Var 'x14447)))
+      (Prim '+ (list (Var 'x14449) (Var 'x14449))))
+     (Prim '+ (list (Var 'y14448) (Var 'x14447))))))))
 
 
 output:  @ utilities.rkt:2099
@@ -2349,21 +2871,21 @@ pass output:  @ utilities.rkt:2087
 (Program
  '()
  (Let
-  'x14419
+  'x14445
   (Int 1)
   (Let
-   'y14420
-   (Var 'x14419)
+   'y14446
+   (Var 'x14445)
    (Let
-    'x14421
-    (Prim '+ (list (Var 'x14419) (Var 'x14419)))
+    'x14447
+    (Prim '+ (list (Var 'x14445) (Var 'x14445)))
     (Let
-     'y14422
+     'y14448
      (Let
-      'x14423
-      (Prim '+ (list (Var 'x14421) (Var 'x14421)))
-      (Prim '+ (list (Var 'x14423) (Var 'x14423))))
-     (Prim '+ (list (Var 'y14422) (Var 'x14421))))))))
+      'x14449
+      (Prim '+ (list (Var 'x14447) (Var 'x14447)))
+      (Prim '+ (list (Var 'x14449) (Var 'x14449))))
+     (Prim '+ (list (Var 'y14448) (Var 'x14447))))))))
 
 
 type checking... @ utilities.rkt:2089
@@ -2373,21 +2895,21 @@ type-check output:  @ utilities.rkt:2092
 (Program
  '()
  (Let
-  'x14419
+  'x14445
   (Int 1)
   (Let
-   'y14420
-   (Var 'x14419)
+   'y14446
+   (Var 'x14445)
    (Let
-    'x14421
-    (Prim '+ (list (Var 'x14419) (Var 'x14419)))
+    'x14447
+    (Prim '+ (list (Var 'x14445) (Var 'x14445)))
     (Let
-     'y14422
+     'y14448
      (Let
-      'x14423
-      (Prim '+ (list (Var 'x14421) (Var 'x14421)))
-      (Prim '+ (list (Var 'x14423) (Var 'x14423))))
-     (Prim '+ (list (Var 'y14422) (Var 'x14421))))))))
+      'x14449
+      (Prim '+ (list (Var 'x14447) (Var 'x14447)))
+      (Prim '+ (list (Var 'x14449) (Var 'x14449))))
+     (Prim '+ (list (Var 'y14448) (Var 'x14447))))))))
 
 
 output:  @ utilities.rkt:2099
@@ -2413,16 +2935,16 @@ pass output:  @ utilities.rkt:2087
   (cons
    'start
    (Seq
-    (Assign (Var 'x14419) (Int 1))
+    (Assign (Var 'x14445) (Int 1))
     (Seq
-     (Assign (Var 'y14420) (Var 'x14419))
+     (Assign (Var 'y14446) (Var 'x14445))
      (Seq
-      (Assign (Var 'x14421) (Prim '+ (list (Var 'x14419) (Var 'x14419))))
+      (Assign (Var 'x14447) (Prim '+ (list (Var 'x14445) (Var 'x14445))))
       (Seq
-       (Assign (Var 'x14423) (Prim '+ (list (Var 'x14421) (Var 'x14421))))
+       (Assign (Var 'x14449) (Prim '+ (list (Var 'x14447) (Var 'x14447))))
        (Seq
-        (Assign (Var 'y14422) (Prim '+ (list (Var 'x14423) (Var 'x14423))))
-        (Return (Prim '+ (list (Var 'y14422) (Var 'x14421))))))))))))
+        (Assign (Var 'y14448) (Prim '+ (list (Var 'x14449) (Var 'x14449))))
+        (Return (Prim '+ (list (Var 'y14448) (Var 'x14447))))))))))))
 
 
 type checking... @ utilities.rkt:2089
@@ -2431,25 +2953,25 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (CProgram
  '((locals-types
-    (y14422 . Integer)
-    (x14423 . Integer)
-    (y14420 . Integer)
-    (x14421 . Integer)
-    (x14419 . Integer)))
+    (y14448 . Integer)
+    (x14449 . Integer)
+    (y14446 . Integer)
+    (x14447 . Integer)
+    (x14445 . Integer)))
  (list
   (cons
    'start
    (Seq
-    (Assign (Var 'x14419) (Int 1))
+    (Assign (Var 'x14445) (Int 1))
     (Seq
-     (Assign (Var 'y14420) (Var 'x14419))
+     (Assign (Var 'y14446) (Var 'x14445))
      (Seq
-      (Assign (Var 'x14421) (Prim '+ (list (Var 'x14419) (Var 'x14419))))
+      (Assign (Var 'x14447) (Prim '+ (list (Var 'x14445) (Var 'x14445))))
       (Seq
-       (Assign (Var 'x14423) (Prim '+ (list (Var 'x14421) (Var 'x14421))))
+       (Assign (Var 'x14449) (Prim '+ (list (Var 'x14447) (Var 'x14447))))
        (Seq
-        (Assign (Var 'y14422) (Prim '+ (list (Var 'x14423) (Var 'x14423))))
-        (Return (Prim '+ (list (Var 'y14422) (Var 'x14421))))))))))))
+        (Assign (Var 'y14448) (Prim '+ (list (Var 'x14449) (Var 'x14449))))
+        (Return (Prim '+ (list (Var 'y14448) (Var 'x14447))))))))))))
 
 
 output:  @ utilities.rkt:2099
@@ -2500,9 +3022,9 @@ pass output:  @ utilities.rkt:2087
    (Prim
     '+
     (list
-     (Let 'x14428 (Int 2) (Prim '- (list (Var 'x14428))))
-     (Let 'x14429 (Prim 'read '()) (Var 'x14429))))
-   (Let 'x14430 (Int 3) (Var 'x14430)))))
+     (Let 'x14454 (Int 2) (Prim '- (list (Var 'x14454))))
+     (Let 'x14455 (Prim 'read '()) (Var 'x14455))))
+   (Let 'x14456 (Int 3) (Var 'x14456)))))
 
 
 type checking... @ utilities.rkt:2089
@@ -2517,9 +3039,9 @@ type-check output:  @ utilities.rkt:2092
    (Prim
     '+
     (list
-     (Let 'x14428 (Int 2) (Prim '- (list (Var 'x14428))))
-     (Let 'x14429 (Prim 'read '()) (Var 'x14429))))
-   (Let 'x14430 (Int 3) (Var 'x14430)))))
+     (Let 'x14454 (Int 2) (Prim '- (list (Var 'x14454))))
+     (Let 'x14455 (Prim 'read '()) (Var 'x14455))))
+   (Let 'x14456 (Int 3) (Var 'x14456)))))
 
 
 output:  @ utilities.rkt:2099
@@ -2542,18 +3064,18 @@ pass output:  @ utilities.rkt:2087
 (Program
  '()
  (Let
-  'tmp14431
+  'tmp14457
   (Let
-   'tmp14432
-   (Let 'x14428 (Int 2) (Prim '- (list (Var 'x14428))))
+   'tmp14458
+   (Let 'x14454 (Int 2) (Prim '- (list (Var 'x14454))))
    (Let
-    'tmp14433
-    (Let 'x14429 (Prim 'read '()) (Var 'x14429))
-    (Prim '+ (list (Var 'tmp14432) (Var 'tmp14433)))))
+    'tmp14459
+    (Let 'x14455 (Prim 'read '()) (Var 'x14455))
+    (Prim '+ (list (Var 'tmp14458) (Var 'tmp14459)))))
   (Let
-   'tmp14434
-   (Let 'x14430 (Int 3) (Var 'x14430))
-   (Prim '- (list (Var 'tmp14431) (Var 'tmp14434))))))
+   'tmp14460
+   (Let 'x14456 (Int 3) (Var 'x14456))
+   (Prim '- (list (Var 'tmp14457) (Var 'tmp14460))))))
 
 
 type checking... @ utilities.rkt:2089
@@ -2563,18 +3085,18 @@ type-check output:  @ utilities.rkt:2092
 (Program
  '()
  (Let
-  'tmp14431
+  'tmp14457
   (Let
-   'tmp14432
-   (Let 'x14428 (Int 2) (Prim '- (list (Var 'x14428))))
+   'tmp14458
+   (Let 'x14454 (Int 2) (Prim '- (list (Var 'x14454))))
    (Let
-    'tmp14433
-    (Let 'x14429 (Prim 'read '()) (Var 'x14429))
-    (Prim '+ (list (Var 'tmp14432) (Var 'tmp14433)))))
+    'tmp14459
+    (Let 'x14455 (Prim 'read '()) (Var 'x14455))
+    (Prim '+ (list (Var 'tmp14458) (Var 'tmp14459)))))
   (Let
-   'tmp14434
-   (Let 'x14430 (Int 3) (Var 'x14430))
-   (Prim '- (list (Var 'tmp14431) (Var 'tmp14434))))))
+   'tmp14460
+   (Let 'x14456 (Int 3) (Var 'x14456))
+   (Prim '- (list (Var 'tmp14457) (Var 'tmp14460))))))
 
 
 output:  @ utilities.rkt:2099
@@ -2600,22 +3122,22 @@ pass output:  @ utilities.rkt:2087
   (cons
    'start
    (Seq
-    (Assign (Var 'x14428) (Int 2))
+    (Assign (Var 'x14454) (Int 2))
     (Seq
-     (Assign (Var 'tmp14432) (Prim '- (list (Var 'x14428))))
+     (Assign (Var 'tmp14458) (Prim '- (list (Var 'x14454))))
      (Seq
-      (Assign (Var 'x14429) (Prim 'read '()))
+      (Assign (Var 'x14455) (Prim 'read '()))
       (Seq
-       (Assign (Var 'tmp14433) (Var 'x14429))
+       (Assign (Var 'tmp14459) (Var 'x14455))
        (Seq
         (Assign
-         (Var 'tmp14431)
-         (Prim '+ (list (Var 'tmp14432) (Var 'tmp14433))))
+         (Var 'tmp14457)
+         (Prim '+ (list (Var 'tmp14458) (Var 'tmp14459))))
         (Seq
-         (Assign (Var 'x14430) (Int 3))
+         (Assign (Var 'x14456) (Int 3))
          (Seq
-          (Assign (Var 'tmp14434) (Var 'x14430))
-          (Return (Prim '- (list (Var 'tmp14431) (Var 'tmp14434))))))))))))))
+          (Assign (Var 'tmp14460) (Var 'x14456))
+          (Return (Prim '- (list (Var 'tmp14457) (Var 'tmp14460))))))))))))))
 
 
 type checking... @ utilities.rkt:2089
@@ -2624,33 +3146,33 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (CProgram
  '((locals-types
-    (tmp14432 . Integer)
-    (tmp14433 . Integer)
-    (x14430 . Integer)
-    (tmp14431 . Integer)
-    (x14428 . Integer)
-    (x14429 . Integer)
-    (tmp14434 . Integer)))
+    (x14456 . Integer)
+    (tmp14457 . Integer)
+    (x14454 . Integer)
+    (x14455 . Integer)
+    (tmp14460 . Integer)
+    (tmp14458 . Integer)
+    (tmp14459 . Integer)))
  (list
   (cons
    'start
    (Seq
-    (Assign (Var 'x14428) (Int 2))
+    (Assign (Var 'x14454) (Int 2))
     (Seq
-     (Assign (Var 'tmp14432) (Prim '- (list (Var 'x14428))))
+     (Assign (Var 'tmp14458) (Prim '- (list (Var 'x14454))))
      (Seq
-      (Assign (Var 'x14429) (Prim 'read '()))
+      (Assign (Var 'x14455) (Prim 'read '()))
       (Seq
-       (Assign (Var 'tmp14433) (Var 'x14429))
+       (Assign (Var 'tmp14459) (Var 'x14455))
        (Seq
         (Assign
-         (Var 'tmp14431)
-         (Prim '+ (list (Var 'tmp14432) (Var 'tmp14433))))
+         (Var 'tmp14457)
+         (Prim '+ (list (Var 'tmp14458) (Var 'tmp14459))))
         (Seq
-         (Assign (Var 'x14430) (Int 3))
+         (Assign (Var 'x14456) (Int 3))
          (Seq
-          (Assign (Var 'tmp14434) (Var 'x14430))
-          (Return (Prim '- (list (Var 'tmp14431) (Var 'tmp14434))))))))))))))
+          (Assign (Var 'tmp14460) (Var 'x14456))
+          (Return (Prim '- (list (Var 'tmp14457) (Var 'tmp14460))))))))))))))
 
 
 output:  @ utilities.rkt:2099
@@ -2688,9 +3210,9 @@ pass output:  @ utilities.rkt:2087
 (Program
  '()
  (Let
-  'x14439
+  'x14465
   (Int 32)
-  (Prim '+ (list (Let 'x14440 (Int 10) (Var 'x14440)) (Var 'x14439)))))
+  (Prim '+ (list (Let 'x14466 (Int 10) (Var 'x14466)) (Var 'x14465)))))
 
 
 type checking... @ utilities.rkt:2089
@@ -2700,9 +3222,9 @@ type-check output:  @ utilities.rkt:2092
 (Program
  '()
  (Let
-  'x14439
+  'x14465
   (Int 32)
-  (Prim '+ (list (Let 'x14440 (Int 10) (Var 'x14440)) (Var 'x14439)))))
+  (Prim '+ (list (Let 'x14466 (Int 10) (Var 'x14466)) (Var 'x14465)))))
 
 
 output:  @ utilities.rkt:2099
@@ -2725,12 +3247,12 @@ pass output:  @ utilities.rkt:2087
 (Program
  '()
  (Let
-  'x14439
+  'x14465
   (Int 32)
   (Let
-   'tmp14441
-   (Let 'x14440 (Int 10) (Var 'x14440))
-   (Prim '+ (list (Var 'tmp14441) (Var 'x14439))))))
+   'tmp14467
+   (Let 'x14466 (Int 10) (Var 'x14466))
+   (Prim '+ (list (Var 'tmp14467) (Var 'x14465))))))
 
 
 type checking... @ utilities.rkt:2089
@@ -2740,12 +3262,12 @@ type-check output:  @ utilities.rkt:2092
 (Program
  '()
  (Let
-  'x14439
+  'x14465
   (Int 32)
   (Let
-   'tmp14441
-   (Let 'x14440 (Int 10) (Var 'x14440))
-   (Prim '+ (list (Var 'tmp14441) (Var 'x14439))))))
+   'tmp14467
+   (Let 'x14466 (Int 10) (Var 'x14466))
+   (Prim '+ (list (Var 'tmp14467) (Var 'x14465))))))
 
 
 output:  @ utilities.rkt:2099
@@ -2771,12 +3293,12 @@ pass output:  @ utilities.rkt:2087
   (cons
    'start
    (Seq
-    (Assign (Var 'x14439) (Int 32))
+    (Assign (Var 'x14465) (Int 32))
     (Seq
-     (Assign (Var 'x14440) (Int 10))
+     (Assign (Var 'x14466) (Int 10))
      (Seq
-      (Assign (Var 'tmp14441) (Var 'x14440))
-      (Return (Prim '+ (list (Var 'tmp14441) (Var 'x14439))))))))))
+      (Assign (Var 'tmp14467) (Var 'x14466))
+      (Return (Prim '+ (list (Var 'tmp14467) (Var 'x14465))))))))))
 
 
 type checking... @ utilities.rkt:2089
@@ -2784,17 +3306,17 @@ type checking... @ utilities.rkt:2089
 type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (CProgram
- '((locals-types (x14440 . Integer) (tmp14441 . Integer) (x14439 . Integer)))
+ '((locals-types (x14465 . Integer) (x14466 . Integer) (tmp14467 . Integer)))
  (list
   (cons
    'start
    (Seq
-    (Assign (Var 'x14439) (Int 32))
+    (Assign (Var 'x14465) (Int 32))
     (Seq
-     (Assign (Var 'x14440) (Int 10))
+     (Assign (Var 'x14466) (Int 10))
      (Seq
-      (Assign (Var 'tmp14441) (Var 'x14440))
-      (Return (Prim '+ (list (Var 'tmp14441) (Var 'x14439))))))))))
+      (Assign (Var 'tmp14467) (Var 'x14466))
+      (Return (Prim '+ (list (Var 'tmp14467) (Var 'x14465))))))))))
 
 
 output:  @ utilities.rkt:2099
@@ -2810,5 +3332,5 @@ expected-result:
 42
 
 
-204 success(es) 0 failure(s) 0 error(s) 204 test(s) run
+240 success(es) 0 failure(s) 0 error(s) 240 test(s) run
 0

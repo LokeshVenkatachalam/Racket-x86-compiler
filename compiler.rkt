@@ -7,6 +7,7 @@
 (require "type-check-Lvar.rkt")
 (require "type-check-Cvar.rkt")
 (require "utilities.rkt")
+(require "interp.rkt")
 (provide (all-defined-out))
 
 ;----------------------------------------------------------------
@@ -153,8 +154,41 @@
 
 
 ;; select-instructions : Cvar -> x86var
+;(define (select-instructions p)
+;  (error "TODO: code goes here (select-instructions)"))
+; all cases exactly from textbook pg 31
+(define (atomic-optimization exp)
+  (match exp
+    [(Var x) (Var x)]
+    [(Int i) (Imm i)]
+    )
+  )
+(define (select-instructions-converter exp)
+  (match exp
+    [(Assign v exp)
+     (match exp
+       [(? atomic? exp) (list (Instr 'movq (list (atomic-optimization exp) v)))]
+       [(Prim 'read '()) (list (Callq 'read_int 1) (Instr 'movq (list (Reg 'rax) v)))]
+       [(Prim op (list v1 v2)) (let ([assembly_l1 (Instr 'movq (list (atomic-optimization v1) (Reg 'rax)))]
+                                     [assembly_l2 (Instr (if (eq? op '+) 'addq 'subq) (list (atomic-optimization v2) (Reg 'rax)))]
+                                     [assembly_l3 (Instr 'movq (list (Reg 'rax) v))])
+                                  (list assembly_l1 assembly_l2 assembly_l3))]
+       [(Prim '- (list v1)) (list (Instr 'movq (list (atomic-optimization v1) v))
+                                  (Instr 'negq (list  v)))]
+    )]
+  )
+)
+(define (select-instructions-tail tail seq)
+  (match tail
+    [(Return exp) (append seq (select-instructions-converter (Assign (Reg 'rax) exp)))]
+    [(Seq rest tail) (select-instructions-tail tail (append seq (select-instructions-converter rest)))]
+    )
+  )
 (define (select-instructions p)
-  (error "TODO: code goes here (select-instructions)"))
+  (match p
+    [(CProgram info (list (cons label exp))) (X86Program info (list (cons label (Block '() (select-instructions-tail exp '())))))]
+))
+
 
 ;; assign-homes : x86var -> x86var
 (define (assign-homes p)
@@ -180,7 +214,7 @@
      ("uniquify" ,uniquify ,interp-Lvar ,type-check-Lvar)
      ("remove complex opera*" ,remove-complex-opera* ,interp-Lvar ,type-check-Lvar)
      ("explicate control" ,explicate-control ,interp-Cvar ,type-check-Cvar)
-     ;; ("instruction selection" ,select-instructions ,interp-x86-0)
+     ("instruction selection" ,select-instructions ,interp-x86-0)
      ;; ("assign homes" ,assign-homes ,interp-x86-0)
      ;; ("patch instructions" ,patch-instructions ,interp-x86-0)
      ;; ("prelude-and-conclusion" ,prelude-and-conclusion ,interp-x86-0)

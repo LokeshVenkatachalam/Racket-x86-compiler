@@ -146,15 +146,15 @@
   (match p
     [(Program info e) (CProgram info (list (cons 'start (explicate_tail e))))]))
 
-;; explicate-control : Lvar^mon -> Cvar
+; explicate-control : Lvar^mon -> Cvar
 ; (define (explicate-control p)
 ;   (error "TODO: code goes here (explicate-control)"))
 
-;----------------------------------------------------------------
+; ----------------------------------------------------------------
 
 
-;; select-instructions : Cvar -> x86var
-;(define (select-instructions p)
+; ; select-instructions : Cvar -> x86var
+; (define (select-instructions p)
 ;  (error "TODO: code goes here (select-instructions)"))
 ; all cases exactly from textbook pg 31
 (define (atomic-optimization exp)
@@ -163,6 +163,7 @@
     [(Int i) (Imm i)]
     )
   )
+
 (define (select-instructions-converter exp)
   (match exp
     [(Assign v exp)
@@ -180,7 +181,7 @@
 )
 (define (select-instructions-tail tail seq)
   (match tail
-    [(Return exp) (append seq (select-instructions-converter (Assign (Reg 'rax) exp)))]
+    [(Return exp) (append seq (select-instructions-converter (Assign (Reg 'rax) exp)) (list (Jmp 'conclusion)))]
     [(Seq rest tail) (select-instructions-tail tail (append seq (select-instructions-converter rest)))]
     )
   )
@@ -190,20 +191,129 @@
 ))
 
 
+; ;----------------------------------------------------------------
+
+
 ;; assign-homes : x86var -> x86var
+; (define (assign-homes p)
+;   (error "TODO: code goes here (assign-homes)"))
+
+; stack-upd is used to update stack pointer value:
+(define (stack-upd val) (+ val 8))
+
+
+(define (generate-locations locals-types env cnt)
+  (match locals-types
+    ['() (values env cnt)]
+    [(cons (cons var 'Integer) rest)
+      (let ([new-cnt (stack-upd cnt)])
+        (generate-locations rest (dict-set env var new-cnt) new-cnt))]
+    )
+  )
+
+(define (instr-update-homes env)
+  (lambda (instr)
+    (match instr
+      [(Instr name args) (Instr name (map (lambda (var)
+                                            (match var
+                                              [(Var v) (Deref 'rbp (- (dict-ref env v)))]
+                                              [_ var])) 
+                                      args))]
+      [_ instr])))
+
 (define (assign-homes p)
-  (error "TODO: code goes here (assign-homes)"))
+  (match p
+    [(X86Program info (list (cons label (Block '() instructions))))
+     (let-values
+        ([(env cnt) (generate-locations (dict-ref info 'locals-types) '() 0)])
+        (X86Program (dict-set info 'stack-space cnt)
+                    (list (cons label
+                               (Block '()
+                                      (map (lambda (ins) ((instr-update-homes env) ins)) instructions)
+                                      )))))]
+    )
+)
+
+
+; ;----------------------------------------------------------------
+
 
 ;; patch-instructions : x86var -> x86int
+; (define (patch-instructions p)
+;   (error "TODO: code goes here (patch-instructions)"))
+
+(define (check-arg? argument)
+  (match argument
+    [(Deref reg off) #t]
+    [(Imm n) (< 65536 n)]
+    [_ #f]
+  )
+)
+
+(define (patch-instruction instruction)
+  ; (lambda (instruction)
+    (match instruction
+      [(Instr name (list (? check-arg? first-arg) (Deref reg off)))
+        (list
+          (Instr 'movq (list first-arg (Reg 'rax)))
+          (Instr name (list (Reg 'rax) (Deref reg off)))
+        )]
+      [(Instr name (list (Deref reg off) (? check-arg? second-arg)))
+        (list
+          (Instr 'movq (list (Deref reg off) (Reg 'rax)))
+          (Instr name (list (Reg 'rax) second-arg))
+        )]
+      [_ (list instruction)]
+    ; )
+  ))
 (define (patch-instructions p)
-  (error "TODO: code goes here (patch-instructions)"))
+  (match p
+    [(X86Program info (list (cons label (Block '() instructions))))
+      (let ([updated-instructions (map (lambda (ins) (patch-instruction ins)) instructions)])
+        (X86Program info (list (cons label (Block '() (apply append updated-instructions)))))
+      )
+     ]
+    )
+  )
+
+; ;----------------------------------------------------------------
 
 ;; prelude-and-conclusion : x86int -> x86int
+; (define (prelude-and-conclusion p)
+;   (error "TODO: code goes here (prelude-and-conclusion)"))
+
+(define (round-16 n)
+  (if (equal? 0 (modulo n 16)) n (* 16 (+ (quotient n 16) 1)))
+)
+
+(define (generate-prelude info)
+  (let ([main-os 
+          (match (system-type 'os)
+              ['macos '_main]
+              [_ 'main])])
+    (list (cons main-os (Block '()
+                     (list (Instr 'pushq (list (Reg 'rbp)))
+                           (Instr 'movq (list (Reg 'rsp) (Reg 'rbp)))
+                           (Instr 'subq (list (Imm (round-16 (dict-ref info 'stack-space))) (Reg 'rsp)))
+                           (Jmp 'start)))))))
+
+(define (generate-conclusion info)
+  (list (cons
+         'conclusion
+         (Block '()
+                (list (Instr 'addq (list (Imm (round-16 (dict-ref info 'stack-space))) (Reg 'rsp)))
+                      (Instr 'popq (list (Reg 'rbp)))
+                      (Retq))))))
+
+;; prelude-and-conclusion : x86 -> x86
 (define (prelude-and-conclusion p)
-  (error "TODO: code goes here (prelude-and-conclusion)"))
+  (match p
+    [(X86Program info blocks)
+     (X86Program info (append (generate-prelude info)
+                              blocks
+                              (generate-conclusion info)))]))
 
-;----------------------------------------------------------------
-
+; ;----------------------------------------------------------------
 
 ;; Define the compiler passes to be used by interp-tests and the grader
 ;; Note that your compiler file (the file that defines the passes)
@@ -215,9 +325,10 @@
      ("remove complex opera*" ,remove-complex-opera* ,interp-Lvar ,type-check-Lvar)
      ("explicate control" ,explicate-control ,interp-Cvar ,type-check-Cvar)
      ("instruction selection" ,select-instructions ,interp-x86-0)
-     ;; ("assign homes" ,assign-homes ,interp-x86-0)
-     ;; ("patch instructions" ,patch-instructions ,interp-x86-0)
-     ;; ("prelude-and-conclusion" ,prelude-and-conclusion ,interp-x86-0)
+     ("assign homes" ,assign-homes ,interp-x86-0)
+     ("patch instructions" ,patch-instructions ,interp-x86-0)
+     ("prelude-and-conclusion" ,prelude-and-conclusion ,interp-x86-0)
      ))
 
 ;----------------------------------------------------------------
+

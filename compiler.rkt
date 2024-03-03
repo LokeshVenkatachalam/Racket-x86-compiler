@@ -488,13 +488,7 @@
            (when (at-debug-level? 1) (print-graph (dict-ref updatedInfo 'conflicts)))
            (X86Program updatedInfo updatedBlocks))]))
 
-; Checker
 
-; (define (igviz ast)
-;   (match ast
-;     [(X86Program info blocks)
-;      (graphviz (dict-ref info 'conflicts))])
-;   )
 
 ; ;----------------------------------------------------------------
 

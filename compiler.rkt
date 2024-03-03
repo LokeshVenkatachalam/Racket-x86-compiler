@@ -412,7 +412,7 @@
   (for ([tempVar1 writeSetVar])
     (for ([tempVar2 liveAfter])
       (when (not (equal? tempVar1 tempVar2))
-          (add-edge! graphVar tempVar1 tempVar1)
+          (add-edge! graphVar tempVar1 tempVar2)
       )
     )
   )

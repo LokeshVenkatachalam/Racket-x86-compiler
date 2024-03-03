@@ -409,11 +409,6 @@
     (for ([tempVar2 liveAfter])
       (when (not (equal? tempVar1 tempVar2))
           (add-edge! graphVar tempVar1 tempVar1)
-          (when (at-debug-level? 1) (display tempVar1))
-          (when (at-debug-level? 1) (display " -> "))
-          (when (at-debug-level? 1) (display tempVar1))
-          (when (at-debug-level? 1) (display " Added "))
-          (when (at-debug-level? 1) (newline))
       )
     )
   )
@@ -441,11 +436,6 @@
                                               (not (equal? (var-regName dest) tempVar))
                                          ) 
                                          (add-edge! graphVar (var-regName dest) tempVar)
-                                         (when (at-debug-level? 1) (display (var-regName dest)))
-                                         (when (at-debug-level? 1) (display " -> "))
-                                         (when (at-debug-level? 1) (display tempVar))
-                                         (when (at-debug-level? 1) (display " Added "))
-                                         (when (at-debug-level? 1) (newline))
                                         ]
                                   )
                                  
@@ -461,12 +451,6 @@
                             (addEdge-!movq graphVar liveAfter-instr (readWriteSet instruction #f))
                         ]
                       )
-                      
-                      (when (at-debug-level? 1) (display instruction))
-                      (when (at-debug-level? 1) (display "   "))
-                      (when (at-debug-level? 1) (display liveAfter-instr))
-                      (when (at-debug-level? 1) (display "   "))
-                      (when (at-debug-level? 1) (newline))
             )
             (Block (dict-remove info 'live-after) instructionsVar)
           )
@@ -485,7 +469,6 @@
       (add-vertices interferenceGraph registers)
       (let (  [updatedBlocks (addEdges-InferenceGraph  interferenceGraph blocks)]
               [updatedInfo (dict-set info 'conflicts interferenceGraph)])
-           (when (at-debug-level? 1) (print-graph (dict-ref updatedInfo 'conflicts)))
            (X86Program updatedInfo updatedBlocks))]))
 
 

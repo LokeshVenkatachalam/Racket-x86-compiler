@@ -1,0 +1,8608 @@
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program '() (Int 42))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_1"
+
+expected-result:
+42
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program '() (Int 42))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program '() (Int 42))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_1"
+
+expected-result:
+42
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program '() (Int 42))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program '() (Int 42))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_1"
+
+expected-result:
+42
+
+
+running pass: explicate control @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(CProgram '() (list (cons 'start (Return (Int 42)))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(CProgram '((locals-types)) (list (cons 'start (Return (Int 42)))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_1"
+
+expected-result:
+42
+
+
+running pass: instruction selection @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list (Instr 'movq (list (Imm 42) (Reg 'rax))) (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list (Instr 'movq (list (Imm 42) (Reg 'rax))) (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_1"
+
+expected-result:
+42
+
+
+running pass: uncover live @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types))
+ (list
+  (cons
+   'start
+   (Block
+    (list (list 'live-after (set 'rsp) (set 'rax 'rsp) (set)))
+    (list (Instr 'movq (list (Imm 42) (Reg 'rax))) (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types))
+ (list
+  (cons
+   'start
+   (Block
+    (list (list 'live-after (set 'rsp) (set 'rax 'rsp) (set)))
+    (list (Instr 'movq (list (Imm 42) (Reg 'rax))) (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_1"
+
+expected-result:
+42
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let
+  'x
+  (Let 'x (Int 4) (Prim '+ (list (Var 'x) (Int 1))))
+  (Prim '+ (list (Var 'x) (Int 2)))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_10"
+
+expected-result:
+7
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x18168
+  (Let 'x18169 (Int 4) (Prim '+ (list (Var 'x18169) (Int 1))))
+  (Prim '+ (list (Var 'x18168) (Int 2)))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x18168
+  (Let 'x18169 (Int 4) (Prim '+ (list (Var 'x18169) (Int 1))))
+  (Prim '+ (list (Var 'x18168) (Int 2)))))
+
+
+output:  @ utilities.rkt:2099
+result:
+7
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_10"
+
+expected-result:
+7
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x18168
+  (Let 'x18169 (Int 4) (Prim '+ (list (Var 'x18169) (Int 1))))
+  (Prim '+ (list (Var 'x18168) (Int 2)))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x18168
+  (Let 'x18169 (Int 4) (Prim '+ (list (Var 'x18169) (Int 1))))
+  (Prim '+ (list (Var 'x18168) (Int 2)))))
+
+
+output:  @ utilities.rkt:2099
+result:
+7
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_10"
+
+expected-result:
+7
+
+
+running pass: explicate control @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(CProgram
+ '()
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 'x18169) (Int 4))
+    (Seq
+     (Assign (Var 'x18168) (Prim '+ (list (Var 'x18169) (Int 1))))
+     (Return (Prim '+ (list (Var 'x18168) (Int 2)))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(CProgram
+ '((locals-types (x18169 . Integer) (x18168 . Integer)))
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 'x18169) (Int 4))
+    (Seq
+     (Assign (Var 'x18168) (Prim '+ (list (Var 'x18169) (Int 1))))
+     (Return (Prim '+ (list (Var 'x18168) (Int 2)))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+7
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_10"
+
+expected-result:
+7
+
+
+running pass: instruction selection @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types (x18169 . Integer) (x18168 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 4) (Var 'x18169)))
+     (Instr 'movq (list (Var 'x18169) (Reg 'rax)))
+     (Instr 'addq (list (Imm 1) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18168)))
+     (Instr 'movq (list (Var 'x18168) (Reg 'rax)))
+     (Instr 'addq (list (Imm 2) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types (x18169 . Integer) (x18168 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 4) (Var 'x18169)))
+     (Instr 'movq (list (Var 'x18169) (Reg 'rax)))
+     (Instr 'addq (list (Imm 1) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18168)))
+     (Instr 'movq (list (Var 'x18168) (Reg 'rax)))
+     (Instr 'addq (list (Imm 2) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+7
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_10"
+
+expected-result:
+7
+
+
+running pass: uncover live @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types (x18169 . Integer) (x18168 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rsp)
+      (set 'x18169 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set 'x18168 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Instr 'movq (list (Imm 4) (Var 'x18169)))
+     (Instr 'movq (list (Var 'x18169) (Reg 'rax)))
+     (Instr 'addq (list (Imm 1) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18168)))
+     (Instr 'movq (list (Var 'x18168) (Reg 'rax)))
+     (Instr 'addq (list (Imm 2) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types (x18169 . Integer) (x18168 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rsp)
+      (set 'x18169 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set 'x18168 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Instr 'movq (list (Imm 4) (Var 'x18169)))
+     (Instr 'movq (list (Var 'x18169) (Reg 'rax)))
+     (Instr 'addq (list (Imm 1) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18168)))
+     (Instr 'movq (list (Var 'x18168) (Reg 'rax)))
+     (Instr 'addq (list (Imm 2) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+7
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_10"
+
+expected-result:
+7
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program '() (Let 'a (Int 42) (Let 'b (Var 'a) (Var 'b))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_11"
+
+expected-result:
+42
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program '() (Let 'a18176 (Int 42) (Let 'b18177 (Var 'a18176) (Var 'b18177))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program '() (Let 'a18176 (Int 42) (Let 'b18177 (Var 'a18176) (Var 'b18177))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_11"
+
+expected-result:
+42
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program '() (Let 'a18176 (Int 42) (Let 'b18177 (Var 'a18176) (Var 'b18177))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program '() (Let 'a18176 (Int 42) (Let 'b18177 (Var 'a18176) (Var 'b18177))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_11"
+
+expected-result:
+42
+
+
+running pass: explicate control @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(CProgram
+ '()
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 'a18176) (Int 42))
+    (Seq (Assign (Var 'b18177) (Var 'a18176)) (Return (Var 'b18177)))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(CProgram
+ '((locals-types (b18177 . Integer) (a18176 . Integer)))
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 'a18176) (Int 42))
+    (Seq (Assign (Var 'b18177) (Var 'a18176)) (Return (Var 'b18177)))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_11"
+
+expected-result:
+42
+
+
+running pass: instruction selection @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types (b18177 . Integer) (a18176 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 42) (Var 'a18176)))
+     (Instr 'movq (list (Var 'a18176) (Var 'b18177)))
+     (Instr 'movq (list (Var 'b18177) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types (b18177 . Integer) (a18176 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 42) (Var 'a18176)))
+     (Instr 'movq (list (Var 'a18176) (Var 'b18177)))
+     (Instr 'movq (list (Var 'b18177) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_11"
+
+expected-result:
+42
+
+
+running pass: uncover live @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types (b18177 . Integer) (a18176 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rsp)
+      (set 'a18176 'rsp)
+      (set 'b18177 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Instr 'movq (list (Imm 42) (Var 'a18176)))
+     (Instr 'movq (list (Var 'a18176) (Var 'b18177)))
+     (Instr 'movq (list (Var 'b18177) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types (b18177 . Integer) (a18176 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rsp)
+      (set 'a18176 'rsp)
+      (set 'b18177 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Instr 'movq (list (Imm 42) (Var 'a18176)))
+     (Instr 'movq (list (Var 'a18176) (Var 'b18177)))
+     (Instr 'movq (list (Var 'b18177) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_11"
+
+expected-result:
+42
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let
+  'x
+  (Prim '+ (list (Int 42) (Prim '- (list (Int 10)))))
+  (Prim '+ (list (Var 'x) (Int 10)))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_12"
+
+expected-result:
+42
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x18184
+  (Prim '+ (list (Int 42) (Prim '- (list (Int 10)))))
+  (Prim '+ (list (Var 'x18184) (Int 10)))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x18184
+  (Prim '+ (list (Int 42) (Prim '- (list (Int 10)))))
+  (Prim '+ (list (Var 'x18184) (Int 10)))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_12"
+
+expected-result:
+42
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x18184
+  (Let
+   't18185
+   (Prim '- (list (Int 10)))
+   (Prim '+ (list (Int 42) (Var 't18185))))
+  (Prim '+ (list (Var 'x18184) (Int 10)))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x18184
+  (Let
+   't18185
+   (Prim '- (list (Int 10)))
+   (Prim '+ (list (Int 42) (Var 't18185))))
+  (Prim '+ (list (Var 'x18184) (Int 10)))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_12"
+
+expected-result:
+42
+
+
+running pass: explicate control @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(CProgram
+ '()
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 't18185) (Prim '- (list (Int 10))))
+    (Seq
+     (Assign (Var 'x18184) (Prim '+ (list (Int 42) (Var 't18185))))
+     (Return (Prim '+ (list (Var 'x18184) (Int 10)))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(CProgram
+ '((locals-types (t18185 . Integer) (x18184 . Integer)))
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 't18185) (Prim '- (list (Int 10))))
+    (Seq
+     (Assign (Var 'x18184) (Prim '+ (list (Int 42) (Var 't18185))))
+     (Return (Prim '+ (list (Var 'x18184) (Int 10)))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_12"
+
+expected-result:
+42
+
+
+running pass: instruction selection @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types (t18185 . Integer) (x18184 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 10) (Var 't18185)))
+     (Instr 'negq (list (Var 't18185)))
+     (Instr 'movq (list (Imm 42) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18185) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18184)))
+     (Instr 'movq (list (Var 'x18184) (Reg 'rax)))
+     (Instr 'addq (list (Imm 10) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types (t18185 . Integer) (x18184 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 10) (Var 't18185)))
+     (Instr 'negq (list (Var 't18185)))
+     (Instr 'movq (list (Imm 42) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18185) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18184)))
+     (Instr 'movq (list (Var 'x18184) (Reg 'rax)))
+     (Instr 'addq (list (Imm 10) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_12"
+
+expected-result:
+42
+
+
+running pass: uncover live @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types (t18185 . Integer) (x18184 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rsp)
+      (set 't18185 'rsp)
+      (set 't18185 'rsp)
+      (set 'rax 't18185 'rsp)
+      (set 'rax 'rsp)
+      (set 'x18184 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Instr 'movq (list (Imm 10) (Var 't18185)))
+     (Instr 'negq (list (Var 't18185)))
+     (Instr 'movq (list (Imm 42) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18185) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18184)))
+     (Instr 'movq (list (Var 'x18184) (Reg 'rax)))
+     (Instr 'addq (list (Imm 10) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types (t18185 . Integer) (x18184 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rsp)
+      (set 't18185 'rsp)
+      (set 't18185 'rsp)
+      (set 'rax 't18185 'rsp)
+      (set 'rax 'rsp)
+      (set 'x18184 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Instr 'movq (list (Imm 10) (Var 't18185)))
+     (Instr 'negq (list (Var 't18185)))
+     (Instr 'movq (list (Imm 42) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18185) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18184)))
+     (Instr 'movq (list (Var 'x18184) (Reg 'rax)))
+     (Instr 'addq (list (Imm 10) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_12"
+
+expected-result:
+42
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program '() (Let 'x (Int 100000001) (Var 'x)))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_13"
+
+expected-result:
+100000001
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program '() (Let 'x18192 (Int 100000001) (Var 'x18192)))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program '() (Let 'x18192 (Int 100000001) (Var 'x18192)))
+
+
+output:  @ utilities.rkt:2099
+result:
+100000001
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_13"
+
+expected-result:
+100000001
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program '() (Let 'x18192 (Int 100000001) (Var 'x18192)))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program '() (Let 'x18192 (Int 100000001) (Var 'x18192)))
+
+
+output:  @ utilities.rkt:2099
+result:
+100000001
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_13"
+
+expected-result:
+100000001
+
+
+running pass: explicate control @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(CProgram
+ '()
+ (list
+  (cons
+   'start
+   (Seq (Assign (Var 'x18192) (Int 100000001)) (Return (Var 'x18192))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(CProgram
+ '((locals-types (x18192 . Integer)))
+ (list
+  (cons
+   'start
+   (Seq (Assign (Var 'x18192) (Int 100000001)) (Return (Var 'x18192))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+100000001
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_13"
+
+expected-result:
+100000001
+
+
+running pass: instruction selection @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types (x18192 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 100000001) (Var 'x18192)))
+     (Instr 'movq (list (Var 'x18192) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types (x18192 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 100000001) (Var 'x18192)))
+     (Instr 'movq (list (Var 'x18192) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+100000001
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_13"
+
+expected-result:
+100000001
+
+
+running pass: uncover live @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types (x18192 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list 'live-after (set 'rsp) (set 'x18192 'rsp) (set 'rax 'rsp) (set)))
+    (list
+     (Instr 'movq (list (Imm 100000001) (Var 'x18192)))
+     (Instr 'movq (list (Var 'x18192) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types (x18192 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list 'live-after (set 'rsp) (set 'x18192 'rsp) (set 'rax 'rsp) (set)))
+    (list
+     (Instr 'movq (list (Imm 100000001) (Var 'x18192)))
+     (Instr 'movq (list (Var 'x18192) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+100000001
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_13"
+
+expected-result:
+100000001
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Prim
+  '+
+  (list
+   (Prim '+ (list (Prim '- (list (Int 5))) (Prim '- (list (Int 5) (Int 5)))))
+   (Prim '- (list (Prim '+ (list (Int 5) (Int 5))) (Prim '- (list (Int 5))))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_14"
+
+expected-result:
+10
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Prim
+  '+
+  (list
+   (Prim '+ (list (Prim '- (list (Int 5))) (Prim '- (list (Int 5) (Int 5)))))
+   (Prim '- (list (Prim '+ (list (Int 5) (Int 5))) (Prim '- (list (Int 5))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Prim
+  '+
+  (list
+   (Prim '+ (list (Prim '- (list (Int 5))) (Prim '- (list (Int 5) (Int 5)))))
+   (Prim '- (list (Prim '+ (list (Int 5) (Int 5))) (Prim '- (list (Int 5))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+10
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_14"
+
+expected-result:
+10
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  't18199
+  (Let
+   't18201
+   (Prim '- (list (Int 5)))
+   (Let
+    't18202
+    (Prim '- (list (Int 5) (Int 5)))
+    (Prim '+ (list (Var 't18201) (Var 't18202)))))
+  (Let
+   't18200
+   (Let
+    't18203
+    (Prim '+ (list (Int 5) (Int 5)))
+    (Let
+     't18204
+     (Prim '- (list (Int 5)))
+     (Prim '- (list (Var 't18203) (Var 't18204)))))
+   (Prim '+ (list (Var 't18199) (Var 't18200))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  't18199
+  (Let
+   't18201
+   (Prim '- (list (Int 5)))
+   (Let
+    't18202
+    (Prim '- (list (Int 5) (Int 5)))
+    (Prim '+ (list (Var 't18201) (Var 't18202)))))
+  (Let
+   't18200
+   (Let
+    't18203
+    (Prim '+ (list (Int 5) (Int 5)))
+    (Let
+     't18204
+     (Prim '- (list (Int 5)))
+     (Prim '- (list (Var 't18203) (Var 't18204)))))
+   (Prim '+ (list (Var 't18199) (Var 't18200))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+10
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_14"
+
+expected-result:
+10
+
+
+running pass: explicate control @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(CProgram
+ '()
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 't18201) (Prim '- (list (Int 5))))
+    (Seq
+     (Assign (Var 't18202) (Prim '- (list (Int 5) (Int 5))))
+     (Seq
+      (Assign (Var 't18199) (Prim '+ (list (Var 't18201) (Var 't18202))))
+      (Seq
+       (Assign (Var 't18203) (Prim '+ (list (Int 5) (Int 5))))
+       (Seq
+        (Assign (Var 't18204) (Prim '- (list (Int 5))))
+        (Seq
+         (Assign (Var 't18200) (Prim '- (list (Var 't18203) (Var 't18204))))
+         (Return (Prim '+ (list (Var 't18199) (Var 't18200)))))))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(CProgram
+ '((locals-types
+    (t18199 . Integer)
+    (t18200 . Integer)
+    (t18201 . Integer)
+    (t18202 . Integer)
+    (t18203 . Integer)
+    (t18204 . Integer)))
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 't18201) (Prim '- (list (Int 5))))
+    (Seq
+     (Assign (Var 't18202) (Prim '- (list (Int 5) (Int 5))))
+     (Seq
+      (Assign (Var 't18199) (Prim '+ (list (Var 't18201) (Var 't18202))))
+      (Seq
+       (Assign (Var 't18203) (Prim '+ (list (Int 5) (Int 5))))
+       (Seq
+        (Assign (Var 't18204) (Prim '- (list (Int 5))))
+        (Seq
+         (Assign (Var 't18200) (Prim '- (list (Var 't18203) (Var 't18204))))
+         (Return (Prim '+ (list (Var 't18199) (Var 't18200)))))))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+10
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_14"
+
+expected-result:
+10
+
+
+running pass: instruction selection @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types
+    (t18199 . Integer)
+    (t18200 . Integer)
+    (t18201 . Integer)
+    (t18202 . Integer)
+    (t18203 . Integer)
+    (t18204 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 5) (Var 't18201)))
+     (Instr 'negq (list (Var 't18201)))
+     (Instr 'movq (list (Imm 5) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18202)))
+     (Instr 'movq (list (Var 't18201) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18202) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18199)))
+     (Instr 'movq (list (Imm 5) (Reg 'rax)))
+     (Instr 'addq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18203)))
+     (Instr 'movq (list (Imm 5) (Var 't18204)))
+     (Instr 'negq (list (Var 't18204)))
+     (Instr 'movq (list (Var 't18203) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18204) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18200)))
+     (Instr 'movq (list (Var 't18199) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18200) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types
+    (t18199 . Integer)
+    (t18200 . Integer)
+    (t18201 . Integer)
+    (t18202 . Integer)
+    (t18203 . Integer)
+    (t18204 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 5) (Var 't18201)))
+     (Instr 'negq (list (Var 't18201)))
+     (Instr 'movq (list (Imm 5) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18202)))
+     (Instr 'movq (list (Var 't18201) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18202) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18199)))
+     (Instr 'movq (list (Imm 5) (Reg 'rax)))
+     (Instr 'addq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18203)))
+     (Instr 'movq (list (Imm 5) (Var 't18204)))
+     (Instr 'negq (list (Var 't18204)))
+     (Instr 'movq (list (Var 't18203) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18204) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18200)))
+     (Instr 'movq (list (Var 't18199) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18200) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+10
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_14"
+
+expected-result:
+10
+
+
+running pass: uncover live @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types
+    (t18199 . Integer)
+    (t18200 . Integer)
+    (t18201 . Integer)
+    (t18202 . Integer)
+    (t18203 . Integer)
+    (t18204 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rsp)
+      (set 't18201 'rsp)
+      (set 't18201 'rsp)
+      (set 'rax 't18201 'rsp)
+      (set 'rax 't18201 'rsp)
+      (set 't18201 't18202 'rsp)
+      (set 'rax 't18202 'rsp)
+      (set 'rax 'rsp)
+      (set 't18199 'rsp)
+      (set 'rax 't18199 'rsp)
+      (set 'rax 't18199 'rsp)
+      (set 't18199 't18203 'rsp)
+      (set 't18199 't18203 't18204 'rsp)
+      (set 't18199 't18203 't18204 'rsp)
+      (set 'rax 't18199 't18204 'rsp)
+      (set 'rax 't18199 'rsp)
+      (set 't18199 't18200 'rsp)
+      (set 'rax 't18200 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Instr 'movq (list (Imm 5) (Var 't18201)))
+     (Instr 'negq (list (Var 't18201)))
+     (Instr 'movq (list (Imm 5) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18202)))
+     (Instr 'movq (list (Var 't18201) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18202) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18199)))
+     (Instr 'movq (list (Imm 5) (Reg 'rax)))
+     (Instr 'addq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18203)))
+     (Instr 'movq (list (Imm 5) (Var 't18204)))
+     (Instr 'negq (list (Var 't18204)))
+     (Instr 'movq (list (Var 't18203) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18204) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18200)))
+     (Instr 'movq (list (Var 't18199) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18200) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types
+    (t18199 . Integer)
+    (t18200 . Integer)
+    (t18201 . Integer)
+    (t18202 . Integer)
+    (t18203 . Integer)
+    (t18204 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rsp)
+      (set 't18201 'rsp)
+      (set 't18201 'rsp)
+      (set 'rax 't18201 'rsp)
+      (set 'rax 't18201 'rsp)
+      (set 't18201 't18202 'rsp)
+      (set 'rax 't18202 'rsp)
+      (set 'rax 'rsp)
+      (set 't18199 'rsp)
+      (set 'rax 't18199 'rsp)
+      (set 'rax 't18199 'rsp)
+      (set 't18199 't18203 'rsp)
+      (set 't18199 't18203 't18204 'rsp)
+      (set 't18199 't18203 't18204 'rsp)
+      (set 'rax 't18199 't18204 'rsp)
+      (set 'rax 't18199 'rsp)
+      (set 't18199 't18200 'rsp)
+      (set 'rax 't18200 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Instr 'movq (list (Imm 5) (Var 't18201)))
+     (Instr 'negq (list (Var 't18201)))
+     (Instr 'movq (list (Imm 5) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18202)))
+     (Instr 'movq (list (Var 't18201) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18202) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18199)))
+     (Instr 'movq (list (Imm 5) (Reg 'rax)))
+     (Instr 'addq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18203)))
+     (Instr 'movq (list (Imm 5) (Var 't18204)))
+     (Instr 'negq (list (Var 't18204)))
+     (Instr 'movq (list (Var 't18203) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18204) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18200)))
+     (Instr 'movq (list (Var 't18199) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18200) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+10
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_14"
+
+expected-result:
+10
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let
+  'x
+  (Prim '+ (list (Prim '- (list (Int 4))) (Prim '- (list (Int 5)))))
+  (Let
+   'y
+   (Prim
+    '+
+    (list (Var 'x) (Prim '- (list (Var 'x) (Prim '- (list (Var 'x)))))))
+   (Prim
+    '+
+    (list
+     (Prim
+      '+
+      (list
+       (Var 'x)
+       (Let
+        'z
+        (Prim '+ (list (Int 10) (Prim 'read '())))
+        (Prim '+ (list (Int 5) (Var 'z))))))
+     (Prim '- (list (Var 'x) (Int 5))))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_15"
+
+expected-result:
+32
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x18211
+  (Prim '+ (list (Prim '- (list (Int 4))) (Prim '- (list (Int 5)))))
+  (Let
+   'y18212
+   (Prim
+    '+
+    (list
+     (Var 'x18211)
+     (Prim '- (list (Var 'x18211) (Prim '- (list (Var 'x18211)))))))
+   (Prim
+    '+
+    (list
+     (Prim
+      '+
+      (list
+       (Var 'x18211)
+       (Let
+        'z18213
+        (Prim '+ (list (Int 10) (Prim 'read '())))
+        (Prim '+ (list (Int 5) (Var 'z18213))))))
+     (Prim '- (list (Var 'x18211) (Int 5))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x18211
+  (Prim '+ (list (Prim '- (list (Int 4))) (Prim '- (list (Int 5)))))
+  (Let
+   'y18212
+   (Prim
+    '+
+    (list
+     (Var 'x18211)
+     (Prim '- (list (Var 'x18211) (Prim '- (list (Var 'x18211)))))))
+   (Prim
+    '+
+    (list
+     (Prim
+      '+
+      (list
+       (Var 'x18211)
+       (Let
+        'z18213
+        (Prim '+ (list (Int 10) (Prim 'read '())))
+        (Prim '+ (list (Int 5) (Var 'z18213))))))
+     (Prim '- (list (Var 'x18211) (Int 5))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+32
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_15"
+
+expected-result:
+32
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x18211
+  (Let
+   't18214
+   (Prim '- (list (Int 4)))
+   (Let
+    't18215
+    (Prim '- (list (Int 5)))
+    (Prim '+ (list (Var 't18214) (Var 't18215)))))
+  (Let
+   'y18212
+   (Let
+    't18216
+    (Let
+     't18217
+     (Prim '- (list (Var 'x18211)))
+     (Prim '- (list (Var 'x18211) (Var 't18217))))
+    (Prim '+ (list (Var 'x18211) (Var 't18216))))
+   (Let
+    't18218
+    (Let
+     't18220
+     (Let
+      'z18213
+      (Let 't18221 (Prim 'read '()) (Prim '+ (list (Int 10) (Var 't18221))))
+      (Prim '+ (list (Int 5) (Var 'z18213))))
+     (Prim '+ (list (Var 'x18211) (Var 't18220))))
+    (Let
+     't18219
+     (Prim '- (list (Var 'x18211) (Int 5)))
+     (Prim '+ (list (Var 't18218) (Var 't18219))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x18211
+  (Let
+   't18214
+   (Prim '- (list (Int 4)))
+   (Let
+    't18215
+    (Prim '- (list (Int 5)))
+    (Prim '+ (list (Var 't18214) (Var 't18215)))))
+  (Let
+   'y18212
+   (Let
+    't18216
+    (Let
+     't18217
+     (Prim '- (list (Var 'x18211)))
+     (Prim '- (list (Var 'x18211) (Var 't18217))))
+    (Prim '+ (list (Var 'x18211) (Var 't18216))))
+   (Let
+    't18218
+    (Let
+     't18220
+     (Let
+      'z18213
+      (Let 't18221 (Prim 'read '()) (Prim '+ (list (Int 10) (Var 't18221))))
+      (Prim '+ (list (Int 5) (Var 'z18213))))
+     (Prim '+ (list (Var 'x18211) (Var 't18220))))
+    (Let
+     't18219
+     (Prim '- (list (Var 'x18211) (Int 5)))
+     (Prim '+ (list (Var 't18218) (Var 't18219))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+32
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_15"
+
+expected-result:
+32
+
+
+running pass: explicate control @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(CProgram
+ '()
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 't18214) (Prim '- (list (Int 4))))
+    (Seq
+     (Assign (Var 't18215) (Prim '- (list (Int 5))))
+     (Seq
+      (Assign (Var 'x18211) (Prim '+ (list (Var 't18214) (Var 't18215))))
+      (Seq
+       (Assign (Var 't18217) (Prim '- (list (Var 'x18211))))
+       (Seq
+        (Assign (Var 't18216) (Prim '- (list (Var 'x18211) (Var 't18217))))
+        (Seq
+         (Assign (Var 'y18212) (Prim '+ (list (Var 'x18211) (Var 't18216))))
+         (Seq
+          (Assign (Var 't18221) (Prim 'read '()))
+          (Seq
+           (Assign (Var 'z18213) (Prim '+ (list (Int 10) (Var 't18221))))
+           (Seq
+            (Assign (Var 't18220) (Prim '+ (list (Int 5) (Var 'z18213))))
+            (Seq
+             (Assign
+              (Var 't18218)
+              (Prim '+ (list (Var 'x18211) (Var 't18220))))
+             (Seq
+              (Assign (Var 't18219) (Prim '- (list (Var 'x18211) (Int 5))))
+              (Return (Prim '+ (list (Var 't18218) (Var 't18219))))))))))))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(CProgram
+ '((locals-types
+    (t18219 . Integer)
+    (t18220 . Integer)
+    (t18221 . Integer)
+    (t18215 . Integer)
+    (t18216 . Integer)
+    (t18217 . Integer)
+    (t18218 . Integer)
+    (x18211 . Integer)
+    (y18212 . Integer)
+    (z18213 . Integer)
+    (t18214 . Integer)))
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 't18214) (Prim '- (list (Int 4))))
+    (Seq
+     (Assign (Var 't18215) (Prim '- (list (Int 5))))
+     (Seq
+      (Assign (Var 'x18211) (Prim '+ (list (Var 't18214) (Var 't18215))))
+      (Seq
+       (Assign (Var 't18217) (Prim '- (list (Var 'x18211))))
+       (Seq
+        (Assign (Var 't18216) (Prim '- (list (Var 'x18211) (Var 't18217))))
+        (Seq
+         (Assign (Var 'y18212) (Prim '+ (list (Var 'x18211) (Var 't18216))))
+         (Seq
+          (Assign (Var 't18221) (Prim 'read '()))
+          (Seq
+           (Assign (Var 'z18213) (Prim '+ (list (Int 10) (Var 't18221))))
+           (Seq
+            (Assign (Var 't18220) (Prim '+ (list (Int 5) (Var 'z18213))))
+            (Seq
+             (Assign
+              (Var 't18218)
+              (Prim '+ (list (Var 'x18211) (Var 't18220))))
+             (Seq
+              (Assign (Var 't18219) (Prim '- (list (Var 'x18211) (Int 5))))
+              (Return (Prim '+ (list (Var 't18218) (Var 't18219))))))))))))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+32
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_15"
+
+expected-result:
+32
+
+
+running pass: instruction selection @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types
+    (t18219 . Integer)
+    (t18220 . Integer)
+    (t18221 . Integer)
+    (t18215 . Integer)
+    (t18216 . Integer)
+    (t18217 . Integer)
+    (t18218 . Integer)
+    (x18211 . Integer)
+    (y18212 . Integer)
+    (z18213 . Integer)
+    (t18214 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 4) (Var 't18214)))
+     (Instr 'negq (list (Var 't18214)))
+     (Instr 'movq (list (Imm 5) (Var 't18215)))
+     (Instr 'negq (list (Var 't18215)))
+     (Instr 'movq (list (Var 't18214) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18215) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18211)))
+     (Instr 'movq (list (Var 'x18211) (Var 't18217)))
+     (Instr 'negq (list (Var 't18217)))
+     (Instr 'movq (list (Var 'x18211) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18217) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18216)))
+     (Instr 'movq (list (Var 'x18211) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18216) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'y18212)))
+     (Callq 'read_int 0)
+     (Instr 'movq (list (Reg 'rax) (Var 't18221)))
+     (Instr 'movq (list (Imm 10) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18221) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'z18213)))
+     (Instr 'movq (list (Imm 5) (Reg 'rax)))
+     (Instr 'addq (list (Var 'z18213) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18220)))
+     (Instr 'movq (list (Var 'x18211) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18220) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18218)))
+     (Instr 'movq (list (Var 'x18211) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18219)))
+     (Instr 'movq (list (Var 't18218) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18219) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types
+    (t18219 . Integer)
+    (t18220 . Integer)
+    (t18221 . Integer)
+    (t18215 . Integer)
+    (t18216 . Integer)
+    (t18217 . Integer)
+    (t18218 . Integer)
+    (x18211 . Integer)
+    (y18212 . Integer)
+    (z18213 . Integer)
+    (t18214 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 4) (Var 't18214)))
+     (Instr 'negq (list (Var 't18214)))
+     (Instr 'movq (list (Imm 5) (Var 't18215)))
+     (Instr 'negq (list (Var 't18215)))
+     (Instr 'movq (list (Var 't18214) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18215) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18211)))
+     (Instr 'movq (list (Var 'x18211) (Var 't18217)))
+     (Instr 'negq (list (Var 't18217)))
+     (Instr 'movq (list (Var 'x18211) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18217) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18216)))
+     (Instr 'movq (list (Var 'x18211) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18216) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'y18212)))
+     (Callq 'read_int 0)
+     (Instr 'movq (list (Reg 'rax) (Var 't18221)))
+     (Instr 'movq (list (Imm 10) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18221) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'z18213)))
+     (Instr 'movq (list (Imm 5) (Reg 'rax)))
+     (Instr 'addq (list (Var 'z18213) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18220)))
+     (Instr 'movq (list (Var 'x18211) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18220) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18218)))
+     (Instr 'movq (list (Var 'x18211) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18219)))
+     (Instr 'movq (list (Var 't18218) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18219) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+32
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_15"
+
+expected-result:
+32
+
+
+running pass: uncover live @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types
+    (t18219 . Integer)
+    (t18220 . Integer)
+    (t18221 . Integer)
+    (t18215 . Integer)
+    (t18216 . Integer)
+    (t18217 . Integer)
+    (t18218 . Integer)
+    (x18211 . Integer)
+    (y18212 . Integer)
+    (z18213 . Integer)
+    (t18214 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rsp)
+      (set 't18214 'rsp)
+      (set 't18214 'rsp)
+      (set 't18214 't18215 'rsp)
+      (set 't18214 't18215 'rsp)
+      (set 'rax 't18215 'rsp)
+      (set 'rax 'rsp)
+      (set 'x18211 'rsp)
+      (set 'x18211 't18217 'rsp)
+      (set 'x18211 't18217 'rsp)
+      (set 't18217 'rsp 'x18211 'rax)
+      (set 'rsp 'x18211 'rax)
+      (set 'x18211 't18216 'rsp)
+      (set 't18216 'rsp 'x18211 'rax)
+      (set 'rsp 'x18211 'rax)
+      (set 'rsp 'x18211 'rax)
+      (set 'rsp 'x18211 'rax)
+      (set 'x18211 't18221 'rsp)
+      (set 't18221 'rsp 'x18211 'rax)
+      (set 'rsp 'x18211 'rax)
+      (set 'x18211 'z18213 'rsp)
+      (set 'z18213 'rsp 'x18211 'rax)
+      (set 'rsp 'x18211 'rax)
+      (set 'x18211 't18220 'rsp)
+      (set 't18220 'rsp 'x18211 'rax)
+      (set 'rsp 'x18211 'rax)
+      (set 'x18211 't18218 'rsp)
+      (set 'rax 't18218 'rsp)
+      (set 'rax 't18218 'rsp)
+      (set 't18218 't18219 'rsp)
+      (set 'rax 't18219 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Instr 'movq (list (Imm 4) (Var 't18214)))
+     (Instr 'negq (list (Var 't18214)))
+     (Instr 'movq (list (Imm 5) (Var 't18215)))
+     (Instr 'negq (list (Var 't18215)))
+     (Instr 'movq (list (Var 't18214) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18215) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18211)))
+     (Instr 'movq (list (Var 'x18211) (Var 't18217)))
+     (Instr 'negq (list (Var 't18217)))
+     (Instr 'movq (list (Var 'x18211) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18217) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18216)))
+     (Instr 'movq (list (Var 'x18211) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18216) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'y18212)))
+     (Callq 'read_int 0)
+     (Instr 'movq (list (Reg 'rax) (Var 't18221)))
+     (Instr 'movq (list (Imm 10) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18221) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'z18213)))
+     (Instr 'movq (list (Imm 5) (Reg 'rax)))
+     (Instr 'addq (list (Var 'z18213) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18220)))
+     (Instr 'movq (list (Var 'x18211) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18220) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18218)))
+     (Instr 'movq (list (Var 'x18211) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18219)))
+     (Instr 'movq (list (Var 't18218) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18219) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types
+    (t18219 . Integer)
+    (t18220 . Integer)
+    (t18221 . Integer)
+    (t18215 . Integer)
+    (t18216 . Integer)
+    (t18217 . Integer)
+    (t18218 . Integer)
+    (x18211 . Integer)
+    (y18212 . Integer)
+    (z18213 . Integer)
+    (t18214 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rsp)
+      (set 't18214 'rsp)
+      (set 't18214 'rsp)
+      (set 't18214 't18215 'rsp)
+      (set 't18214 't18215 'rsp)
+      (set 'rax 't18215 'rsp)
+      (set 'rax 'rsp)
+      (set 'x18211 'rsp)
+      (set 'x18211 't18217 'rsp)
+      (set 'x18211 't18217 'rsp)
+      (set 't18217 'rsp 'x18211 'rax)
+      (set 'rsp 'x18211 'rax)
+      (set 'x18211 't18216 'rsp)
+      (set 't18216 'rsp 'x18211 'rax)
+      (set 'rsp 'x18211 'rax)
+      (set 'rsp 'x18211 'rax)
+      (set 'rsp 'x18211 'rax)
+      (set 'x18211 't18221 'rsp)
+      (set 't18221 'rsp 'x18211 'rax)
+      (set 'rsp 'x18211 'rax)
+      (set 'x18211 'z18213 'rsp)
+      (set 'z18213 'rsp 'x18211 'rax)
+      (set 'rsp 'x18211 'rax)
+      (set 'x18211 't18220 'rsp)
+      (set 't18220 'rsp 'x18211 'rax)
+      (set 'rsp 'x18211 'rax)
+      (set 'x18211 't18218 'rsp)
+      (set 'rax 't18218 'rsp)
+      (set 'rax 't18218 'rsp)
+      (set 't18218 't18219 'rsp)
+      (set 'rax 't18219 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Instr 'movq (list (Imm 4) (Var 't18214)))
+     (Instr 'negq (list (Var 't18214)))
+     (Instr 'movq (list (Imm 5) (Var 't18215)))
+     (Instr 'negq (list (Var 't18215)))
+     (Instr 'movq (list (Var 't18214) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18215) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18211)))
+     (Instr 'movq (list (Var 'x18211) (Var 't18217)))
+     (Instr 'negq (list (Var 't18217)))
+     (Instr 'movq (list (Var 'x18211) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18217) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18216)))
+     (Instr 'movq (list (Var 'x18211) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18216) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'y18212)))
+     (Callq 'read_int 0)
+     (Instr 'movq (list (Reg 'rax) (Var 't18221)))
+     (Instr 'movq (list (Imm 10) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18221) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'z18213)))
+     (Instr 'movq (list (Imm 5) (Reg 'rax)))
+     (Instr 'addq (list (Var 'z18213) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18220)))
+     (Instr 'movq (list (Var 'x18211) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18220) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18218)))
+     (Instr 'movq (list (Var 'x18211) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18219)))
+     (Instr 'movq (list (Var 't18218) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18219) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+32
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_15"
+
+expected-result:
+32
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let
+  'y
+  (Let 'x (Int 20) (Prim '+ (list (Var 'x) (Let 'x (Int 22) (Var 'x)))))
+  (Var 'y)))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_16"
+
+expected-result:
+42
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'y18228
+  (Let
+   'x18229
+   (Int 20)
+   (Prim '+ (list (Var 'x18229) (Let 'x18230 (Int 22) (Var 'x18230)))))
+  (Var 'y18228)))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'y18228
+  (Let
+   'x18229
+   (Int 20)
+   (Prim '+ (list (Var 'x18229) (Let 'x18230 (Int 22) (Var 'x18230)))))
+  (Var 'y18228)))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_16"
+
+expected-result:
+42
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'y18228
+  (Let
+   'x18229
+   (Int 20)
+   (Let
+    't18231
+    (Let 'x18230 (Int 22) (Var 'x18230))
+    (Prim '+ (list (Var 'x18229) (Var 't18231)))))
+  (Var 'y18228)))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'y18228
+  (Let
+   'x18229
+   (Int 20)
+   (Let
+    't18231
+    (Let 'x18230 (Int 22) (Var 'x18230))
+    (Prim '+ (list (Var 'x18229) (Var 't18231)))))
+  (Var 'y18228)))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_16"
+
+expected-result:
+42
+
+
+running pass: explicate control @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(CProgram
+ '()
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 'x18229) (Int 20))
+    (Seq
+     (Assign (Var 'x18230) (Int 22))
+     (Seq
+      (Assign (Var 't18231) (Var 'x18230))
+      (Seq
+       (Assign (Var 'y18228) (Prim '+ (list (Var 'x18229) (Var 't18231))))
+       (Return (Var 'y18228)))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(CProgram
+ '((locals-types
+    (t18231 . Integer)
+    (y18228 . Integer)
+    (x18229 . Integer)
+    (x18230 . Integer)))
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 'x18229) (Int 20))
+    (Seq
+     (Assign (Var 'x18230) (Int 22))
+     (Seq
+      (Assign (Var 't18231) (Var 'x18230))
+      (Seq
+       (Assign (Var 'y18228) (Prim '+ (list (Var 'x18229) (Var 't18231))))
+       (Return (Var 'y18228)))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_16"
+
+expected-result:
+42
+
+
+running pass: instruction selection @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types
+    (t18231 . Integer)
+    (y18228 . Integer)
+    (x18229 . Integer)
+    (x18230 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 20) (Var 'x18229)))
+     (Instr 'movq (list (Imm 22) (Var 'x18230)))
+     (Instr 'movq (list (Var 'x18230) (Var 't18231)))
+     (Instr 'movq (list (Var 'x18229) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18231) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'y18228)))
+     (Instr 'movq (list (Var 'y18228) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types
+    (t18231 . Integer)
+    (y18228 . Integer)
+    (x18229 . Integer)
+    (x18230 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 20) (Var 'x18229)))
+     (Instr 'movq (list (Imm 22) (Var 'x18230)))
+     (Instr 'movq (list (Var 'x18230) (Var 't18231)))
+     (Instr 'movq (list (Var 'x18229) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18231) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'y18228)))
+     (Instr 'movq (list (Var 'y18228) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_16"
+
+expected-result:
+42
+
+
+running pass: uncover live @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types
+    (t18231 . Integer)
+    (y18228 . Integer)
+    (x18229 . Integer)
+    (x18230 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rsp)
+      (set 'x18229 'rsp)
+      (set 'x18229 'x18230 'rsp)
+      (set 'x18229 't18231 'rsp)
+      (set 'rax 't18231 'rsp)
+      (set 'rax 'rsp)
+      (set 'y18228 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Instr 'movq (list (Imm 20) (Var 'x18229)))
+     (Instr 'movq (list (Imm 22) (Var 'x18230)))
+     (Instr 'movq (list (Var 'x18230) (Var 't18231)))
+     (Instr 'movq (list (Var 'x18229) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18231) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'y18228)))
+     (Instr 'movq (list (Var 'y18228) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types
+    (t18231 . Integer)
+    (y18228 . Integer)
+    (x18229 . Integer)
+    (x18230 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rsp)
+      (set 'x18229 'rsp)
+      (set 'x18229 'x18230 'rsp)
+      (set 'x18229 't18231 'rsp)
+      (set 'rax 't18231 'rsp)
+      (set 'rax 'rsp)
+      (set 'y18228 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Instr 'movq (list (Imm 20) (Var 'x18229)))
+     (Instr 'movq (list (Imm 22) (Var 'x18230)))
+     (Instr 'movq (list (Var 'x18230) (Var 't18231)))
+     (Instr 'movq (list (Var 'x18229) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18231) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'y18228)))
+     (Instr 'movq (list (Var 'y18228) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_16"
+
+expected-result:
+42
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let
+  'y
+  (Let
+   'x.1
+   (Int 20)
+   (Let 'x.2 (Int 22) (Prim '+ (list (Var 'x.1) (Var 'x.2)))))
+  (Var 'y)))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_17"
+
+expected-result:
+42
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'y18238
+  (Let
+   'x.118239
+   (Int 20)
+   (Let 'x.218240 (Int 22) (Prim '+ (list (Var 'x.118239) (Var 'x.218240)))))
+  (Var 'y18238)))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'y18238
+  (Let
+   'x.118239
+   (Int 20)
+   (Let 'x.218240 (Int 22) (Prim '+ (list (Var 'x.118239) (Var 'x.218240)))))
+  (Var 'y18238)))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_17"
+
+expected-result:
+42
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'y18238
+  (Let
+   'x.118239
+   (Int 20)
+   (Let 'x.218240 (Int 22) (Prim '+ (list (Var 'x.118239) (Var 'x.218240)))))
+  (Var 'y18238)))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'y18238
+  (Let
+   'x.118239
+   (Int 20)
+   (Let 'x.218240 (Int 22) (Prim '+ (list (Var 'x.118239) (Var 'x.218240)))))
+  (Var 'y18238)))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_17"
+
+expected-result:
+42
+
+
+running pass: explicate control @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(CProgram
+ '()
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 'x.118239) (Int 20))
+    (Seq
+     (Assign (Var 'x.218240) (Int 22))
+     (Seq
+      (Assign (Var 'y18238) (Prim '+ (list (Var 'x.118239) (Var 'x.218240))))
+      (Return (Var 'y18238))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(CProgram
+ '((locals-types (x.118239 . Integer) (x.218240 . Integer) (y18238 . Integer)))
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 'x.118239) (Int 20))
+    (Seq
+     (Assign (Var 'x.218240) (Int 22))
+     (Seq
+      (Assign (Var 'y18238) (Prim '+ (list (Var 'x.118239) (Var 'x.218240))))
+      (Return (Var 'y18238))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_17"
+
+expected-result:
+42
+
+
+running pass: instruction selection @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types (x.118239 . Integer) (x.218240 . Integer) (y18238 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 20) (Var 'x.118239)))
+     (Instr 'movq (list (Imm 22) (Var 'x.218240)))
+     (Instr 'movq (list (Var 'x.118239) (Reg 'rax)))
+     (Instr 'addq (list (Var 'x.218240) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'y18238)))
+     (Instr 'movq (list (Var 'y18238) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types (x.118239 . Integer) (x.218240 . Integer) (y18238 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 20) (Var 'x.118239)))
+     (Instr 'movq (list (Imm 22) (Var 'x.218240)))
+     (Instr 'movq (list (Var 'x.118239) (Reg 'rax)))
+     (Instr 'addq (list (Var 'x.218240) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'y18238)))
+     (Instr 'movq (list (Var 'y18238) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_17"
+
+expected-result:
+42
+
+
+running pass: uncover live @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types (x.118239 . Integer) (x.218240 . Integer) (y18238 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rsp)
+      (set 'x.118239 'rsp)
+      (set 'x.118239 'x.218240 'rsp)
+      (set 'rax 'x.218240 'rsp)
+      (set 'rax 'rsp)
+      (set 'y18238 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Instr 'movq (list (Imm 20) (Var 'x.118239)))
+     (Instr 'movq (list (Imm 22) (Var 'x.218240)))
+     (Instr 'movq (list (Var 'x.118239) (Reg 'rax)))
+     (Instr 'addq (list (Var 'x.218240) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'y18238)))
+     (Instr 'movq (list (Var 'y18238) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types (x.118239 . Integer) (x.218240 . Integer) (y18238 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rsp)
+      (set 'x.118239 'rsp)
+      (set 'x.118239 'x.218240 'rsp)
+      (set 'rax 'x.218240 'rsp)
+      (set 'rax 'rsp)
+      (set 'y18238 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Instr 'movq (list (Imm 20) (Var 'x.118239)))
+     (Instr 'movq (list (Imm 22) (Var 'x.218240)))
+     (Instr 'movq (list (Var 'x.118239) (Reg 'rax)))
+     (Instr 'addq (list (Var 'x.218240) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'y18238)))
+     (Instr 'movq (list (Var 'y18238) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_17"
+
+expected-result:
+42
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Prim
+  '+
+  (list (Prim 'read '()) (Prim '- (list (Prim 'read '()) (Prim 'read '()))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_18"
+
+expected-result:
+50
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Prim
+  '+
+  (list (Prim 'read '()) (Prim '- (list (Prim 'read '()) (Prim 'read '()))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Prim
+  '+
+  (list (Prim 'read '()) (Prim '- (list (Prim 'read '()) (Prim 'read '()))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+50
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_18"
+
+expected-result:
+50
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  't18247
+  (Prim 'read '())
+  (Let
+   't18248
+   (Let
+    't18249
+    (Prim 'read '())
+    (Let 't18250 (Prim 'read '()) (Prim '- (list (Var 't18249) (Var 't18250)))))
+   (Prim '+ (list (Var 't18247) (Var 't18248))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  't18247
+  (Prim 'read '())
+  (Let
+   't18248
+   (Let
+    't18249
+    (Prim 'read '())
+    (Let 't18250 (Prim 'read '()) (Prim '- (list (Var 't18249) (Var 't18250)))))
+   (Prim '+ (list (Var 't18247) (Var 't18248))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+50
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_18"
+
+expected-result:
+50
+
+
+running pass: explicate control @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(CProgram
+ '()
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 't18247) (Prim 'read '()))
+    (Seq
+     (Assign (Var 't18249) (Prim 'read '()))
+     (Seq
+      (Assign (Var 't18250) (Prim 'read '()))
+      (Seq
+       (Assign (Var 't18248) (Prim '- (list (Var 't18249) (Var 't18250))))
+       (Return (Prim '+ (list (Var 't18247) (Var 't18248)))))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(CProgram
+ '((locals-types
+    (t18247 . Integer)
+    (t18248 . Integer)
+    (t18249 . Integer)
+    (t18250 . Integer)))
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 't18247) (Prim 'read '()))
+    (Seq
+     (Assign (Var 't18249) (Prim 'read '()))
+     (Seq
+      (Assign (Var 't18250) (Prim 'read '()))
+      (Seq
+       (Assign (Var 't18248) (Prim '- (list (Var 't18249) (Var 't18250))))
+       (Return (Prim '+ (list (Var 't18247) (Var 't18248)))))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+50
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_18"
+
+expected-result:
+50
+
+
+running pass: instruction selection @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types
+    (t18247 . Integer)
+    (t18248 . Integer)
+    (t18249 . Integer)
+    (t18250 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Callq 'read_int 0)
+     (Instr 'movq (list (Reg 'rax) (Var 't18247)))
+     (Callq 'read_int 0)
+     (Instr 'movq (list (Reg 'rax) (Var 't18249)))
+     (Callq 'read_int 0)
+     (Instr 'movq (list (Reg 'rax) (Var 't18250)))
+     (Instr 'movq (list (Var 't18249) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18250) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18248)))
+     (Instr 'movq (list (Var 't18247) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18248) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types
+    (t18247 . Integer)
+    (t18248 . Integer)
+    (t18249 . Integer)
+    (t18250 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Callq 'read_int 0)
+     (Instr 'movq (list (Reg 'rax) (Var 't18247)))
+     (Callq 'read_int 0)
+     (Instr 'movq (list (Reg 'rax) (Var 't18249)))
+     (Callq 'read_int 0)
+     (Instr 'movq (list (Reg 'rax) (Var 't18250)))
+     (Instr 'movq (list (Var 't18249) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18250) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18248)))
+     (Instr 'movq (list (Var 't18247) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18248) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+50
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_18"
+
+expected-result:
+50
+
+
+running pass: uncover live @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types
+    (t18247 . Integer)
+    (t18248 . Integer)
+    (t18249 . Integer)
+    (t18250 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 't18247 'rsp)
+      (set 'rax 't18247 'rsp)
+      (set 'rax 't18247 't18249 'rsp)
+      (set 'rax 't18247 't18249 'rsp)
+      (set 't18247 't18249 't18250 'rsp)
+      (set 'rax 't18247 't18250 'rsp)
+      (set 'rax 't18247 'rsp)
+      (set 't18247 't18248 'rsp)
+      (set 'rax 't18248 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Callq 'read_int 0)
+     (Instr 'movq (list (Reg 'rax) (Var 't18247)))
+     (Callq 'read_int 0)
+     (Instr 'movq (list (Reg 'rax) (Var 't18249)))
+     (Callq 'read_int 0)
+     (Instr 'movq (list (Reg 'rax) (Var 't18250)))
+     (Instr 'movq (list (Var 't18249) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18250) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18248)))
+     (Instr 'movq (list (Var 't18247) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18248) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types
+    (t18247 . Integer)
+    (t18248 . Integer)
+    (t18249 . Integer)
+    (t18250 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 't18247 'rsp)
+      (set 'rax 't18247 'rsp)
+      (set 'rax 't18247 't18249 'rsp)
+      (set 'rax 't18247 't18249 'rsp)
+      (set 't18247 't18249 't18250 'rsp)
+      (set 'rax 't18247 't18250 'rsp)
+      (set 'rax 't18247 'rsp)
+      (set 't18247 't18248 'rsp)
+      (set 'rax 't18248 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Callq 'read_int 0)
+     (Instr 'movq (list (Reg 'rax) (Var 't18247)))
+     (Callq 'read_int 0)
+     (Instr 'movq (list (Reg 'rax) (Var 't18249)))
+     (Callq 'read_int 0)
+     (Instr 'movq (list (Reg 'rax) (Var 't18250)))
+     (Instr 'movq (list (Var 't18249) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18250) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18248)))
+     (Instr 'movq (list (Var 't18247) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18248) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+50
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_18"
+
+expected-result:
+50
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Prim
+  '+
+  (list
+   (Prim '- (list (Prim 'read '())))
+   (Prim '- (list (Prim 'read '()) (Prim '- (list (Prim 'read '()))))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_19"
+
+expected-result:
+50
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Prim
+  '+
+  (list
+   (Prim '- (list (Prim 'read '())))
+   (Prim '- (list (Prim 'read '()) (Prim '- (list (Prim 'read '()))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Prim
+  '+
+  (list
+   (Prim '- (list (Prim 'read '())))
+   (Prim '- (list (Prim 'read '()) (Prim '- (list (Prim 'read '()))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+50
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_19"
+
+expected-result:
+50
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  't18257
+  (Let 't18259 (Prim 'read '()) (Prim '- (list (Var 't18259))))
+  (Let
+   't18258
+   (Let
+    't18260
+    (Prim 'read '())
+    (Let
+     't18261
+     (Let 't18262 (Prim 'read '()) (Prim '- (list (Var 't18262))))
+     (Prim '- (list (Var 't18260) (Var 't18261)))))
+   (Prim '+ (list (Var 't18257) (Var 't18258))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  't18257
+  (Let 't18259 (Prim 'read '()) (Prim '- (list (Var 't18259))))
+  (Let
+   't18258
+   (Let
+    't18260
+    (Prim 'read '())
+    (Let
+     't18261
+     (Let 't18262 (Prim 'read '()) (Prim '- (list (Var 't18262))))
+     (Prim '- (list (Var 't18260) (Var 't18261)))))
+   (Prim '+ (list (Var 't18257) (Var 't18258))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+50
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_19"
+
+expected-result:
+50
+
+
+running pass: explicate control @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(CProgram
+ '()
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 't18259) (Prim 'read '()))
+    (Seq
+     (Assign (Var 't18257) (Prim '- (list (Var 't18259))))
+     (Seq
+      (Assign (Var 't18260) (Prim 'read '()))
+      (Seq
+       (Assign (Var 't18262) (Prim 'read '()))
+       (Seq
+        (Assign (Var 't18261) (Prim '- (list (Var 't18262))))
+        (Seq
+         (Assign (Var 't18258) (Prim '- (list (Var 't18260) (Var 't18261))))
+         (Return (Prim '+ (list (Var 't18257) (Var 't18258)))))))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(CProgram
+ '((locals-types
+    (t18257 . Integer)
+    (t18258 . Integer)
+    (t18259 . Integer)
+    (t18260 . Integer)
+    (t18261 . Integer)
+    (t18262 . Integer)))
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 't18259) (Prim 'read '()))
+    (Seq
+     (Assign (Var 't18257) (Prim '- (list (Var 't18259))))
+     (Seq
+      (Assign (Var 't18260) (Prim 'read '()))
+      (Seq
+       (Assign (Var 't18262) (Prim 'read '()))
+       (Seq
+        (Assign (Var 't18261) (Prim '- (list (Var 't18262))))
+        (Seq
+         (Assign (Var 't18258) (Prim '- (list (Var 't18260) (Var 't18261))))
+         (Return (Prim '+ (list (Var 't18257) (Var 't18258)))))))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+50
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_19"
+
+expected-result:
+50
+
+
+running pass: instruction selection @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types
+    (t18257 . Integer)
+    (t18258 . Integer)
+    (t18259 . Integer)
+    (t18260 . Integer)
+    (t18261 . Integer)
+    (t18262 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Callq 'read_int 0)
+     (Instr 'movq (list (Reg 'rax) (Var 't18259)))
+     (Instr 'movq (list (Var 't18259) (Var 't18257)))
+     (Instr 'negq (list (Var 't18257)))
+     (Callq 'read_int 0)
+     (Instr 'movq (list (Reg 'rax) (Var 't18260)))
+     (Callq 'read_int 0)
+     (Instr 'movq (list (Reg 'rax) (Var 't18262)))
+     (Instr 'movq (list (Var 't18262) (Var 't18261)))
+     (Instr 'negq (list (Var 't18261)))
+     (Instr 'movq (list (Var 't18260) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18261) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18258)))
+     (Instr 'movq (list (Var 't18257) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18258) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types
+    (t18257 . Integer)
+    (t18258 . Integer)
+    (t18259 . Integer)
+    (t18260 . Integer)
+    (t18261 . Integer)
+    (t18262 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Callq 'read_int 0)
+     (Instr 'movq (list (Reg 'rax) (Var 't18259)))
+     (Instr 'movq (list (Var 't18259) (Var 't18257)))
+     (Instr 'negq (list (Var 't18257)))
+     (Callq 'read_int 0)
+     (Instr 'movq (list (Reg 'rax) (Var 't18260)))
+     (Callq 'read_int 0)
+     (Instr 'movq (list (Reg 'rax) (Var 't18262)))
+     (Instr 'movq (list (Var 't18262) (Var 't18261)))
+     (Instr 'negq (list (Var 't18261)))
+     (Instr 'movq (list (Var 't18260) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18261) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18258)))
+     (Instr 'movq (list (Var 't18257) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18258) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+50
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_19"
+
+expected-result:
+50
+
+
+running pass: uncover live @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types
+    (t18257 . Integer)
+    (t18258 . Integer)
+    (t18259 . Integer)
+    (t18260 . Integer)
+    (t18261 . Integer)
+    (t18262 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set 'rsp 't18259 'rax)
+      (set 'rax 't18257 'rsp)
+      (set 'rax 't18257 'rsp)
+      (set 'rax 't18257 'rsp)
+      (set 'rax 't18260 't18257 'rsp)
+      (set 'rax 't18260 't18257 'rsp)
+      (set 't18260 't18262 't18257 'rsp)
+      (set 't18260 't18261 't18257 'rsp)
+      (set 't18260 't18261 't18257 'rsp)
+      (set 'rax 't18261 't18257 'rsp)
+      (set 'rax 't18257 'rsp)
+      (set 't18257 't18258 'rsp)
+      (set 'rax 't18258 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Callq 'read_int 0)
+     (Instr 'movq (list (Reg 'rax) (Var 't18259)))
+     (Instr 'movq (list (Var 't18259) (Var 't18257)))
+     (Instr 'negq (list (Var 't18257)))
+     (Callq 'read_int 0)
+     (Instr 'movq (list (Reg 'rax) (Var 't18260)))
+     (Callq 'read_int 0)
+     (Instr 'movq (list (Reg 'rax) (Var 't18262)))
+     (Instr 'movq (list (Var 't18262) (Var 't18261)))
+     (Instr 'negq (list (Var 't18261)))
+     (Instr 'movq (list (Var 't18260) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18261) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18258)))
+     (Instr 'movq (list (Var 't18257) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18258) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types
+    (t18257 . Integer)
+    (t18258 . Integer)
+    (t18259 . Integer)
+    (t18260 . Integer)
+    (t18261 . Integer)
+    (t18262 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set 'rsp 't18259 'rax)
+      (set 'rax 't18257 'rsp)
+      (set 'rax 't18257 'rsp)
+      (set 'rax 't18257 'rsp)
+      (set 'rax 't18260 't18257 'rsp)
+      (set 'rax 't18260 't18257 'rsp)
+      (set 't18260 't18262 't18257 'rsp)
+      (set 't18260 't18261 't18257 'rsp)
+      (set 't18260 't18261 't18257 'rsp)
+      (set 'rax 't18261 't18257 'rsp)
+      (set 'rax 't18257 'rsp)
+      (set 't18257 't18258 'rsp)
+      (set 'rax 't18258 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Callq 'read_int 0)
+     (Instr 'movq (list (Reg 'rax) (Var 't18259)))
+     (Instr 'movq (list (Var 't18259) (Var 't18257)))
+     (Instr 'negq (list (Var 't18257)))
+     (Callq 'read_int 0)
+     (Instr 'movq (list (Reg 'rax) (Var 't18260)))
+     (Callq 'read_int 0)
+     (Instr 'movq (list (Reg 'rax) (Var 't18262)))
+     (Instr 'movq (list (Var 't18262) (Var 't18261)))
+     (Instr 'negq (list (Var 't18261)))
+     (Instr 'movq (list (Var 't18260) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18261) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18258)))
+     (Instr 'movq (list (Var 't18257) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18258) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+50
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_19"
+
+expected-result:
+50
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program '() (Prim '+ (list (Int 20) (Int 22))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_2"
+
+expected-result:
+42
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program '() (Prim '+ (list (Int 20) (Int 22))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program '() (Prim '+ (list (Int 20) (Int 22))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_2"
+
+expected-result:
+42
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program '() (Prim '+ (list (Int 20) (Int 22))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program '() (Prim '+ (list (Int 20) (Int 22))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_2"
+
+expected-result:
+42
+
+
+running pass: explicate control @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(CProgram '() (list (cons 'start (Return (Prim '+ (list (Int 20) (Int 22)))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(CProgram
+ '((locals-types))
+ (list (cons 'start (Return (Prim '+ (list (Int 20) (Int 22)))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_2"
+
+expected-result:
+42
+
+
+running pass: instruction selection @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 20) (Reg 'rax)))
+     (Instr 'addq (list (Imm 22) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 20) (Reg 'rax)))
+     (Instr 'addq (list (Imm 22) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_2"
+
+expected-result:
+42
+
+
+running pass: uncover live @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Instr 'movq (list (Imm 20) (Reg 'rax)))
+     (Instr 'addq (list (Imm 22) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Instr 'movq (list (Imm 20) (Reg 'rax)))
+     (Instr 'addq (list (Imm 22) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_2"
+
+expected-result:
+42
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Prim
+  '-
+  (list
+   (Prim '+ (list (Int 2) (Prim '- (list (Int 5)))))
+   (Prim '+ (list (Int 23) (Prim '- (list (Int 17) (Int 5))))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_20"
+
+expected-result:
+-38
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Prim
+  '-
+  (list
+   (Prim '+ (list (Int 2) (Prim '- (list (Int 5)))))
+   (Prim '+ (list (Int 23) (Prim '- (list (Int 17) (Int 5))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Prim
+  '-
+  (list
+   (Prim '+ (list (Int 2) (Prim '- (list (Int 5)))))
+   (Prim '+ (list (Int 23) (Prim '- (list (Int 17) (Int 5))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+-38
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_20"
+
+expected-result:
+-38
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  't18275
+  (Let 't18277 (Prim '- (list (Int 5))) (Prim '+ (list (Int 2) (Var 't18277))))
+  (Let
+   't18276
+   (Let
+    't18278
+    (Prim '- (list (Int 17) (Int 5)))
+    (Prim '+ (list (Int 23) (Var 't18278))))
+   (Prim '- (list (Var 't18275) (Var 't18276))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  't18275
+  (Let 't18277 (Prim '- (list (Int 5))) (Prim '+ (list (Int 2) (Var 't18277))))
+  (Let
+   't18276
+   (Let
+    't18278
+    (Prim '- (list (Int 17) (Int 5)))
+    (Prim '+ (list (Int 23) (Var 't18278))))
+   (Prim '- (list (Var 't18275) (Var 't18276))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+-38
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_20"
+
+expected-result:
+-38
+
+
+running pass: explicate control @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(CProgram
+ '()
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 't18277) (Prim '- (list (Int 5))))
+    (Seq
+     (Assign (Var 't18275) (Prim '+ (list (Int 2) (Var 't18277))))
+     (Seq
+      (Assign (Var 't18278) (Prim '- (list (Int 17) (Int 5))))
+      (Seq
+       (Assign (Var 't18276) (Prim '+ (list (Int 23) (Var 't18278))))
+       (Return (Prim '- (list (Var 't18275) (Var 't18276)))))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(CProgram
+ '((locals-types
+    (t18275 . Integer)
+    (t18276 . Integer)
+    (t18277 . Integer)
+    (t18278 . Integer)))
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 't18277) (Prim '- (list (Int 5))))
+    (Seq
+     (Assign (Var 't18275) (Prim '+ (list (Int 2) (Var 't18277))))
+     (Seq
+      (Assign (Var 't18278) (Prim '- (list (Int 17) (Int 5))))
+      (Seq
+       (Assign (Var 't18276) (Prim '+ (list (Int 23) (Var 't18278))))
+       (Return (Prim '- (list (Var 't18275) (Var 't18276)))))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+-38
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_20"
+
+expected-result:
+-38
+
+
+running pass: instruction selection @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types
+    (t18275 . Integer)
+    (t18276 . Integer)
+    (t18277 . Integer)
+    (t18278 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 5) (Var 't18277)))
+     (Instr 'negq (list (Var 't18277)))
+     (Instr 'movq (list (Imm 2) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18277) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18275)))
+     (Instr 'movq (list (Imm 17) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18278)))
+     (Instr 'movq (list (Imm 23) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18278) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18276)))
+     (Instr 'movq (list (Var 't18275) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18276) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types
+    (t18275 . Integer)
+    (t18276 . Integer)
+    (t18277 . Integer)
+    (t18278 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 5) (Var 't18277)))
+     (Instr 'negq (list (Var 't18277)))
+     (Instr 'movq (list (Imm 2) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18277) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18275)))
+     (Instr 'movq (list (Imm 17) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18278)))
+     (Instr 'movq (list (Imm 23) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18278) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18276)))
+     (Instr 'movq (list (Var 't18275) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18276) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+-38
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_20"
+
+expected-result:
+-38
+
+
+running pass: uncover live @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types
+    (t18275 . Integer)
+    (t18276 . Integer)
+    (t18277 . Integer)
+    (t18278 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rsp)
+      (set 't18277 'rsp)
+      (set 't18277 'rsp)
+      (set 'rax 't18277 'rsp)
+      (set 'rax 'rsp)
+      (set 't18275 'rsp)
+      (set 'rsp 't18275 'rax)
+      (set 'rsp 't18275 'rax)
+      (set 't18275 't18278 'rsp)
+      (set 't18278 'rsp 't18275 'rax)
+      (set 'rsp 't18275 'rax)
+      (set 't18275 't18276 'rsp)
+      (set 'rax 't18276 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Instr 'movq (list (Imm 5) (Var 't18277)))
+     (Instr 'negq (list (Var 't18277)))
+     (Instr 'movq (list (Imm 2) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18277) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18275)))
+     (Instr 'movq (list (Imm 17) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18278)))
+     (Instr 'movq (list (Imm 23) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18278) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18276)))
+     (Instr 'movq (list (Var 't18275) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18276) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types
+    (t18275 . Integer)
+    (t18276 . Integer)
+    (t18277 . Integer)
+    (t18278 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rsp)
+      (set 't18277 'rsp)
+      (set 't18277 'rsp)
+      (set 'rax 't18277 'rsp)
+      (set 'rax 'rsp)
+      (set 't18275 'rsp)
+      (set 'rsp 't18275 'rax)
+      (set 'rsp 't18275 'rax)
+      (set 't18275 't18278 'rsp)
+      (set 't18278 'rsp 't18275 'rax)
+      (set 'rsp 't18275 'rax)
+      (set 't18275 't18276 'rsp)
+      (set 'rax 't18276 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Instr 'movq (list (Imm 5) (Var 't18277)))
+     (Instr 'negq (list (Var 't18277)))
+     (Instr 'movq (list (Imm 2) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18277) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18275)))
+     (Instr 'movq (list (Imm 17) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18278)))
+     (Instr 'movq (list (Imm 23) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18278) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18276)))
+     (Instr 'movq (list (Var 't18275) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18276) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+-38
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_20"
+
+expected-result:
+-38
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program '() (Let 'a (Int 42) (Let 'b (Var 'a) (Var 'b))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_21"
+
+expected-result:
+42
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program '() (Let 'a18285 (Int 42) (Let 'b18286 (Var 'a18285) (Var 'b18286))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program '() (Let 'a18285 (Int 42) (Let 'b18286 (Var 'a18285) (Var 'b18286))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_21"
+
+expected-result:
+42
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program '() (Let 'a18285 (Int 42) (Let 'b18286 (Var 'a18285) (Var 'b18286))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program '() (Let 'a18285 (Int 42) (Let 'b18286 (Var 'a18285) (Var 'b18286))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_21"
+
+expected-result:
+42
+
+
+running pass: explicate control @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(CProgram
+ '()
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 'a18285) (Int 42))
+    (Seq (Assign (Var 'b18286) (Var 'a18285)) (Return (Var 'b18286)))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(CProgram
+ '((locals-types (a18285 . Integer) (b18286 . Integer)))
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 'a18285) (Int 42))
+    (Seq (Assign (Var 'b18286) (Var 'a18285)) (Return (Var 'b18286)))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_21"
+
+expected-result:
+42
+
+
+running pass: instruction selection @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types (a18285 . Integer) (b18286 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 42) (Var 'a18285)))
+     (Instr 'movq (list (Var 'a18285) (Var 'b18286)))
+     (Instr 'movq (list (Var 'b18286) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types (a18285 . Integer) (b18286 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 42) (Var 'a18285)))
+     (Instr 'movq (list (Var 'a18285) (Var 'b18286)))
+     (Instr 'movq (list (Var 'b18286) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_21"
+
+expected-result:
+42
+
+
+running pass: uncover live @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types (a18285 . Integer) (b18286 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rsp)
+      (set 'a18285 'rsp)
+      (set 'b18286 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Instr 'movq (list (Imm 42) (Var 'a18285)))
+     (Instr 'movq (list (Var 'a18285) (Var 'b18286)))
+     (Instr 'movq (list (Var 'b18286) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types (a18285 . Integer) (b18286 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rsp)
+      (set 'a18285 'rsp)
+      (set 'b18286 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Instr 'movq (list (Imm 42) (Var 'a18285)))
+     (Instr 'movq (list (Var 'a18285) (Var 'b18286)))
+     (Instr 'movq (list (Var 'b18286) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_21"
+
+expected-result:
+42
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program '() (Prim '- (list (Prim '- (list (Int 50) (Int 10))) (Int 15))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_22"
+
+expected-result:
+25
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program '() (Prim '- (list (Prim '- (list (Int 50) (Int 10))) (Int 15))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program '() (Prim '- (list (Prim '- (list (Int 50) (Int 10))) (Int 15))))
+
+
+output:  @ utilities.rkt:2099
+result:
+25
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_22"
+
+expected-result:
+25
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  't18293
+  (Prim '- (list (Int 50) (Int 10)))
+  (Prim '- (list (Var 't18293) (Int 15)))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  't18293
+  (Prim '- (list (Int 50) (Int 10)))
+  (Prim '- (list (Var 't18293) (Int 15)))))
+
+
+output:  @ utilities.rkt:2099
+result:
+25
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_22"
+
+expected-result:
+25
+
+
+running pass: explicate control @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(CProgram
+ '()
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 't18293) (Prim '- (list (Int 50) (Int 10))))
+    (Return (Prim '- (list (Var 't18293) (Int 15))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(CProgram
+ '((locals-types (t18293 . Integer)))
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 't18293) (Prim '- (list (Int 50) (Int 10))))
+    (Return (Prim '- (list (Var 't18293) (Int 15))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+25
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_22"
+
+expected-result:
+25
+
+
+running pass: instruction selection @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types (t18293 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 50) (Reg 'rax)))
+     (Instr 'subq (list (Imm 10) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18293)))
+     (Instr 'movq (list (Var 't18293) (Reg 'rax)))
+     (Instr 'subq (list (Imm 15) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types (t18293 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 50) (Reg 'rax)))
+     (Instr 'subq (list (Imm 10) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18293)))
+     (Instr 'movq (list (Var 't18293) (Reg 'rax)))
+     (Instr 'subq (list (Imm 15) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+25
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_22"
+
+expected-result:
+25
+
+
+running pass: uncover live @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types (t18293 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set 't18293 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Instr 'movq (list (Imm 50) (Reg 'rax)))
+     (Instr 'subq (list (Imm 10) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18293)))
+     (Instr 'movq (list (Var 't18293) (Reg 'rax)))
+     (Instr 'subq (list (Imm 15) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types (t18293 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set 't18293 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Instr 'movq (list (Imm 50) (Reg 'rax)))
+     (Instr 'subq (list (Imm 10) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18293)))
+     (Instr 'movq (list (Var 't18293) (Reg 'rax)))
+     (Instr 'subq (list (Imm 15) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+25
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_22"
+
+expected-result:
+25
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Prim
+  '-
+  (list
+   (Int 100)
+   (Let
+    'x
+    (Prim '- (list (Prim 'read '()) (Int 5)))
+    (Prim '- (list (Var 'x) (Prim '+ (list (Int 15) (Int 3)))))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_23"
+
+expected-result:
+103
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Prim
+  '-
+  (list
+   (Int 100)
+   (Let
+    'x18300
+    (Prim '- (list (Prim 'read '()) (Int 5)))
+    (Prim '- (list (Var 'x18300) (Prim '+ (list (Int 15) (Int 3)))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Prim
+  '-
+  (list
+   (Int 100)
+   (Let
+    'x18300
+    (Prim '- (list (Prim 'read '()) (Int 5)))
+    (Prim '- (list (Var 'x18300) (Prim '+ (list (Int 15) (Int 3)))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+103
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_23"
+
+expected-result:
+103
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  't18301
+  (Let
+   'x18300
+   (Let 't18302 (Prim 'read '()) (Prim '- (list (Var 't18302) (Int 5))))
+   (Let
+    't18303
+    (Prim '+ (list (Int 15) (Int 3)))
+    (Prim '- (list (Var 'x18300) (Var 't18303)))))
+  (Prim '- (list (Int 100) (Var 't18301)))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  't18301
+  (Let
+   'x18300
+   (Let 't18302 (Prim 'read '()) (Prim '- (list (Var 't18302) (Int 5))))
+   (Let
+    't18303
+    (Prim '+ (list (Int 15) (Int 3)))
+    (Prim '- (list (Var 'x18300) (Var 't18303)))))
+  (Prim '- (list (Int 100) (Var 't18301)))))
+
+
+output:  @ utilities.rkt:2099
+result:
+103
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_23"
+
+expected-result:
+103
+
+
+running pass: explicate control @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(CProgram
+ '()
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 't18302) (Prim 'read '()))
+    (Seq
+     (Assign (Var 'x18300) (Prim '- (list (Var 't18302) (Int 5))))
+     (Seq
+      (Assign (Var 't18303) (Prim '+ (list (Int 15) (Int 3))))
+      (Seq
+       (Assign (Var 't18301) (Prim '- (list (Var 'x18300) (Var 't18303))))
+       (Return (Prim '- (list (Int 100) (Var 't18301)))))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(CProgram
+ '((locals-types
+    (t18303 . Integer)
+    (x18300 . Integer)
+    (t18301 . Integer)
+    (t18302 . Integer)))
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 't18302) (Prim 'read '()))
+    (Seq
+     (Assign (Var 'x18300) (Prim '- (list (Var 't18302) (Int 5))))
+     (Seq
+      (Assign (Var 't18303) (Prim '+ (list (Int 15) (Int 3))))
+      (Seq
+       (Assign (Var 't18301) (Prim '- (list (Var 'x18300) (Var 't18303))))
+       (Return (Prim '- (list (Int 100) (Var 't18301)))))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+103
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_23"
+
+expected-result:
+103
+
+
+running pass: instruction selection @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types
+    (t18303 . Integer)
+    (x18300 . Integer)
+    (t18301 . Integer)
+    (t18302 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Callq 'read_int 0)
+     (Instr 'movq (list (Reg 'rax) (Var 't18302)))
+     (Instr 'movq (list (Var 't18302) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18300)))
+     (Instr 'movq (list (Imm 15) (Reg 'rax)))
+     (Instr 'addq (list (Imm 3) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18303)))
+     (Instr 'movq (list (Var 'x18300) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18303) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18301)))
+     (Instr 'movq (list (Imm 100) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18301) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types
+    (t18303 . Integer)
+    (x18300 . Integer)
+    (t18301 . Integer)
+    (t18302 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Callq 'read_int 0)
+     (Instr 'movq (list (Reg 'rax) (Var 't18302)))
+     (Instr 'movq (list (Var 't18302) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18300)))
+     (Instr 'movq (list (Imm 15) (Reg 'rax)))
+     (Instr 'addq (list (Imm 3) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18303)))
+     (Instr 'movq (list (Var 'x18300) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18303) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18301)))
+     (Instr 'movq (list (Imm 100) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18301) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+103
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_23"
+
+expected-result:
+103
+
+
+running pass: uncover live @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types
+    (t18303 . Integer)
+    (x18300 . Integer)
+    (t18301 . Integer)
+    (t18302 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set 't18302 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set 'x18300 'rsp)
+      (set 'rax 'x18300 'rsp)
+      (set 'rax 'x18300 'rsp)
+      (set 'x18300 't18303 'rsp)
+      (set 'rax 't18303 'rsp)
+      (set 'rax 'rsp)
+      (set 't18301 'rsp)
+      (set 'rax 't18301 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Callq 'read_int 0)
+     (Instr 'movq (list (Reg 'rax) (Var 't18302)))
+     (Instr 'movq (list (Var 't18302) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18300)))
+     (Instr 'movq (list (Imm 15) (Reg 'rax)))
+     (Instr 'addq (list (Imm 3) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18303)))
+     (Instr 'movq (list (Var 'x18300) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18303) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18301)))
+     (Instr 'movq (list (Imm 100) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18301) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types
+    (t18303 . Integer)
+    (x18300 . Integer)
+    (t18301 . Integer)
+    (t18302 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set 't18302 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set 'x18300 'rsp)
+      (set 'rax 'x18300 'rsp)
+      (set 'rax 'x18300 'rsp)
+      (set 'x18300 't18303 'rsp)
+      (set 'rax 't18303 'rsp)
+      (set 'rax 'rsp)
+      (set 't18301 'rsp)
+      (set 'rax 't18301 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Callq 'read_int 0)
+     (Instr 'movq (list (Reg 'rax) (Var 't18302)))
+     (Instr 'movq (list (Var 't18302) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18300)))
+     (Instr 'movq (list (Imm 15) (Reg 'rax)))
+     (Instr 'addq (list (Imm 3) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18303)))
+     (Instr 'movq (list (Var 'x18300) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18303) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18301)))
+     (Instr 'movq (list (Imm 100) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18301) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+103
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_23"
+
+expected-result:
+103
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Prim
+  '-
+  (list
+   (Int 100001)
+   (Let
+    'x
+    (Prim '- (list (Int 20) (Int 5)))
+    (Prim '- (list (Var 'x) (Prim '+ (list (Int 15) (Int 3)))))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_24"
+
+expected-result:
+100004
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Prim
+  '-
+  (list
+   (Int 100001)
+   (Let
+    'x18310
+    (Prim '- (list (Int 20) (Int 5)))
+    (Prim '- (list (Var 'x18310) (Prim '+ (list (Int 15) (Int 3)))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Prim
+  '-
+  (list
+   (Int 100001)
+   (Let
+    'x18310
+    (Prim '- (list (Int 20) (Int 5)))
+    (Prim '- (list (Var 'x18310) (Prim '+ (list (Int 15) (Int 3)))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+100004
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_24"
+
+expected-result:
+100004
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  't18311
+  (Let
+   'x18310
+   (Prim '- (list (Int 20) (Int 5)))
+   (Let
+    't18312
+    (Prim '+ (list (Int 15) (Int 3)))
+    (Prim '- (list (Var 'x18310) (Var 't18312)))))
+  (Prim '- (list (Int 100001) (Var 't18311)))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  't18311
+  (Let
+   'x18310
+   (Prim '- (list (Int 20) (Int 5)))
+   (Let
+    't18312
+    (Prim '+ (list (Int 15) (Int 3)))
+    (Prim '- (list (Var 'x18310) (Var 't18312)))))
+  (Prim '- (list (Int 100001) (Var 't18311)))))
+
+
+output:  @ utilities.rkt:2099
+result:
+100004
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_24"
+
+expected-result:
+100004
+
+
+running pass: explicate control @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(CProgram
+ '()
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 'x18310) (Prim '- (list (Int 20) (Int 5))))
+    (Seq
+     (Assign (Var 't18312) (Prim '+ (list (Int 15) (Int 3))))
+     (Seq
+      (Assign (Var 't18311) (Prim '- (list (Var 'x18310) (Var 't18312))))
+      (Return (Prim '- (list (Int 100001) (Var 't18311))))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(CProgram
+ '((locals-types (t18311 . Integer) (t18312 . Integer) (x18310 . Integer)))
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 'x18310) (Prim '- (list (Int 20) (Int 5))))
+    (Seq
+     (Assign (Var 't18312) (Prim '+ (list (Int 15) (Int 3))))
+     (Seq
+      (Assign (Var 't18311) (Prim '- (list (Var 'x18310) (Var 't18312))))
+      (Return (Prim '- (list (Int 100001) (Var 't18311))))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+100004
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_24"
+
+expected-result:
+100004
+
+
+running pass: instruction selection @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types (t18311 . Integer) (t18312 . Integer) (x18310 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 20) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18310)))
+     (Instr 'movq (list (Imm 15) (Reg 'rax)))
+     (Instr 'addq (list (Imm 3) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18312)))
+     (Instr 'movq (list (Var 'x18310) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18312) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18311)))
+     (Instr 'movq (list (Imm 100001) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18311) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types (t18311 . Integer) (t18312 . Integer) (x18310 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 20) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18310)))
+     (Instr 'movq (list (Imm 15) (Reg 'rax)))
+     (Instr 'addq (list (Imm 3) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18312)))
+     (Instr 'movq (list (Var 'x18310) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18312) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18311)))
+     (Instr 'movq (list (Imm 100001) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18311) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+100004
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_24"
+
+expected-result:
+100004
+
+
+running pass: uncover live @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types (t18311 . Integer) (t18312 . Integer) (x18310 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set 'x18310 'rsp)
+      (set 'rax 'x18310 'rsp)
+      (set 'rax 'x18310 'rsp)
+      (set 'x18310 't18312 'rsp)
+      (set 'rax 't18312 'rsp)
+      (set 'rax 'rsp)
+      (set 't18311 'rsp)
+      (set 'rax 't18311 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Instr 'movq (list (Imm 20) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18310)))
+     (Instr 'movq (list (Imm 15) (Reg 'rax)))
+     (Instr 'addq (list (Imm 3) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18312)))
+     (Instr 'movq (list (Var 'x18310) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18312) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18311)))
+     (Instr 'movq (list (Imm 100001) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18311) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types (t18311 . Integer) (t18312 . Integer) (x18310 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set 'x18310 'rsp)
+      (set 'rax 'x18310 'rsp)
+      (set 'rax 'x18310 'rsp)
+      (set 'x18310 't18312 'rsp)
+      (set 'rax 't18312 'rsp)
+      (set 'rax 'rsp)
+      (set 't18311 'rsp)
+      (set 'rax 't18311 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Instr 'movq (list (Imm 20) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18310)))
+     (Instr 'movq (list (Imm 15) (Reg 'rax)))
+     (Instr 'addq (list (Imm 3) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18312)))
+     (Instr 'movq (list (Var 'x18310) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18312) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18311)))
+     (Instr 'movq (list (Imm 100001) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18311) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+100004
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_24"
+
+expected-result:
+100004
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let
+  'x
+  (Prim '+ (list (Prim '- (list (Int 4))) (Prim '- (list (Int 5)))))
+  (Let
+   'y
+   (Prim
+    '+
+    (list (Var 'x) (Prim '- (list (Var 'x) (Prim '- (list (Var 'x)))))))
+   (Prim
+    '+
+    (list
+     (Prim
+      '+
+      (list
+       (Var 'x)
+       (Let
+        'z
+        (Prim '+ (list (Int 12) (Int 7)))
+        (Prim '+ (list (Int 5) (Var 'z))))))
+     (Prim '- (list (Var 'x) (Int 5))))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_25"
+
+expected-result:
+1
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x18319
+  (Prim '+ (list (Prim '- (list (Int 4))) (Prim '- (list (Int 5)))))
+  (Let
+   'y18320
+   (Prim
+    '+
+    (list
+     (Var 'x18319)
+     (Prim '- (list (Var 'x18319) (Prim '- (list (Var 'x18319)))))))
+   (Prim
+    '+
+    (list
+     (Prim
+      '+
+      (list
+       (Var 'x18319)
+       (Let
+        'z18321
+        (Prim '+ (list (Int 12) (Int 7)))
+        (Prim '+ (list (Int 5) (Var 'z18321))))))
+     (Prim '- (list (Var 'x18319) (Int 5))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x18319
+  (Prim '+ (list (Prim '- (list (Int 4))) (Prim '- (list (Int 5)))))
+  (Let
+   'y18320
+   (Prim
+    '+
+    (list
+     (Var 'x18319)
+     (Prim '- (list (Var 'x18319) (Prim '- (list (Var 'x18319)))))))
+   (Prim
+    '+
+    (list
+     (Prim
+      '+
+      (list
+       (Var 'x18319)
+       (Let
+        'z18321
+        (Prim '+ (list (Int 12) (Int 7)))
+        (Prim '+ (list (Int 5) (Var 'z18321))))))
+     (Prim '- (list (Var 'x18319) (Int 5))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+1
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_25"
+
+expected-result:
+1
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x18319
+  (Let
+   't18322
+   (Prim '- (list (Int 4)))
+   (Let
+    't18323
+    (Prim '- (list (Int 5)))
+    (Prim '+ (list (Var 't18322) (Var 't18323)))))
+  (Let
+   'y18320
+   (Let
+    't18324
+    (Let
+     't18325
+     (Prim '- (list (Var 'x18319)))
+     (Prim '- (list (Var 'x18319) (Var 't18325))))
+    (Prim '+ (list (Var 'x18319) (Var 't18324))))
+   (Let
+    't18326
+    (Let
+     't18328
+     (Let
+      'z18321
+      (Prim '+ (list (Int 12) (Int 7)))
+      (Prim '+ (list (Int 5) (Var 'z18321))))
+     (Prim '+ (list (Var 'x18319) (Var 't18328))))
+    (Let
+     't18327
+     (Prim '- (list (Var 'x18319) (Int 5)))
+     (Prim '+ (list (Var 't18326) (Var 't18327))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x18319
+  (Let
+   't18322
+   (Prim '- (list (Int 4)))
+   (Let
+    't18323
+    (Prim '- (list (Int 5)))
+    (Prim '+ (list (Var 't18322) (Var 't18323)))))
+  (Let
+   'y18320
+   (Let
+    't18324
+    (Let
+     't18325
+     (Prim '- (list (Var 'x18319)))
+     (Prim '- (list (Var 'x18319) (Var 't18325))))
+    (Prim '+ (list (Var 'x18319) (Var 't18324))))
+   (Let
+    't18326
+    (Let
+     't18328
+     (Let
+      'z18321
+      (Prim '+ (list (Int 12) (Int 7)))
+      (Prim '+ (list (Int 5) (Var 'z18321))))
+     (Prim '+ (list (Var 'x18319) (Var 't18328))))
+    (Let
+     't18327
+     (Prim '- (list (Var 'x18319) (Int 5)))
+     (Prim '+ (list (Var 't18326) (Var 't18327))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+1
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_25"
+
+expected-result:
+1
+
+
+running pass: explicate control @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(CProgram
+ '()
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 't18322) (Prim '- (list (Int 4))))
+    (Seq
+     (Assign (Var 't18323) (Prim '- (list (Int 5))))
+     (Seq
+      (Assign (Var 'x18319) (Prim '+ (list (Var 't18322) (Var 't18323))))
+      (Seq
+       (Assign (Var 't18325) (Prim '- (list (Var 'x18319))))
+       (Seq
+        (Assign (Var 't18324) (Prim '- (list (Var 'x18319) (Var 't18325))))
+        (Seq
+         (Assign (Var 'y18320) (Prim '+ (list (Var 'x18319) (Var 't18324))))
+         (Seq
+          (Assign (Var 'z18321) (Prim '+ (list (Int 12) (Int 7))))
+          (Seq
+           (Assign (Var 't18328) (Prim '+ (list (Int 5) (Var 'z18321))))
+           (Seq
+            (Assign (Var 't18326) (Prim '+ (list (Var 'x18319) (Var 't18328))))
+            (Seq
+             (Assign (Var 't18327) (Prim '- (list (Var 'x18319) (Int 5))))
+             (Return (Prim '+ (list (Var 't18326) (Var 't18327)))))))))))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(CProgram
+ '((locals-types
+    (x18319 . Integer)
+    (y18320 . Integer)
+    (z18321 . Integer)
+    (t18322 . Integer)
+    (t18327 . Integer)
+    (t18328 . Integer)
+    (t18323 . Integer)
+    (t18324 . Integer)
+    (t18325 . Integer)
+    (t18326 . Integer)))
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 't18322) (Prim '- (list (Int 4))))
+    (Seq
+     (Assign (Var 't18323) (Prim '- (list (Int 5))))
+     (Seq
+      (Assign (Var 'x18319) (Prim '+ (list (Var 't18322) (Var 't18323))))
+      (Seq
+       (Assign (Var 't18325) (Prim '- (list (Var 'x18319))))
+       (Seq
+        (Assign (Var 't18324) (Prim '- (list (Var 'x18319) (Var 't18325))))
+        (Seq
+         (Assign (Var 'y18320) (Prim '+ (list (Var 'x18319) (Var 't18324))))
+         (Seq
+          (Assign (Var 'z18321) (Prim '+ (list (Int 12) (Int 7))))
+          (Seq
+           (Assign (Var 't18328) (Prim '+ (list (Int 5) (Var 'z18321))))
+           (Seq
+            (Assign (Var 't18326) (Prim '+ (list (Var 'x18319) (Var 't18328))))
+            (Seq
+             (Assign (Var 't18327) (Prim '- (list (Var 'x18319) (Int 5))))
+             (Return (Prim '+ (list (Var 't18326) (Var 't18327)))))))))))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+1
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_25"
+
+expected-result:
+1
+
+
+running pass: instruction selection @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types
+    (x18319 . Integer)
+    (y18320 . Integer)
+    (z18321 . Integer)
+    (t18322 . Integer)
+    (t18327 . Integer)
+    (t18328 . Integer)
+    (t18323 . Integer)
+    (t18324 . Integer)
+    (t18325 . Integer)
+    (t18326 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 4) (Var 't18322)))
+     (Instr 'negq (list (Var 't18322)))
+     (Instr 'movq (list (Imm 5) (Var 't18323)))
+     (Instr 'negq (list (Var 't18323)))
+     (Instr 'movq (list (Var 't18322) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18323) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18319)))
+     (Instr 'movq (list (Var 'x18319) (Var 't18325)))
+     (Instr 'negq (list (Var 't18325)))
+     (Instr 'movq (list (Var 'x18319) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18325) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18324)))
+     (Instr 'movq (list (Var 'x18319) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18324) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'y18320)))
+     (Instr 'movq (list (Imm 12) (Reg 'rax)))
+     (Instr 'addq (list (Imm 7) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'z18321)))
+     (Instr 'movq (list (Imm 5) (Reg 'rax)))
+     (Instr 'addq (list (Var 'z18321) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18328)))
+     (Instr 'movq (list (Var 'x18319) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18328) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18326)))
+     (Instr 'movq (list (Var 'x18319) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18327)))
+     (Instr 'movq (list (Var 't18326) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18327) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types
+    (x18319 . Integer)
+    (y18320 . Integer)
+    (z18321 . Integer)
+    (t18322 . Integer)
+    (t18327 . Integer)
+    (t18328 . Integer)
+    (t18323 . Integer)
+    (t18324 . Integer)
+    (t18325 . Integer)
+    (t18326 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 4) (Var 't18322)))
+     (Instr 'negq (list (Var 't18322)))
+     (Instr 'movq (list (Imm 5) (Var 't18323)))
+     (Instr 'negq (list (Var 't18323)))
+     (Instr 'movq (list (Var 't18322) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18323) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18319)))
+     (Instr 'movq (list (Var 'x18319) (Var 't18325)))
+     (Instr 'negq (list (Var 't18325)))
+     (Instr 'movq (list (Var 'x18319) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18325) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18324)))
+     (Instr 'movq (list (Var 'x18319) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18324) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'y18320)))
+     (Instr 'movq (list (Imm 12) (Reg 'rax)))
+     (Instr 'addq (list (Imm 7) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'z18321)))
+     (Instr 'movq (list (Imm 5) (Reg 'rax)))
+     (Instr 'addq (list (Var 'z18321) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18328)))
+     (Instr 'movq (list (Var 'x18319) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18328) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18326)))
+     (Instr 'movq (list (Var 'x18319) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18327)))
+     (Instr 'movq (list (Var 't18326) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18327) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+1
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_25"
+
+expected-result:
+1
+
+
+running pass: uncover live @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types
+    (x18319 . Integer)
+    (y18320 . Integer)
+    (z18321 . Integer)
+    (t18322 . Integer)
+    (t18327 . Integer)
+    (t18328 . Integer)
+    (t18323 . Integer)
+    (t18324 . Integer)
+    (t18325 . Integer)
+    (t18326 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rsp)
+      (set 't18322 'rsp)
+      (set 't18322 'rsp)
+      (set 't18323 't18322 'rsp)
+      (set 't18323 't18322 'rsp)
+      (set 'rsp 'rax 't18323)
+      (set 'rax 'rsp)
+      (set 'x18319 'rsp)
+      (set 't18325 'x18319 'rsp)
+      (set 't18325 'x18319 'rsp)
+      (set 'rax 't18325 'x18319 'rsp)
+      (set 'rax 'x18319 'rsp)
+      (set 't18324 'x18319 'rsp)
+      (set 'rax 't18324 'x18319 'rsp)
+      (set 'rax 'x18319 'rsp)
+      (set 'x18319 'rsp)
+      (set 'rax 'x18319 'rsp)
+      (set 'rax 'x18319 'rsp)
+      (set 'x18319 'z18321 'rsp)
+      (set 'rax 'x18319 'z18321 'rsp)
+      (set 'rax 'x18319 'rsp)
+      (set 't18328 'x18319 'rsp)
+      (set 'rax 't18328 'x18319 'rsp)
+      (set 'rax 'x18319 'rsp)
+      (set 't18326 'x18319 'rsp)
+      (set 'rax 't18326 'rsp)
+      (set 'rax 't18326 'rsp)
+      (set 't18326 't18327 'rsp)
+      (set 'rax 't18327 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Instr 'movq (list (Imm 4) (Var 't18322)))
+     (Instr 'negq (list (Var 't18322)))
+     (Instr 'movq (list (Imm 5) (Var 't18323)))
+     (Instr 'negq (list (Var 't18323)))
+     (Instr 'movq (list (Var 't18322) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18323) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18319)))
+     (Instr 'movq (list (Var 'x18319) (Var 't18325)))
+     (Instr 'negq (list (Var 't18325)))
+     (Instr 'movq (list (Var 'x18319) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18325) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18324)))
+     (Instr 'movq (list (Var 'x18319) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18324) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'y18320)))
+     (Instr 'movq (list (Imm 12) (Reg 'rax)))
+     (Instr 'addq (list (Imm 7) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'z18321)))
+     (Instr 'movq (list (Imm 5) (Reg 'rax)))
+     (Instr 'addq (list (Var 'z18321) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18328)))
+     (Instr 'movq (list (Var 'x18319) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18328) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18326)))
+     (Instr 'movq (list (Var 'x18319) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18327)))
+     (Instr 'movq (list (Var 't18326) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18327) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types
+    (x18319 . Integer)
+    (y18320 . Integer)
+    (z18321 . Integer)
+    (t18322 . Integer)
+    (t18327 . Integer)
+    (t18328 . Integer)
+    (t18323 . Integer)
+    (t18324 . Integer)
+    (t18325 . Integer)
+    (t18326 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rsp)
+      (set 't18322 'rsp)
+      (set 't18322 'rsp)
+      (set 't18323 't18322 'rsp)
+      (set 't18323 't18322 'rsp)
+      (set 'rsp 'rax 't18323)
+      (set 'rax 'rsp)
+      (set 'x18319 'rsp)
+      (set 't18325 'x18319 'rsp)
+      (set 't18325 'x18319 'rsp)
+      (set 'rax 't18325 'x18319 'rsp)
+      (set 'rax 'x18319 'rsp)
+      (set 't18324 'x18319 'rsp)
+      (set 'rax 't18324 'x18319 'rsp)
+      (set 'rax 'x18319 'rsp)
+      (set 'x18319 'rsp)
+      (set 'rax 'x18319 'rsp)
+      (set 'rax 'x18319 'rsp)
+      (set 'x18319 'z18321 'rsp)
+      (set 'rax 'x18319 'z18321 'rsp)
+      (set 'rax 'x18319 'rsp)
+      (set 't18328 'x18319 'rsp)
+      (set 'rax 't18328 'x18319 'rsp)
+      (set 'rax 'x18319 'rsp)
+      (set 't18326 'x18319 'rsp)
+      (set 'rax 't18326 'rsp)
+      (set 'rax 't18326 'rsp)
+      (set 't18326 't18327 'rsp)
+      (set 'rax 't18327 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Instr 'movq (list (Imm 4) (Var 't18322)))
+     (Instr 'negq (list (Var 't18322)))
+     (Instr 'movq (list (Imm 5) (Var 't18323)))
+     (Instr 'negq (list (Var 't18323)))
+     (Instr 'movq (list (Var 't18322) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18323) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18319)))
+     (Instr 'movq (list (Var 'x18319) (Var 't18325)))
+     (Instr 'negq (list (Var 't18325)))
+     (Instr 'movq (list (Var 'x18319) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18325) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18324)))
+     (Instr 'movq (list (Var 'x18319) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18324) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'y18320)))
+     (Instr 'movq (list (Imm 12) (Reg 'rax)))
+     (Instr 'addq (list (Imm 7) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'z18321)))
+     (Instr 'movq (list (Imm 5) (Reg 'rax)))
+     (Instr 'addq (list (Var 'z18321) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18328)))
+     (Instr 'movq (list (Var 'x18319) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18328) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18326)))
+     (Instr 'movq (list (Var 'x18319) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18327)))
+     (Instr 'movq (list (Var 't18326) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18327) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+1
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_25"
+
+expected-result:
+1
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let
+  'x
+  (Prim '+ (list (Prim '- (list (Int 4))) (Prim '- (list (Int 5)))))
+  (Let
+   'y
+   (Prim
+    '+
+    (list (Var 'x) (Prim '- (list (Var 'x) (Prim '- (list (Var 'x)))))))
+   (Prim
+    '+
+    (list
+     (Prim
+      '+
+      (list
+       (Var 'x)
+       (Let
+        'z
+        (Prim '+ (list (Int 10) (Int 2)))
+        (Prim '+ (list (Int 25) (Var 'z))))))
+     (Prim '- (list (Var 'x) (Int 5))))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_26"
+
+expected-result:
+14
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x18335
+  (Prim '+ (list (Prim '- (list (Int 4))) (Prim '- (list (Int 5)))))
+  (Let
+   'y18336
+   (Prim
+    '+
+    (list
+     (Var 'x18335)
+     (Prim '- (list (Var 'x18335) (Prim '- (list (Var 'x18335)))))))
+   (Prim
+    '+
+    (list
+     (Prim
+      '+
+      (list
+       (Var 'x18335)
+       (Let
+        'z18337
+        (Prim '+ (list (Int 10) (Int 2)))
+        (Prim '+ (list (Int 25) (Var 'z18337))))))
+     (Prim '- (list (Var 'x18335) (Int 5))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x18335
+  (Prim '+ (list (Prim '- (list (Int 4))) (Prim '- (list (Int 5)))))
+  (Let
+   'y18336
+   (Prim
+    '+
+    (list
+     (Var 'x18335)
+     (Prim '- (list (Var 'x18335) (Prim '- (list (Var 'x18335)))))))
+   (Prim
+    '+
+    (list
+     (Prim
+      '+
+      (list
+       (Var 'x18335)
+       (Let
+        'z18337
+        (Prim '+ (list (Int 10) (Int 2)))
+        (Prim '+ (list (Int 25) (Var 'z18337))))))
+     (Prim '- (list (Var 'x18335) (Int 5))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+14
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_26"
+
+expected-result:
+14
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x18335
+  (Let
+   't18338
+   (Prim '- (list (Int 4)))
+   (Let
+    't18339
+    (Prim '- (list (Int 5)))
+    (Prim '+ (list (Var 't18338) (Var 't18339)))))
+  (Let
+   'y18336
+   (Let
+    't18340
+    (Let
+     't18341
+     (Prim '- (list (Var 'x18335)))
+     (Prim '- (list (Var 'x18335) (Var 't18341))))
+    (Prim '+ (list (Var 'x18335) (Var 't18340))))
+   (Let
+    't18342
+    (Let
+     't18344
+     (Let
+      'z18337
+      (Prim '+ (list (Int 10) (Int 2)))
+      (Prim '+ (list (Int 25) (Var 'z18337))))
+     (Prim '+ (list (Var 'x18335) (Var 't18344))))
+    (Let
+     't18343
+     (Prim '- (list (Var 'x18335) (Int 5)))
+     (Prim '+ (list (Var 't18342) (Var 't18343))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x18335
+  (Let
+   't18338
+   (Prim '- (list (Int 4)))
+   (Let
+    't18339
+    (Prim '- (list (Int 5)))
+    (Prim '+ (list (Var 't18338) (Var 't18339)))))
+  (Let
+   'y18336
+   (Let
+    't18340
+    (Let
+     't18341
+     (Prim '- (list (Var 'x18335)))
+     (Prim '- (list (Var 'x18335) (Var 't18341))))
+    (Prim '+ (list (Var 'x18335) (Var 't18340))))
+   (Let
+    't18342
+    (Let
+     't18344
+     (Let
+      'z18337
+      (Prim '+ (list (Int 10) (Int 2)))
+      (Prim '+ (list (Int 25) (Var 'z18337))))
+     (Prim '+ (list (Var 'x18335) (Var 't18344))))
+    (Let
+     't18343
+     (Prim '- (list (Var 'x18335) (Int 5)))
+     (Prim '+ (list (Var 't18342) (Var 't18343))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+14
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_26"
+
+expected-result:
+14
+
+
+running pass: explicate control @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(CProgram
+ '()
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 't18338) (Prim '- (list (Int 4))))
+    (Seq
+     (Assign (Var 't18339) (Prim '- (list (Int 5))))
+     (Seq
+      (Assign (Var 'x18335) (Prim '+ (list (Var 't18338) (Var 't18339))))
+      (Seq
+       (Assign (Var 't18341) (Prim '- (list (Var 'x18335))))
+       (Seq
+        (Assign (Var 't18340) (Prim '- (list (Var 'x18335) (Var 't18341))))
+        (Seq
+         (Assign (Var 'y18336) (Prim '+ (list (Var 'x18335) (Var 't18340))))
+         (Seq
+          (Assign (Var 'z18337) (Prim '+ (list (Int 10) (Int 2))))
+          (Seq
+           (Assign (Var 't18344) (Prim '+ (list (Int 25) (Var 'z18337))))
+           (Seq
+            (Assign (Var 't18342) (Prim '+ (list (Var 'x18335) (Var 't18344))))
+            (Seq
+             (Assign (Var 't18343) (Prim '- (list (Var 'x18335) (Int 5))))
+             (Return (Prim '+ (list (Var 't18342) (Var 't18343)))))))))))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(CProgram
+ '((locals-types
+    (x18335 . Integer)
+    (y18336 . Integer)
+    (z18337 . Integer)
+    (t18338 . Integer)
+    (t18343 . Integer)
+    (t18344 . Integer)
+    (t18339 . Integer)
+    (t18340 . Integer)
+    (t18341 . Integer)
+    (t18342 . Integer)))
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 't18338) (Prim '- (list (Int 4))))
+    (Seq
+     (Assign (Var 't18339) (Prim '- (list (Int 5))))
+     (Seq
+      (Assign (Var 'x18335) (Prim '+ (list (Var 't18338) (Var 't18339))))
+      (Seq
+       (Assign (Var 't18341) (Prim '- (list (Var 'x18335))))
+       (Seq
+        (Assign (Var 't18340) (Prim '- (list (Var 'x18335) (Var 't18341))))
+        (Seq
+         (Assign (Var 'y18336) (Prim '+ (list (Var 'x18335) (Var 't18340))))
+         (Seq
+          (Assign (Var 'z18337) (Prim '+ (list (Int 10) (Int 2))))
+          (Seq
+           (Assign (Var 't18344) (Prim '+ (list (Int 25) (Var 'z18337))))
+           (Seq
+            (Assign (Var 't18342) (Prim '+ (list (Var 'x18335) (Var 't18344))))
+            (Seq
+             (Assign (Var 't18343) (Prim '- (list (Var 'x18335) (Int 5))))
+             (Return (Prim '+ (list (Var 't18342) (Var 't18343)))))))))))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+14
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_26"
+
+expected-result:
+14
+
+
+running pass: instruction selection @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types
+    (x18335 . Integer)
+    (y18336 . Integer)
+    (z18337 . Integer)
+    (t18338 . Integer)
+    (t18343 . Integer)
+    (t18344 . Integer)
+    (t18339 . Integer)
+    (t18340 . Integer)
+    (t18341 . Integer)
+    (t18342 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 4) (Var 't18338)))
+     (Instr 'negq (list (Var 't18338)))
+     (Instr 'movq (list (Imm 5) (Var 't18339)))
+     (Instr 'negq (list (Var 't18339)))
+     (Instr 'movq (list (Var 't18338) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18339) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18335)))
+     (Instr 'movq (list (Var 'x18335) (Var 't18341)))
+     (Instr 'negq (list (Var 't18341)))
+     (Instr 'movq (list (Var 'x18335) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18341) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18340)))
+     (Instr 'movq (list (Var 'x18335) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18340) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'y18336)))
+     (Instr 'movq (list (Imm 10) (Reg 'rax)))
+     (Instr 'addq (list (Imm 2) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'z18337)))
+     (Instr 'movq (list (Imm 25) (Reg 'rax)))
+     (Instr 'addq (list (Var 'z18337) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18344)))
+     (Instr 'movq (list (Var 'x18335) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18344) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18342)))
+     (Instr 'movq (list (Var 'x18335) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18343)))
+     (Instr 'movq (list (Var 't18342) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18343) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types
+    (x18335 . Integer)
+    (y18336 . Integer)
+    (z18337 . Integer)
+    (t18338 . Integer)
+    (t18343 . Integer)
+    (t18344 . Integer)
+    (t18339 . Integer)
+    (t18340 . Integer)
+    (t18341 . Integer)
+    (t18342 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 4) (Var 't18338)))
+     (Instr 'negq (list (Var 't18338)))
+     (Instr 'movq (list (Imm 5) (Var 't18339)))
+     (Instr 'negq (list (Var 't18339)))
+     (Instr 'movq (list (Var 't18338) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18339) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18335)))
+     (Instr 'movq (list (Var 'x18335) (Var 't18341)))
+     (Instr 'negq (list (Var 't18341)))
+     (Instr 'movq (list (Var 'x18335) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18341) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18340)))
+     (Instr 'movq (list (Var 'x18335) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18340) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'y18336)))
+     (Instr 'movq (list (Imm 10) (Reg 'rax)))
+     (Instr 'addq (list (Imm 2) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'z18337)))
+     (Instr 'movq (list (Imm 25) (Reg 'rax)))
+     (Instr 'addq (list (Var 'z18337) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18344)))
+     (Instr 'movq (list (Var 'x18335) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18344) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18342)))
+     (Instr 'movq (list (Var 'x18335) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18343)))
+     (Instr 'movq (list (Var 't18342) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18343) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+14
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_26"
+
+expected-result:
+14
+
+
+running pass: uncover live @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types
+    (x18335 . Integer)
+    (y18336 . Integer)
+    (z18337 . Integer)
+    (t18338 . Integer)
+    (t18343 . Integer)
+    (t18344 . Integer)
+    (t18339 . Integer)
+    (t18340 . Integer)
+    (t18341 . Integer)
+    (t18342 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rsp)
+      (set 'rsp 't18338)
+      (set 'rsp 't18338)
+      (set 't18339 'rsp 't18338)
+      (set 't18339 'rsp 't18338)
+      (set 'rsp 'rax 't18339)
+      (set 'rax 'rsp)
+      (set 'x18335 'rsp)
+      (set 't18341 'x18335 'rsp)
+      (set 't18341 'x18335 'rsp)
+      (set 'rax 't18341 'x18335 'rsp)
+      (set 'rax 'x18335 'rsp)
+      (set 't18340 'x18335 'rsp)
+      (set 'rax 't18340 'x18335 'rsp)
+      (set 'rax 'x18335 'rsp)
+      (set 'x18335 'rsp)
+      (set 'rax 'x18335 'rsp)
+      (set 'rax 'x18335 'rsp)
+      (set 'x18335 'z18337 'rsp)
+      (set 'rax 'x18335 'z18337 'rsp)
+      (set 'rax 'x18335 'rsp)
+      (set 't18344 'x18335 'rsp)
+      (set 'rax 't18344 'x18335 'rsp)
+      (set 'rax 'x18335 'rsp)
+      (set 't18342 'x18335 'rsp)
+      (set 'rax 't18342 'rsp)
+      (set 'rax 't18342 'rsp)
+      (set 't18342 't18343 'rsp)
+      (set 'rax 't18343 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Instr 'movq (list (Imm 4) (Var 't18338)))
+     (Instr 'negq (list (Var 't18338)))
+     (Instr 'movq (list (Imm 5) (Var 't18339)))
+     (Instr 'negq (list (Var 't18339)))
+     (Instr 'movq (list (Var 't18338) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18339) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18335)))
+     (Instr 'movq (list (Var 'x18335) (Var 't18341)))
+     (Instr 'negq (list (Var 't18341)))
+     (Instr 'movq (list (Var 'x18335) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18341) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18340)))
+     (Instr 'movq (list (Var 'x18335) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18340) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'y18336)))
+     (Instr 'movq (list (Imm 10) (Reg 'rax)))
+     (Instr 'addq (list (Imm 2) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'z18337)))
+     (Instr 'movq (list (Imm 25) (Reg 'rax)))
+     (Instr 'addq (list (Var 'z18337) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18344)))
+     (Instr 'movq (list (Var 'x18335) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18344) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18342)))
+     (Instr 'movq (list (Var 'x18335) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18343)))
+     (Instr 'movq (list (Var 't18342) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18343) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types
+    (x18335 . Integer)
+    (y18336 . Integer)
+    (z18337 . Integer)
+    (t18338 . Integer)
+    (t18343 . Integer)
+    (t18344 . Integer)
+    (t18339 . Integer)
+    (t18340 . Integer)
+    (t18341 . Integer)
+    (t18342 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rsp)
+      (set 'rsp 't18338)
+      (set 'rsp 't18338)
+      (set 't18339 'rsp 't18338)
+      (set 't18339 'rsp 't18338)
+      (set 'rsp 'rax 't18339)
+      (set 'rax 'rsp)
+      (set 'x18335 'rsp)
+      (set 't18341 'x18335 'rsp)
+      (set 't18341 'x18335 'rsp)
+      (set 'rax 't18341 'x18335 'rsp)
+      (set 'rax 'x18335 'rsp)
+      (set 't18340 'x18335 'rsp)
+      (set 'rax 't18340 'x18335 'rsp)
+      (set 'rax 'x18335 'rsp)
+      (set 'x18335 'rsp)
+      (set 'rax 'x18335 'rsp)
+      (set 'rax 'x18335 'rsp)
+      (set 'x18335 'z18337 'rsp)
+      (set 'rax 'x18335 'z18337 'rsp)
+      (set 'rax 'x18335 'rsp)
+      (set 't18344 'x18335 'rsp)
+      (set 'rax 't18344 'x18335 'rsp)
+      (set 'rax 'x18335 'rsp)
+      (set 't18342 'x18335 'rsp)
+      (set 'rax 't18342 'rsp)
+      (set 'rax 't18342 'rsp)
+      (set 't18342 't18343 'rsp)
+      (set 'rax 't18343 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Instr 'movq (list (Imm 4) (Var 't18338)))
+     (Instr 'negq (list (Var 't18338)))
+     (Instr 'movq (list (Imm 5) (Var 't18339)))
+     (Instr 'negq (list (Var 't18339)))
+     (Instr 'movq (list (Var 't18338) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18339) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18335)))
+     (Instr 'movq (list (Var 'x18335) (Var 't18341)))
+     (Instr 'negq (list (Var 't18341)))
+     (Instr 'movq (list (Var 'x18335) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18341) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18340)))
+     (Instr 'movq (list (Var 'x18335) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18340) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'y18336)))
+     (Instr 'movq (list (Imm 10) (Reg 'rax)))
+     (Instr 'addq (list (Imm 2) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'z18337)))
+     (Instr 'movq (list (Imm 25) (Reg 'rax)))
+     (Instr 'addq (list (Var 'z18337) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18344)))
+     (Instr 'movq (list (Var 'x18335) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18344) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18342)))
+     (Instr 'movq (list (Var 'x18335) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18343)))
+     (Instr 'movq (list (Var 't18342) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18343) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+14
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_26"
+
+expected-result:
+14
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program '() (Let 'x (Int 41) (Prim '+ (list (Var 'x) (Int 1)))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_3"
+
+expected-result:
+42
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program '() (Let 'x18351 (Int 41) (Prim '+ (list (Var 'x18351) (Int 1)))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program '() (Let 'x18351 (Int 41) (Prim '+ (list (Var 'x18351) (Int 1)))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_3"
+
+expected-result:
+42
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program '() (Let 'x18351 (Int 41) (Prim '+ (list (Var 'x18351) (Int 1)))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program '() (Let 'x18351 (Int 41) (Prim '+ (list (Var 'x18351) (Int 1)))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_3"
+
+expected-result:
+42
+
+
+running pass: explicate control @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(CProgram
+ '()
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 'x18351) (Int 41))
+    (Return (Prim '+ (list (Var 'x18351) (Int 1))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(CProgram
+ '((locals-types (x18351 . Integer)))
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 'x18351) (Int 41))
+    (Return (Prim '+ (list (Var 'x18351) (Int 1))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_3"
+
+expected-result:
+42
+
+
+running pass: instruction selection @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types (x18351 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 41) (Var 'x18351)))
+     (Instr 'movq (list (Var 'x18351) (Reg 'rax)))
+     (Instr 'addq (list (Imm 1) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types (x18351 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 41) (Var 'x18351)))
+     (Instr 'movq (list (Var 'x18351) (Reg 'rax)))
+     (Instr 'addq (list (Imm 1) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_3"
+
+expected-result:
+42
+
+
+running pass: uncover live @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types (x18351 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rsp)
+      (set 'x18351 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Instr 'movq (list (Imm 41) (Var 'x18351)))
+     (Instr 'movq (list (Var 'x18351) (Reg 'rax)))
+     (Instr 'addq (list (Imm 1) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types (x18351 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rsp)
+      (set 'x18351 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Instr 'movq (list (Imm 41) (Var 'x18351)))
+     (Instr 'movq (list (Var 'x18351) (Reg 'rax)))
+     (Instr 'addq (list (Imm 1) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_3"
+
+expected-result:
+42
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let 'x (Int 1) (Prim '+ (list (Let 'x (Int 2) (Var 'x)) (Var 'x)))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_4"
+
+expected-result:
+3
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x18358
+  (Int 1)
+  (Prim '+ (list (Let 'x18359 (Int 2) (Var 'x18359)) (Var 'x18358)))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x18358
+  (Int 1)
+  (Prim '+ (list (Let 'x18359 (Int 2) (Var 'x18359)) (Var 'x18358)))))
+
+
+output:  @ utilities.rkt:2099
+result:
+3
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_4"
+
+expected-result:
+3
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x18358
+  (Int 1)
+  (Let
+   't18360
+   (Let 'x18359 (Int 2) (Var 'x18359))
+   (Prim '+ (list (Var 't18360) (Var 'x18358))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x18358
+  (Int 1)
+  (Let
+   't18360
+   (Let 'x18359 (Int 2) (Var 'x18359))
+   (Prim '+ (list (Var 't18360) (Var 'x18358))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+3
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_4"
+
+expected-result:
+3
+
+
+running pass: explicate control @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(CProgram
+ '()
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 'x18358) (Int 1))
+    (Seq
+     (Assign (Var 'x18359) (Int 2))
+     (Seq
+      (Assign (Var 't18360) (Var 'x18359))
+      (Return (Prim '+ (list (Var 't18360) (Var 'x18358))))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(CProgram
+ '((locals-types (x18359 . Integer) (t18360 . Integer) (x18358 . Integer)))
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 'x18358) (Int 1))
+    (Seq
+     (Assign (Var 'x18359) (Int 2))
+     (Seq
+      (Assign (Var 't18360) (Var 'x18359))
+      (Return (Prim '+ (list (Var 't18360) (Var 'x18358))))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+3
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_4"
+
+expected-result:
+3
+
+
+running pass: instruction selection @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types (x18359 . Integer) (t18360 . Integer) (x18358 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 1) (Var 'x18358)))
+     (Instr 'movq (list (Imm 2) (Var 'x18359)))
+     (Instr 'movq (list (Var 'x18359) (Var 't18360)))
+     (Instr 'movq (list (Var 't18360) (Reg 'rax)))
+     (Instr 'addq (list (Var 'x18358) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types (x18359 . Integer) (t18360 . Integer) (x18358 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 1) (Var 'x18358)))
+     (Instr 'movq (list (Imm 2) (Var 'x18359)))
+     (Instr 'movq (list (Var 'x18359) (Var 't18360)))
+     (Instr 'movq (list (Var 't18360) (Reg 'rax)))
+     (Instr 'addq (list (Var 'x18358) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+3
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_4"
+
+expected-result:
+3
+
+
+running pass: uncover live @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types (x18359 . Integer) (t18360 . Integer) (x18358 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rsp)
+      (set 'x18358 'rsp)
+      (set 'x18358 'x18359 'rsp)
+      (set 'x18358 't18360 'rsp)
+      (set 'rax 'x18358 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Instr 'movq (list (Imm 1) (Var 'x18358)))
+     (Instr 'movq (list (Imm 2) (Var 'x18359)))
+     (Instr 'movq (list (Var 'x18359) (Var 't18360)))
+     (Instr 'movq (list (Var 't18360) (Reg 'rax)))
+     (Instr 'addq (list (Var 'x18358) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types (x18359 . Integer) (t18360 . Integer) (x18358 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rsp)
+      (set 'x18358 'rsp)
+      (set 'x18358 'x18359 'rsp)
+      (set 'x18358 't18360 'rsp)
+      (set 'rax 'x18358 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Instr 'movq (list (Imm 1) (Var 'x18358)))
+     (Instr 'movq (list (Imm 2) (Var 'x18359)))
+     (Instr 'movq (list (Var 'x18359) (Var 't18360)))
+     (Instr 'movq (list (Var 't18360) (Reg 'rax)))
+     (Instr 'addq (list (Var 'x18358) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+3
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_4"
+
+expected-result:
+3
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let
+  'x
+  (Int 1)
+  (Let
+   'y
+   (Prim '+ (list (Var 'x) (Var 'x)))
+   (Let
+    'x
+    (Prim '+ (list (Var 'y) (Var 'y)))
+    (Prim '+ (list (Var 'x) (Var 'y)))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_5"
+
+expected-result:
+6
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x18367
+  (Int 1)
+  (Let
+   'y18368
+   (Prim '+ (list (Var 'x18367) (Var 'x18367)))
+   (Let
+    'x18369
+    (Prim '+ (list (Var 'y18368) (Var 'y18368)))
+    (Prim '+ (list (Var 'x18369) (Var 'y18368)))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x18367
+  (Int 1)
+  (Let
+   'y18368
+   (Prim '+ (list (Var 'x18367) (Var 'x18367)))
+   (Let
+    'x18369
+    (Prim '+ (list (Var 'y18368) (Var 'y18368)))
+    (Prim '+ (list (Var 'x18369) (Var 'y18368)))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+6
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_5"
+
+expected-result:
+6
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x18367
+  (Int 1)
+  (Let
+   'y18368
+   (Prim '+ (list (Var 'x18367) (Var 'x18367)))
+   (Let
+    'x18369
+    (Prim '+ (list (Var 'y18368) (Var 'y18368)))
+    (Prim '+ (list (Var 'x18369) (Var 'y18368)))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x18367
+  (Int 1)
+  (Let
+   'y18368
+   (Prim '+ (list (Var 'x18367) (Var 'x18367)))
+   (Let
+    'x18369
+    (Prim '+ (list (Var 'y18368) (Var 'y18368)))
+    (Prim '+ (list (Var 'x18369) (Var 'y18368)))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+6
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_5"
+
+expected-result:
+6
+
+
+running pass: explicate control @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(CProgram
+ '()
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 'x18367) (Int 1))
+    (Seq
+     (Assign (Var 'y18368) (Prim '+ (list (Var 'x18367) (Var 'x18367))))
+     (Seq
+      (Assign (Var 'x18369) (Prim '+ (list (Var 'y18368) (Var 'y18368))))
+      (Return (Prim '+ (list (Var 'x18369) (Var 'y18368))))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(CProgram
+ '((locals-types (x18367 . Integer) (y18368 . Integer) (x18369 . Integer)))
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 'x18367) (Int 1))
+    (Seq
+     (Assign (Var 'y18368) (Prim '+ (list (Var 'x18367) (Var 'x18367))))
+     (Seq
+      (Assign (Var 'x18369) (Prim '+ (list (Var 'y18368) (Var 'y18368))))
+      (Return (Prim '+ (list (Var 'x18369) (Var 'y18368))))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+6
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_5"
+
+expected-result:
+6
+
+
+running pass: instruction selection @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types (x18367 . Integer) (y18368 . Integer) (x18369 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 1) (Var 'x18367)))
+     (Instr 'movq (list (Var 'x18367) (Reg 'rax)))
+     (Instr 'addq (list (Var 'x18367) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'y18368)))
+     (Instr 'movq (list (Var 'y18368) (Reg 'rax)))
+     (Instr 'addq (list (Var 'y18368) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18369)))
+     (Instr 'movq (list (Var 'x18369) (Reg 'rax)))
+     (Instr 'addq (list (Var 'y18368) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types (x18367 . Integer) (y18368 . Integer) (x18369 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 1) (Var 'x18367)))
+     (Instr 'movq (list (Var 'x18367) (Reg 'rax)))
+     (Instr 'addq (list (Var 'x18367) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'y18368)))
+     (Instr 'movq (list (Var 'y18368) (Reg 'rax)))
+     (Instr 'addq (list (Var 'y18368) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18369)))
+     (Instr 'movq (list (Var 'x18369) (Reg 'rax)))
+     (Instr 'addq (list (Var 'y18368) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+6
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_5"
+
+expected-result:
+6
+
+
+running pass: uncover live @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types (x18367 . Integer) (y18368 . Integer) (x18369 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rsp)
+      (set 'x18367 'rsp)
+      (set 'rax 'x18367 'rsp)
+      (set 'rax 'rsp)
+      (set 'y18368 'rsp)
+      (set 'rax 'y18368 'rsp)
+      (set 'rax 'y18368 'rsp)
+      (set 'y18368 'x18369 'rsp)
+      (set 'rax 'y18368 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Instr 'movq (list (Imm 1) (Var 'x18367)))
+     (Instr 'movq (list (Var 'x18367) (Reg 'rax)))
+     (Instr 'addq (list (Var 'x18367) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'y18368)))
+     (Instr 'movq (list (Var 'y18368) (Reg 'rax)))
+     (Instr 'addq (list (Var 'y18368) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18369)))
+     (Instr 'movq (list (Var 'x18369) (Reg 'rax)))
+     (Instr 'addq (list (Var 'y18368) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types (x18367 . Integer) (y18368 . Integer) (x18369 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rsp)
+      (set 'x18367 'rsp)
+      (set 'rax 'x18367 'rsp)
+      (set 'rax 'rsp)
+      (set 'y18368 'rsp)
+      (set 'rax 'y18368 'rsp)
+      (set 'rax 'y18368 'rsp)
+      (set 'y18368 'x18369 'rsp)
+      (set 'rax 'y18368 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Instr 'movq (list (Imm 1) (Var 'x18367)))
+     (Instr 'movq (list (Var 'x18367) (Reg 'rax)))
+     (Instr 'addq (list (Var 'x18367) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'y18368)))
+     (Instr 'movq (list (Var 'y18368) (Reg 'rax)))
+     (Instr 'addq (list (Var 'y18368) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18369)))
+     (Instr 'movq (list (Var 'x18369) (Reg 'rax)))
+     (Instr 'addq (list (Var 'y18368) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+6
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_5"
+
+expected-result:
+6
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let
+  'x
+  (Int 1)
+  (Let
+   'y
+   (Prim '+ (list (Var 'x) (Var 'x)))
+   (Let
+    'x
+    (Prim '+ (list (Var 'x) (Var 'x)))
+    (Prim '+ (list (Var 'x) (Var 'y)))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_6"
+
+expected-result:
+4
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x18376
+  (Int 1)
+  (Let
+   'y18377
+   (Prim '+ (list (Var 'x18376) (Var 'x18376)))
+   (Let
+    'x18378
+    (Prim '+ (list (Var 'x18376) (Var 'x18376)))
+    (Prim '+ (list (Var 'x18378) (Var 'y18377)))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x18376
+  (Int 1)
+  (Let
+   'y18377
+   (Prim '+ (list (Var 'x18376) (Var 'x18376)))
+   (Let
+    'x18378
+    (Prim '+ (list (Var 'x18376) (Var 'x18376)))
+    (Prim '+ (list (Var 'x18378) (Var 'y18377)))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+4
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_6"
+
+expected-result:
+4
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x18376
+  (Int 1)
+  (Let
+   'y18377
+   (Prim '+ (list (Var 'x18376) (Var 'x18376)))
+   (Let
+    'x18378
+    (Prim '+ (list (Var 'x18376) (Var 'x18376)))
+    (Prim '+ (list (Var 'x18378) (Var 'y18377)))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x18376
+  (Int 1)
+  (Let
+   'y18377
+   (Prim '+ (list (Var 'x18376) (Var 'x18376)))
+   (Let
+    'x18378
+    (Prim '+ (list (Var 'x18376) (Var 'x18376)))
+    (Prim '+ (list (Var 'x18378) (Var 'y18377)))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+4
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_6"
+
+expected-result:
+4
+
+
+running pass: explicate control @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(CProgram
+ '()
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 'x18376) (Int 1))
+    (Seq
+     (Assign (Var 'y18377) (Prim '+ (list (Var 'x18376) (Var 'x18376))))
+     (Seq
+      (Assign (Var 'x18378) (Prim '+ (list (Var 'x18376) (Var 'x18376))))
+      (Return (Prim '+ (list (Var 'x18378) (Var 'y18377))))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(CProgram
+ '((locals-types (x18376 . Integer) (y18377 . Integer) (x18378 . Integer)))
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 'x18376) (Int 1))
+    (Seq
+     (Assign (Var 'y18377) (Prim '+ (list (Var 'x18376) (Var 'x18376))))
+     (Seq
+      (Assign (Var 'x18378) (Prim '+ (list (Var 'x18376) (Var 'x18376))))
+      (Return (Prim '+ (list (Var 'x18378) (Var 'y18377))))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+4
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_6"
+
+expected-result:
+4
+
+
+running pass: instruction selection @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types (x18376 . Integer) (y18377 . Integer) (x18378 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 1) (Var 'x18376)))
+     (Instr 'movq (list (Var 'x18376) (Reg 'rax)))
+     (Instr 'addq (list (Var 'x18376) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'y18377)))
+     (Instr 'movq (list (Var 'x18376) (Reg 'rax)))
+     (Instr 'addq (list (Var 'x18376) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18378)))
+     (Instr 'movq (list (Var 'x18378) (Reg 'rax)))
+     (Instr 'addq (list (Var 'y18377) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types (x18376 . Integer) (y18377 . Integer) (x18378 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 1) (Var 'x18376)))
+     (Instr 'movq (list (Var 'x18376) (Reg 'rax)))
+     (Instr 'addq (list (Var 'x18376) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'y18377)))
+     (Instr 'movq (list (Var 'x18376) (Reg 'rax)))
+     (Instr 'addq (list (Var 'x18376) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18378)))
+     (Instr 'movq (list (Var 'x18378) (Reg 'rax)))
+     (Instr 'addq (list (Var 'y18377) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+4
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_6"
+
+expected-result:
+4
+
+
+running pass: uncover live @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types (x18376 . Integer) (y18377 . Integer) (x18378 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rsp)
+      (set 'x18376 'rsp)
+      (set 'rax 'x18376 'rsp)
+      (set 'rax 'x18376 'rsp)
+      (set 'x18376 'y18377 'rsp)
+      (set 'rax 'x18376 'y18377 'rsp)
+      (set 'rax 'y18377 'rsp)
+      (set 'y18377 'x18378 'rsp)
+      (set 'rax 'y18377 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Instr 'movq (list (Imm 1) (Var 'x18376)))
+     (Instr 'movq (list (Var 'x18376) (Reg 'rax)))
+     (Instr 'addq (list (Var 'x18376) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'y18377)))
+     (Instr 'movq (list (Var 'x18376) (Reg 'rax)))
+     (Instr 'addq (list (Var 'x18376) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18378)))
+     (Instr 'movq (list (Var 'x18378) (Reg 'rax)))
+     (Instr 'addq (list (Var 'y18377) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types (x18376 . Integer) (y18377 . Integer) (x18378 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rsp)
+      (set 'x18376 'rsp)
+      (set 'rax 'x18376 'rsp)
+      (set 'rax 'x18376 'rsp)
+      (set 'x18376 'y18377 'rsp)
+      (set 'rax 'x18376 'y18377 'rsp)
+      (set 'rax 'y18377 'rsp)
+      (set 'y18377 'x18378 'rsp)
+      (set 'rax 'y18377 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Instr 'movq (list (Imm 1) (Var 'x18376)))
+     (Instr 'movq (list (Var 'x18376) (Reg 'rax)))
+     (Instr 'addq (list (Var 'x18376) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'y18377)))
+     (Instr 'movq (list (Var 'x18376) (Reg 'rax)))
+     (Instr 'addq (list (Var 'x18376) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18378)))
+     (Instr 'movq (list (Var 'x18378) (Reg 'rax)))
+     (Instr 'addq (list (Var 'y18377) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+4
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_6"
+
+expected-result:
+4
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let
+  'x
+  (Int 1)
+  (Let
+   'y
+   (Var 'x)
+   (Let
+    'x
+    (Prim '+ (list (Var 'x) (Var 'x)))
+    (Let
+     'y
+     (Let
+      'x
+      (Prim '+ (list (Var 'x) (Var 'x)))
+      (Prim '+ (list (Var 'x) (Var 'x))))
+     (Prim '+ (list (Var 'y) (Var 'x))))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_7"
+
+expected-result:
+10
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x18385
+  (Int 1)
+  (Let
+   'y18386
+   (Var 'x18385)
+   (Let
+    'x18387
+    (Prim '+ (list (Var 'x18385) (Var 'x18385)))
+    (Let
+     'y18388
+     (Let
+      'x18389
+      (Prim '+ (list (Var 'x18387) (Var 'x18387)))
+      (Prim '+ (list (Var 'x18389) (Var 'x18389))))
+     (Prim '+ (list (Var 'y18388) (Var 'x18387))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x18385
+  (Int 1)
+  (Let
+   'y18386
+   (Var 'x18385)
+   (Let
+    'x18387
+    (Prim '+ (list (Var 'x18385) (Var 'x18385)))
+    (Let
+     'y18388
+     (Let
+      'x18389
+      (Prim '+ (list (Var 'x18387) (Var 'x18387)))
+      (Prim '+ (list (Var 'x18389) (Var 'x18389))))
+     (Prim '+ (list (Var 'y18388) (Var 'x18387))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+10
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_7"
+
+expected-result:
+10
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x18385
+  (Int 1)
+  (Let
+   'y18386
+   (Var 'x18385)
+   (Let
+    'x18387
+    (Prim '+ (list (Var 'x18385) (Var 'x18385)))
+    (Let
+     'y18388
+     (Let
+      'x18389
+      (Prim '+ (list (Var 'x18387) (Var 'x18387)))
+      (Prim '+ (list (Var 'x18389) (Var 'x18389))))
+     (Prim '+ (list (Var 'y18388) (Var 'x18387))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x18385
+  (Int 1)
+  (Let
+   'y18386
+   (Var 'x18385)
+   (Let
+    'x18387
+    (Prim '+ (list (Var 'x18385) (Var 'x18385)))
+    (Let
+     'y18388
+     (Let
+      'x18389
+      (Prim '+ (list (Var 'x18387) (Var 'x18387)))
+      (Prim '+ (list (Var 'x18389) (Var 'x18389))))
+     (Prim '+ (list (Var 'y18388) (Var 'x18387))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+10
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_7"
+
+expected-result:
+10
+
+
+running pass: explicate control @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(CProgram
+ '()
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 'x18385) (Int 1))
+    (Seq
+     (Assign (Var 'y18386) (Var 'x18385))
+     (Seq
+      (Assign (Var 'x18387) (Prim '+ (list (Var 'x18385) (Var 'x18385))))
+      (Seq
+       (Assign (Var 'x18389) (Prim '+ (list (Var 'x18387) (Var 'x18387))))
+       (Seq
+        (Assign (Var 'y18388) (Prim '+ (list (Var 'x18389) (Var 'x18389))))
+        (Return (Prim '+ (list (Var 'y18388) (Var 'x18387))))))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(CProgram
+ '((locals-types
+    (x18385 . Integer)
+    (y18386 . Integer)
+    (x18387 . Integer)
+    (y18388 . Integer)
+    (x18389 . Integer)))
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 'x18385) (Int 1))
+    (Seq
+     (Assign (Var 'y18386) (Var 'x18385))
+     (Seq
+      (Assign (Var 'x18387) (Prim '+ (list (Var 'x18385) (Var 'x18385))))
+      (Seq
+       (Assign (Var 'x18389) (Prim '+ (list (Var 'x18387) (Var 'x18387))))
+       (Seq
+        (Assign (Var 'y18388) (Prim '+ (list (Var 'x18389) (Var 'x18389))))
+        (Return (Prim '+ (list (Var 'y18388) (Var 'x18387))))))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+10
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_7"
+
+expected-result:
+10
+
+
+running pass: instruction selection @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types
+    (x18385 . Integer)
+    (y18386 . Integer)
+    (x18387 . Integer)
+    (y18388 . Integer)
+    (x18389 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 1) (Var 'x18385)))
+     (Instr 'movq (list (Var 'x18385) (Var 'y18386)))
+     (Instr 'movq (list (Var 'x18385) (Reg 'rax)))
+     (Instr 'addq (list (Var 'x18385) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18387)))
+     (Instr 'movq (list (Var 'x18387) (Reg 'rax)))
+     (Instr 'addq (list (Var 'x18387) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18389)))
+     (Instr 'movq (list (Var 'x18389) (Reg 'rax)))
+     (Instr 'addq (list (Var 'x18389) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'y18388)))
+     (Instr 'movq (list (Var 'y18388) (Reg 'rax)))
+     (Instr 'addq (list (Var 'x18387) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types
+    (x18385 . Integer)
+    (y18386 . Integer)
+    (x18387 . Integer)
+    (y18388 . Integer)
+    (x18389 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 1) (Var 'x18385)))
+     (Instr 'movq (list (Var 'x18385) (Var 'y18386)))
+     (Instr 'movq (list (Var 'x18385) (Reg 'rax)))
+     (Instr 'addq (list (Var 'x18385) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18387)))
+     (Instr 'movq (list (Var 'x18387) (Reg 'rax)))
+     (Instr 'addq (list (Var 'x18387) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18389)))
+     (Instr 'movq (list (Var 'x18389) (Reg 'rax)))
+     (Instr 'addq (list (Var 'x18389) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'y18388)))
+     (Instr 'movq (list (Var 'y18388) (Reg 'rax)))
+     (Instr 'addq (list (Var 'x18387) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+10
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_7"
+
+expected-result:
+10
+
+
+running pass: uncover live @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types
+    (x18385 . Integer)
+    (y18386 . Integer)
+    (x18387 . Integer)
+    (y18388 . Integer)
+    (x18389 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rsp)
+      (set 'x18385 'rsp)
+      (set 'x18385 'rsp)
+      (set 'rax 'x18385 'rsp)
+      (set 'rax 'rsp)
+      (set 'x18387 'rsp)
+      (set 'rsp 'rax 'x18387)
+      (set 'rsp 'rax 'x18387)
+      (set 'x18387 'x18389 'rsp)
+      (set 'x18389 'rsp 'rax 'x18387)
+      (set 'rsp 'rax 'x18387)
+      (set 'x18387 'y18388 'rsp)
+      (set 'rsp 'rax 'x18387)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Instr 'movq (list (Imm 1) (Var 'x18385)))
+     (Instr 'movq (list (Var 'x18385) (Var 'y18386)))
+     (Instr 'movq (list (Var 'x18385) (Reg 'rax)))
+     (Instr 'addq (list (Var 'x18385) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18387)))
+     (Instr 'movq (list (Var 'x18387) (Reg 'rax)))
+     (Instr 'addq (list (Var 'x18387) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18389)))
+     (Instr 'movq (list (Var 'x18389) (Reg 'rax)))
+     (Instr 'addq (list (Var 'x18389) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'y18388)))
+     (Instr 'movq (list (Var 'y18388) (Reg 'rax)))
+     (Instr 'addq (list (Var 'x18387) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types
+    (x18385 . Integer)
+    (y18386 . Integer)
+    (x18387 . Integer)
+    (y18388 . Integer)
+    (x18389 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rsp)
+      (set 'x18385 'rsp)
+      (set 'x18385 'rsp)
+      (set 'rax 'x18385 'rsp)
+      (set 'rax 'rsp)
+      (set 'x18387 'rsp)
+      (set 'rsp 'rax 'x18387)
+      (set 'rsp 'rax 'x18387)
+      (set 'x18387 'x18389 'rsp)
+      (set 'x18389 'rsp 'rax 'x18387)
+      (set 'rsp 'rax 'x18387)
+      (set 'x18387 'y18388 'rsp)
+      (set 'rsp 'rax 'x18387)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Instr 'movq (list (Imm 1) (Var 'x18385)))
+     (Instr 'movq (list (Var 'x18385) (Var 'y18386)))
+     (Instr 'movq (list (Var 'x18385) (Reg 'rax)))
+     (Instr 'addq (list (Var 'x18385) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18387)))
+     (Instr 'movq (list (Var 'x18387) (Reg 'rax)))
+     (Instr 'addq (list (Var 'x18387) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'x18389)))
+     (Instr 'movq (list (Var 'x18389) (Reg 'rax)))
+     (Instr 'addq (list (Var 'x18389) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'y18388)))
+     (Instr 'movq (list (Var 'y18388) (Reg 'rax)))
+     (Instr 'addq (list (Var 'x18387) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+10
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_7"
+
+expected-result:
+10
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Prim
+  '-
+  (list
+   (Prim
+    '+
+    (list
+     (Let 'x (Int 2) (Prim '- (list (Var 'x))))
+     (Let 'x (Prim 'read '()) (Var 'x))))
+   (Let 'x (Int 3) (Var 'x)))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_8"
+
+expected-result:
+-6
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Prim
+  '-
+  (list
+   (Prim
+    '+
+    (list
+     (Let 'x18396 (Int 2) (Prim '- (list (Var 'x18396))))
+     (Let 'x18397 (Prim 'read '()) (Var 'x18397))))
+   (Let 'x18398 (Int 3) (Var 'x18398)))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Prim
+  '-
+  (list
+   (Prim
+    '+
+    (list
+     (Let 'x18396 (Int 2) (Prim '- (list (Var 'x18396))))
+     (Let 'x18397 (Prim 'read '()) (Var 'x18397))))
+   (Let 'x18398 (Int 3) (Var 'x18398)))))
+
+
+output:  @ utilities.rkt:2099
+result:
+-6
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_8"
+
+expected-result:
+-6
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  't18399
+  (Let
+   't18401
+   (Let 'x18396 (Int 2) (Prim '- (list (Var 'x18396))))
+   (Let
+    't18402
+    (Let 'x18397 (Prim 'read '()) (Var 'x18397))
+    (Prim '+ (list (Var 't18401) (Var 't18402)))))
+  (Let
+   't18400
+   (Let 'x18398 (Int 3) (Var 'x18398))
+   (Prim '- (list (Var 't18399) (Var 't18400))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  't18399
+  (Let
+   't18401
+   (Let 'x18396 (Int 2) (Prim '- (list (Var 'x18396))))
+   (Let
+    't18402
+    (Let 'x18397 (Prim 'read '()) (Var 'x18397))
+    (Prim '+ (list (Var 't18401) (Var 't18402)))))
+  (Let
+   't18400
+   (Let 'x18398 (Int 3) (Var 'x18398))
+   (Prim '- (list (Var 't18399) (Var 't18400))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+-6
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_8"
+
+expected-result:
+-6
+
+
+running pass: explicate control @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(CProgram
+ '()
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 'x18396) (Int 2))
+    (Seq
+     (Assign (Var 't18401) (Prim '- (list (Var 'x18396))))
+     (Seq
+      (Assign (Var 'x18397) (Prim 'read '()))
+      (Seq
+       (Assign (Var 't18402) (Var 'x18397))
+       (Seq
+        (Assign (Var 't18399) (Prim '+ (list (Var 't18401) (Var 't18402))))
+        (Seq
+         (Assign (Var 'x18398) (Int 3))
+         (Seq
+          (Assign (Var 't18400) (Var 'x18398))
+          (Return (Prim '- (list (Var 't18399) (Var 't18400))))))))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(CProgram
+ '((locals-types
+    (t18399 . Integer)
+    (t18400 . Integer)
+    (t18401 . Integer)
+    (t18402 . Integer)
+    (x18396 . Integer)
+    (x18397 . Integer)
+    (x18398 . Integer)))
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 'x18396) (Int 2))
+    (Seq
+     (Assign (Var 't18401) (Prim '- (list (Var 'x18396))))
+     (Seq
+      (Assign (Var 'x18397) (Prim 'read '()))
+      (Seq
+       (Assign (Var 't18402) (Var 'x18397))
+       (Seq
+        (Assign (Var 't18399) (Prim '+ (list (Var 't18401) (Var 't18402))))
+        (Seq
+         (Assign (Var 'x18398) (Int 3))
+         (Seq
+          (Assign (Var 't18400) (Var 'x18398))
+          (Return (Prim '- (list (Var 't18399) (Var 't18400))))))))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+-6
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_8"
+
+expected-result:
+-6
+
+
+running pass: instruction selection @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types
+    (t18399 . Integer)
+    (t18400 . Integer)
+    (t18401 . Integer)
+    (t18402 . Integer)
+    (x18396 . Integer)
+    (x18397 . Integer)
+    (x18398 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 2) (Var 'x18396)))
+     (Instr 'movq (list (Var 'x18396) (Var 't18401)))
+     (Instr 'negq (list (Var 't18401)))
+     (Callq 'read_int 0)
+     (Instr 'movq (list (Reg 'rax) (Var 'x18397)))
+     (Instr 'movq (list (Var 'x18397) (Var 't18402)))
+     (Instr 'movq (list (Var 't18401) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18402) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18399)))
+     (Instr 'movq (list (Imm 3) (Var 'x18398)))
+     (Instr 'movq (list (Var 'x18398) (Var 't18400)))
+     (Instr 'movq (list (Var 't18399) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18400) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types
+    (t18399 . Integer)
+    (t18400 . Integer)
+    (t18401 . Integer)
+    (t18402 . Integer)
+    (x18396 . Integer)
+    (x18397 . Integer)
+    (x18398 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 2) (Var 'x18396)))
+     (Instr 'movq (list (Var 'x18396) (Var 't18401)))
+     (Instr 'negq (list (Var 't18401)))
+     (Callq 'read_int 0)
+     (Instr 'movq (list (Reg 'rax) (Var 'x18397)))
+     (Instr 'movq (list (Var 'x18397) (Var 't18402)))
+     (Instr 'movq (list (Var 't18401) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18402) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18399)))
+     (Instr 'movq (list (Imm 3) (Var 'x18398)))
+     (Instr 'movq (list (Var 'x18398) (Var 't18400)))
+     (Instr 'movq (list (Var 't18399) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18400) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+-6
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_8"
+
+expected-result:
+-6
+
+
+running pass: uncover live @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types
+    (t18399 . Integer)
+    (t18400 . Integer)
+    (t18401 . Integer)
+    (t18402 . Integer)
+    (x18396 . Integer)
+    (x18397 . Integer)
+    (x18398 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rax 'rsp)
+      (set 'rax 'x18396 'rsp)
+      (set 'rax 't18401 'rsp)
+      (set 'rax 't18401 'rsp)
+      (set 'rax 't18401 'rsp)
+      (set 'x18397 't18401 'rsp)
+      (set 't18401 'rsp 't18402)
+      (set 'rax 'rsp 't18402)
+      (set 'rax 'rsp)
+      (set 't18399 'rsp)
+      (set 'x18398 't18399 'rsp)
+      (set 't18399 't18400 'rsp)
+      (set 'rax 't18400 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Instr 'movq (list (Imm 2) (Var 'x18396)))
+     (Instr 'movq (list (Var 'x18396) (Var 't18401)))
+     (Instr 'negq (list (Var 't18401)))
+     (Callq 'read_int 0)
+     (Instr 'movq (list (Reg 'rax) (Var 'x18397)))
+     (Instr 'movq (list (Var 'x18397) (Var 't18402)))
+     (Instr 'movq (list (Var 't18401) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18402) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18399)))
+     (Instr 'movq (list (Imm 3) (Var 'x18398)))
+     (Instr 'movq (list (Var 'x18398) (Var 't18400)))
+     (Instr 'movq (list (Var 't18399) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18400) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types
+    (t18399 . Integer)
+    (t18400 . Integer)
+    (t18401 . Integer)
+    (t18402 . Integer)
+    (x18396 . Integer)
+    (x18397 . Integer)
+    (x18398 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rax 'rsp)
+      (set 'rax 'x18396 'rsp)
+      (set 'rax 't18401 'rsp)
+      (set 'rax 't18401 'rsp)
+      (set 'rax 't18401 'rsp)
+      (set 'x18397 't18401 'rsp)
+      (set 't18401 'rsp 't18402)
+      (set 'rax 'rsp 't18402)
+      (set 'rax 'rsp)
+      (set 't18399 'rsp)
+      (set 'x18398 't18399 'rsp)
+      (set 't18399 't18400 'rsp)
+      (set 'rax 't18400 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Instr 'movq (list (Imm 2) (Var 'x18396)))
+     (Instr 'movq (list (Var 'x18396) (Var 't18401)))
+     (Instr 'negq (list (Var 't18401)))
+     (Callq 'read_int 0)
+     (Instr 'movq (list (Reg 'rax) (Var 'x18397)))
+     (Instr 'movq (list (Var 'x18397) (Var 't18402)))
+     (Instr 'movq (list (Var 't18401) (Reg 'rax)))
+     (Instr 'addq (list (Var 't18402) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 't18399)))
+     (Instr 'movq (list (Imm 3) (Var 'x18398)))
+     (Instr 'movq (list (Var 'x18398) (Var 't18400)))
+     (Instr 'movq (list (Var 't18399) (Reg 'rax)))
+     (Instr 'subq (list (Var 't18400) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+-6
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_8"
+
+expected-result:
+-6
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let 'x (Int 32) (Prim '+ (list (Let 'x (Int 10) (Var 'x)) (Var 'x)))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_9"
+
+expected-result:
+42
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x18409
+  (Int 32)
+  (Prim '+ (list (Let 'x18410 (Int 10) (Var 'x18410)) (Var 'x18409)))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x18409
+  (Int 32)
+  (Prim '+ (list (Let 'x18410 (Int 10) (Var 'x18410)) (Var 'x18409)))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_9"
+
+expected-result:
+42
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x18409
+  (Int 32)
+  (Let
+   't18411
+   (Let 'x18410 (Int 10) (Var 'x18410))
+   (Prim '+ (list (Var 't18411) (Var 'x18409))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x18409
+  (Int 32)
+  (Let
+   't18411
+   (Let 'x18410 (Int 10) (Var 'x18410))
+   (Prim '+ (list (Var 't18411) (Var 'x18409))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_9"
+
+expected-result:
+42
+
+
+running pass: explicate control @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(CProgram
+ '()
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 'x18409) (Int 32))
+    (Seq
+     (Assign (Var 'x18410) (Int 10))
+     (Seq
+      (Assign (Var 't18411) (Var 'x18410))
+      (Return (Prim '+ (list (Var 't18411) (Var 'x18409))))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(CProgram
+ '((locals-types (x18409 . Integer) (x18410 . Integer) (t18411 . Integer)))
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 'x18409) (Int 32))
+    (Seq
+     (Assign (Var 'x18410) (Int 10))
+     (Seq
+      (Assign (Var 't18411) (Var 'x18410))
+      (Return (Prim '+ (list (Var 't18411) (Var 'x18409))))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_9"
+
+expected-result:
+42
+
+
+running pass: instruction selection @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types (x18409 . Integer) (x18410 . Integer) (t18411 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 32) (Var 'x18409)))
+     (Instr 'movq (list (Imm 10) (Var 'x18410)))
+     (Instr 'movq (list (Var 'x18410) (Var 't18411)))
+     (Instr 'movq (list (Var 't18411) (Reg 'rax)))
+     (Instr 'addq (list (Var 'x18409) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types (x18409 . Integer) (x18410 . Integer) (t18411 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 32) (Var 'x18409)))
+     (Instr 'movq (list (Imm 10) (Var 'x18410)))
+     (Instr 'movq (list (Var 'x18410) (Var 't18411)))
+     (Instr 'movq (list (Var 't18411) (Reg 'rax)))
+     (Instr 'addq (list (Var 'x18409) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_9"
+
+expected-result:
+42
+
+
+running pass: uncover live @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types (x18409 . Integer) (x18410 . Integer) (t18411 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rsp)
+      (set 'x18409 'rsp)
+      (set 'x18409 'x18410 'rsp)
+      (set 'x18409 't18411 'rsp)
+      (set 'rax 'x18409 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Instr 'movq (list (Imm 32) (Var 'x18409)))
+     (Instr 'movq (list (Imm 10) (Var 'x18410)))
+     (Instr 'movq (list (Var 'x18410) (Var 't18411)))
+     (Instr 'movq (list (Var 't18411) (Reg 'rax)))
+     (Instr 'addq (list (Var 'x18409) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types (x18409 . Integer) (x18410 . Integer) (t18411 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'rsp)
+      (set 'x18409 'rsp)
+      (set 'x18409 'x18410 'rsp)
+      (set 'x18409 't18411 'rsp)
+      (set 'rax 'x18409 'rsp)
+      (set 'rax 'rsp)
+      (set 'rax 'rsp)
+      (set)))
+    (list
+     (Instr 'movq (list (Imm 32) (Var 'x18409)))
+     (Instr 'movq (list (Imm 10) (Var 'x18410)))
+     (Instr 'movq (list (Var 'x18410) (Var 't18411)))
+     (Instr 'movq (list (Var 't18411) (Reg 'rax)))
+     (Instr 'addq (list (Var 'x18409) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"var_test_9"
+
+expected-result:
+42
+
+
+468 success(es) 0 failure(s) 0 error(s) 468 test(s) run
+0

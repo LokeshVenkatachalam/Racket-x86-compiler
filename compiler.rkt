@@ -11,6 +11,10 @@
 (provide (all-defined-out))
 
 ;----------------------------------------------------------------
+;Assignment 4 addition
+(require graph)
+(require "multigraph.rkt")
+(require "priority_queue.rkt")
 
 ;; uniquify : Lvar -> Lvar
 
@@ -251,7 +255,6 @@
 )
 
 (define (patch-instruction instruction)
-  ; (lambda (instruction)
     (match instruction
       [(Instr name (list (? check-arg? first-arg) (Deref reg off)))
         (list
@@ -313,6 +316,123 @@
                               blocks
                               (generate-conclusion info)))]))
 
+
+; ;----------------------------------------------------------------
+
+
+; ; Assignment 4 
+
+
+; ;----------------------------------------------------------------
+
+; ; Liveliness analysis
+
+
+(define (init-sets-atomic atm)
+  (match atm
+    [(Var x) (set x)]
+    [(Reg reg) (set reg)]
+    [(Deref reg off) (set reg)]
+    [_ (set)]
+  )
+)
+
+
+(define (writeSet Instruction)
+  (match Instruction
+    [(Callq addr num-args) (caller-save-for-alloc)] 
+    [(Instr name args) (init-sets-atomic (last args))]
+    [_ (set)]
+  )
+)
+
+; ;----------------------------------------------------------------
+
+; ; build_interference
+;       Implement the compiler pass named build_interference 
+;       according to the algorithm suggested here.
+;       We recommend using the Racket graph package to create and inspect the interference graph.
+;       The output graph of this pass should be stored in the info field of the program, 
+;       under the key conflicts
+
+
+; Add vertices from list/set
+
+
+(define (add-vertices graphVar listVar)
+  (for ([listElementVar listVar])
+       (add-vertex! graphVar listElementVar)
+  )
+)
+
+; 2. For any other instruction Ik, for every d ∈ W(k) and every v ∈ Lafter(k), if v != d, add
+; the edge (d, v).
+
+(define (addEdge-!movq graphVar liveAfter writeSetVar)
+  (for ([tempVar1 writeSetVar])
+    (for ([tempVar2 liveAfter])
+      (when (not (= tempVar1 tempVar2))
+          (add-edge! graphVar tempVar1 tempVar2)
+      )
+    )
+  )
+)
+
+; 1. If instruction Ik is a move instruction of the form movq s, d, then for every
+; v ∈ Lafter(k), if v 6 = d and v 6 = s, add the edge (d, v).
+; 2. For any other instruction Ik, for every d ∈ W(k) and every v ∈ Lafter(k), if v != d, add
+; the edge (d, v).
+
+
+(define (addEdges-InferenceGraph graphVar blocksVar)
+  (for/list  ([(labelVar blockVar) (in-dict blocksVar)])
+    (cons labelVar
+      (match blockVar
+        [ (Block info instructionsVar)
+          (for/list ( [instruction instructionsVar]
+                      [liveAfter-instr  (dict-ref info 'live-after)]
+                    )
+                    (match instruction
+                      [ (Instr 'movq (list src dest))
+                          (for [tempVar liveAfter-instr]
+                               (cond [(and (not (= src tempVar)) 
+                                        (not (= dest tempVar))) 
+                                    (add-edge! graphVar dest tempVar)
+                                  ]
+                               )
+                          )
+                      ]
+                      [ (Instr name args) 
+                          (addEdge-!movq graphVar liveAfter-instr (writeSet instruction))
+                      ]
+                      [ (Callq addr num-args)
+                          (addEdge-!movq graphVar liveAfter-instr (writeSet instruction))
+                      ]
+                      [ _  
+                          (addEdge-!movq graphVar liveAfter-instr (writeSet instruction))
+                      ]
+                    )
+          )
+        ]
+      )
+    )
+  )
+)
+
+
+(define (build-interference p)
+  (match p
+    [(X86Program info blocks)
+      (define interferenceGraph (unweighted-graph/undirected '()))
+      (add-vertices interferenceGraph (dict-ref info 'locals-types))
+      (add-vertices interferenceGraph registers)
+      (let (  [updatedBlocks (addEdges-InferenceGraph  interferenceGraph blocks)]
+              [updatedInfo (dick-set 'conflicts interferenceGraph)])
+           (X86Program updatedInfo updatedBlocks))]))
+
+; ;----------------------------------------------------------------
+
+
 ; ;----------------------------------------------------------------
 
 ;; Define the compiler passes to be used by interp-tests and the grader
@@ -325,6 +445,7 @@
      ("remove complex opera*" ,remove-complex-opera* ,interp-Lvar ,type-check-Lvar)
      ("explicate control" ,explicate-control ,interp-Cvar ,type-check-Cvar)
      ("instruction selection" ,select-instructions ,interp-x86-0)
+     ("build interference", build-interference, interp-x86-0)
      ("assign homes" ,assign-homes ,interp-x86-0)
      ("patch instructions" ,patch-instructions ,interp-x86-0)
      ("prelude-and-conclusion" ,prelude-and-conclusion ,interp-x86-0)

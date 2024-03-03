@@ -34,7 +34,7 @@ Run the script to test the register allocator.
 Update the patch_instructions compiler pass to delete trivial moves.
 Run the script to test the patch_instructions pass.
 
-## Exercise 3.6 Update the prelude_and_conclusion pass as described in this
+## Exercise 3.6 Update the prelude_and_conclusion pass
 
 Update the prelude*and_conclusion pass as described in this section.
 In the `run-tests.rkt` script, add `prelude_and_conclusion` to the list of passes and the call to `compiler-tests`.

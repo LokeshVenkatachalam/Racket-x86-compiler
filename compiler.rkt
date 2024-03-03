@@ -11,22 +11,15 @@
 (provide (all-defined-out))
 
 ;----------------------------------------------------------------
+;Assignment 4 addition
+(require graph)
+(require "multigraph.rkt")
+(require "priority_queue.rkt")
+(require "graph-printing.rkt")
+; (define debug-ass4-level 0)
+; (define debug-ass4-level 1)
 
 ;; uniquify : Lvar -> Lvar
-
-;book(Uniquify):
-; (define (uniquify_exp env)
-;    (lambda (e)
-;       (match e
-;          [(Var x) ___]
-;          [(Int n) (Int n)]
-;          [(Let x e body) ___]
-;          [(Prim op es)
-;             (Prim op (for/list ([e es]) ((uniquify_exp env) e)))])))
-; (define (uniquify p)
-;    (match p
-;       [(Program '() e) (Program '() ((uniquify_exp '()) e))]))
-;; TODO: this function currently does nothing. Your code goes here
 
 (define (uniquify-exp env)   
   (lambda (e)
@@ -146,16 +139,13 @@
   (match p
     [(Program info e) (CProgram info (list (cons 'start (explicate_tail e))))]))
 
-; explicate-control : Lvar^mon -> Cvar
-; (define (explicate-control p)
-;   (error "TODO: code goes here (explicate-control)"))
+
 
 ; ----------------------------------------------------------------
 
 
 ; ; select-instructions : Cvar -> x86var
-; (define (select-instructions p)
-;  (error "TODO: code goes here (select-instructions)"))
+
 ; all cases exactly from textbook pg 31
 (define (atomic-optimization exp)
   (match exp
@@ -169,7 +159,7 @@
     [(Assign v exp)
      (match exp
        [(? atomic? exp) (list (Instr 'movq (list (atomic-optimization exp) v)))]
-       [(Prim 'read '()) (list (Callq 'read_int 1) (Instr 'movq (list (Reg 'rax) v)))]
+       [(Prim 'read '()) (list (Callq 'read_int 0) (Instr 'movq (list (Reg 'rax) v)))]
        [(Prim op (list v1 v2)) (let ([assembly_l1 (Instr 'movq (list (atomic-optimization v1) (Reg 'rax)))]
                                      [assembly_l2 (Instr (if (eq? op '+) 'addq 'subq) (list (atomic-optimization v2) (Reg 'rax)))]
                                      [assembly_l3 (Instr 'movq (list (Reg 'rax) v))])
@@ -195,8 +185,6 @@
 
 
 ;; assign-homes : x86var -> x86var
-; (define (assign-homes p)
-;   (error "TODO: code goes here (assign-homes)"))
 
 ; stack-upd is used to update stack pointer value:
 (define (stack-upd val) (+ val 8))
@@ -251,7 +239,6 @@
 )
 
 (define (patch-instruction instruction)
-  ; (lambda (instruction)
     (match instruction
       [(Instr name (list (? check-arg? first-arg) (Deref reg off)))
         (list
@@ -313,6 +300,221 @@
                               blocks
                               (generate-conclusion info)))]))
 
+
+; ;----------------------------------------------------------------
+
+
+; ; Assignment 4 
+
+
+; ;----------------------------------------------------------------
+
+; ; Liveliness analysis
+; ;uncover live : x86 -> x86
+
+
+(define (init-sets-atomic atm)
+  (match atm
+    [(Var x) (set x)]
+    [(Reg reg) (set reg)]
+    [(Deref reg off) (set reg)]
+    [_ (set)]
+  )
+)
+(define (var-regName atm)
+  (match atm
+    [(Var x) x]
+    [(Reg reg) reg]
+    [(Deref reg off) reg]
+    [_ (void)]
+  )
+)
+
+(define (readWriteSet instr read-bool?)
+  (match instr
+    [(Callq label num-args)
+     (if read-bool?
+        (set-union (init-sets-atomic label) (vector->set (vector-take arg-registers num-args)))
+        (caller-save-for-alloc))] 
+    [(Instr 'movq (list src dest))
+     (if read-bool?
+         (init-sets-atomic src)
+         (init-sets-atomic dest))]
+    [(Jmp 'conclusion)
+     (if read-bool?
+         (set 'rax 'rsp)
+         (set))]
+    [(Instr _ args)
+     (if read-bool?
+         (foldr set-union (set) (map init-sets-atomic args)) 
+         (init-sets-atomic (last args)))] 
+    [_ (set)])) 
+
+(define (uncover-live-instrs instrs live-after)
+  (match instrs
+    ['() live-after]
+    [(cons first-instr rest-instrs)
+     (let* ([read-vars (readWriteSet first-instr #t)]
+            [written-vars (readWriteSet first-instr #f)]
+            [new-live-after (set-union (set-subtract (car live-after) written-vars) read-vars)])
+       (uncover-live-instrs rest-instrs (cons new-live-after live-after)))]))
+
+(define (uncover-live-block block)
+  (match block
+    [(  Block info instrs) 
+     (  Block 
+        (dict-set info 'live-after (cdr (uncover-live-instrs (reverse instrs) (list (set))))) 
+        instrs
+     )
+    ]
+  )
+)
+
+(define (uncover-live p)
+  (match p
+    [(X86Program info blist)
+     (X86Program info (for/list ([(labelVar blockVar) (in-dict blist)]) 
+                                (cons labelVar (uncover-live-block blockVar))
+                      )
+     )
+    ]
+  )
+)
+
+
+; ;----------------------------------------------------------------
+
+; ; build_interference
+      ; Implement the compiler pass named build_interference 
+      ; according to the algorithm suggested here.
+      ; We recommend using the Racket graph package to create and inspect the interference graph.
+      ; The output graph of this pass should be stored in the info field of the program, 
+      ; under the key conflicts
+
+
+; Add vertices from list/set
+
+
+(define (add-vertices graphVar listVar)
+  (for ([listElementVar listVar])
+       (add-vertex! graphVar listElementVar)
+  )
+)
+
+; 2. For any other instruction Ik, for every d ∈ W(k) and every v ∈ Lafter(k), if v != d, add
+; the edge (d, v).
+
+(define (addEdge-!movq graphVar liveAfter writeSetVar)
+  (for ([tempVar1 writeSetVar])
+    (for ([tempVar2 liveAfter])
+      (when (not (equal? tempVar1 tempVar2))
+          (add-edge! graphVar tempVar1 tempVar1)
+      )
+    )
+  )
+)
+
+; 1. If instruction Ik is a move instruction of the form movq s, d, then for every
+; v ∈ Lafter(k), if v 6 = d and v 6 = s, add the edge (d, v).
+; 2. For any other instruction Ik, for every d ∈ W(k) and every v ∈ Lafter(k), if v != d, add
+; the edge (d, v).
+
+
+(define (addEdges-InferenceGraph graphVar blocksVar)
+  (for/list  ([(labelVar blockVar) (in-dict blocksVar)])
+    (cons labelVar
+      (match blockVar
+        [ (Block info instructionsVar)
+          (begin
+            (for/list ( [instruction instructionsVar]
+                        [liveAfter-instr  (dict-ref info 'live-after)]
+                      )
+                      (match instruction
+                        [ (Instr 'movq (list src dest))
+                            (for  ([tempVar liveAfter-instr])
+                                  (cond [(and (not (equal? (var-regName src) tempVar)) 
+                                              (not (equal? (var-regName dest) tempVar))
+                                         ) 
+                                         (add-edge! graphVar (var-regName dest) tempVar)
+                                        ]
+                                  )
+                                 
+                            )
+                        ]
+                        [ (Instr name args) 
+                            (addEdge-!movq graphVar liveAfter-instr (readWriteSet instruction #f))
+                        ]
+                        [ (Callq label num-args)
+                            (addEdge-!movq graphVar liveAfter-instr (readWriteSet instruction #f))
+                        ]
+                        [ _  
+                            (addEdge-!movq graphVar liveAfter-instr (readWriteSet instruction #f))
+                        ]
+                      )
+            )
+            (Block (dict-remove info 'live-after) instructionsVar)
+          )
+        ]
+      )
+    )
+  )
+)
+
+
+(define (build-interference p)
+  (match p
+    [(X86Program info blocks)
+      (define interferenceGraph (unweighted-graph/undirected '()))
+      (add-vertices interferenceGraph (dict-ref info 'locals-types))
+      (add-vertices interferenceGraph registers)
+      (let (  [updatedBlocks (addEdges-InferenceGraph  interferenceGraph blocks)]
+              [updatedInfo (dict-set info 'conflicts interferenceGraph)])
+           (X86Program updatedInfo updatedBlocks))]))
+
+
+
+; ;----------------------------------------------------------------
+
+; allocate_registers
+;     Implement the allocate_registers pass.
+;     Create five programs that exercise all aspects of the register allocation algorithm, 
+;         including spilling variables to the stack.
+;     Replace `assign_homes` in the list of passes in the run-tests.rkt script 
+;        with the three new passes: 
+;            1. `uncover_live`, 
+;            2. `build_interference`
+;            3. `allocate_registers`.
+;     Temporarily remove the call to `compiler-tests`.
+;     Run the script to test the register allocator.
+
+; Saturation Definitions: 
+;   saturation(u) = {c | ∃v.v ∈ adjacent(u) and color(v) = c};
+
+; Algorithm: DSATUR
+;   Input: A graph G
+;   Output: An assignment color[v] for each vertex v ∈ G
+;
+;   Algorithm:
+;     W ← vertices(G)
+;     while W != ∅ do
+;       pick a vertex u from W with the highest saturation,
+;          breaking ties randomly
+;       find the lowest color c that is not in {color[v] : v ∈ adjacent(u)}
+;       color[u] ← c
+;       W ← W – {u}
+
+; Registers and number for their use;
+;   Used:
+;     0: rcx, 1: rdx, 2: rsi, 3: rdi, 4: r8, 5: r9,
+;     6: r10, 7: rbx, 8: r12, 9: r13, 10: r14
+;   Not-Available:
+;     -1: rax, -2: rsp, -3: rbp, -4: r11, -5: r15
+;   Stack
+;     Larger indices >=11
+
+
+
+
 ; ;----------------------------------------------------------------
 
 ;; Define the compiler passes to be used by interp-tests and the grader
@@ -325,10 +527,45 @@
      ("remove complex opera*" ,remove-complex-opera* ,interp-Lvar ,type-check-Lvar)
      ("explicate control" ,explicate-control ,interp-Cvar ,type-check-Cvar)
      ("instruction selection" ,select-instructions ,interp-x86-0)
-     ("assign homes" ,assign-homes ,interp-x86-0)
-     ("patch instructions" ,patch-instructions ,interp-x86-0)
-     ("prelude-and-conclusion" ,prelude-and-conclusion ,interp-x86-0)
+     ("uncover live" ,uncover-live ,interp-x86-0)
+     ("build interference", build-interference, interp-x86-0)
+    ;  ("vis", igviz)
+    ;  ("assign homes" ,assign-homes ,interp-x86-0)
+    ;  ("patch instructions" ,patch-instructions ,interp-x86-0)
+    ;  ("prelude-and-conclusion" ,prelude-and-conclusion ,interp-x86-0)
      ))
+; ;---------------------------------------------------------------
 
-;----------------------------------------------------------------
+; Garbage
 
+; (define (variables-in-instruction instr read-bool?)
+;   (match instr
+;     [(Instr 'movq (list src _)) (if read-bool? (init-sets-atomic src) (set))]
+;     [(Instr _ args) (foldr set-union (set) (map init-sets-atomic args))]
+;     [(Jmp 'conclusion) (if read-bool? (set 'rax 'rsp) (set))]
+;     [_ (set)]))
+
+;book(Uniquify):
+; (define (uniquify_exp env)
+;    (lambda (e)
+;       (match e
+;          [(Var x) ___]
+;          [(Int n) (Int n)]
+;          [(Let x e body) ___]
+;          [(Prim op es)
+;             (Prim op (for/list ([e es]) ((uniquify_exp env) e)))])))
+; (define (uniquify p)
+;    (match p
+;       [(Program '() e) (Program '() ((uniquify_exp '()) e))]))
+;; TODO: this function currently does nothing. Your code goes here
+
+
+; (define (writeSet Instruction)
+;   (match Instruction
+;     [(Callq label num-args) (caller-save-for-alloc)] 
+;     [(Instr name args) (init-sets-atomic (last args))]
+;     [_ (set)]
+;   )
+; )
+
+; ;----------------------------------------------------------------

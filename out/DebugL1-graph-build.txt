@@ -192,12 +192,12 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (CProgram
  '((locals-types
-    (z18956 . Integer)
-    (t18957 . Integer)
-    (x18954 . Integer)
     (y18955 . Integer)
+    (z18956 . Integer)
+    (w18953 . Integer)
+    (x18954 . Integer)
     (v18952 . Integer)
-    (w18953 . Integer)))
+    (t18957 . Integer)))
  (list
   (cons
    'start
@@ -235,12 +235,12 @@ pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
  '((locals-types
-    (z18956 . Integer)
-    (t18957 . Integer)
-    (x18954 . Integer)
     (y18955 . Integer)
+    (z18956 . Integer)
+    (w18953 . Integer)
+    (x18954 . Integer)
     (v18952 . Integer)
-    (w18953 . Integer)))
+    (t18957 . Integer)))
  (list
   (cons
    'start
@@ -268,12 +268,12 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
  '((locals-types
-    (z18956 . Integer)
-    (t18957 . Integer)
-    (x18954 . Integer)
     (y18955 . Integer)
+    (z18956 . Integer)
+    (w18953 . Integer)
+    (x18954 . Integer)
     (v18952 . Integer)
-    (w18953 . Integer)))
+    (t18957 . Integer)))
  (list
   (cons
    'start
@@ -312,16 +312,76 @@ expected-result:
 
 running pass: uncover live @ utilities.rkt:2084
 
+I(K) ->#<Jmp: conclusion>
+R(K) ->#<set: rax rsp>
+W(K)-> #<set:>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Reg: rax>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: addq (#<Var: t18957> #<Reg: rax>)>
+R(K) ->#<set: rax t18957>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax t18957 rsp>
+I(K) ->#<Instr: movq (#<Var: z18956> #<Reg: rax>)>
+R(K) ->#<set: z18956>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: z18956 t18957 rsp>
+I(K) ->#<Instr: negq (#<Var: t18957>)>
+R(K) ->#<set: t18957>
+W(K)-> #<set: t18957>
+Lafter(K)-> #<set: z18956 t18957 rsp>
+I(K) ->#<Instr: movq (#<Var: y18955> #<Var: t18957>)>
+R(K) ->#<set: y18955>
+W(K)-> #<set: t18957>
+Lafter(K)-> #<set: y18955 z18956 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: z18956>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: z18956>
+Lafter(K)-> #<set: rax y18955 rsp>
+I(K) ->#<Instr: addq (#<Var: w18953> #<Reg: rax>)>
+R(K) ->#<set: rax w18953>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax w18953 y18955 rsp>
+I(K) ->#<Instr: movq (#<Var: x18954> #<Reg: rax>)>
+R(K) ->#<set: x18954>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: w18953 x18954 y18955 rsp>
+I(K) ->#<Instr: movq (#<Var: x18954> #<Var: y18955>)>
+R(K) ->#<set: x18954>
+W(K)-> #<set: y18955>
+Lafter(K)-> #<set: w18953 x18954 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: x18954>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: x18954>
+Lafter(K)-> #<set: rax w18953 rsp>
+I(K) ->#<Instr: addq (#<Var: v18952> #<Reg: rax>)>
+R(K) ->#<set: rax v18952>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax v18952 w18953 rsp>
+I(K) ->#<Instr: movq (#<Imm: 7> #<Reg: rax>)>
+R(K) ->#<set:>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: v18952 w18953 rsp>
+I(K) ->#<Instr: movq (#<Imm: 42> #<Var: w18953>)>
+R(K) ->#<set:>
+W(K)-> #<set: w18953>
+Lafter(K)-> #<set: v18952 rsp>
+I(K) ->#<Instr: movq (#<Imm: 1> #<Var: v18952>)>
+R(K) ->#<set:>
+W(K)-> #<set: v18952>
+Lafter(K)-> #<set: rsp>
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
  '((locals-types
-    (z18956 . Integer)
-    (t18957 . Integer)
-    (x18954 . Integer)
     (y18955 . Integer)
+    (z18956 . Integer)
+    (w18953 . Integer)
+    (x18954 . Integer)
     (v18952 . Integer)
-    (w18953 . Integer)))
+    (t18957 . Integer)))
  (list
   (cons
    'start
@@ -366,12 +426,12 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
  '((locals-types
-    (z18956 . Integer)
-    (t18957 . Integer)
-    (x18954 . Integer)
     (y18955 . Integer)
+    (z18956 . Integer)
+    (w18953 . Integer)
+    (x18954 . Integer)
     (v18952 . Integer)
-    (w18953 . Integer)))
+    (t18957 . Integer)))
  (list
   (cons
    'start
@@ -436,8 +496,8 @@ rax -> v18952 Added
 rax -> w18953 Added 
 rax -> rsp Added 
 #<Instr: movq (#<Imm: 7> #<Reg: rax>)>   #<set: rax v18952 w18953 rsp>   
-rax -> rax Added 
-rax -> rax Added 
+rax -> w18953 Added 
+rax -> rsp Added 
 #<Instr: addq (#<Var: v18952> #<Reg: rax>)>   #<set: rax w18953 rsp>   
 x18954 -> w18953 Added 
 x18954 -> rsp Added 
@@ -449,8 +509,8 @@ rax -> w18953 Added
 rax -> y18955 Added 
 rax -> rsp Added 
 #<Instr: movq (#<Var: x18954> #<Reg: rax>)>   #<set: rax w18953 y18955 rsp>   
-rax -> rax Added 
-rax -> rax Added 
+rax -> y18955 Added 
+rax -> rsp Added 
 #<Instr: addq (#<Var: w18953> #<Reg: rax>)>   #<set: rax y18955 rsp>   
 z18956 -> y18955 Added 
 z18956 -> rsp Added 
@@ -458,39 +518,17 @@ z18956 -> rsp Added
 t18957 -> z18956 Added 
 t18957 -> rsp Added 
 #<Instr: movq (#<Var: y18955> #<Var: t18957>)>   #<set: z18956 t18957 rsp>   
-t18957 -> t18957 Added 
-t18957 -> t18957 Added 
+t18957 -> z18956 Added 
+t18957 -> rsp Added 
 #<Instr: negq (#<Var: t18957>)>   #<set: z18956 t18957 rsp>   
 rax -> t18957 Added 
 rax -> rsp Added 
 #<Instr: movq (#<Var: z18956> #<Reg: rax>)>   #<set: rax t18957 rsp>   
-rax -> rax Added 
+rax -> rsp Added 
 #<Instr: addq (#<Var: t18957> #<Reg: rax>)>   #<set: rax rsp>   
 rax -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Reg: rax>)>   #<set: rax rsp>   
 #<Jmp: conclusion>   #<set:>   
-z18956 -> y18955;
-z18956 -> t18957;
-z18956 -> rsp;
-t18957 -> rax;
-t18957 -> z18956;
-t18957 -> t18957;
-t18957 -> rsp;
-x18954 -> w18953;
-x18954 -> rsp;
-y18955 -> rax;
-y18955 -> w18953;
-y18955 -> z18956;
-y18955 -> rsp;
-v18952 -> rax;
-v18952 -> w18953;
-v18952 -> rsp;
-w18953 -> rax;
-w18953 -> v18952;
-w18953 -> x18954;
-w18953 -> y18955;
-w18953 -> rsp;
-rax -> rax;
 rax -> v18952;
 rax -> w18953;
 rax -> y18955;
@@ -503,16 +541,36 @@ rsp -> x18954;
 rsp -> y18955;
 rsp -> z18956;
 rsp -> t18957;
+t18957 -> rax;
+t18957 -> z18956;
+t18957 -> rsp;
+y18955 -> rax;
+y18955 -> w18953;
+y18955 -> z18956;
+y18955 -> rsp;
+z18956 -> y18955;
+z18956 -> t18957;
+z18956 -> rsp;
+w18953 -> rax;
+w18953 -> v18952;
+w18953 -> x18954;
+w18953 -> y18955;
+w18953 -> rsp;
+x18954 -> w18953;
+x18954 -> rsp;
+v18952 -> rax;
+v18952 -> w18953;
+v18952 -> rsp;
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
  '((locals-types
-    (z18956 . Integer)
-    (t18957 . Integer)
-    (x18954 . Integer)
     (y18955 . Integer)
+    (z18956 . Integer)
+    (w18953 . Integer)
+    (x18954 . Integer)
     (v18952 . Integer)
-    (w18953 . Integer))
+    (t18957 . Integer))
    (conflicts . #<unweighted-graph>))
  (list
   (cons
@@ -541,12 +599,12 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
  '((locals-types
-    (z18956 . Integer)
-    (t18957 . Integer)
-    (x18954 . Integer)
     (y18955 . Integer)
+    (z18956 . Integer)
+    (w18953 . Integer)
+    (x18954 . Integer)
     (v18952 . Integer)
-    (w18953 . Integer))
+    (t18957 . Integer))
    (conflicts . #<unweighted-graph>))
  (list
   (cons
@@ -778,6 +836,38 @@ expected-result:
 
 running pass: uncover live @ utilities.rkt:2084
 
+I(K) ->#<Jmp: conclusion>
+R(K) ->#<set: rax rsp>
+W(K)-> #<set:>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Reg: rax>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: addq (#<Imm: 2> #<Reg: rax>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: movq (#<Var: x18965> #<Reg: rax>)>
+R(K) ->#<set: x18965>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: x18965 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: x18965>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: x18965>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: addq (#<Imm: 1> #<Reg: rax>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: movq (#<Var: x18966> #<Reg: rax>)>
+R(K) ->#<set: x18966>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: x18966 rsp>
+I(K) ->#<Instr: movq (#<Imm: 4> #<Var: x18966>)>
+R(K) ->#<set:>
+W(K)-> #<set: x18966>
+Lafter(K)-> #<set: rsp>
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
@@ -857,24 +947,23 @@ x18966 -> rsp Added
 #<Instr: movq (#<Imm: 4> #<Var: x18966>)>   #<set: x18966 rsp>   
 rax -> rsp Added 
 #<Instr: movq (#<Var: x18966> #<Reg: rax>)>   #<set: rax rsp>   
-rax -> rax Added 
+rax -> rsp Added 
 #<Instr: addq (#<Imm: 1> #<Reg: rax>)>   #<set: rax rsp>   
 x18965 -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Var: x18965>)>   #<set: x18965 rsp>   
 rax -> rsp Added 
 #<Instr: movq (#<Var: x18965> #<Reg: rax>)>   #<set: rax rsp>   
-rax -> rax Added 
+rax -> rsp Added 
 #<Instr: addq (#<Imm: 2> #<Reg: rax>)>   #<set: rax rsp>   
 rax -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Reg: rax>)>   #<set: rax rsp>   
 #<Jmp: conclusion>   #<set:>   
-rax -> rax;
 rax -> rsp;
-rsp -> rax;
-rsp -> x18965;
-rsp -> x18966;
-x18966 -> rsp;
 x18965 -> rsp;
+x18966 -> rsp;
+rsp -> x18966;
+rsp -> x18965;
+rsp -> rax;
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
@@ -1016,7 +1105,7 @@ type checking... @ utilities.rkt:2089
 type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (CProgram
- '((locals-types (a18974 . Integer) (b18975 . Integer)))
+ '((locals-types (b18975 . Integer) (a18974 . Integer)))
  (list
   (cons
    'start
@@ -1043,7 +1132,7 @@ running pass: instruction selection @ utilities.rkt:2084
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
- '((locals-types (a18974 . Integer) (b18975 . Integer)))
+ '((locals-types (b18975 . Integer) (a18974 . Integer)))
  (list
   (cons
    'start
@@ -1059,7 +1148,7 @@ pass output:  @ utilities.rkt:2087
 type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
- '((locals-types (a18974 . Integer) (b18975 . Integer)))
+ '((locals-types (b18975 . Integer) (a18974 . Integer)))
  (list
   (cons
    'start
@@ -1087,10 +1176,26 @@ expected-result:
 
 running pass: uncover live @ utilities.rkt:2084
 
+I(K) ->#<Jmp: conclusion>
+R(K) ->#<set: rax rsp>
+W(K)-> #<set:>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: movq (#<Var: b18975> #<Reg: rax>)>
+R(K) ->#<set: b18975>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: b18975 rsp>
+I(K) ->#<Instr: movq (#<Var: a18974> #<Var: b18975>)>
+R(K) ->#<set: a18974>
+W(K)-> #<set: b18975>
+Lafter(K)-> #<set: a18974 rsp>
+I(K) ->#<Instr: movq (#<Imm: 42> #<Var: a18974>)>
+R(K) ->#<set:>
+W(K)-> #<set: a18974>
+Lafter(K)-> #<set: rsp>
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
- '((locals-types (a18974 . Integer) (b18975 . Integer)))
+ '((locals-types (b18975 . Integer) (a18974 . Integer)))
  (list
   (cons
    'start
@@ -1112,7 +1217,7 @@ pass output:  @ utilities.rkt:2087
 type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
- '((locals-types (a18974 . Integer) (b18975 . Integer)))
+ '((locals-types (b18975 . Integer) (a18974 . Integer)))
  (list
   (cons
    'start
@@ -1153,16 +1258,16 @@ b18975 -> rsp Added
 rax -> rsp Added 
 #<Instr: movq (#<Var: b18975> #<Reg: rax>)>   #<set: rax rsp>   
 #<Jmp: conclusion>   #<set:>   
-rax -> rsp;
-a18974 -> rsp;
 b18975 -> rsp;
-rsp -> b18975;
+a18974 -> rsp;
+rax -> rsp;
 rsp -> rax;
 rsp -> a18974;
+rsp -> b18975;
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
- '((locals-types (a18974 . Integer) (b18975 . Integer))
+ '((locals-types (b18975 . Integer) (a18974 . Integer))
    (conflicts . #<unweighted-graph>))
  (list
   (cons
@@ -1179,7 +1284,7 @@ pass output:  @ utilities.rkt:2087
 type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
- '((locals-types (a18974 . Integer) (b18975 . Integer))
+ '((locals-types (b18975 . Integer) (a18974 . Integer))
    (conflicts . #<unweighted-graph>))
  (list
   (cons
@@ -1325,7 +1430,7 @@ type checking... @ utilities.rkt:2089
 type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (CProgram
- '((locals-types (tmp18984 . Integer) (x18983 . Integer)))
+ '((locals-types (x18983 . Integer) (tmp18984 . Integer)))
  (list
   (cons
    'start
@@ -1354,7 +1459,7 @@ running pass: instruction selection @ utilities.rkt:2084
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
- '((locals-types (tmp18984 . Integer) (x18983 . Integer)))
+ '((locals-types (x18983 . Integer) (tmp18984 . Integer)))
  (list
   (cons
    'start
@@ -1375,7 +1480,7 @@ pass output:  @ utilities.rkt:2087
 type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
- '((locals-types (tmp18984 . Integer) (x18983 . Integer)))
+ '((locals-types (x18983 . Integer) (tmp18984 . Integer)))
  (list
   (cons
    'start
@@ -1408,10 +1513,46 @@ expected-result:
 
 running pass: uncover live @ utilities.rkt:2084
 
+I(K) ->#<Jmp: conclusion>
+R(K) ->#<set: rax rsp>
+W(K)-> #<set:>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Reg: rax>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: addq (#<Imm: 10> #<Reg: rax>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: movq (#<Var: x18983> #<Reg: rax>)>
+R(K) ->#<set: x18983>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: x18983 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: x18983>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: x18983>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: addq (#<Var: tmp18984> #<Reg: rax>)>
+R(K) ->#<set: rax tmp18984>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax tmp18984 rsp>
+I(K) ->#<Instr: movq (#<Imm: 42> #<Reg: rax>)>
+R(K) ->#<set:>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: tmp18984 rsp>
+I(K) ->#<Instr: negq (#<Var: tmp18984>)>
+R(K) ->#<set: tmp18984>
+W(K)-> #<set: tmp18984>
+Lafter(K)-> #<set: tmp18984 rsp>
+I(K) ->#<Instr: movq (#<Imm: 10> #<Var: tmp18984>)>
+R(K) ->#<set:>
+W(K)-> #<set: tmp18984>
+Lafter(K)-> #<set: rsp>
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
- '((locals-types (tmp18984 . Integer) (x18983 . Integer)))
+ '((locals-types (x18983 . Integer) (tmp18984 . Integer)))
  (list
   (cons
    'start
@@ -1443,7 +1584,7 @@ pass output:  @ utilities.rkt:2087
 type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
- '((locals-types (tmp18984 . Integer) (x18983 . Integer)))
+ '((locals-types (x18983 . Integer) (tmp18984 . Integer)))
  (list
   (cons
    'start
@@ -1489,36 +1630,34 @@ running pass: build interference @ utilities.rkt:2084
 
 tmp18984 -> rsp Added 
 #<Instr: movq (#<Imm: 10> #<Var: tmp18984>)>   #<set: tmp18984 rsp>   
-tmp18984 -> tmp18984 Added 
+tmp18984 -> rsp Added 
 #<Instr: negq (#<Var: tmp18984>)>   #<set: tmp18984 rsp>   
 rax -> tmp18984 Added 
 rax -> rsp Added 
 #<Instr: movq (#<Imm: 42> #<Reg: rax>)>   #<set: rax tmp18984 rsp>   
-rax -> rax Added 
+rax -> rsp Added 
 #<Instr: addq (#<Var: tmp18984> #<Reg: rax>)>   #<set: rax rsp>   
 x18983 -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Var: x18983>)>   #<set: x18983 rsp>   
 rax -> rsp Added 
 #<Instr: movq (#<Var: x18983> #<Reg: rax>)>   #<set: rax rsp>   
-rax -> rax Added 
+rax -> rsp Added 
 #<Instr: addq (#<Imm: 10> #<Reg: rax>)>   #<set: rax rsp>   
 rax -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Reg: rax>)>   #<set: rax rsp>   
 #<Jmp: conclusion>   #<set:>   
-tmp18984 -> rax;
-tmp18984 -> tmp18984;
-tmp18984 -> rsp;
-x18983 -> rsp;
-rax -> rax;
 rax -> tmp18984;
 rax -> rsp;
 rsp -> rax;
 rsp -> x18983;
 rsp -> tmp18984;
+x18983 -> rsp;
+tmp18984 -> rax;
+tmp18984 -> rsp;
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
- '((locals-types (tmp18984 . Integer) (x18983 . Integer))
+ '((locals-types (x18983 . Integer) (tmp18984 . Integer))
    (conflicts . #<unweighted-graph>))
  (list
   (cons
@@ -1540,7 +1679,7 @@ pass output:  @ utilities.rkt:2087
 type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
- '((locals-types (tmp18984 . Integer) (x18983 . Integer))
+ '((locals-types (x18983 . Integer) (tmp18984 . Integer))
    (conflicts . #<unweighted-graph>))
  (list
   (cons
@@ -1723,6 +1862,18 @@ expected-result:
 
 running pass: uncover live @ utilities.rkt:2084
 
+I(K) ->#<Jmp: conclusion>
+R(K) ->#<set: rax rsp>
+W(K)-> #<set:>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: movq (#<Var: x18992> #<Reg: rax>)>
+R(K) ->#<set: x18992>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: x18992 rsp>
+I(K) ->#<Instr: movq (#<Imm: 100000001> #<Var: x18992>)>
+R(K) ->#<set:>
+W(K)-> #<set: x18992>
+Lafter(K)-> #<set: rsp>
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
@@ -1977,12 +2128,12 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (CProgram
  '((locals-types
-    (tmp19004 . Integer)
-    (tmp19005 . Integer)
-    (tmp19002 . Integer)
     (tmp19003 . Integer)
+    (tmp19004 . Integer)
+    (tmp19001 . Integer)
+    (tmp19002 . Integer)
     (tmp19000 . Integer)
-    (tmp19001 . Integer)))
+    (tmp19005 . Integer)))
  (list
   (cons
    'start
@@ -2022,12 +2173,12 @@ pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
  '((locals-types
-    (tmp19004 . Integer)
-    (tmp19005 . Integer)
-    (tmp19002 . Integer)
     (tmp19003 . Integer)
+    (tmp19004 . Integer)
+    (tmp19001 . Integer)
+    (tmp19002 . Integer)
     (tmp19000 . Integer)
-    (tmp19001 . Integer)))
+    (tmp19005 . Integer)))
  (list
   (cons
    'start
@@ -2060,12 +2211,12 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
  '((locals-types
-    (tmp19004 . Integer)
-    (tmp19005 . Integer)
-    (tmp19002 . Integer)
     (tmp19003 . Integer)
+    (tmp19004 . Integer)
+    (tmp19001 . Integer)
+    (tmp19002 . Integer)
     (tmp19000 . Integer)
-    (tmp19001 . Integer)))
+    (tmp19005 . Integer)))
  (list
   (cons
    'start
@@ -2109,16 +2260,96 @@ expected-result:
 
 running pass: uncover live @ utilities.rkt:2084
 
+I(K) ->#<Jmp: conclusion>
+R(K) ->#<set: rax rsp>
+W(K)-> #<set:>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Reg: rax>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: addq (#<Var: tmp19003> #<Reg: rax>)>
+R(K) ->#<set: rax tmp19003>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax tmp19003 rsp>
+I(K) ->#<Instr: movq (#<Var: tmp19000> #<Reg: rax>)>
+R(K) ->#<set: tmp19000>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: tmp19000 tmp19003 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: tmp19003>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: tmp19003>
+Lafter(K)-> #<set: rax tmp19000 rsp>
+I(K) ->#<Instr: subq (#<Var: tmp19005> #<Reg: rax>)>
+R(K) ->#<set: rax tmp19005>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax tmp19000 tmp19005 rsp>
+I(K) ->#<Instr: movq (#<Var: tmp19004> #<Reg: rax>)>
+R(K) ->#<set: tmp19004>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: tmp19000 tmp19004 tmp19005 rsp>
+I(K) ->#<Instr: negq (#<Var: tmp19005>)>
+R(K) ->#<set: tmp19005>
+W(K)-> #<set: tmp19005>
+Lafter(K)-> #<set: tmp19000 tmp19004 tmp19005 rsp>
+I(K) ->#<Instr: movq (#<Imm: 5> #<Var: tmp19005>)>
+R(K) ->#<set:>
+W(K)-> #<set: tmp19005>
+Lafter(K)-> #<set: tmp19000 tmp19004 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: tmp19004>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: tmp19004>
+Lafter(K)-> #<set: rax tmp19000 rsp>
+I(K) ->#<Instr: addq (#<Imm: 5> #<Reg: rax>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax tmp19000 rsp>
+I(K) ->#<Instr: movq (#<Imm: 5> #<Reg: rax>)>
+R(K) ->#<set:>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: tmp19000 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: tmp19000>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: tmp19000>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: addq (#<Var: tmp19002> #<Reg: rax>)>
+R(K) ->#<set: rax tmp19002>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax tmp19002 rsp>
+I(K) ->#<Instr: movq (#<Var: tmp19001> #<Reg: rax>)>
+R(K) ->#<set: tmp19001>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: tmp19001 tmp19002 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: tmp19002>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: tmp19002>
+Lafter(K)-> #<set: rax tmp19001 rsp>
+I(K) ->#<Instr: subq (#<Imm: 5> #<Reg: rax>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax tmp19001 rsp>
+I(K) ->#<Instr: movq (#<Imm: 5> #<Reg: rax>)>
+R(K) ->#<set:>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: tmp19001 rsp>
+I(K) ->#<Instr: negq (#<Var: tmp19001>)>
+R(K) ->#<set: tmp19001>
+W(K)-> #<set: tmp19001>
+Lafter(K)-> #<set: tmp19001 rsp>
+I(K) ->#<Instr: movq (#<Imm: 5> #<Var: tmp19001>)>
+R(K) ->#<set:>
+W(K)-> #<set: tmp19001>
+Lafter(K)-> #<set: rsp>
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
  '((locals-types
-    (tmp19004 . Integer)
-    (tmp19005 . Integer)
-    (tmp19002 . Integer)
     (tmp19003 . Integer)
+    (tmp19004 . Integer)
+    (tmp19001 . Integer)
+    (tmp19002 . Integer)
     (tmp19000 . Integer)
-    (tmp19001 . Integer)))
+    (tmp19005 . Integer)))
  (list
   (cons
    'start
@@ -2137,9 +2368,9 @@ pass output:  @ utilities.rkt:2087
       (set 'rax 'tmp19000 'rsp)
       (set 'rax 'tmp19000 'rsp)
       (set 'tmp19000 'tmp19004 'rsp)
-      (set 'tmp19000 'tmp19004 'rsp 'tmp19005)
-      (set 'tmp19000 'tmp19004 'rsp 'tmp19005)
-      (set 'rax 'tmp19000 'rsp 'tmp19005)
+      (set 'tmp19000 'tmp19004 'tmp19005 'rsp)
+      (set 'tmp19000 'tmp19004 'tmp19005 'rsp)
+      (set 'rax 'tmp19000 'tmp19005 'rsp)
       (set 'rax 'tmp19000 'rsp)
       (set 'tmp19000 'tmp19003 'rsp)
       (set 'rax 'tmp19003 'rsp)
@@ -2173,12 +2404,12 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
  '((locals-types
-    (tmp19004 . Integer)
-    (tmp19005 . Integer)
-    (tmp19002 . Integer)
     (tmp19003 . Integer)
+    (tmp19004 . Integer)
+    (tmp19001 . Integer)
+    (tmp19002 . Integer)
     (tmp19000 . Integer)
-    (tmp19001 . Integer)))
+    (tmp19005 . Integer)))
  (list
   (cons
    'start
@@ -2197,9 +2428,9 @@ type-check output:  @ utilities.rkt:2092
       (set 'rax 'tmp19000 'rsp)
       (set 'rax 'tmp19000 'rsp)
       (set 'tmp19000 'tmp19004 'rsp)
-      (set 'tmp19000 'tmp19004 'rsp 'tmp19005)
-      (set 'tmp19000 'tmp19004 'rsp 'tmp19005)
-      (set 'rax 'tmp19000 'rsp 'tmp19005)
+      (set 'tmp19000 'tmp19004 'tmp19005 'rsp)
+      (set 'tmp19000 'tmp19004 'tmp19005 'rsp)
+      (set 'rax 'tmp19000 'tmp19005 'rsp)
       (set 'rax 'tmp19000 'rsp)
       (set 'tmp19000 'tmp19003 'rsp)
       (set 'rax 'tmp19003 'rsp)
@@ -2246,13 +2477,13 @@ running pass: build interference @ utilities.rkt:2084
 
 tmp19001 -> rsp Added 
 #<Instr: movq (#<Imm: 5> #<Var: tmp19001>)>   #<set: tmp19001 rsp>   
-tmp19001 -> tmp19001 Added 
+tmp19001 -> rsp Added 
 #<Instr: negq (#<Var: tmp19001>)>   #<set: tmp19001 rsp>   
 rax -> tmp19001 Added 
 rax -> rsp Added 
 #<Instr: movq (#<Imm: 5> #<Reg: rax>)>   #<set: rax tmp19001 rsp>   
-rax -> rax Added 
-rax -> rax Added 
+rax -> tmp19001 Added 
+rax -> rsp Added 
 #<Instr: subq (#<Imm: 5> #<Reg: rax>)>   #<set: rax tmp19001 rsp>   
 tmp19002 -> tmp19001 Added 
 tmp19002 -> rsp Added 
@@ -2260,15 +2491,15 @@ tmp19002 -> rsp Added
 rax -> tmp19002 Added 
 rax -> rsp Added 
 #<Instr: movq (#<Var: tmp19001> #<Reg: rax>)>   #<set: rax tmp19002 rsp>   
-rax -> rax Added 
+rax -> rsp Added 
 #<Instr: addq (#<Var: tmp19002> #<Reg: rax>)>   #<set: rax rsp>   
 tmp19000 -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Var: tmp19000>)>   #<set: tmp19000 rsp>   
 rax -> tmp19000 Added 
 rax -> rsp Added 
 #<Instr: movq (#<Imm: 5> #<Reg: rax>)>   #<set: rax tmp19000 rsp>   
-rax -> rax Added 
-rax -> rax Added 
+rax -> tmp19000 Added 
+rax -> rsp Added 
 #<Instr: addq (#<Imm: 5> #<Reg: rax>)>   #<set: rax tmp19000 rsp>   
 tmp19004 -> tmp19000 Added 
 tmp19004 -> rsp Added 
@@ -2276,17 +2507,17 @@ tmp19004 -> rsp Added
 tmp19005 -> tmp19000 Added 
 tmp19005 -> tmp19004 Added 
 tmp19005 -> rsp Added 
-#<Instr: movq (#<Imm: 5> #<Var: tmp19005>)>   #<set: tmp19000 tmp19004 rsp tmp19005>   
-tmp19005 -> tmp19005 Added 
-tmp19005 -> tmp19005 Added 
-tmp19005 -> tmp19005 Added 
-#<Instr: negq (#<Var: tmp19005>)>   #<set: tmp19000 tmp19004 rsp tmp19005>   
+#<Instr: movq (#<Imm: 5> #<Var: tmp19005>)>   #<set: tmp19000 tmp19004 tmp19005 rsp>   
+tmp19005 -> tmp19000 Added 
+tmp19005 -> tmp19004 Added 
+tmp19005 -> rsp Added 
+#<Instr: negq (#<Var: tmp19005>)>   #<set: tmp19000 tmp19004 tmp19005 rsp>   
+rax -> tmp19000 Added 
+rax -> tmp19005 Added 
+rax -> rsp Added 
+#<Instr: movq (#<Var: tmp19004> #<Reg: rax>)>   #<set: rax tmp19000 tmp19005 rsp>   
 rax -> tmp19000 Added 
 rax -> rsp Added 
-rax -> tmp19005 Added 
-#<Instr: movq (#<Var: tmp19004> #<Reg: rax>)>   #<set: rax tmp19000 rsp tmp19005>   
-rax -> rax Added 
-rax -> rax Added 
 #<Instr: subq (#<Var: tmp19005> #<Reg: rax>)>   #<set: rax tmp19000 rsp>   
 tmp19003 -> tmp19000 Added 
 tmp19003 -> rsp Added 
@@ -2294,32 +2525,38 @@ tmp19003 -> rsp Added
 rax -> tmp19003 Added 
 rax -> rsp Added 
 #<Instr: movq (#<Var: tmp19000> #<Reg: rax>)>   #<set: rax tmp19003 rsp>   
-rax -> rax Added 
+rax -> rsp Added 
 #<Instr: addq (#<Var: tmp19003> #<Reg: rax>)>   #<set: rax rsp>   
 rax -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Reg: rax>)>   #<set: rax rsp>   
 #<Jmp: conclusion>   #<set:>   
-rax -> rax;
-rax -> tmp19000;
-rax -> tmp19001;
-rax -> tmp19002;
-rax -> tmp19003;
-rax -> rsp;
-rax -> tmp19005;
-tmp19004 -> tmp19000;
-tmp19004 -> rsp;
-tmp19004 -> tmp19005;
 tmp19005 -> rax;
 tmp19005 -> tmp19000;
 tmp19005 -> tmp19004;
 tmp19005 -> rsp;
-tmp19005 -> tmp19005;
-tmp19002 -> rax;
-tmp19002 -> tmp19001;
-tmp19002 -> rsp;
 tmp19003 -> rax;
 tmp19003 -> tmp19000;
 tmp19003 -> rsp;
+tmp19004 -> tmp19000;
+tmp19004 -> tmp19005;
+tmp19004 -> rsp;
+tmp19001 -> rax;
+tmp19001 -> tmp19002;
+tmp19001 -> rsp;
+tmp19002 -> rax;
+tmp19002 -> tmp19001;
+tmp19002 -> rsp;
+rax -> tmp19000;
+rax -> tmp19001;
+rax -> tmp19002;
+rax -> tmp19003;
+rax -> tmp19005;
+rax -> rsp;
+tmp19000 -> rax;
+tmp19000 -> tmp19003;
+tmp19000 -> tmp19004;
+tmp19000 -> tmp19005;
+tmp19000 -> rsp;
 rsp -> rax;
 rsp -> tmp19000;
 rsp -> tmp19001;
@@ -2327,25 +2564,16 @@ rsp -> tmp19002;
 rsp -> tmp19003;
 rsp -> tmp19004;
 rsp -> tmp19005;
-tmp19000 -> rax;
-tmp19000 -> tmp19003;
-tmp19000 -> tmp19004;
-tmp19000 -> rsp;
-tmp19000 -> tmp19005;
-tmp19001 -> rax;
-tmp19001 -> tmp19001;
-tmp19001 -> tmp19002;
-tmp19001 -> rsp;
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
  '((locals-types
-    (tmp19004 . Integer)
-    (tmp19005 . Integer)
-    (tmp19002 . Integer)
     (tmp19003 . Integer)
+    (tmp19004 . Integer)
+    (tmp19001 . Integer)
+    (tmp19002 . Integer)
     (tmp19000 . Integer)
-    (tmp19001 . Integer))
+    (tmp19005 . Integer))
    (conflicts . #<unweighted-graph>))
  (list
   (cons
@@ -2379,12 +2607,12 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
  '((locals-types
-    (tmp19004 . Integer)
-    (tmp19005 . Integer)
-    (tmp19002 . Integer)
     (tmp19003 . Integer)
+    (tmp19004 . Integer)
+    (tmp19001 . Integer)
+    (tmp19002 . Integer)
     (tmp19000 . Integer)
-    (tmp19001 . Integer))
+    (tmp19005 . Integer))
    (conflicts . #<unweighted-graph>))
  (list
   (cons
@@ -2673,17 +2901,17 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (CProgram
  '((locals-types
-    (tmp19020 . Integer)
+    (tmp19023 . Integer)
     (tmp19021 . Integer)
-    (tmp19018 . Integer)
-    (tmp19019 . Integer)
-    (tmp19016 . Integer)
-    (tmp19017 . Integer)
-    (y19014 . Integer)
-    (z19015 . Integer)
-    (x19013 . Integer)
     (tmp19022 . Integer)
-    (tmp19023 . Integer)))
+    (tmp19019 . Integer)
+    (tmp19020 . Integer)
+    (tmp19017 . Integer)
+    (tmp19018 . Integer)
+    (z19015 . Integer)
+    (tmp19016 . Integer)
+    (x19013 . Integer)
+    (y19014 . Integer)))
  (list
   (cons
    'start
@@ -2733,17 +2961,17 @@ pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
  '((locals-types
-    (tmp19020 . Integer)
+    (tmp19023 . Integer)
     (tmp19021 . Integer)
-    (tmp19018 . Integer)
-    (tmp19019 . Integer)
-    (tmp19016 . Integer)
-    (tmp19017 . Integer)
-    (y19014 . Integer)
-    (z19015 . Integer)
-    (x19013 . Integer)
     (tmp19022 . Integer)
-    (tmp19023 . Integer)))
+    (tmp19019 . Integer)
+    (tmp19020 . Integer)
+    (tmp19017 . Integer)
+    (tmp19018 . Integer)
+    (z19015 . Integer)
+    (tmp19016 . Integer)
+    (x19013 . Integer)
+    (y19014 . Integer)))
  (list
   (cons
    'start
@@ -2789,17 +3017,17 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
  '((locals-types
-    (tmp19020 . Integer)
+    (tmp19023 . Integer)
     (tmp19021 . Integer)
-    (tmp19018 . Integer)
-    (tmp19019 . Integer)
-    (tmp19016 . Integer)
-    (tmp19017 . Integer)
-    (y19014 . Integer)
-    (z19015 . Integer)
-    (x19013 . Integer)
     (tmp19022 . Integer)
-    (tmp19023 . Integer)))
+    (tmp19019 . Integer)
+    (tmp19020 . Integer)
+    (tmp19017 . Integer)
+    (tmp19018 . Integer)
+    (z19015 . Integer)
+    (tmp19016 . Integer)
+    (x19013 . Integer)
+    (y19014 . Integer)))
  (list
   (cons
    'start
@@ -2856,21 +3084,153 @@ expected-result:
 
 running pass: uncover live @ utilities.rkt:2084
 
+I(K) ->#<Jmp: conclusion>
+R(K) ->#<set: rax rsp>
+W(K)-> #<set:>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Reg: rax>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: addq (#<Var: tmp19023> #<Reg: rax>)>
+R(K) ->#<set: rax tmp19023>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax tmp19023 rsp>
+I(K) ->#<Instr: movq (#<Var: tmp19020> #<Reg: rax>)>
+R(K) ->#<set: tmp19020>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: tmp19020 tmp19023 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: tmp19023>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: tmp19023>
+Lafter(K)-> #<set: rax tmp19020 rsp>
+I(K) ->#<Instr: subq (#<Imm: 5> #<Reg: rax>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax tmp19020 rsp>
+I(K) ->#<Instr: movq (#<Var: x19013> #<Reg: rax>)>
+R(K) ->#<set: x19013>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: x19013 tmp19020 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: tmp19020>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: tmp19020>
+Lafter(K)-> #<set: rsp rax x19013>
+I(K) ->#<Instr: addq (#<Var: tmp19021> #<Reg: rax>)>
+R(K) ->#<set: rax tmp19021>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: tmp19021 rsp rax x19013>
+I(K) ->#<Instr: movq (#<Var: x19013> #<Reg: rax>)>
+R(K) ->#<set: x19013>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: x19013 tmp19021 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: tmp19021>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: tmp19021>
+Lafter(K)-> #<set: rsp rax x19013>
+I(K) ->#<Instr: addq (#<Var: z19015> #<Reg: rax>)>
+R(K) ->#<set: rax z19015>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: z19015 rsp rax x19013>
+I(K) ->#<Instr: movq (#<Imm: 5> #<Reg: rax>)>
+R(K) ->#<set:>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: x19013 z19015 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: z19015>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: z19015>
+Lafter(K)-> #<set: rsp rax x19013>
+I(K) ->#<Instr: addq (#<Var: tmp19022> #<Reg: rax>)>
+R(K) ->#<set: rax tmp19022>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: tmp19022 rsp rax x19013>
+I(K) ->#<Instr: movq (#<Imm: 10> #<Reg: rax>)>
+R(K) ->#<set:>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: x19013 tmp19022 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: tmp19022>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: tmp19022>
+Lafter(K)-> #<set: rsp rax x19013>
+I(K) ->#<Callq: read_int 0>
+R(K) ->#<set:>
+W(K)-> #<set: rdx rsi r8 r9 r10 rdi rcx>
+Lafter(K)-> #<set: rsp rax x19013>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: y19014>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: y19014>
+Lafter(K)-> #<set: rsp rax x19013>
+I(K) ->#<Instr: addq (#<Var: tmp19018> #<Reg: rax>)>
+R(K) ->#<set: rax tmp19018>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: tmp19018 rsp rax x19013>
+I(K) ->#<Instr: movq (#<Var: x19013> #<Reg: rax>)>
+R(K) ->#<set: x19013>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: x19013 tmp19018 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: tmp19018>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: tmp19018>
+Lafter(K)-> #<set: rsp rax x19013>
+I(K) ->#<Instr: subq (#<Var: tmp19019> #<Reg: rax>)>
+R(K) ->#<set: rax tmp19019>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: tmp19019 rsp rax x19013>
+I(K) ->#<Instr: movq (#<Var: x19013> #<Reg: rax>)>
+R(K) ->#<set: x19013>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: x19013 tmp19019 rsp>
+I(K) ->#<Instr: negq (#<Var: tmp19019>)>
+R(K) ->#<set: tmp19019>
+W(K)-> #<set: tmp19019>
+Lafter(K)-> #<set: x19013 tmp19019 rsp>
+I(K) ->#<Instr: movq (#<Var: x19013> #<Var: tmp19019>)>
+R(K) ->#<set: x19013>
+W(K)-> #<set: tmp19019>
+Lafter(K)-> #<set: x19013 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: x19013>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: x19013>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: addq (#<Var: tmp19017> #<Reg: rax>)>
+R(K) ->#<set: rax tmp19017>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax tmp19017 rsp>
+I(K) ->#<Instr: movq (#<Var: tmp19016> #<Reg: rax>)>
+R(K) ->#<set: tmp19016>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: tmp19016 tmp19017 rsp>
+I(K) ->#<Instr: negq (#<Var: tmp19017>)>
+R(K) ->#<set: tmp19017>
+W(K)-> #<set: tmp19017>
+Lafter(K)-> #<set: tmp19016 tmp19017 rsp>
+I(K) ->#<Instr: movq (#<Imm: 5> #<Var: tmp19017>)>
+R(K) ->#<set:>
+W(K)-> #<set: tmp19017>
+Lafter(K)-> #<set: tmp19016 rsp>
+I(K) ->#<Instr: negq (#<Var: tmp19016>)>
+R(K) ->#<set: tmp19016>
+W(K)-> #<set: tmp19016>
+Lafter(K)-> #<set: tmp19016 rsp>
+I(K) ->#<Instr: movq (#<Imm: 4> #<Var: tmp19016>)>
+R(K) ->#<set:>
+W(K)-> #<set: tmp19016>
+Lafter(K)-> #<set: rsp>
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
  '((locals-types
-    (tmp19020 . Integer)
+    (tmp19023 . Integer)
     (tmp19021 . Integer)
-    (tmp19018 . Integer)
-    (tmp19019 . Integer)
-    (tmp19016 . Integer)
-    (tmp19017 . Integer)
-    (y19014 . Integer)
-    (z19015 . Integer)
-    (x19013 . Integer)
     (tmp19022 . Integer)
-    (tmp19023 . Integer)))
+    (tmp19019 . Integer)
+    (tmp19020 . Integer)
+    (tmp19017 . Integer)
+    (tmp19018 . Integer)
+    (z19015 . Integer)
+    (tmp19016 . Integer)
+    (x19013 . Integer)
+    (y19014 . Integer)))
  (list
   (cons
    'start
@@ -2887,26 +3247,26 @@ pass output:  @ utilities.rkt:2087
       (set 'x19013 'rsp)
       (set 'x19013 'tmp19019 'rsp)
       (set 'x19013 'tmp19019 'rsp)
-      (set 'rax 'x19013 'tmp19019 'rsp)
-      (set 'rax 'x19013 'rsp)
+      (set 'tmp19019 'rsp 'rax 'x19013)
+      (set 'rsp 'rax 'x19013)
       (set 'x19013 'tmp19018 'rsp)
-      (set 'rax 'x19013 'tmp19018 'rsp)
-      (set 'rax 'x19013 'rsp)
-      (set 'rax 'x19013 'rsp)
-      (set 'rax 'x19013 'rsp)
-      (set 'tmp19022 'x19013 'rsp)
-      (set 'x19013 'rsp 'rax 'tmp19022)
-      (set 'rax 'x19013 'rsp)
+      (set 'tmp19018 'rsp 'rax 'x19013)
+      (set 'rsp 'rax 'x19013)
+      (set 'rsp 'rax 'x19013)
+      (set 'rsp 'rax 'x19013)
+      (set 'x19013 'tmp19022 'rsp)
+      (set 'tmp19022 'rsp 'rax 'x19013)
+      (set 'rsp 'rax 'x19013)
       (set 'x19013 'z19015 'rsp)
-      (set 'rax 'x19013 'z19015 'rsp)
-      (set 'rax 'x19013 'rsp)
-      (set 'x19013 'rsp 'tmp19021)
-      (set 'rax 'x19013 'rsp 'tmp19021)
-      (set 'rax 'x19013 'rsp)
+      (set 'z19015 'rsp 'rax 'x19013)
+      (set 'rsp 'rax 'x19013)
+      (set 'x19013 'tmp19021 'rsp)
+      (set 'tmp19021 'rsp 'rax 'x19013)
+      (set 'rsp 'rax 'x19013)
       (set 'x19013 'tmp19020 'rsp)
       (set 'rax 'tmp19020 'rsp)
       (set 'rax 'tmp19020 'rsp)
-      (set 'tmp19023 'tmp19020 'rsp)
+      (set 'tmp19020 'tmp19023 'rsp)
       (set 'rax 'tmp19023 'rsp)
       (set 'rax 'rsp)
       (set 'rax 'rsp)
@@ -2951,17 +3311,17 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
  '((locals-types
-    (tmp19020 . Integer)
+    (tmp19023 . Integer)
     (tmp19021 . Integer)
-    (tmp19018 . Integer)
-    (tmp19019 . Integer)
-    (tmp19016 . Integer)
-    (tmp19017 . Integer)
-    (y19014 . Integer)
-    (z19015 . Integer)
-    (x19013 . Integer)
     (tmp19022 . Integer)
-    (tmp19023 . Integer)))
+    (tmp19019 . Integer)
+    (tmp19020 . Integer)
+    (tmp19017 . Integer)
+    (tmp19018 . Integer)
+    (z19015 . Integer)
+    (tmp19016 . Integer)
+    (x19013 . Integer)
+    (y19014 . Integer)))
  (list
   (cons
    'start
@@ -2978,26 +3338,26 @@ type-check output:  @ utilities.rkt:2092
       (set 'x19013 'rsp)
       (set 'x19013 'tmp19019 'rsp)
       (set 'x19013 'tmp19019 'rsp)
-      (set 'rax 'x19013 'tmp19019 'rsp)
-      (set 'rax 'x19013 'rsp)
+      (set 'tmp19019 'rsp 'rax 'x19013)
+      (set 'rsp 'rax 'x19013)
       (set 'x19013 'tmp19018 'rsp)
-      (set 'rax 'x19013 'tmp19018 'rsp)
-      (set 'rax 'x19013 'rsp)
-      (set 'rax 'x19013 'rsp)
-      (set 'rax 'x19013 'rsp)
-      (set 'tmp19022 'x19013 'rsp)
-      (set 'x19013 'rsp 'rax 'tmp19022)
-      (set 'rax 'x19013 'rsp)
+      (set 'tmp19018 'rsp 'rax 'x19013)
+      (set 'rsp 'rax 'x19013)
+      (set 'rsp 'rax 'x19013)
+      (set 'rsp 'rax 'x19013)
+      (set 'x19013 'tmp19022 'rsp)
+      (set 'tmp19022 'rsp 'rax 'x19013)
+      (set 'rsp 'rax 'x19013)
       (set 'x19013 'z19015 'rsp)
-      (set 'rax 'x19013 'z19015 'rsp)
-      (set 'rax 'x19013 'rsp)
-      (set 'x19013 'rsp 'tmp19021)
-      (set 'rax 'x19013 'rsp 'tmp19021)
-      (set 'rax 'x19013 'rsp)
+      (set 'z19015 'rsp 'rax 'x19013)
+      (set 'rsp 'rax 'x19013)
+      (set 'x19013 'tmp19021 'rsp)
+      (set 'tmp19021 'rsp 'rax 'x19013)
+      (set 'rsp 'rax 'x19013)
       (set 'x19013 'tmp19020 'rsp)
       (set 'rax 'tmp19020 'rsp)
       (set 'rax 'tmp19020 'rsp)
-      (set 'tmp19023 'tmp19020 'rsp)
+      (set 'tmp19020 'tmp19023 'rsp)
       (set 'rax 'tmp19023 'rsp)
       (set 'rax 'rsp)
       (set 'rax 'rsp)
@@ -3055,199 +3415,232 @@ running pass: build interference @ utilities.rkt:2084
 
 tmp19016 -> rsp Added 
 #<Instr: movq (#<Imm: 4> #<Var: tmp19016>)>   #<set: tmp19016 rsp>   
-tmp19016 -> tmp19016 Added 
+tmp19016 -> rsp Added 
 #<Instr: negq (#<Var: tmp19016>)>   #<set: tmp19016 rsp>   
 tmp19017 -> tmp19016 Added 
 tmp19017 -> rsp Added 
 #<Instr: movq (#<Imm: 5> #<Var: tmp19017>)>   #<set: tmp19016 tmp19017 rsp>   
-tmp19017 -> tmp19017 Added 
-tmp19017 -> tmp19017 Added 
+tmp19017 -> tmp19016 Added 
+tmp19017 -> rsp Added 
 #<Instr: negq (#<Var: tmp19017>)>   #<set: tmp19016 tmp19017 rsp>   
 rax -> tmp19017 Added 
 rax -> rsp Added 
 #<Instr: movq (#<Var: tmp19016> #<Reg: rax>)>   #<set: rax tmp19017 rsp>   
-rax -> rax Added 
+rax -> rsp Added 
 #<Instr: addq (#<Var: tmp19017> #<Reg: rax>)>   #<set: rax rsp>   
 x19013 -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Var: x19013>)>   #<set: x19013 rsp>   
 tmp19019 -> rsp Added 
 #<Instr: movq (#<Var: x19013> #<Var: tmp19019>)>   #<set: x19013 tmp19019 rsp>   
-tmp19019 -> tmp19019 Added 
-tmp19019 -> tmp19019 Added 
+tmp19019 -> x19013 Added 
+tmp19019 -> rsp Added 
 #<Instr: negq (#<Var: tmp19019>)>   #<set: x19013 tmp19019 rsp>   
 rax -> tmp19019 Added 
 rax -> rsp Added 
-#<Instr: movq (#<Var: x19013> #<Reg: rax>)>   #<set: rax x19013 tmp19019 rsp>   
-rax -> rax Added 
-rax -> rax Added 
-#<Instr: subq (#<Var: tmp19019> #<Reg: rax>)>   #<set: rax x19013 rsp>   
+#<Instr: movq (#<Var: x19013> #<Reg: rax>)>   #<set: tmp19019 rsp rax x19013>   
+rax -> rsp Added 
+rax -> x19013 Added 
+#<Instr: subq (#<Var: tmp19019> #<Reg: rax>)>   #<set: rsp rax x19013>   
 tmp19018 -> x19013 Added 
 tmp19018 -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Var: tmp19018>)>   #<set: x19013 tmp19018 rsp>   
 rax -> tmp19018 Added 
 rax -> rsp Added 
-#<Instr: movq (#<Var: x19013> #<Reg: rax>)>   #<set: rax x19013 tmp19018 rsp>   
-rax -> rax Added 
-rax -> rax Added 
-#<Instr: addq (#<Var: tmp19018> #<Reg: rax>)>   #<set: rax x19013 rsp>   
-y19014 -> x19013 Added 
+#<Instr: movq (#<Var: x19013> #<Reg: rax>)>   #<set: tmp19018 rsp rax x19013>   
+rax -> rsp Added 
+rax -> x19013 Added 
+#<Instr: addq (#<Var: tmp19018> #<Reg: rax>)>   #<set: rsp rax x19013>   
 y19014 -> rsp Added 
-#<Instr: movq (#<Reg: rax> #<Var: y19014>)>   #<set: rax x19013 rsp>   
-rdx -> rdx Added 
-rdx -> rdx Added 
-rdx -> rdx Added 
-rsi -> rsi Added 
-rsi -> rsi Added 
-rsi -> rsi Added 
-r8 -> r8 Added 
-r8 -> r8 Added 
-r8 -> r8 Added 
-r9 -> r9 Added 
-r9 -> r9 Added 
-r9 -> r9 Added 
-r10 -> r10 Added 
-r10 -> r10 Added 
-r10 -> r10 Added 
-rdi -> rdi Added 
-rdi -> rdi Added 
-rdi -> rdi Added 
-rcx -> rcx Added 
-rcx -> rcx Added 
-rcx -> rcx Added 
-#<Callq: read_int 0>   #<set: rax x19013 rsp>   
+y19014 -> x19013 Added 
+#<Instr: movq (#<Reg: rax> #<Var: y19014>)>   #<set: rsp rax x19013>   
+rdx -> rsp Added 
+rdx -> rax Added 
+rdx -> x19013 Added 
+rsi -> rsp Added 
+rsi -> rax Added 
+rsi -> x19013 Added 
+r8 -> rsp Added 
+r8 -> rax Added 
+r8 -> x19013 Added 
+r9 -> rsp Added 
+r9 -> rax Added 
+r9 -> x19013 Added 
+r10 -> rsp Added 
+r10 -> rax Added 
+r10 -> x19013 Added 
+rdi -> rsp Added 
+rdi -> rax Added 
+rdi -> x19013 Added 
+rcx -> rsp Added 
+rcx -> rax Added 
+rcx -> x19013 Added 
+#<Callq: read_int 0>   #<set: rsp rax x19013>   
 tmp19022 -> x19013 Added 
 tmp19022 -> rsp Added 
-#<Instr: movq (#<Reg: rax> #<Var: tmp19022>)>   #<set: tmp19022 x19013 rsp>   
-rax -> x19013 Added 
-rax -> rsp Added 
+#<Instr: movq (#<Reg: rax> #<Var: tmp19022>)>   #<set: x19013 tmp19022 rsp>   
 rax -> tmp19022 Added 
-#<Instr: movq (#<Imm: 10> #<Reg: rax>)>   #<set: x19013 rsp rax tmp19022>   
-rax -> rax Added 
-rax -> rax Added 
-#<Instr: addq (#<Var: tmp19022> #<Reg: rax>)>   #<set: rax x19013 rsp>   
+rax -> rsp Added 
+rax -> x19013 Added 
+#<Instr: movq (#<Imm: 10> #<Reg: rax>)>   #<set: tmp19022 rsp rax x19013>   
+rax -> rsp Added 
+rax -> x19013 Added 
+#<Instr: addq (#<Var: tmp19022> #<Reg: rax>)>   #<set: rsp rax x19013>   
 z19015 -> x19013 Added 
 z19015 -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Var: z19015>)>   #<set: x19013 z19015 rsp>   
-rax -> x19013 Added 
 rax -> z19015 Added 
 rax -> rsp Added 
-#<Instr: movq (#<Imm: 5> #<Reg: rax>)>   #<set: rax x19013 z19015 rsp>   
-rax -> rax Added 
-rax -> rax Added 
-#<Instr: addq (#<Var: z19015> #<Reg: rax>)>   #<set: rax x19013 rsp>   
+rax -> x19013 Added 
+#<Instr: movq (#<Imm: 5> #<Reg: rax>)>   #<set: z19015 rsp rax x19013>   
+rax -> rsp Added 
+rax -> x19013 Added 
+#<Instr: addq (#<Var: z19015> #<Reg: rax>)>   #<set: rsp rax x19013>   
 tmp19021 -> x19013 Added 
 tmp19021 -> rsp Added 
-#<Instr: movq (#<Reg: rax> #<Var: tmp19021>)>   #<set: x19013 rsp tmp19021>   
-rax -> rsp Added 
+#<Instr: movq (#<Reg: rax> #<Var: tmp19021>)>   #<set: x19013 tmp19021 rsp>   
 rax -> tmp19021 Added 
-#<Instr: movq (#<Var: x19013> #<Reg: rax>)>   #<set: rax x19013 rsp tmp19021>   
-rax -> rax Added 
-rax -> rax Added 
-#<Instr: addq (#<Var: tmp19021> #<Reg: rax>)>   #<set: rax x19013 rsp>   
+rax -> rsp Added 
+#<Instr: movq (#<Var: x19013> #<Reg: rax>)>   #<set: tmp19021 rsp rax x19013>   
+rax -> rsp Added 
+rax -> x19013 Added 
+#<Instr: addq (#<Var: tmp19021> #<Reg: rax>)>   #<set: rsp rax x19013>   
 tmp19020 -> x19013 Added 
 tmp19020 -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Var: tmp19020>)>   #<set: x19013 tmp19020 rsp>   
 rax -> tmp19020 Added 
 rax -> rsp Added 
 #<Instr: movq (#<Var: x19013> #<Reg: rax>)>   #<set: rax tmp19020 rsp>   
-rax -> rax Added 
-rax -> rax Added 
+rax -> tmp19020 Added 
+rax -> rsp Added 
 #<Instr: subq (#<Imm: 5> #<Reg: rax>)>   #<set: rax tmp19020 rsp>   
 tmp19023 -> tmp19020 Added 
 tmp19023 -> rsp Added 
-#<Instr: movq (#<Reg: rax> #<Var: tmp19023>)>   #<set: tmp19023 tmp19020 rsp>   
+#<Instr: movq (#<Reg: rax> #<Var: tmp19023>)>   #<set: tmp19020 tmp19023 rsp>   
 rax -> tmp19023 Added 
 rax -> rsp Added 
 #<Instr: movq (#<Var: tmp19020> #<Reg: rax>)>   #<set: rax tmp19023 rsp>   
-rax -> rax Added 
+rax -> rsp Added 
 #<Instr: addq (#<Var: tmp19023> #<Reg: rax>)>   #<set: rax rsp>   
 rax -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Reg: rax>)>   #<set: rax rsp>   
 #<Jmp: conclusion>   #<set:>   
-r10 -> r10;
-r9 -> r9;
-rdx -> rdx;
-rcx -> rcx;
-rax -> tmp19023;
+r10 -> rsp;
+r10 -> rax;
+r10 -> x19013;
+r9 -> rsp;
+r9 -> rax;
+r9 -> x19013;
+rdx -> rsp;
+rdx -> rax;
+rdx -> x19013;
+rcx -> rsp;
+rcx -> rax;
+rcx -> x19013;
 rax -> x19013;
-rax -> z19015;
-rax -> tmp19017;
+rax -> rdx;
 rax -> tmp19018;
 rax -> tmp19019;
 rax -> tmp19020;
-rax -> rax;
-rax -> tmp19022;
-rax -> rsp;
 rax -> tmp19021;
-r8 -> r8;
-rdi -> rdi;
-tmp19022 -> rax;
-tmp19022 -> x19013;
-tmp19022 -> rsp;
+rax -> tmp19022;
+rax -> r9;
+rax -> rdi;
+rax -> rcx;
+rax -> z19015;
+rax -> tmp19017;
+rax -> rsi;
+rax -> tmp19023;
+rax -> r8;
+rax -> r10;
+rax -> rsp;
+r8 -> rsp;
+r8 -> rax;
+r8 -> x19013;
+rdi -> rsp;
+rdi -> rax;
+rdi -> x19013;
 tmp19023 -> rax;
 tmp19023 -> tmp19020;
 tmp19023 -> rsp;
-tmp19020 -> rax;
-tmp19020 -> tmp19023;
-tmp19020 -> x19013;
-tmp19020 -> rsp;
+tmp19021 -> rsp;
 tmp19021 -> rax;
 tmp19021 -> x19013;
-tmp19021 -> rsp;
-tmp19018 -> rax;
-tmp19018 -> x19013;
-tmp19018 -> rsp;
-tmp19019 -> rax;
-tmp19019 -> tmp19019;
+tmp19022 -> rsp;
+tmp19022 -> rax;
+tmp19022 -> x19013;
 tmp19019 -> rsp;
-tmp19016 -> tmp19016;
-tmp19016 -> tmp19017;
-tmp19016 -> rsp;
+tmp19019 -> rax;
+tmp19019 -> x19013;
+tmp19020 -> tmp19023;
+tmp19020 -> rsp;
+tmp19020 -> rax;
+tmp19020 -> x19013;
 tmp19017 -> rax;
 tmp19017 -> tmp19016;
-tmp19017 -> tmp19017;
 tmp19017 -> rsp;
-y19014 -> x19013;
-y19014 -> rsp;
+tmp19018 -> rsp;
+tmp19018 -> rax;
+tmp19018 -> x19013;
+z19015 -> rsp;
 z19015 -> rax;
 z19015 -> x19013;
-z19015 -> rsp;
-x19013 -> y19014;
-x19013 -> z19015;
-x19013 -> tmp19018;
-x19013 -> tmp19020;
+tmp19016 -> tmp19017;
+tmp19016 -> rsp;
 x19013 -> rax;
-x19013 -> tmp19022;
-x19013 -> rsp;
+x19013 -> y19014;
+x19013 -> rdx;
+x19013 -> rsi;
+x19013 -> tmp19018;
+x19013 -> tmp19019;
+x19013 -> tmp19020;
 x19013 -> tmp19021;
-rsp -> tmp19023;
-rsp -> x19013;
+x19013 -> tmp19022;
+x19013 -> r8;
+x19013 -> r9;
+x19013 -> rdi;
+x19013 -> rcx;
+x19013 -> z19015;
+x19013 -> r10;
+x19013 -> rsp;
+y19014 -> x19013;
+y19014 -> rsp;
 rsp -> y19014;
-rsp -> z19015;
-rsp -> tmp19016;
-rsp -> tmp19017;
 rsp -> tmp19018;
 rsp -> tmp19019;
 rsp -> tmp19020;
 rsp -> tmp19021;
-rsp -> rax;
 rsp -> tmp19022;
-rsi -> rsi;
+rsp -> r9;
+rsp -> r10;
+rsp -> rax;
+rsp -> x19013;
+rsp -> rdi;
+rsp -> rcx;
+rsp -> z19015;
+rsp -> rdx;
+rsp -> tmp19016;
+rsp -> tmp19017;
+rsp -> rsi;
+rsp -> tmp19023;
+rsp -> r8;
+rsi -> rsp;
+rsi -> rax;
+rsi -> x19013;
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
  '((locals-types
-    (tmp19020 . Integer)
+    (tmp19023 . Integer)
     (tmp19021 . Integer)
-    (tmp19018 . Integer)
-    (tmp19019 . Integer)
-    (tmp19016 . Integer)
-    (tmp19017 . Integer)
-    (y19014 . Integer)
-    (z19015 . Integer)
-    (x19013 . Integer)
     (tmp19022 . Integer)
-    (tmp19023 . Integer))
+    (tmp19019 . Integer)
+    (tmp19020 . Integer)
+    (tmp19017 . Integer)
+    (tmp19018 . Integer)
+    (z19015 . Integer)
+    (tmp19016 . Integer)
+    (x19013 . Integer)
+    (y19014 . Integer))
    (conflicts . #<unweighted-graph>))
  (list
   (cons
@@ -3294,17 +3687,17 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
  '((locals-types
-    (tmp19020 . Integer)
+    (tmp19023 . Integer)
     (tmp19021 . Integer)
-    (tmp19018 . Integer)
-    (tmp19019 . Integer)
-    (tmp19016 . Integer)
-    (tmp19017 . Integer)
-    (y19014 . Integer)
-    (z19015 . Integer)
-    (x19013 . Integer)
     (tmp19022 . Integer)
-    (tmp19023 . Integer))
+    (tmp19019 . Integer)
+    (tmp19020 . Integer)
+    (tmp19017 . Integer)
+    (tmp19018 . Integer)
+    (z19015 . Integer)
+    (tmp19016 . Integer)
+    (x19013 . Integer)
+    (y19014 . Integer))
    (conflicts . #<unweighted-graph>))
  (list
   (cons
@@ -3496,10 +3889,10 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (CProgram
  '((locals-types
-    (tmp19034 . Integer)
-    (x19032 . Integer)
     (x19033 . Integer)
-    (y19031 . Integer)))
+    (tmp19034 . Integer)
+    (y19031 . Integer)
+    (x19032 . Integer)))
  (list
   (cons
    'start
@@ -3533,10 +3926,10 @@ pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
  '((locals-types
-    (tmp19034 . Integer)
-    (x19032 . Integer)
     (x19033 . Integer)
-    (y19031 . Integer)))
+    (tmp19034 . Integer)
+    (y19031 . Integer)
+    (x19032 . Integer)))
  (list
   (cons
    'start
@@ -3557,10 +3950,10 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
  '((locals-types
-    (tmp19034 . Integer)
-    (x19032 . Integer)
     (x19033 . Integer)
-    (y19031 . Integer)))
+    (tmp19034 . Integer)
+    (y19031 . Integer)
+    (x19032 . Integer)))
  (list
   (cons
    'start
@@ -3592,14 +3985,46 @@ expected-result:
 
 running pass: uncover live @ utilities.rkt:2084
 
+I(K) ->#<Jmp: conclusion>
+R(K) ->#<set: rax rsp>
+W(K)-> #<set:>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: movq (#<Var: y19031> #<Reg: rax>)>
+R(K) ->#<set: y19031>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: y19031 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: y19031>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: y19031>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: addq (#<Var: tmp19034> #<Reg: rax>)>
+R(K) ->#<set: rax tmp19034>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax tmp19034 rsp>
+I(K) ->#<Instr: movq (#<Var: x19032> #<Reg: rax>)>
+R(K) ->#<set: x19032>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: x19032 tmp19034 rsp>
+I(K) ->#<Instr: movq (#<Var: x19033> #<Var: tmp19034>)>
+R(K) ->#<set: x19033>
+W(K)-> #<set: tmp19034>
+Lafter(K)-> #<set: x19032 x19033 rsp>
+I(K) ->#<Instr: movq (#<Imm: 22> #<Var: x19033>)>
+R(K) ->#<set:>
+W(K)-> #<set: x19033>
+Lafter(K)-> #<set: x19032 rsp>
+I(K) ->#<Instr: movq (#<Imm: 20> #<Var: x19032>)>
+R(K) ->#<set:>
+W(K)-> #<set: x19032>
+Lafter(K)-> #<set: rsp>
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
  '((locals-types
-    (tmp19034 . Integer)
-    (x19032 . Integer)
     (x19033 . Integer)
-    (y19031 . Integer)))
+    (tmp19034 . Integer)
+    (y19031 . Integer)
+    (x19032 . Integer)))
  (list
   (cons
    'start
@@ -3630,10 +4055,10 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
  '((locals-types
-    (tmp19034 . Integer)
-    (x19032 . Integer)
     (x19033 . Integer)
-    (y19031 . Integer)))
+    (tmp19034 . Integer)
+    (y19031 . Integer)
+    (x19032 . Integer)))
  (list
   (cons
    'start
@@ -3686,38 +4111,37 @@ tmp19034 -> rsp Added
 rax -> tmp19034 Added 
 rax -> rsp Added 
 #<Instr: movq (#<Var: x19032> #<Reg: rax>)>   #<set: rax tmp19034 rsp>   
-rax -> rax Added 
+rax -> rsp Added 
 #<Instr: addq (#<Var: tmp19034> #<Reg: rax>)>   #<set: rax rsp>   
 y19031 -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Var: y19031>)>   #<set: y19031 rsp>   
 rax -> rsp Added 
 #<Instr: movq (#<Var: y19031> #<Reg: rax>)>   #<set: rax rsp>   
 #<Jmp: conclusion>   #<set:>   
-rax -> rax;
-rax -> tmp19034;
-rax -> rsp;
+x19033 -> x19032;
+x19033 -> rsp;
 tmp19034 -> rax;
 tmp19034 -> x19032;
 tmp19034 -> rsp;
+y19031 -> rsp;
+rax -> tmp19034;
+rax -> rsp;
+x19032 -> x19033;
+x19032 -> tmp19034;
+x19032 -> rsp;
 rsp -> rax;
 rsp -> y19031;
 rsp -> x19032;
 rsp -> x19033;
 rsp -> tmp19034;
-x19032 -> x19033;
-x19032 -> tmp19034;
-x19032 -> rsp;
-x19033 -> x19032;
-x19033 -> rsp;
-y19031 -> rsp;
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
  '((locals-types
-    (tmp19034 . Integer)
-    (x19032 . Integer)
     (x19033 . Integer)
-    (y19031 . Integer))
+    (tmp19034 . Integer)
+    (y19031 . Integer)
+    (x19032 . Integer))
    (conflicts . #<unweighted-graph>))
  (list
   (cons
@@ -3739,10 +4163,10 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
  '((locals-types
-    (tmp19034 . Integer)
-    (x19032 . Integer)
     (x19033 . Integer)
-    (y19031 . Integer))
+    (tmp19034 . Integer)
+    (y19031 . Integer)
+    (x19032 . Integer))
    (conflicts . #<unweighted-graph>))
  (list
   (cons
@@ -3903,7 +4327,7 @@ type checking... @ utilities.rkt:2089
 type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (CProgram
- '((locals-types (x.219044 . Integer) (y19042 . Integer) (x.119043 . Integer)))
+ '((locals-types (x.119043 . Integer) (x.219044 . Integer) (y19042 . Integer)))
  (list
   (cons
    'start
@@ -3934,7 +4358,7 @@ running pass: instruction selection @ utilities.rkt:2084
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
- '((locals-types (x.219044 . Integer) (y19042 . Integer) (x.119043 . Integer)))
+ '((locals-types (x.119043 . Integer) (x.219044 . Integer) (y19042 . Integer)))
  (list
   (cons
    'start
@@ -3953,7 +4377,7 @@ pass output:  @ utilities.rkt:2087
 type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
- '((locals-types (x.219044 . Integer) (y19042 . Integer) (x.119043 . Integer)))
+ '((locals-types (x.119043 . Integer) (x.219044 . Integer) (y19042 . Integer)))
  (list
   (cons
    'start
@@ -3984,10 +4408,38 @@ expected-result:
 
 running pass: uncover live @ utilities.rkt:2084
 
+I(K) ->#<Jmp: conclusion>
+R(K) ->#<set: rax rsp>
+W(K)-> #<set:>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: movq (#<Var: y19042> #<Reg: rax>)>
+R(K) ->#<set: y19042>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: y19042 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: y19042>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: y19042>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: addq (#<Var: x.219044> #<Reg: rax>)>
+R(K) ->#<set: rax x.219044>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax x.219044 rsp>
+I(K) ->#<Instr: movq (#<Var: x.119043> #<Reg: rax>)>
+R(K) ->#<set: x.119043>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: x.119043 x.219044 rsp>
+I(K) ->#<Instr: movq (#<Imm: 22> #<Var: x.219044>)>
+R(K) ->#<set:>
+W(K)-> #<set: x.219044>
+Lafter(K)-> #<set: x.119043 rsp>
+I(K) ->#<Instr: movq (#<Imm: 20> #<Var: x.119043>)>
+R(K) ->#<set:>
+W(K)-> #<set: x.119043>
+Lafter(K)-> #<set: rsp>
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
- '((locals-types (x.219044 . Integer) (y19042 . Integer) (x.119043 . Integer)))
+ '((locals-types (x.119043 . Integer) (x.219044 . Integer) (y19042 . Integer)))
  (list
   (cons
    'start
@@ -4015,7 +4467,7 @@ pass output:  @ utilities.rkt:2087
 type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
- '((locals-types (x.219044 . Integer) (y19042 . Integer) (x.119043 . Integer)))
+ '((locals-types (x.119043 . Integer) (x.219044 . Integer) (y19042 . Integer)))
  (list
   (cons
    'start
@@ -4063,20 +4515,19 @@ x.219044 -> rsp Added
 rax -> x.219044 Added 
 rax -> rsp Added 
 #<Instr: movq (#<Var: x.119043> #<Reg: rax>)>   #<set: rax x.219044 rsp>   
-rax -> rax Added 
+rax -> rsp Added 
 #<Instr: addq (#<Var: x.219044> #<Reg: rax>)>   #<set: rax rsp>   
 y19042 -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Var: y19042>)>   #<set: y19042 rsp>   
 rax -> rsp Added 
 #<Instr: movq (#<Var: y19042> #<Reg: rax>)>   #<set: rax rsp>   
 #<Jmp: conclusion>   #<set:>   
+x.119043 -> x.219044;
+x.119043 -> rsp;
 x.219044 -> rax;
 x.219044 -> x.119043;
 x.219044 -> rsp;
 y19042 -> rsp;
-x.119043 -> x.219044;
-x.119043 -> rsp;
-rax -> rax;
 rax -> x.219044;
 rax -> rsp;
 rsp -> rax;
@@ -4086,7 +4537,7 @@ rsp -> x.219044;
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
- '((locals-types (x.219044 . Integer) (y19042 . Integer) (x.119043 . Integer))
+ '((locals-types (x.119043 . Integer) (x.219044 . Integer) (y19042 . Integer))
    (conflicts . #<unweighted-graph>))
  (list
   (cons
@@ -4106,7 +4557,7 @@ pass output:  @ utilities.rkt:2087
 type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
- '((locals-types (x.219044 . Integer) (y19042 . Integer) (x.119043 . Integer))
+ '((locals-types (x.119043 . Integer) (x.219044 . Integer) (y19042 . Integer))
    (conflicts . #<unweighted-graph>))
  (list
   (cons
@@ -4272,9 +4723,9 @@ type-check output:  @ utilities.rkt:2092
 (CProgram
  '((locals-types
     (tmp19052 . Integer)
+    (tmp19055 . Integer)
     (tmp19053 . Integer)
-    (tmp19054 . Integer)
-    (tmp19055 . Integer)))
+    (tmp19054 . Integer)))
  (list
   (cons
    'start
@@ -4311,9 +4762,9 @@ pass output:  @ utilities.rkt:2087
 (X86Program
  '((locals-types
     (tmp19052 . Integer)
+    (tmp19055 . Integer)
     (tmp19053 . Integer)
-    (tmp19054 . Integer)
-    (tmp19055 . Integer)))
+    (tmp19054 . Integer)))
  (list
   (cons
    'start
@@ -4340,9 +4791,9 @@ type-check output:  @ utilities.rkt:2092
 (X86Program
  '((locals-types
     (tmp19052 . Integer)
+    (tmp19055 . Integer)
     (tmp19053 . Integer)
-    (tmp19054 . Integer)
-    (tmp19055 . Integer)))
+    (tmp19054 . Integer)))
  (list
   (cons
    'start
@@ -4379,14 +4830,66 @@ expected-result:
 
 running pass: uncover live @ utilities.rkt:2084
 
+I(K) ->#<Jmp: conclusion>
+R(K) ->#<set: rax rsp>
+W(K)-> #<set:>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Reg: rax>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: addq (#<Var: tmp19053> #<Reg: rax>)>
+R(K) ->#<set: rax tmp19053>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax tmp19053 rsp>
+I(K) ->#<Instr: movq (#<Var: tmp19052> #<Reg: rax>)>
+R(K) ->#<set: tmp19052>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: tmp19052 tmp19053 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: tmp19053>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: tmp19053>
+Lafter(K)-> #<set: rax tmp19052 rsp>
+I(K) ->#<Instr: subq (#<Var: tmp19055> #<Reg: rax>)>
+R(K) ->#<set: rax tmp19055>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax tmp19052 tmp19055 rsp>
+I(K) ->#<Instr: movq (#<Var: tmp19054> #<Reg: rax>)>
+R(K) ->#<set: tmp19054>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: tmp19052 tmp19054 tmp19055 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: tmp19055>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: tmp19055>
+Lafter(K)-> #<set: rax tmp19052 tmp19054 rsp>
+I(K) ->#<Callq: read_int 0>
+R(K) ->#<set:>
+W(K)-> #<set: rdx rsi r8 r9 r10 rdi rcx>
+Lafter(K)-> #<set: rax tmp19052 tmp19054 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: tmp19054>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: tmp19054>
+Lafter(K)-> #<set: rax tmp19052 rsp>
+I(K) ->#<Callq: read_int 0>
+R(K) ->#<set:>
+W(K)-> #<set: rdx rsi r8 r9 r10 rdi rcx>
+Lafter(K)-> #<set: rax tmp19052 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: tmp19052>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: tmp19052>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Callq: read_int 0>
+R(K) ->#<set:>
+W(K)-> #<set: rdx rsi r8 r9 r10 rdi rcx>
+Lafter(K)-> #<set: rax rsp>
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
  '((locals-types
     (tmp19052 . Integer)
+    (tmp19055 . Integer)
     (tmp19053 . Integer)
-    (tmp19054 . Integer)
-    (tmp19055 . Integer)))
+    (tmp19054 . Integer)))
  (list
   (cons
    'start
@@ -4397,13 +4900,13 @@ pass output:  @ utilities.rkt:2087
       (set 'rax 'rsp)
       (set 'rax 'tmp19052 'rsp)
       (set 'rax 'tmp19052 'rsp)
-      (set 'tmp19052 'rsp 'rax 'tmp19054)
-      (set 'tmp19052 'rsp 'rax 'tmp19054)
-      (set 'tmp19054 'tmp19055 'tmp19052 'rsp)
-      (set 'rax 'tmp19055 'tmp19052 'rsp)
+      (set 'rax 'tmp19052 'tmp19054 'rsp)
+      (set 'rax 'tmp19052 'tmp19054 'rsp)
+      (set 'tmp19052 'tmp19054 'tmp19055 'rsp)
+      (set 'rax 'tmp19052 'tmp19055 'rsp)
       (set 'rax 'tmp19052 'rsp)
-      (set 'tmp19052 'rsp 'tmp19053)
-      (set 'rax 'rsp 'tmp19053)
+      (set 'tmp19052 'tmp19053 'rsp)
+      (set 'rax 'tmp19053 'rsp)
       (set 'rax 'rsp)
       (set 'rax 'rsp)
       (set)))
@@ -4428,9 +4931,9 @@ type-check output:  @ utilities.rkt:2092
 (X86Program
  '((locals-types
     (tmp19052 . Integer)
+    (tmp19055 . Integer)
     (tmp19053 . Integer)
-    (tmp19054 . Integer)
-    (tmp19055 . Integer)))
+    (tmp19054 . Integer)))
  (list
   (cons
    'start
@@ -4441,13 +4944,13 @@ type-check output:  @ utilities.rkt:2092
       (set 'rax 'rsp)
       (set 'rax 'tmp19052 'rsp)
       (set 'rax 'tmp19052 'rsp)
-      (set 'tmp19052 'rsp 'rax 'tmp19054)
-      (set 'tmp19052 'rsp 'rax 'tmp19054)
-      (set 'tmp19054 'tmp19055 'tmp19052 'rsp)
-      (set 'rax 'tmp19055 'tmp19052 'rsp)
+      (set 'rax 'tmp19052 'tmp19054 'rsp)
+      (set 'rax 'tmp19052 'tmp19054 'rsp)
+      (set 'tmp19052 'tmp19054 'tmp19055 'rsp)
+      (set 'rax 'tmp19052 'tmp19055 'rsp)
       (set 'rax 'tmp19052 'rsp)
-      (set 'tmp19052 'rsp 'tmp19053)
-      (set 'rax 'rsp 'tmp19053)
+      (set 'tmp19052 'tmp19053 'rsp)
+      (set 'rax 'tmp19053 'rsp)
       (set 'rax 'rsp)
       (set 'rax 'rsp)
       (set)))
@@ -4482,139 +4985,187 @@ expected-result:
 
 running pass: build interference @ utilities.rkt:2084
 
-rdx -> rdx Added 
-rdx -> rdx Added 
-rsi -> rsi Added 
-rsi -> rsi Added 
-r8 -> r8 Added 
-r8 -> r8 Added 
-r9 -> r9 Added 
-r9 -> r9 Added 
-r10 -> r10 Added 
-r10 -> r10 Added 
-rdi -> rdi Added 
-rdi -> rdi Added 
-rcx -> rcx Added 
-rcx -> rcx Added 
+rdx -> rax Added 
+rdx -> rsp Added 
+rsi -> rax Added 
+rsi -> rsp Added 
+r8 -> rax Added 
+r8 -> rsp Added 
+r9 -> rax Added 
+r9 -> rsp Added 
+r10 -> rax Added 
+r10 -> rsp Added 
+rdi -> rax Added 
+rdi -> rsp Added 
+rcx -> rax Added 
+rcx -> rsp Added 
 #<Callq: read_int 0>   #<set: rax rsp>   
 tmp19052 -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Var: tmp19052>)>   #<set: rax tmp19052 rsp>   
-rdx -> rdx Added 
-rdx -> rdx Added 
-rdx -> rdx Added 
-rsi -> rsi Added 
-rsi -> rsi Added 
-rsi -> rsi Added 
-r8 -> r8 Added 
-r8 -> r8 Added 
-r8 -> r8 Added 
-r9 -> r9 Added 
-r9 -> r9 Added 
-r9 -> r9 Added 
-r10 -> r10 Added 
-r10 -> r10 Added 
-r10 -> r10 Added 
-rdi -> rdi Added 
-rdi -> rdi Added 
-rdi -> rdi Added 
-rcx -> rcx Added 
-rcx -> rcx Added 
-rcx -> rcx Added 
+rdx -> rax Added 
+rdx -> tmp19052 Added 
+rdx -> rsp Added 
+rsi -> rax Added 
+rsi -> tmp19052 Added 
+rsi -> rsp Added 
+r8 -> rax Added 
+r8 -> tmp19052 Added 
+r8 -> rsp Added 
+r9 -> rax Added 
+r9 -> tmp19052 Added 
+r9 -> rsp Added 
+r10 -> rax Added 
+r10 -> tmp19052 Added 
+r10 -> rsp Added 
+rdi -> rax Added 
+rdi -> tmp19052 Added 
+rdi -> rsp Added 
+rcx -> rax Added 
+rcx -> tmp19052 Added 
+rcx -> rsp Added 
 #<Callq: read_int 0>   #<set: rax tmp19052 rsp>   
 tmp19054 -> tmp19052 Added 
 tmp19054 -> rsp Added 
-#<Instr: movq (#<Reg: rax> #<Var: tmp19054>)>   #<set: tmp19052 rsp rax tmp19054>   
-rdx -> rdx Added 
-rdx -> rdx Added 
-rdx -> rdx Added 
-rdx -> rdx Added 
-rsi -> rsi Added 
-rsi -> rsi Added 
-rsi -> rsi Added 
-rsi -> rsi Added 
-r8 -> r8 Added 
-r8 -> r8 Added 
-r8 -> r8 Added 
-r8 -> r8 Added 
-r9 -> r9 Added 
-r9 -> r9 Added 
-r9 -> r9 Added 
-r9 -> r9 Added 
-r10 -> r10 Added 
-r10 -> r10 Added 
-r10 -> r10 Added 
-r10 -> r10 Added 
-rdi -> rdi Added 
-rdi -> rdi Added 
-rdi -> rdi Added 
-rdi -> rdi Added 
-rcx -> rcx Added 
-rcx -> rcx Added 
-rcx -> rcx Added 
-rcx -> rcx Added 
-#<Callq: read_int 0>   #<set: tmp19052 rsp rax tmp19054>   
-tmp19055 -> tmp19054 Added 
+#<Instr: movq (#<Reg: rax> #<Var: tmp19054>)>   #<set: rax tmp19052 tmp19054 rsp>   
+rdx -> rax Added 
+rdx -> tmp19052 Added 
+rdx -> tmp19054 Added 
+rdx -> rsp Added 
+rsi -> rax Added 
+rsi -> tmp19052 Added 
+rsi -> tmp19054 Added 
+rsi -> rsp Added 
+r8 -> rax Added 
+r8 -> tmp19052 Added 
+r8 -> tmp19054 Added 
+r8 -> rsp Added 
+r9 -> rax Added 
+r9 -> tmp19052 Added 
+r9 -> tmp19054 Added 
+r9 -> rsp Added 
+r10 -> rax Added 
+r10 -> tmp19052 Added 
+r10 -> tmp19054 Added 
+r10 -> rsp Added 
+rdi -> rax Added 
+rdi -> tmp19052 Added 
+rdi -> tmp19054 Added 
+rdi -> rsp Added 
+rcx -> rax Added 
+rcx -> tmp19052 Added 
+rcx -> tmp19054 Added 
+rcx -> rsp Added 
+#<Callq: read_int 0>   #<set: rax tmp19052 tmp19054 rsp>   
 tmp19055 -> tmp19052 Added 
+tmp19055 -> tmp19054 Added 
 tmp19055 -> rsp Added 
-#<Instr: movq (#<Reg: rax> #<Var: tmp19055>)>   #<set: tmp19054 tmp19055 tmp19052 rsp>   
+#<Instr: movq (#<Reg: rax> #<Var: tmp19055>)>   #<set: tmp19052 tmp19054 tmp19055 rsp>   
+rax -> tmp19052 Added 
 rax -> tmp19055 Added 
+rax -> rsp Added 
+#<Instr: movq (#<Var: tmp19054> #<Reg: rax>)>   #<set: rax tmp19052 tmp19055 rsp>   
 rax -> tmp19052 Added 
 rax -> rsp Added 
-#<Instr: movq (#<Var: tmp19054> #<Reg: rax>)>   #<set: rax tmp19055 tmp19052 rsp>   
-rax -> rax Added 
-rax -> rax Added 
 #<Instr: subq (#<Var: tmp19055> #<Reg: rax>)>   #<set: rax tmp19052 rsp>   
 tmp19053 -> tmp19052 Added 
 tmp19053 -> rsp Added 
-#<Instr: movq (#<Reg: rax> #<Var: tmp19053>)>   #<set: tmp19052 rsp tmp19053>   
-rax -> rsp Added 
+#<Instr: movq (#<Reg: rax> #<Var: tmp19053>)>   #<set: tmp19052 tmp19053 rsp>   
 rax -> tmp19053 Added 
-#<Instr: movq (#<Var: tmp19052> #<Reg: rax>)>   #<set: rax rsp tmp19053>   
-rax -> rax Added 
+rax -> rsp Added 
+#<Instr: movq (#<Var: tmp19052> #<Reg: rax>)>   #<set: rax tmp19053 rsp>   
+rax -> rsp Added 
 #<Instr: addq (#<Var: tmp19053> #<Reg: rax>)>   #<set: rax rsp>   
 rax -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Reg: rax>)>   #<set: rax rsp>   
 #<Jmp: conclusion>   #<set:>   
-tmp19052 -> tmp19055;
-tmp19052 -> rax;
-tmp19052 -> tmp19054;
-tmp19052 -> rsp;
-tmp19052 -> tmp19053;
+r10 -> rax;
+r10 -> tmp19052;
+r10 -> tmp19054;
+r10 -> rsp;
+r9 -> rax;
+r9 -> tmp19052;
+r9 -> tmp19054;
+r9 -> rsp;
+rdx -> rax;
+rdx -> tmp19052;
+rdx -> tmp19054;
+rdx -> rsp;
+rcx -> rax;
+rcx -> tmp19052;
+rcx -> tmp19054;
+rcx -> rsp;
+rax -> rdx;
+rax -> rsi;
+rax -> tmp19052;
+rax -> tmp19053;
+rax -> r9;
+rax -> rdi;
+rax -> rcx;
+rax -> tmp19055;
+rax -> r8;
+rax -> r10;
+rax -> rsp;
+r8 -> rax;
+r8 -> tmp19052;
+r8 -> tmp19054;
+r8 -> rsp;
+rdi -> rax;
+rdi -> tmp19052;
+rdi -> tmp19054;
+rdi -> rsp;
+rsp -> rax;
+rsp -> rdx;
+rsp -> rsi;
+rsp -> tmp19052;
+rsp -> tmp19053;
+rsp -> tmp19054;
+rsp -> r9;
+rsp -> r10;
+rsp -> rdi;
+rsp -> rcx;
+rsp -> tmp19055;
+rsp -> r8;
+tmp19055 -> rax;
+tmp19055 -> tmp19052;
+tmp19055 -> tmp19054;
+tmp19055 -> rsp;
+rsi -> rax;
+rsi -> tmp19052;
+rsi -> tmp19054;
+rsi -> rsp;
 tmp19053 -> rax;
 tmp19053 -> tmp19052;
 tmp19053 -> rsp;
-r10 -> r10;
-r9 -> r9;
-rdx -> rdx;
-rcx -> rcx;
-rax -> rax;
-rax -> tmp19055;
-rax -> tmp19052;
-rax -> rsp;
-rax -> tmp19053;
-r8 -> r8;
-rdi -> rdi;
-rsp -> tmp19055;
-rsp -> tmp19052;
-rsp -> tmp19053;
-rsp -> rax;
-rsp -> tmp19054;
-rsi -> rsi;
-tmp19054 -> tmp19055;
+tmp19054 -> rdx;
+tmp19054 -> rsi;
 tmp19054 -> tmp19052;
+tmp19054 -> r9;
+tmp19054 -> rdi;
+tmp19054 -> rcx;
+tmp19054 -> tmp19055;
+tmp19054 -> r8;
+tmp19054 -> r10;
 tmp19054 -> rsp;
-tmp19055 -> tmp19052;
-tmp19055 -> rsp;
-tmp19055 -> rax;
-tmp19055 -> tmp19054;
+tmp19052 -> rax;
+tmp19052 -> rdx;
+tmp19052 -> rsi;
+tmp19052 -> tmp19053;
+tmp19052 -> tmp19054;
+tmp19052 -> r9;
+tmp19052 -> rdi;
+tmp19052 -> rcx;
+tmp19052 -> tmp19055;
+tmp19052 -> r8;
+tmp19052 -> r10;
+tmp19052 -> rsp;
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
  '((locals-types
     (tmp19052 . Integer)
+    (tmp19055 . Integer)
     (tmp19053 . Integer)
-    (tmp19054 . Integer)
-    (tmp19055 . Integer))
+    (tmp19054 . Integer))
    (conflicts . #<unweighted-graph>))
  (list
   (cons
@@ -4642,9 +5193,9 @@ type-check output:  @ utilities.rkt:2092
 (X86Program
  '((locals-types
     (tmp19052 . Integer)
+    (tmp19055 . Integer)
     (tmp19053 . Integer)
-    (tmp19054 . Integer)
-    (tmp19055 . Integer))
+    (tmp19054 . Integer))
    (conflicts . #<unweighted-graph>))
  (list
   (cons
@@ -4825,12 +5376,12 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (CProgram
  '((locals-types
-    (tmp19068 . Integer)
-    (tmp19066 . Integer)
     (tmp19067 . Integer)
-    (tmp19064 . Integer)
+    (tmp19068 . Integer)
     (tmp19065 . Integer)
-    (tmp19063 . Integer)))
+    (tmp19066 . Integer)
+    (tmp19063 . Integer)
+    (tmp19064 . Integer)))
  (list
   (cons
    'start
@@ -4870,12 +5421,12 @@ pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
  '((locals-types
-    (tmp19068 . Integer)
-    (tmp19066 . Integer)
     (tmp19067 . Integer)
-    (tmp19064 . Integer)
+    (tmp19068 . Integer)
     (tmp19065 . Integer)
-    (tmp19063 . Integer)))
+    (tmp19066 . Integer)
+    (tmp19063 . Integer)
+    (tmp19064 . Integer)))
  (list
   (cons
    'start
@@ -4905,12 +5456,12 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
  '((locals-types
-    (tmp19068 . Integer)
-    (tmp19066 . Integer)
     (tmp19067 . Integer)
-    (tmp19064 . Integer)
+    (tmp19068 . Integer)
     (tmp19065 . Integer)
-    (tmp19063 . Integer)))
+    (tmp19066 . Integer)
+    (tmp19063 . Integer)
+    (tmp19064 . Integer)))
  (list
   (cons
    'start
@@ -4951,16 +5502,84 @@ expected-result:
 
 running pass: uncover live @ utilities.rkt:2084
 
+I(K) ->#<Jmp: conclusion>
+R(K) ->#<set: rax rsp>
+W(K)-> #<set:>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Reg: rax>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: addq (#<Var: tmp19065> #<Reg: rax>)>
+R(K) ->#<set: rax tmp19065>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax tmp19065 rsp>
+I(K) ->#<Instr: movq (#<Var: tmp19063> #<Reg: rax>)>
+R(K) ->#<set: tmp19063>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: tmp19063 tmp19065 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: tmp19065>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: tmp19065>
+Lafter(K)-> #<set: rax tmp19063 rsp>
+I(K) ->#<Instr: subq (#<Var: tmp19067> #<Reg: rax>)>
+R(K) ->#<set: rax tmp19067>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax tmp19063 tmp19067 rsp>
+I(K) ->#<Instr: movq (#<Var: tmp19066> #<Reg: rax>)>
+R(K) ->#<set: tmp19066>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: tmp19063 tmp19066 tmp19067 rsp>
+I(K) ->#<Instr: negq (#<Var: tmp19067>)>
+R(K) ->#<set: tmp19067>
+W(K)-> #<set: tmp19067>
+Lafter(K)-> #<set: tmp19063 tmp19066 tmp19067 rsp>
+I(K) ->#<Instr: movq (#<Var: tmp19068> #<Var: tmp19067>)>
+R(K) ->#<set: tmp19068>
+W(K)-> #<set: tmp19067>
+Lafter(K)-> #<set: tmp19063 tmp19066 tmp19068 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: tmp19068>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: tmp19068>
+Lafter(K)-> #<set: rax tmp19063 tmp19066 rsp>
+I(K) ->#<Callq: read_int 0>
+R(K) ->#<set:>
+W(K)-> #<set: rdx rsi r8 r9 r10 rdi rcx>
+Lafter(K)-> #<set: rax tmp19063 tmp19066 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: tmp19066>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: tmp19066>
+Lafter(K)-> #<set: rax tmp19063 rsp>
+I(K) ->#<Callq: read_int 0>
+R(K) ->#<set:>
+W(K)-> #<set: rdx rsi r8 r9 r10 rdi rcx>
+Lafter(K)-> #<set: rax tmp19063 rsp>
+I(K) ->#<Instr: negq (#<Var: tmp19063>)>
+R(K) ->#<set: tmp19063>
+W(K)-> #<set: tmp19063>
+Lafter(K)-> #<set: rax tmp19063 rsp>
+I(K) ->#<Instr: movq (#<Var: tmp19064> #<Var: tmp19063>)>
+R(K) ->#<set: tmp19064>
+W(K)-> #<set: tmp19063>
+Lafter(K)-> #<set: rax tmp19064 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: tmp19064>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: tmp19064>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Callq: read_int 0>
+R(K) ->#<set:>
+W(K)-> #<set: rdx rsi r8 r9 r10 rdi rcx>
+Lafter(K)-> #<set: rax rsp>
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
  '((locals-types
-    (tmp19068 . Integer)
-    (tmp19066 . Integer)
     (tmp19067 . Integer)
-    (tmp19064 . Integer)
+    (tmp19068 . Integer)
     (tmp19065 . Integer)
-    (tmp19063 . Integer)))
+    (tmp19066 . Integer)
+    (tmp19063 . Integer)
+    (tmp19064 . Integer)))
  (list
   (cons
    'start
@@ -5009,12 +5628,12 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
  '((locals-types
-    (tmp19068 . Integer)
-    (tmp19066 . Integer)
     (tmp19067 . Integer)
-    (tmp19064 . Integer)
+    (tmp19068 . Integer)
     (tmp19065 . Integer)
-    (tmp19063 . Integer)))
+    (tmp19066 . Integer)
+    (tmp19063 . Integer)
+    (tmp19064 . Integer)))
  (list
   (cons
    'start
@@ -5074,82 +5693,82 @@ expected-result:
 
 running pass: build interference @ utilities.rkt:2084
 
-rdx -> rdx Added 
-rdx -> rdx Added 
-rsi -> rsi Added 
-rsi -> rsi Added 
-r8 -> r8 Added 
-r8 -> r8 Added 
-r9 -> r9 Added 
-r9 -> r9 Added 
-r10 -> r10 Added 
-r10 -> r10 Added 
-rdi -> rdi Added 
-rdi -> rdi Added 
-rcx -> rcx Added 
-rcx -> rcx Added 
+rdx -> rax Added 
+rdx -> rsp Added 
+rsi -> rax Added 
+rsi -> rsp Added 
+r8 -> rax Added 
+r8 -> rsp Added 
+r9 -> rax Added 
+r9 -> rsp Added 
+r10 -> rax Added 
+r10 -> rsp Added 
+rdi -> rax Added 
+rdi -> rsp Added 
+rcx -> rax Added 
+rcx -> rsp Added 
 #<Callq: read_int 0>   #<set: rax rsp>   
 tmp19064 -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Var: tmp19064>)>   #<set: rax tmp19064 rsp>   
 tmp19063 -> rax Added 
 tmp19063 -> rsp Added 
 #<Instr: movq (#<Var: tmp19064> #<Var: tmp19063>)>   #<set: rax tmp19063 rsp>   
-tmp19063 -> tmp19063 Added 
-tmp19063 -> tmp19063 Added 
+tmp19063 -> rax Added 
+tmp19063 -> rsp Added 
 #<Instr: negq (#<Var: tmp19063>)>   #<set: rax tmp19063 rsp>   
-rdx -> rdx Added 
-rdx -> rdx Added 
-rdx -> rdx Added 
-rsi -> rsi Added 
-rsi -> rsi Added 
-rsi -> rsi Added 
-r8 -> r8 Added 
-r8 -> r8 Added 
-r8 -> r8 Added 
-r9 -> r9 Added 
-r9 -> r9 Added 
-r9 -> r9 Added 
-r10 -> r10 Added 
-r10 -> r10 Added 
-r10 -> r10 Added 
-rdi -> rdi Added 
-rdi -> rdi Added 
-rdi -> rdi Added 
-rcx -> rcx Added 
-rcx -> rcx Added 
-rcx -> rcx Added 
+rdx -> rax Added 
+rdx -> tmp19063 Added 
+rdx -> rsp Added 
+rsi -> rax Added 
+rsi -> tmp19063 Added 
+rsi -> rsp Added 
+r8 -> rax Added 
+r8 -> tmp19063 Added 
+r8 -> rsp Added 
+r9 -> rax Added 
+r9 -> tmp19063 Added 
+r9 -> rsp Added 
+r10 -> rax Added 
+r10 -> tmp19063 Added 
+r10 -> rsp Added 
+rdi -> rax Added 
+rdi -> tmp19063 Added 
+rdi -> rsp Added 
+rcx -> rax Added 
+rcx -> tmp19063 Added 
+rcx -> rsp Added 
 #<Callq: read_int 0>   #<set: rax tmp19063 rsp>   
 tmp19066 -> tmp19063 Added 
 tmp19066 -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Var: tmp19066>)>   #<set: rax tmp19063 tmp19066 rsp>   
-rdx -> rdx Added 
-rdx -> rdx Added 
-rdx -> rdx Added 
-rdx -> rdx Added 
-rsi -> rsi Added 
-rsi -> rsi Added 
-rsi -> rsi Added 
-rsi -> rsi Added 
-r8 -> r8 Added 
-r8 -> r8 Added 
-r8 -> r8 Added 
-r8 -> r8 Added 
-r9 -> r9 Added 
-r9 -> r9 Added 
-r9 -> r9 Added 
-r9 -> r9 Added 
-r10 -> r10 Added 
-r10 -> r10 Added 
-r10 -> r10 Added 
-r10 -> r10 Added 
-rdi -> rdi Added 
-rdi -> rdi Added 
-rdi -> rdi Added 
-rdi -> rdi Added 
-rcx -> rcx Added 
-rcx -> rcx Added 
-rcx -> rcx Added 
-rcx -> rcx Added 
+rdx -> rax Added 
+rdx -> tmp19063 Added 
+rdx -> tmp19066 Added 
+rdx -> rsp Added 
+rsi -> rax Added 
+rsi -> tmp19063 Added 
+rsi -> tmp19066 Added 
+rsi -> rsp Added 
+r8 -> rax Added 
+r8 -> tmp19063 Added 
+r8 -> tmp19066 Added 
+r8 -> rsp Added 
+r9 -> rax Added 
+r9 -> tmp19063 Added 
+r9 -> tmp19066 Added 
+r9 -> rsp Added 
+r10 -> rax Added 
+r10 -> tmp19063 Added 
+r10 -> tmp19066 Added 
+r10 -> rsp Added 
+rdi -> rax Added 
+rdi -> tmp19063 Added 
+rdi -> tmp19066 Added 
+rdi -> rsp Added 
+rcx -> rax Added 
+rcx -> tmp19063 Added 
+rcx -> tmp19066 Added 
+rcx -> rsp Added 
 #<Callq: read_int 0>   #<set: rax tmp19063 tmp19066 rsp>   
 tmp19068 -> tmp19063 Added 
 tmp19068 -> tmp19066 Added 
@@ -5159,16 +5778,16 @@ tmp19067 -> tmp19063 Added
 tmp19067 -> tmp19066 Added 
 tmp19067 -> rsp Added 
 #<Instr: movq (#<Var: tmp19068> #<Var: tmp19067>)>   #<set: tmp19063 tmp19066 tmp19067 rsp>   
-tmp19067 -> tmp19067 Added 
-tmp19067 -> tmp19067 Added 
-tmp19067 -> tmp19067 Added 
+tmp19067 -> tmp19063 Added 
+tmp19067 -> tmp19066 Added 
+tmp19067 -> rsp Added 
 #<Instr: negq (#<Var: tmp19067>)>   #<set: tmp19063 tmp19066 tmp19067 rsp>   
 rax -> tmp19063 Added 
 rax -> tmp19067 Added 
 rax -> rsp Added 
 #<Instr: movq (#<Var: tmp19066> #<Reg: rax>)>   #<set: rax tmp19063 tmp19067 rsp>   
-rax -> rax Added 
-rax -> rax Added 
+rax -> tmp19063 Added 
+rax -> rsp Added 
 #<Instr: subq (#<Var: tmp19067> #<Reg: rax>)>   #<set: rax tmp19063 rsp>   
 tmp19065 -> tmp19063 Added 
 tmp19065 -> rsp Added 
@@ -5176,63 +5795,109 @@ tmp19065 -> rsp Added
 rax -> tmp19065 Added 
 rax -> rsp Added 
 #<Instr: movq (#<Var: tmp19063> #<Reg: rax>)>   #<set: rax tmp19065 rsp>   
-rax -> rax Added 
+rax -> rsp Added 
 #<Instr: addq (#<Var: tmp19065> #<Reg: rax>)>   #<set: rax rsp>   
 rax -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Reg: rax>)>   #<set: rax rsp>   
 #<Jmp: conclusion>   #<set:>   
-r10 -> r10;
-r9 -> r9;
-rdx -> rdx;
-rcx -> rcx;
-rax -> rax;
-rax -> tmp19063;
-rax -> tmp19065;
-rax -> tmp19067;
-rax -> rsp;
-r8 -> r8;
-tmp19068 -> tmp19063;
-tmp19068 -> tmp19066;
-tmp19068 -> rsp;
-tmp19066 -> tmp19063;
-tmp19066 -> tmp19067;
-tmp19066 -> tmp19068;
-tmp19066 -> rsp;
-rdi -> rdi;
+r10 -> rax;
+r10 -> tmp19063;
+r10 -> tmp19066;
+r10 -> rsp;
+r9 -> rax;
+r9 -> tmp19063;
+r9 -> tmp19066;
+r9 -> rsp;
+rdx -> rax;
+rdx -> tmp19063;
+rdx -> tmp19066;
+rdx -> rsp;
+rcx -> rax;
+rcx -> tmp19063;
+rcx -> tmp19066;
+rcx -> rsp;
 tmp19067 -> rax;
 tmp19067 -> tmp19063;
 tmp19067 -> tmp19066;
-tmp19067 -> tmp19067;
 tmp19067 -> rsp;
-rsp -> rax;
-rsp -> tmp19063;
-rsp -> tmp19064;
-rsp -> tmp19065;
-rsp -> tmp19066;
-rsp -> tmp19067;
-rsp -> tmp19068;
-tmp19064 -> rsp;
+tmp19068 -> tmp19063;
+tmp19068 -> tmp19066;
+tmp19068 -> rsp;
 tmp19065 -> rax;
 tmp19065 -> tmp19063;
 tmp19065 -> rsp;
-rsi -> rsi;
+tmp19066 -> rdx;
+tmp19066 -> rsi;
+tmp19066 -> tmp19067;
+tmp19066 -> tmp19068;
+tmp19066 -> r8;
+tmp19066 -> r9;
+tmp19066 -> rdi;
+tmp19066 -> rcx;
+tmp19066 -> tmp19063;
+tmp19066 -> r10;
+tmp19066 -> rsp;
 tmp19063 -> rax;
-tmp19063 -> tmp19063;
-tmp19063 -> tmp19065;
+tmp19063 -> rdx;
 tmp19063 -> tmp19066;
 tmp19063 -> tmp19067;
 tmp19063 -> tmp19068;
+tmp19063 -> r8;
+tmp19063 -> r9;
+tmp19063 -> rdi;
+tmp19063 -> rcx;
+tmp19063 -> rsi;
+tmp19063 -> tmp19065;
+tmp19063 -> r10;
 tmp19063 -> rsp;
+rax -> rdx;
+rax -> tmp19067;
+rax -> r8;
+rax -> r9;
+rax -> rdi;
+rax -> rcx;
+rax -> tmp19063;
+rax -> rsi;
+rax -> tmp19065;
+rax -> r10;
+rax -> rsp;
+tmp19064 -> rsp;
+r8 -> rax;
+r8 -> tmp19063;
+r8 -> tmp19066;
+r8 -> rsp;
+rdi -> rax;
+rdi -> tmp19063;
+rdi -> tmp19066;
+rdi -> rsp;
+rsp -> rax;
+rsp -> tmp19066;
+rsp -> tmp19067;
+rsp -> tmp19068;
+rsp -> r8;
+rsp -> r9;
+rsp -> r10;
+rsp -> rdi;
+rsp -> rcx;
+rsp -> tmp19063;
+rsp -> rdx;
+rsp -> tmp19064;
+rsp -> rsi;
+rsp -> tmp19065;
+rsi -> rax;
+rsi -> tmp19063;
+rsi -> tmp19066;
+rsi -> rsp;
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
  '((locals-types
-    (tmp19068 . Integer)
-    (tmp19066 . Integer)
     (tmp19067 . Integer)
-    (tmp19064 . Integer)
+    (tmp19068 . Integer)
     (tmp19065 . Integer)
-    (tmp19063 . Integer))
+    (tmp19066 . Integer)
+    (tmp19063 . Integer)
+    (tmp19064 . Integer))
    (conflicts . #<unweighted-graph>))
  (list
   (cons
@@ -5263,12 +5928,12 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
  '((locals-types
-    (tmp19068 . Integer)
-    (tmp19066 . Integer)
     (tmp19067 . Integer)
-    (tmp19064 . Integer)
+    (tmp19068 . Integer)
     (tmp19065 . Integer)
-    (tmp19063 . Integer))
+    (tmp19066 . Integer)
+    (tmp19063 . Integer)
+    (tmp19064 . Integer))
    (conflicts . #<unweighted-graph>))
  (list
   (cons
@@ -5453,6 +6118,22 @@ expected-result:
 
 running pass: uncover live @ utilities.rkt:2084
 
+I(K) ->#<Jmp: conclusion>
+R(K) ->#<set: rax rsp>
+W(K)-> #<set:>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Reg: rax>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: addq (#<Imm: 22> #<Reg: rax>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: movq (#<Imm: 20> #<Reg: rax>)>
+R(K) ->#<set:>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rsp>
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
@@ -5504,12 +6185,11 @@ running pass: build interference @ utilities.rkt:2084
 
 rax -> rsp Added 
 #<Instr: movq (#<Imm: 20> #<Reg: rax>)>   #<set: rax rsp>   
-rax -> rax Added 
+rax -> rsp Added 
 #<Instr: addq (#<Imm: 22> #<Reg: rax>)>   #<set: rax rsp>   
 rax -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Reg: rax>)>   #<set: rax rsp>   
 #<Jmp: conclusion>   #<set:>   
-rax -> rax;
 rax -> rsp;
 rsp -> rax;
 pass output:  @ utilities.rkt:2087
@@ -5696,9 +6376,9 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (CProgram
  '((locals-types
+    (tmp19083 . Integer)
     (tmp19084 . Integer)
     (tmp19085 . Integer)
-    (tmp19083 . Integer)
     (tmp19086 . Integer)))
  (list
   (cons
@@ -5733,9 +6413,9 @@ pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
  '((locals-types
+    (tmp19083 . Integer)
     (tmp19084 . Integer)
     (tmp19085 . Integer)
-    (tmp19083 . Integer)
     (tmp19086 . Integer)))
  (list
   (cons
@@ -5764,9 +6444,9 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
  '((locals-types
+    (tmp19083 . Integer)
     (tmp19084 . Integer)
     (tmp19085 . Integer)
-    (tmp19083 . Integer)
     (tmp19086 . Integer)))
  (list
   (cons
@@ -5806,13 +6486,73 @@ expected-result:
 
 running pass: uncover live @ utilities.rkt:2084
 
+I(K) ->#<Jmp: conclusion>
+R(K) ->#<set: rax rsp>
+W(K)-> #<set:>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Reg: rax>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: subq (#<Var: tmp19085> #<Reg: rax>)>
+R(K) ->#<set: rax tmp19085>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax tmp19085 rsp>
+I(K) ->#<Instr: movq (#<Var: tmp19083> #<Reg: rax>)>
+R(K) ->#<set: tmp19083>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: tmp19083 tmp19085 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: tmp19085>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: tmp19085>
+Lafter(K)-> #<set: rax tmp19083 rsp>
+I(K) ->#<Instr: addq (#<Var: tmp19086> #<Reg: rax>)>
+R(K) ->#<set: rax tmp19086>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax tmp19083 tmp19086 rsp>
+I(K) ->#<Instr: movq (#<Imm: 23> #<Reg: rax>)>
+R(K) ->#<set:>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: tmp19083 tmp19086 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: tmp19086>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: tmp19086>
+Lafter(K)-> #<set: rax tmp19083 rsp>
+I(K) ->#<Instr: subq (#<Imm: 5> #<Reg: rax>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax tmp19083 rsp>
+I(K) ->#<Instr: movq (#<Imm: 17> #<Reg: rax>)>
+R(K) ->#<set:>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: tmp19083 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: tmp19083>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: tmp19083>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: addq (#<Var: tmp19084> #<Reg: rax>)>
+R(K) ->#<set: rax tmp19084>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax tmp19084 rsp>
+I(K) ->#<Instr: movq (#<Imm: 2> #<Reg: rax>)>
+R(K) ->#<set:>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: tmp19084 rsp>
+I(K) ->#<Instr: negq (#<Var: tmp19084>)>
+R(K) ->#<set: tmp19084>
+W(K)-> #<set: tmp19084>
+Lafter(K)-> #<set: tmp19084 rsp>
+I(K) ->#<Instr: movq (#<Imm: 5> #<Var: tmp19084>)>
+R(K) ->#<set:>
+W(K)-> #<set: tmp19084>
+Lafter(K)-> #<set: rsp>
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
  '((locals-types
+    (tmp19083 . Integer)
     (tmp19084 . Integer)
     (tmp19085 . Integer)
-    (tmp19083 . Integer)
     (tmp19086 . Integer)))
  (list
   (cons
@@ -5828,11 +6568,11 @@ pass output:  @ utilities.rkt:2087
       (set 'tmp19083 'rsp)
       (set 'rax 'tmp19083 'rsp)
       (set 'rax 'tmp19083 'rsp)
-      (set 'tmp19086 'tmp19083 'rsp)
-      (set 'tmp19083 'rsp 'rax 'tmp19086)
+      (set 'tmp19083 'tmp19086 'rsp)
+      (set 'rax 'tmp19083 'tmp19086 'rsp)
       (set 'rax 'tmp19083 'rsp)
-      (set 'tmp19083 'rsp 'tmp19085)
-      (set 'rax 'rsp 'tmp19085)
+      (set 'tmp19083 'tmp19085 'rsp)
+      (set 'rax 'tmp19085 'rsp)
       (set 'rax 'rsp)
       (set 'rax 'rsp)
       (set)))
@@ -5858,9 +6598,9 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
  '((locals-types
+    (tmp19083 . Integer)
     (tmp19084 . Integer)
     (tmp19085 . Integer)
-    (tmp19083 . Integer)
     (tmp19086 . Integer)))
  (list
   (cons
@@ -5876,11 +6616,11 @@ type-check output:  @ utilities.rkt:2092
       (set 'tmp19083 'rsp)
       (set 'rax 'tmp19083 'rsp)
       (set 'rax 'tmp19083 'rsp)
-      (set 'tmp19086 'tmp19083 'rsp)
-      (set 'tmp19083 'rsp 'rax 'tmp19086)
+      (set 'tmp19083 'tmp19086 'rsp)
+      (set 'rax 'tmp19083 'tmp19086 'rsp)
       (set 'rax 'tmp19083 'rsp)
-      (set 'tmp19083 'rsp 'tmp19085)
-      (set 'rax 'rsp 'tmp19085)
+      (set 'tmp19083 'tmp19085 'rsp)
+      (set 'rax 'tmp19085 'rsp)
       (set 'rax 'rsp)
       (set 'rax 'rsp)
       (set)))
@@ -5919,73 +6659,71 @@ running pass: build interference @ utilities.rkt:2084
 
 tmp19084 -> rsp Added 
 #<Instr: movq (#<Imm: 5> #<Var: tmp19084>)>   #<set: tmp19084 rsp>   
-tmp19084 -> tmp19084 Added 
+tmp19084 -> rsp Added 
 #<Instr: negq (#<Var: tmp19084>)>   #<set: tmp19084 rsp>   
 rax -> tmp19084 Added 
 rax -> rsp Added 
 #<Instr: movq (#<Imm: 2> #<Reg: rax>)>   #<set: rax tmp19084 rsp>   
-rax -> rax Added 
+rax -> rsp Added 
 #<Instr: addq (#<Var: tmp19084> #<Reg: rax>)>   #<set: rax rsp>   
 tmp19083 -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Var: tmp19083>)>   #<set: tmp19083 rsp>   
 rax -> tmp19083 Added 
 rax -> rsp Added 
 #<Instr: movq (#<Imm: 17> #<Reg: rax>)>   #<set: rax tmp19083 rsp>   
-rax -> rax Added 
-rax -> rax Added 
+rax -> tmp19083 Added 
+rax -> rsp Added 
 #<Instr: subq (#<Imm: 5> #<Reg: rax>)>   #<set: rax tmp19083 rsp>   
 tmp19086 -> tmp19083 Added 
 tmp19086 -> rsp Added 
-#<Instr: movq (#<Reg: rax> #<Var: tmp19086>)>   #<set: tmp19086 tmp19083 rsp>   
+#<Instr: movq (#<Reg: rax> #<Var: tmp19086>)>   #<set: tmp19083 tmp19086 rsp>   
+rax -> tmp19083 Added 
+rax -> tmp19086 Added 
+rax -> rsp Added 
+#<Instr: movq (#<Imm: 23> #<Reg: rax>)>   #<set: rax tmp19083 tmp19086 rsp>   
 rax -> tmp19083 Added 
 rax -> rsp Added 
-rax -> tmp19086 Added 
-#<Instr: movq (#<Imm: 23> #<Reg: rax>)>   #<set: tmp19083 rsp rax tmp19086>   
-rax -> rax Added 
-rax -> rax Added 
 #<Instr: addq (#<Var: tmp19086> #<Reg: rax>)>   #<set: rax tmp19083 rsp>   
 tmp19085 -> tmp19083 Added 
 tmp19085 -> rsp Added 
-#<Instr: movq (#<Reg: rax> #<Var: tmp19085>)>   #<set: tmp19083 rsp tmp19085>   
-rax -> rsp Added 
+#<Instr: movq (#<Reg: rax> #<Var: tmp19085>)>   #<set: tmp19083 tmp19085 rsp>   
 rax -> tmp19085 Added 
-#<Instr: movq (#<Var: tmp19083> #<Reg: rax>)>   #<set: rax rsp tmp19085>   
-rax -> rax Added 
+rax -> rsp Added 
+#<Instr: movq (#<Var: tmp19083> #<Reg: rax>)>   #<set: rax tmp19085 rsp>   
+rax -> rsp Added 
 #<Instr: subq (#<Var: tmp19085> #<Reg: rax>)>   #<set: rax rsp>   
 rax -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Reg: rax>)>   #<set: rax rsp>   
 #<Jmp: conclusion>   #<set:>   
-tmp19084 -> rax;
-tmp19084 -> tmp19084;
-tmp19084 -> rsp;
-tmp19085 -> rax;
-tmp19085 -> tmp19083;
-tmp19085 -> rsp;
-tmp19083 -> rax;
-tmp19083 -> tmp19086;
-tmp19083 -> rsp;
-tmp19083 -> tmp19085;
 rax -> tmp19083;
 rax -> tmp19084;
-rax -> rax;
+rax -> tmp19085;
 rax -> tmp19086;
 rax -> rsp;
-rax -> tmp19085;
+rsp -> rax;
 rsp -> tmp19083;
 rsp -> tmp19084;
 rsp -> tmp19085;
-rsp -> rax;
 rsp -> tmp19086;
+tmp19085 -> rax;
+tmp19085 -> tmp19083;
+tmp19085 -> rsp;
 tmp19086 -> rax;
 tmp19086 -> tmp19083;
 tmp19086 -> rsp;
+tmp19083 -> rax;
+tmp19083 -> tmp19085;
+tmp19083 -> tmp19086;
+tmp19083 -> rsp;
+tmp19084 -> rax;
+tmp19084 -> rsp;
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
  '((locals-types
+    (tmp19083 . Integer)
     (tmp19084 . Integer)
     (tmp19085 . Integer)
-    (tmp19083 . Integer)
     (tmp19086 . Integer))
    (conflicts . #<unweighted-graph>))
  (list
@@ -6015,9 +6753,9 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
  '((locals-types
+    (tmp19083 . Integer)
     (tmp19084 . Integer)
     (tmp19085 . Integer)
-    (tmp19083 . Integer)
     (tmp19086 . Integer))
    (conflicts . #<unweighted-graph>))
  (list
@@ -6142,7 +6880,7 @@ type checking... @ utilities.rkt:2089
 type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (CProgram
- '((locals-types (a19094 . Integer) (b19095 . Integer)))
+ '((locals-types (b19095 . Integer) (a19094 . Integer)))
  (list
   (cons
    'start
@@ -6169,7 +6907,7 @@ running pass: instruction selection @ utilities.rkt:2084
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
- '((locals-types (a19094 . Integer) (b19095 . Integer)))
+ '((locals-types (b19095 . Integer) (a19094 . Integer)))
  (list
   (cons
    'start
@@ -6185,7 +6923,7 @@ pass output:  @ utilities.rkt:2087
 type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
- '((locals-types (a19094 . Integer) (b19095 . Integer)))
+ '((locals-types (b19095 . Integer) (a19094 . Integer)))
  (list
   (cons
    'start
@@ -6213,10 +6951,26 @@ expected-result:
 
 running pass: uncover live @ utilities.rkt:2084
 
+I(K) ->#<Jmp: conclusion>
+R(K) ->#<set: rax rsp>
+W(K)-> #<set:>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: movq (#<Var: b19095> #<Reg: rax>)>
+R(K) ->#<set: b19095>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: b19095 rsp>
+I(K) ->#<Instr: movq (#<Var: a19094> #<Var: b19095>)>
+R(K) ->#<set: a19094>
+W(K)-> #<set: b19095>
+Lafter(K)-> #<set: a19094 rsp>
+I(K) ->#<Instr: movq (#<Imm: 42> #<Var: a19094>)>
+R(K) ->#<set:>
+W(K)-> #<set: a19094>
+Lafter(K)-> #<set: rsp>
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
- '((locals-types (a19094 . Integer) (b19095 . Integer)))
+ '((locals-types (b19095 . Integer) (a19094 . Integer)))
  (list
   (cons
    'start
@@ -6238,7 +6992,7 @@ pass output:  @ utilities.rkt:2087
 type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
- '((locals-types (a19094 . Integer) (b19095 . Integer)))
+ '((locals-types (b19095 . Integer) (a19094 . Integer)))
  (list
   (cons
    'start
@@ -6279,16 +7033,16 @@ b19095 -> rsp Added
 rax -> rsp Added 
 #<Instr: movq (#<Var: b19095> #<Reg: rax>)>   #<set: rax rsp>   
 #<Jmp: conclusion>   #<set:>   
+b19095 -> rsp;
 rax -> rsp;
+a19094 -> rsp;
 rsp -> rax;
 rsp -> a19094;
 rsp -> b19095;
-a19094 -> rsp;
-b19095 -> rsp;
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
- '((locals-types (a19094 . Integer) (b19095 . Integer))
+ '((locals-types (b19095 . Integer) (a19094 . Integer))
    (conflicts . #<unweighted-graph>))
  (list
   (cons
@@ -6305,7 +7059,7 @@ pass output:  @ utilities.rkt:2087
 type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
- '((locals-types (a19094 . Integer) (b19095 . Integer))
+ '((locals-types (b19095 . Integer) (a19094 . Integer))
    (conflicts . #<unweighted-graph>))
  (list
   (cons
@@ -6505,6 +7259,34 @@ expected-result:
 
 running pass: uncover live @ utilities.rkt:2084
 
+I(K) ->#<Jmp: conclusion>
+R(K) ->#<set: rax rsp>
+W(K)-> #<set:>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Reg: rax>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: subq (#<Imm: 15> #<Reg: rax>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: movq (#<Var: tmp19103> #<Reg: rax>)>
+R(K) ->#<set: tmp19103>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: tmp19103 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: tmp19103>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: tmp19103>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: subq (#<Imm: 10> #<Reg: rax>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: movq (#<Imm: 50> #<Reg: rax>)>
+R(K) ->#<set:>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rsp>
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
@@ -6578,20 +7360,19 @@ running pass: build interference @ utilities.rkt:2084
 
 rax -> rsp Added 
 #<Instr: movq (#<Imm: 50> #<Reg: rax>)>   #<set: rax rsp>   
-rax -> rax Added 
+rax -> rsp Added 
 #<Instr: subq (#<Imm: 10> #<Reg: rax>)>   #<set: rax rsp>   
 tmp19103 -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Var: tmp19103>)>   #<set: tmp19103 rsp>   
 rax -> rsp Added 
 #<Instr: movq (#<Var: tmp19103> #<Reg: rax>)>   #<set: rax rsp>   
-rax -> rax Added 
+rax -> rsp Added 
 #<Instr: subq (#<Imm: 15> #<Reg: rax>)>   #<set: rax rsp>   
 rax -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Reg: rax>)>   #<set: rax rsp>   
 #<Jmp: conclusion>   #<set:>   
-rax -> rax;
-rax -> rsp;
 tmp19103 -> rsp;
+rax -> rsp;
 rsp -> rax;
 rsp -> tmp19103;
 pass output:  @ utilities.rkt:2087
@@ -6787,10 +7568,10 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (CProgram
  '((locals-types
-    (tmp19114 . Integer)
-    (tmp19112 . Integer)
     (tmp19113 . Integer)
-    (x19111 . Integer)))
+    (tmp19114 . Integer)
+    (x19111 . Integer)
+    (tmp19112 . Integer)))
  (list
   (cons
    'start
@@ -6824,10 +7605,10 @@ pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
  '((locals-types
-    (tmp19114 . Integer)
-    (tmp19112 . Integer)
     (tmp19113 . Integer)
-    (x19111 . Integer)))
+    (tmp19114 . Integer)
+    (x19111 . Integer)
+    (tmp19112 . Integer)))
  (list
   (cons
    'start
@@ -6855,10 +7636,10 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
  '((locals-types
-    (tmp19114 . Integer)
-    (tmp19112 . Integer)
     (tmp19113 . Integer)
-    (x19111 . Integer)))
+    (tmp19114 . Integer)
+    (x19111 . Integer)
+    (tmp19112 . Integer)))
  (list
   (cons
    'start
@@ -6897,14 +7678,74 @@ expected-result:
 
 running pass: uncover live @ utilities.rkt:2084
 
+I(K) ->#<Jmp: conclusion>
+R(K) ->#<set: rax rsp>
+W(K)-> #<set:>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Reg: rax>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: subq (#<Var: tmp19112> #<Reg: rax>)>
+R(K) ->#<set: rax tmp19112>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax tmp19112 rsp>
+I(K) ->#<Instr: movq (#<Imm: 100> #<Reg: rax>)>
+R(K) ->#<set:>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: tmp19112 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: tmp19112>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: tmp19112>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: subq (#<Var: tmp19114> #<Reg: rax>)>
+R(K) ->#<set: rax tmp19114>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax tmp19114 rsp>
+I(K) ->#<Instr: movq (#<Var: x19111> #<Reg: rax>)>
+R(K) ->#<set: x19111>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: x19111 tmp19114 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: tmp19114>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: tmp19114>
+Lafter(K)-> #<set: rax x19111 rsp>
+I(K) ->#<Instr: addq (#<Imm: 3> #<Reg: rax>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax x19111 rsp>
+I(K) ->#<Instr: movq (#<Imm: 15> #<Reg: rax>)>
+R(K) ->#<set:>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: x19111 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: x19111>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: x19111>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: subq (#<Imm: 5> #<Reg: rax>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: movq (#<Var: tmp19113> #<Reg: rax>)>
+R(K) ->#<set: tmp19113>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: tmp19113 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: tmp19113>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: tmp19113>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Callq: read_int 0>
+R(K) ->#<set:>
+W(K)-> #<set: rdx rsi r8 r9 r10 rdi rcx>
+Lafter(K)-> #<set: rax rsp>
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
  '((locals-types
-    (tmp19114 . Integer)
-    (tmp19112 . Integer)
     (tmp19113 . Integer)
-    (x19111 . Integer)))
+    (tmp19114 . Integer)
+    (x19111 . Integer)
+    (tmp19112 . Integer)))
  (list
   (cons
    'start
@@ -6949,10 +7790,10 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
  '((locals-types
-    (tmp19114 . Integer)
-    (tmp19112 . Integer)
     (tmp19113 . Integer)
-    (x19111 . Integer)))
+    (tmp19114 . Integer)
+    (x19111 . Integer)
+    (tmp19112 . Integer)))
  (list
   (cons
    'start
@@ -7008,34 +7849,34 @@ expected-result:
 
 running pass: build interference @ utilities.rkt:2084
 
-rdx -> rdx Added 
-rdx -> rdx Added 
-rsi -> rsi Added 
-rsi -> rsi Added 
-r8 -> r8 Added 
-r8 -> r8 Added 
-r9 -> r9 Added 
-r9 -> r9 Added 
-r10 -> r10 Added 
-r10 -> r10 Added 
-rdi -> rdi Added 
-rdi -> rdi Added 
-rcx -> rcx Added 
-rcx -> rcx Added 
+rdx -> rax Added 
+rdx -> rsp Added 
+rsi -> rax Added 
+rsi -> rsp Added 
+r8 -> rax Added 
+r8 -> rsp Added 
+r9 -> rax Added 
+r9 -> rsp Added 
+r10 -> rax Added 
+r10 -> rsp Added 
+rdi -> rax Added 
+rdi -> rsp Added 
+rcx -> rax Added 
+rcx -> rsp Added 
 #<Callq: read_int 0>   #<set: rax rsp>   
 tmp19113 -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Var: tmp19113>)>   #<set: tmp19113 rsp>   
 rax -> rsp Added 
 #<Instr: movq (#<Var: tmp19113> #<Reg: rax>)>   #<set: rax rsp>   
-rax -> rax Added 
+rax -> rsp Added 
 #<Instr: subq (#<Imm: 5> #<Reg: rax>)>   #<set: rax rsp>   
 x19111 -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Var: x19111>)>   #<set: x19111 rsp>   
 rax -> x19111 Added 
 rax -> rsp Added 
 #<Instr: movq (#<Imm: 15> #<Reg: rax>)>   #<set: rax x19111 rsp>   
-rax -> rax Added 
-rax -> rax Added 
+rax -> x19111 Added 
+rax -> rsp Added 
 #<Instr: addq (#<Imm: 3> #<Reg: rax>)>   #<set: rax x19111 rsp>   
 tmp19114 -> x19111 Added 
 tmp19114 -> rsp Added 
@@ -7043,52 +7884,72 @@ tmp19114 -> rsp Added
 rax -> tmp19114 Added 
 rax -> rsp Added 
 #<Instr: movq (#<Var: x19111> #<Reg: rax>)>   #<set: rax tmp19114 rsp>   
-rax -> rax Added 
+rax -> rsp Added 
 #<Instr: subq (#<Var: tmp19114> #<Reg: rax>)>   #<set: rax rsp>   
 tmp19112 -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Var: tmp19112>)>   #<set: tmp19112 rsp>   
 rax -> tmp19112 Added 
 rax -> rsp Added 
 #<Instr: movq (#<Imm: 100> #<Reg: rax>)>   #<set: rax tmp19112 rsp>   
-rax -> rax Added 
+rax -> rsp Added 
 #<Instr: subq (#<Var: tmp19112> #<Reg: rax>)>   #<set: rax rsp>   
 rax -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Reg: rax>)>   #<set: rax rsp>   
 #<Jmp: conclusion>   #<set:>   
-r10 -> r10;
+r10 -> rax;
+r10 -> rsp;
+r9 -> rax;
+r9 -> rsp;
+rdx -> rax;
+rdx -> rsp;
+rcx -> rax;
+rcx -> rsp;
+rax -> rsi;
+rax -> tmp19114;
+rax -> r8;
+rax -> r9;
+rax -> rdi;
+rax -> rcx;
+rax -> x19111;
+rax -> rdx;
+rax -> tmp19112;
+rax -> r10;
+rax -> rsp;
+r8 -> rax;
+r8 -> rsp;
+rdi -> rax;
+rdi -> rsp;
+rsp -> rax;
+rsp -> tmp19114;
+rsp -> r8;
+rsp -> r9;
+rsp -> r10;
+rsp -> rdi;
+rsp -> rcx;
+rsp -> x19111;
+rsp -> rdx;
+rsp -> tmp19112;
+rsp -> rsi;
+rsp -> tmp19113;
+rsi -> rax;
+rsi -> rsp;
+tmp19113 -> rsp;
 tmp19114 -> rax;
 tmp19114 -> x19111;
 tmp19114 -> rsp;
-r9 -> r9;
-rdx -> rdx;
-rcx -> rcx;
-tmp19112 -> rax;
-tmp19112 -> rsp;
-tmp19113 -> rsp;
 x19111 -> rax;
 x19111 -> tmp19114;
 x19111 -> rsp;
-rax -> rax;
-rax -> x19111;
-rax -> tmp19112;
-rax -> tmp19114;
-rax -> rsp;
-r8 -> r8;
-rdi -> rdi;
-rsp -> rax;
-rsp -> x19111;
-rsp -> tmp19112;
-rsp -> tmp19113;
-rsp -> tmp19114;
-rsi -> rsi;
+tmp19112 -> rax;
+tmp19112 -> rsp;
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
  '((locals-types
-    (tmp19114 . Integer)
-    (tmp19112 . Integer)
     (tmp19113 . Integer)
-    (x19111 . Integer))
+    (tmp19114 . Integer)
+    (x19111 . Integer)
+    (tmp19112 . Integer))
    (conflicts . #<unweighted-graph>))
  (list
   (cons
@@ -7117,10 +7978,10 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
  '((locals-types
-    (tmp19114 . Integer)
-    (tmp19112 . Integer)
     (tmp19113 . Integer)
-    (x19111 . Integer))
+    (tmp19114 . Integer)
+    (x19111 . Integer)
+    (tmp19112 . Integer))
    (conflicts . #<unweighted-graph>))
  (list
   (cons
@@ -7297,7 +8158,7 @@ type checking... @ utilities.rkt:2089
 type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (CProgram
- '((locals-types (tmp19124 . Integer) (tmp19123 . Integer) (x19122 . Integer)))
+ '((locals-types (tmp19123 . Integer) (tmp19124 . Integer) (x19122 . Integer)))
  (list
   (cons
    'start
@@ -7328,7 +8189,7 @@ running pass: instruction selection @ utilities.rkt:2084
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
- '((locals-types (tmp19124 . Integer) (tmp19123 . Integer) (x19122 . Integer)))
+ '((locals-types (tmp19123 . Integer) (tmp19124 . Integer) (x19122 . Integer)))
  (list
   (cons
    'start
@@ -7353,7 +8214,7 @@ pass output:  @ utilities.rkt:2087
 type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
- '((locals-types (tmp19124 . Integer) (tmp19123 . Integer) (x19122 . Integer)))
+ '((locals-types (tmp19123 . Integer) (tmp19124 . Integer) (x19122 . Integer)))
  (list
   (cons
    'start
@@ -7390,10 +8251,62 @@ expected-result:
 
 running pass: uncover live @ utilities.rkt:2084
 
+I(K) ->#<Jmp: conclusion>
+R(K) ->#<set: rax rsp>
+W(K)-> #<set:>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Reg: rax>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: subq (#<Var: tmp19123> #<Reg: rax>)>
+R(K) ->#<set: rax tmp19123>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax tmp19123 rsp>
+I(K) ->#<Instr: movq (#<Imm: 100001> #<Reg: rax>)>
+R(K) ->#<set:>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: tmp19123 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: tmp19123>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: tmp19123>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: subq (#<Var: tmp19124> #<Reg: rax>)>
+R(K) ->#<set: rax tmp19124>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax rsp tmp19124>
+I(K) ->#<Instr: movq (#<Var: x19122> #<Reg: rax>)>
+R(K) ->#<set: x19122>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: x19122 rsp tmp19124>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: tmp19124>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: tmp19124>
+Lafter(K)-> #<set: rax x19122 rsp>
+I(K) ->#<Instr: addq (#<Imm: 3> #<Reg: rax>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax x19122 rsp>
+I(K) ->#<Instr: movq (#<Imm: 15> #<Reg: rax>)>
+R(K) ->#<set:>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: x19122 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: x19122>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: x19122>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: subq (#<Imm: 5> #<Reg: rax>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: movq (#<Imm: 20> #<Reg: rax>)>
+R(K) ->#<set:>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rsp>
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
- '((locals-types (tmp19124 . Integer) (tmp19123 . Integer) (x19122 . Integer)))
+ '((locals-types (tmp19123 . Integer) (tmp19124 . Integer) (x19122 . Integer)))
  (list
   (cons
    'start
@@ -7406,8 +8319,8 @@ pass output:  @ utilities.rkt:2087
       (set 'x19122 'rsp)
       (set 'rax 'x19122 'rsp)
       (set 'rax 'x19122 'rsp)
-      (set 'x19122 'tmp19124 'rsp)
-      (set 'rax 'tmp19124 'rsp)
+      (set 'x19122 'rsp 'tmp19124)
+      (set 'rax 'rsp 'tmp19124)
       (set 'rax 'rsp)
       (set 'tmp19123 'rsp)
       (set 'rax 'tmp19123 'rsp)
@@ -7433,7 +8346,7 @@ pass output:  @ utilities.rkt:2087
 type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
- '((locals-types (tmp19124 . Integer) (tmp19123 . Integer) (x19122 . Integer)))
+ '((locals-types (tmp19123 . Integer) (tmp19124 . Integer) (x19122 . Integer)))
  (list
   (cons
    'start
@@ -7446,8 +8359,8 @@ type-check output:  @ utilities.rkt:2092
       (set 'x19122 'rsp)
       (set 'rax 'x19122 'rsp)
       (set 'rax 'x19122 'rsp)
-      (set 'x19122 'tmp19124 'rsp)
-      (set 'rax 'tmp19124 'rsp)
+      (set 'x19122 'rsp 'tmp19124)
+      (set 'rax 'rsp 'tmp19124)
       (set 'rax 'rsp)
       (set 'tmp19123 'rsp)
       (set 'rax 'tmp19123 'rsp)
@@ -7487,55 +8400,54 @@ running pass: build interference @ utilities.rkt:2084
 
 rax -> rsp Added 
 #<Instr: movq (#<Imm: 20> #<Reg: rax>)>   #<set: rax rsp>   
-rax -> rax Added 
+rax -> rsp Added 
 #<Instr: subq (#<Imm: 5> #<Reg: rax>)>   #<set: rax rsp>   
 x19122 -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Var: x19122>)>   #<set: x19122 rsp>   
 rax -> x19122 Added 
 rax -> rsp Added 
 #<Instr: movq (#<Imm: 15> #<Reg: rax>)>   #<set: rax x19122 rsp>   
-rax -> rax Added 
-rax -> rax Added 
+rax -> x19122 Added 
+rax -> rsp Added 
 #<Instr: addq (#<Imm: 3> #<Reg: rax>)>   #<set: rax x19122 rsp>   
 tmp19124 -> x19122 Added 
 tmp19124 -> rsp Added 
-#<Instr: movq (#<Reg: rax> #<Var: tmp19124>)>   #<set: x19122 tmp19124 rsp>   
-rax -> tmp19124 Added 
+#<Instr: movq (#<Reg: rax> #<Var: tmp19124>)>   #<set: x19122 rsp tmp19124>   
 rax -> rsp Added 
-#<Instr: movq (#<Var: x19122> #<Reg: rax>)>   #<set: rax tmp19124 rsp>   
-rax -> rax Added 
+rax -> tmp19124 Added 
+#<Instr: movq (#<Var: x19122> #<Reg: rax>)>   #<set: rax rsp tmp19124>   
+rax -> rsp Added 
 #<Instr: subq (#<Var: tmp19124> #<Reg: rax>)>   #<set: rax rsp>   
 tmp19123 -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Var: tmp19123>)>   #<set: tmp19123 rsp>   
 rax -> tmp19123 Added 
 rax -> rsp Added 
 #<Instr: movq (#<Imm: 100001> #<Reg: rax>)>   #<set: rax tmp19123 rsp>   
-rax -> rax Added 
+rax -> rsp Added 
 #<Instr: subq (#<Var: tmp19123> #<Reg: rax>)>   #<set: rax rsp>   
 rax -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Reg: rax>)>   #<set: rax rsp>   
 #<Jmp: conclusion>   #<set:>   
-rax -> rax;
 rax -> x19122;
 rax -> tmp19123;
-rax -> tmp19124;
 rax -> rsp;
+rax -> tmp19124;
+tmp19123 -> rax;
+tmp19123 -> rsp;
+tmp19124 -> rax;
+tmp19124 -> x19122;
+tmp19124 -> rsp;
+x19122 -> rax;
+x19122 -> rsp;
+x19122 -> tmp19124;
 rsp -> rax;
 rsp -> x19122;
 rsp -> tmp19123;
 rsp -> tmp19124;
-tmp19124 -> rax;
-tmp19124 -> x19122;
-tmp19124 -> rsp;
-tmp19123 -> rax;
-tmp19123 -> rsp;
-x19122 -> rax;
-x19122 -> tmp19124;
-x19122 -> rsp;
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
- '((locals-types (tmp19124 . Integer) (tmp19123 . Integer) (x19122 . Integer))
+ '((locals-types (tmp19123 . Integer) (tmp19124 . Integer) (x19122 . Integer))
    (conflicts . #<unweighted-graph>))
  (list
   (cons
@@ -7561,7 +8473,7 @@ pass output:  @ utilities.rkt:2087
 type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
- '((locals-types (tmp19124 . Integer) (tmp19123 . Integer) (x19122 . Integer))
+ '((locals-types (tmp19123 . Integer) (tmp19124 . Integer) (x19122 . Integer))
    (conflicts . #<unweighted-graph>))
  (list
   (cons
@@ -7835,16 +8747,16 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (CProgram
  '((locals-types
-    (y19133 . Integer)
-    (x19132 . Integer)
-    (tmp19141 . Integer)
-    (tmp19140 . Integer)
     (tmp19139 . Integer)
-    (tmp19138 . Integer)
+    (tmp19140 . Integer)
     (tmp19137 . Integer)
-    (tmp19136 . Integer)
+    (tmp19138 . Integer)
     (tmp19135 . Integer)
-    (z19134 . Integer)))
+    (tmp19136 . Integer)
+    (y19133 . Integer)
+    (z19134 . Integer)
+    (x19132 . Integer)
+    (tmp19141 . Integer)))
  (list
   (cons
    'start
@@ -7892,16 +8804,16 @@ pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
  '((locals-types
-    (y19133 . Integer)
-    (x19132 . Integer)
-    (tmp19141 . Integer)
-    (tmp19140 . Integer)
     (tmp19139 . Integer)
-    (tmp19138 . Integer)
+    (tmp19140 . Integer)
     (tmp19137 . Integer)
-    (tmp19136 . Integer)
+    (tmp19138 . Integer)
     (tmp19135 . Integer)
-    (z19134 . Integer)))
+    (tmp19136 . Integer)
+    (y19133 . Integer)
+    (z19134 . Integer)
+    (x19132 . Integer)
+    (tmp19141 . Integer)))
  (list
   (cons
    'start
@@ -7945,16 +8857,16 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
  '((locals-types
-    (y19133 . Integer)
-    (x19132 . Integer)
-    (tmp19141 . Integer)
-    (tmp19140 . Integer)
     (tmp19139 . Integer)
-    (tmp19138 . Integer)
+    (tmp19140 . Integer)
     (tmp19137 . Integer)
-    (tmp19136 . Integer)
+    (tmp19138 . Integer)
     (tmp19135 . Integer)
-    (z19134 . Integer)))
+    (tmp19136 . Integer)
+    (y19133 . Integer)
+    (z19134 . Integer)
+    (x19132 . Integer)
+    (tmp19141 . Integer)))
  (list
   (cons
    'start
@@ -8009,20 +8921,144 @@ expected-result:
 
 running pass: uncover live @ utilities.rkt:2084
 
+I(K) ->#<Jmp: conclusion>
+R(K) ->#<set: rax rsp>
+W(K)-> #<set:>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Reg: rax>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: addq (#<Var: tmp19141> #<Reg: rax>)>
+R(K) ->#<set: rax tmp19141>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rsp rax tmp19141>
+I(K) ->#<Instr: movq (#<Var: tmp19139> #<Reg: rax>)>
+R(K) ->#<set: tmp19139>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: tmp19141 tmp19139 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: tmp19141>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: tmp19141>
+Lafter(K)-> #<set: rax tmp19139 rsp>
+I(K) ->#<Instr: subq (#<Imm: 5> #<Reg: rax>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax tmp19139 rsp>
+I(K) ->#<Instr: movq (#<Var: x19132> #<Reg: rax>)>
+R(K) ->#<set: x19132>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: x19132 tmp19139 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: tmp19139>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: tmp19139>
+Lafter(K)-> #<set: rax x19132 rsp>
+I(K) ->#<Instr: addq (#<Var: tmp19140> #<Reg: rax>)>
+R(K) ->#<set: rax tmp19140>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax x19132 rsp tmp19140>
+I(K) ->#<Instr: movq (#<Var: x19132> #<Reg: rax>)>
+R(K) ->#<set: x19132>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: x19132 rsp tmp19140>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: tmp19140>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: tmp19140>
+Lafter(K)-> #<set: rax x19132 rsp>
+I(K) ->#<Instr: addq (#<Var: z19134> #<Reg: rax>)>
+R(K) ->#<set: rax z19134>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax x19132 z19134 rsp>
+I(K) ->#<Instr: movq (#<Imm: 5> #<Reg: rax>)>
+R(K) ->#<set:>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: x19132 z19134 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: z19134>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: z19134>
+Lafter(K)-> #<set: rax x19132 rsp>
+I(K) ->#<Instr: addq (#<Imm: 7> #<Reg: rax>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax x19132 rsp>
+I(K) ->#<Instr: movq (#<Imm: 12> #<Reg: rax>)>
+R(K) ->#<set:>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: x19132 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: y19133>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: y19133>
+Lafter(K)-> #<set: rax x19132 rsp>
+I(K) ->#<Instr: addq (#<Var: tmp19137> #<Reg: rax>)>
+R(K) ->#<set: rax tmp19137>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax x19132 tmp19137 rsp>
+I(K) ->#<Instr: movq (#<Var: x19132> #<Reg: rax>)>
+R(K) ->#<set: x19132>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: x19132 tmp19137 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: tmp19137>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: tmp19137>
+Lafter(K)-> #<set: rax x19132 rsp>
+I(K) ->#<Instr: subq (#<Var: tmp19138> #<Reg: rax>)>
+R(K) ->#<set: rax tmp19138>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax x19132 tmp19138 rsp>
+I(K) ->#<Instr: movq (#<Var: x19132> #<Reg: rax>)>
+R(K) ->#<set: x19132>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: x19132 tmp19138 rsp>
+I(K) ->#<Instr: negq (#<Var: tmp19138>)>
+R(K) ->#<set: tmp19138>
+W(K)-> #<set: tmp19138>
+Lafter(K)-> #<set: x19132 tmp19138 rsp>
+I(K) ->#<Instr: movq (#<Var: x19132> #<Var: tmp19138>)>
+R(K) ->#<set: x19132>
+W(K)-> #<set: tmp19138>
+Lafter(K)-> #<set: x19132 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: x19132>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: x19132>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: addq (#<Var: tmp19136> #<Reg: rax>)>
+R(K) ->#<set: rax tmp19136>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax tmp19136 rsp>
+I(K) ->#<Instr: movq (#<Var: tmp19135> #<Reg: rax>)>
+R(K) ->#<set: tmp19135>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: tmp19135 tmp19136 rsp>
+I(K) ->#<Instr: negq (#<Var: tmp19136>)>
+R(K) ->#<set: tmp19136>
+W(K)-> #<set: tmp19136>
+Lafter(K)-> #<set: tmp19135 tmp19136 rsp>
+I(K) ->#<Instr: movq (#<Imm: 5> #<Var: tmp19136>)>
+R(K) ->#<set:>
+W(K)-> #<set: tmp19136>
+Lafter(K)-> #<set: tmp19135 rsp>
+I(K) ->#<Instr: negq (#<Var: tmp19135>)>
+R(K) ->#<set: tmp19135>
+W(K)-> #<set: tmp19135>
+Lafter(K)-> #<set: tmp19135 rsp>
+I(K) ->#<Instr: movq (#<Imm: 4> #<Var: tmp19135>)>
+R(K) ->#<set:>
+W(K)-> #<set: tmp19135>
+Lafter(K)-> #<set: rsp>
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
  '((locals-types
-    (y19133 . Integer)
-    (x19132 . Integer)
-    (tmp19141 . Integer)
-    (tmp19140 . Integer)
     (tmp19139 . Integer)
-    (tmp19138 . Integer)
+    (tmp19140 . Integer)
     (tmp19137 . Integer)
-    (tmp19136 . Integer)
+    (tmp19138 . Integer)
     (tmp19135 . Integer)
-    (z19134 . Integer)))
+    (tmp19136 . Integer)
+    (y19133 . Integer)
+    (z19134 . Integer)
+    (x19132 . Integer)
+    (tmp19141 . Integer)))
  (list
   (cons
    'start
@@ -8037,27 +9073,27 @@ pass output:  @ utilities.rkt:2087
       (set 'rax 'tmp19136 'rsp)
       (set 'rax 'rsp)
       (set 'x19132 'rsp)
-      (set 'tmp19138 'x19132 'rsp)
-      (set 'tmp19138 'x19132 'rsp)
-      (set 'rax 'tmp19138 'x19132 'rsp)
+      (set 'x19132 'tmp19138 'rsp)
+      (set 'x19132 'tmp19138 'rsp)
+      (set 'rax 'x19132 'tmp19138 'rsp)
       (set 'rax 'x19132 'rsp)
-      (set 'tmp19137 'x19132 'rsp)
-      (set 'rax 'tmp19137 'x19132 'rsp)
+      (set 'x19132 'tmp19137 'rsp)
+      (set 'rax 'x19132 'tmp19137 'rsp)
       (set 'rax 'x19132 'rsp)
       (set 'x19132 'rsp)
       (set 'rax 'x19132 'rsp)
       (set 'rax 'x19132 'rsp)
-      (set 'z19134 'x19132 'rsp)
-      (set 'x19132 'rsp 'z19134 'rax)
+      (set 'x19132 'z19134 'rsp)
+      (set 'rax 'x19132 'z19134 'rsp)
       (set 'rax 'x19132 'rsp)
-      (set 'tmp19140 'x19132 'rsp)
-      (set 'rax 'tmp19140 'x19132 'rsp)
+      (set 'x19132 'rsp 'tmp19140)
+      (set 'rax 'x19132 'rsp 'tmp19140)
       (set 'rax 'x19132 'rsp)
-      (set 'tmp19139 'x19132 'rsp)
+      (set 'x19132 'tmp19139 'rsp)
       (set 'rax 'tmp19139 'rsp)
       (set 'rax 'tmp19139 'rsp)
-      (set 'tmp19139 'tmp19141 'rsp)
-      (set 'rax 'tmp19141 'rsp)
+      (set 'tmp19141 'tmp19139 'rsp)
+      (set 'rsp 'rax 'tmp19141)
       (set 'rax 'rsp)
       (set 'rax 'rsp)
       (set)))
@@ -8099,16 +9135,16 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
  '((locals-types
-    (y19133 . Integer)
-    (x19132 . Integer)
-    (tmp19141 . Integer)
-    (tmp19140 . Integer)
     (tmp19139 . Integer)
-    (tmp19138 . Integer)
+    (tmp19140 . Integer)
     (tmp19137 . Integer)
-    (tmp19136 . Integer)
+    (tmp19138 . Integer)
     (tmp19135 . Integer)
-    (z19134 . Integer)))
+    (tmp19136 . Integer)
+    (y19133 . Integer)
+    (z19134 . Integer)
+    (x19132 . Integer)
+    (tmp19141 . Integer)))
  (list
   (cons
    'start
@@ -8123,27 +9159,27 @@ type-check output:  @ utilities.rkt:2092
       (set 'rax 'tmp19136 'rsp)
       (set 'rax 'rsp)
       (set 'x19132 'rsp)
-      (set 'tmp19138 'x19132 'rsp)
-      (set 'tmp19138 'x19132 'rsp)
-      (set 'rax 'tmp19138 'x19132 'rsp)
+      (set 'x19132 'tmp19138 'rsp)
+      (set 'x19132 'tmp19138 'rsp)
+      (set 'rax 'x19132 'tmp19138 'rsp)
       (set 'rax 'x19132 'rsp)
-      (set 'tmp19137 'x19132 'rsp)
-      (set 'rax 'tmp19137 'x19132 'rsp)
+      (set 'x19132 'tmp19137 'rsp)
+      (set 'rax 'x19132 'tmp19137 'rsp)
       (set 'rax 'x19132 'rsp)
       (set 'x19132 'rsp)
       (set 'rax 'x19132 'rsp)
       (set 'rax 'x19132 'rsp)
-      (set 'z19134 'x19132 'rsp)
-      (set 'x19132 'rsp 'z19134 'rax)
+      (set 'x19132 'z19134 'rsp)
+      (set 'rax 'x19132 'z19134 'rsp)
       (set 'rax 'x19132 'rsp)
-      (set 'tmp19140 'x19132 'rsp)
-      (set 'rax 'tmp19140 'x19132 'rsp)
+      (set 'x19132 'rsp 'tmp19140)
+      (set 'rax 'x19132 'rsp 'tmp19140)
       (set 'rax 'x19132 'rsp)
-      (set 'tmp19139 'x19132 'rsp)
+      (set 'x19132 'tmp19139 'rsp)
       (set 'rax 'tmp19139 'rsp)
       (set 'rax 'tmp19139 'rsp)
-      (set 'tmp19139 'tmp19141 'rsp)
-      (set 'rax 'tmp19141 'rsp)
+      (set 'tmp19141 'tmp19139 'rsp)
+      (set 'rsp 'rax 'tmp19141)
       (set 'rax 'rsp)
       (set 'rax 'rsp)
       (set)))
@@ -8198,40 +9234,40 @@ running pass: build interference @ utilities.rkt:2084
 
 tmp19135 -> rsp Added 
 #<Instr: movq (#<Imm: 4> #<Var: tmp19135>)>   #<set: tmp19135 rsp>   
-tmp19135 -> tmp19135 Added 
+tmp19135 -> rsp Added 
 #<Instr: negq (#<Var: tmp19135>)>   #<set: tmp19135 rsp>   
 tmp19136 -> tmp19135 Added 
 tmp19136 -> rsp Added 
 #<Instr: movq (#<Imm: 5> #<Var: tmp19136>)>   #<set: tmp19135 tmp19136 rsp>   
-tmp19136 -> tmp19136 Added 
-tmp19136 -> tmp19136 Added 
+tmp19136 -> tmp19135 Added 
+tmp19136 -> rsp Added 
 #<Instr: negq (#<Var: tmp19136>)>   #<set: tmp19135 tmp19136 rsp>   
 rax -> tmp19136 Added 
 rax -> rsp Added 
 #<Instr: movq (#<Var: tmp19135> #<Reg: rax>)>   #<set: rax tmp19136 rsp>   
-rax -> rax Added 
+rax -> rsp Added 
 #<Instr: addq (#<Var: tmp19136> #<Reg: rax>)>   #<set: rax rsp>   
 x19132 -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Var: x19132>)>   #<set: x19132 rsp>   
 tmp19138 -> rsp Added 
-#<Instr: movq (#<Var: x19132> #<Var: tmp19138>)>   #<set: tmp19138 x19132 rsp>   
-tmp19138 -> tmp19138 Added 
-tmp19138 -> tmp19138 Added 
-#<Instr: negq (#<Var: tmp19138>)>   #<set: tmp19138 x19132 rsp>   
+#<Instr: movq (#<Var: x19132> #<Var: tmp19138>)>   #<set: x19132 tmp19138 rsp>   
+tmp19138 -> x19132 Added 
+tmp19138 -> rsp Added 
+#<Instr: negq (#<Var: tmp19138>)>   #<set: x19132 tmp19138 rsp>   
 rax -> tmp19138 Added 
 rax -> rsp Added 
-#<Instr: movq (#<Var: x19132> #<Reg: rax>)>   #<set: rax tmp19138 x19132 rsp>   
-rax -> rax Added 
-rax -> rax Added 
+#<Instr: movq (#<Var: x19132> #<Reg: rax>)>   #<set: rax x19132 tmp19138 rsp>   
+rax -> x19132 Added 
+rax -> rsp Added 
 #<Instr: subq (#<Var: tmp19138> #<Reg: rax>)>   #<set: rax x19132 rsp>   
 tmp19137 -> x19132 Added 
 tmp19137 -> rsp Added 
-#<Instr: movq (#<Reg: rax> #<Var: tmp19137>)>   #<set: tmp19137 x19132 rsp>   
+#<Instr: movq (#<Reg: rax> #<Var: tmp19137>)>   #<set: x19132 tmp19137 rsp>   
 rax -> tmp19137 Added 
 rax -> rsp Added 
-#<Instr: movq (#<Var: x19132> #<Reg: rax>)>   #<set: rax tmp19137 x19132 rsp>   
-rax -> rax Added 
-rax -> rax Added 
+#<Instr: movq (#<Var: x19132> #<Reg: rax>)>   #<set: rax x19132 tmp19137 rsp>   
+rax -> x19132 Added 
+rax -> rsp Added 
 #<Instr: addq (#<Var: tmp19137> #<Reg: rax>)>   #<set: rax x19132 rsp>   
 y19133 -> x19132 Added 
 y19133 -> rsp Added 
@@ -8239,118 +9275,116 @@ y19133 -> rsp Added
 rax -> x19132 Added 
 rax -> rsp Added 
 #<Instr: movq (#<Imm: 12> #<Reg: rax>)>   #<set: rax x19132 rsp>   
-rax -> rax Added 
-rax -> rax Added 
+rax -> x19132 Added 
+rax -> rsp Added 
 #<Instr: addq (#<Imm: 7> #<Reg: rax>)>   #<set: rax x19132 rsp>   
 z19134 -> x19132 Added 
 z19134 -> rsp Added 
-#<Instr: movq (#<Reg: rax> #<Var: z19134>)>   #<set: z19134 x19132 rsp>   
+#<Instr: movq (#<Reg: rax> #<Var: z19134>)>   #<set: x19132 z19134 rsp>   
+rax -> x19132 Added 
+rax -> z19134 Added 
+rax -> rsp Added 
+#<Instr: movq (#<Imm: 5> #<Reg: rax>)>   #<set: rax x19132 z19134 rsp>   
 rax -> x19132 Added 
 rax -> rsp Added 
-rax -> z19134 Added 
-#<Instr: movq (#<Imm: 5> #<Reg: rax>)>   #<set: x19132 rsp z19134 rax>   
-rax -> rax Added 
-rax -> rax Added 
 #<Instr: addq (#<Var: z19134> #<Reg: rax>)>   #<set: rax x19132 rsp>   
 tmp19140 -> x19132 Added 
 tmp19140 -> rsp Added 
-#<Instr: movq (#<Reg: rax> #<Var: tmp19140>)>   #<set: tmp19140 x19132 rsp>   
-rax -> tmp19140 Added 
+#<Instr: movq (#<Reg: rax> #<Var: tmp19140>)>   #<set: x19132 rsp tmp19140>   
 rax -> rsp Added 
-#<Instr: movq (#<Var: x19132> #<Reg: rax>)>   #<set: rax tmp19140 x19132 rsp>   
-rax -> rax Added 
-rax -> rax Added 
+rax -> tmp19140 Added 
+#<Instr: movq (#<Var: x19132> #<Reg: rax>)>   #<set: rax x19132 rsp tmp19140>   
+rax -> x19132 Added 
+rax -> rsp Added 
 #<Instr: addq (#<Var: tmp19140> #<Reg: rax>)>   #<set: rax x19132 rsp>   
 tmp19139 -> x19132 Added 
 tmp19139 -> rsp Added 
-#<Instr: movq (#<Reg: rax> #<Var: tmp19139>)>   #<set: tmp19139 x19132 rsp>   
+#<Instr: movq (#<Reg: rax> #<Var: tmp19139>)>   #<set: x19132 tmp19139 rsp>   
 rax -> tmp19139 Added 
 rax -> rsp Added 
 #<Instr: movq (#<Var: x19132> #<Reg: rax>)>   #<set: rax tmp19139 rsp>   
-rax -> rax Added 
-rax -> rax Added 
+rax -> tmp19139 Added 
+rax -> rsp Added 
 #<Instr: subq (#<Imm: 5> #<Reg: rax>)>   #<set: rax tmp19139 rsp>   
 tmp19141 -> tmp19139 Added 
 tmp19141 -> rsp Added 
-#<Instr: movq (#<Reg: rax> #<Var: tmp19141>)>   #<set: tmp19139 tmp19141 rsp>   
-rax -> tmp19141 Added 
+#<Instr: movq (#<Reg: rax> #<Var: tmp19141>)>   #<set: tmp19141 tmp19139 rsp>   
 rax -> rsp Added 
-#<Instr: movq (#<Var: tmp19139> #<Reg: rax>)>   #<set: rax tmp19141 rsp>   
-rax -> rax Added 
+rax -> tmp19141 Added 
+#<Instr: movq (#<Var: tmp19139> #<Reg: rax>)>   #<set: rsp rax tmp19141>   
+rax -> rsp Added 
 #<Instr: addq (#<Var: tmp19141> #<Reg: rax>)>   #<set: rax rsp>   
 rax -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Reg: rax>)>   #<set: rax rsp>   
 #<Jmp: conclusion>   #<set:>   
+rax -> tmp19141;
+rax -> x19132;
+rax -> z19134;
 rax -> tmp19136;
 rax -> tmp19137;
 rax -> tmp19138;
 rax -> tmp19139;
-rax -> tmp19140;
-rax -> tmp19141;
-rax -> x19132;
 rax -> rsp;
-rax -> z19134;
-rax -> rax;
+rax -> tmp19140;
 tmp19141 -> rax;
 tmp19141 -> tmp19139;
 tmp19141 -> rsp;
+tmp19139 -> x19132;
+tmp19139 -> rsp;
+tmp19139 -> rax;
+tmp19139 -> tmp19141;
 tmp19140 -> rax;
 tmp19140 -> x19132;
 tmp19140 -> rsp;
-tmp19139 -> rax;
-tmp19139 -> tmp19141;
-tmp19139 -> x19132;
-tmp19139 -> rsp;
-tmp19138 -> rax;
-tmp19138 -> tmp19138;
-tmp19138 -> rsp;
 tmp19137 -> rax;
 tmp19137 -> x19132;
 tmp19137 -> rsp;
-tmp19136 -> rax;
-tmp19136 -> tmp19135;
-tmp19136 -> tmp19136;
-tmp19136 -> rsp;
-tmp19135 -> tmp19135;
+tmp19138 -> rax;
+tmp19138 -> x19132;
+tmp19138 -> rsp;
 tmp19135 -> tmp19136;
 tmp19135 -> rsp;
+tmp19136 -> rax;
+tmp19136 -> tmp19135;
+tmp19136 -> rsp;
+y19133 -> x19132;
+y19133 -> rsp;
 z19134 -> rax;
 z19134 -> x19132;
 z19134 -> rsp;
-y19133 -> x19132;
-y19133 -> rsp;
-x19132 -> tmp19137;
-x19132 -> tmp19139;
-x19132 -> tmp19140;
-x19132 -> z19134;
 x19132 -> rax;
 x19132 -> y19133;
+x19132 -> z19134;
+x19132 -> tmp19137;
+x19132 -> tmp19138;
+x19132 -> tmp19139;
 x19132 -> rsp;
+x19132 -> tmp19140;
+rsp -> x19132;
+rsp -> y19133;
+rsp -> z19134;
 rsp -> tmp19135;
 rsp -> tmp19136;
 rsp -> tmp19137;
 rsp -> tmp19138;
 rsp -> tmp19139;
 rsp -> tmp19140;
-rsp -> tmp19141;
-rsp -> x19132;
-rsp -> y19133;
-rsp -> z19134;
 rsp -> rax;
+rsp -> tmp19141;
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
  '((locals-types
-    (y19133 . Integer)
-    (x19132 . Integer)
-    (tmp19141 . Integer)
-    (tmp19140 . Integer)
     (tmp19139 . Integer)
-    (tmp19138 . Integer)
+    (tmp19140 . Integer)
     (tmp19137 . Integer)
-    (tmp19136 . Integer)
+    (tmp19138 . Integer)
     (tmp19135 . Integer)
-    (z19134 . Integer))
+    (tmp19136 . Integer)
+    (y19133 . Integer)
+    (z19134 . Integer)
+    (x19132 . Integer)
+    (tmp19141 . Integer))
    (conflicts . #<unweighted-graph>))
  (list
   (cons
@@ -8395,16 +9429,16 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
  '((locals-types
-    (y19133 . Integer)
-    (x19132 . Integer)
-    (tmp19141 . Integer)
-    (tmp19140 . Integer)
     (tmp19139 . Integer)
-    (tmp19138 . Integer)
+    (tmp19140 . Integer)
     (tmp19137 . Integer)
-    (tmp19136 . Integer)
+    (tmp19138 . Integer)
     (tmp19135 . Integer)
-    (z19134 . Integer))
+    (tmp19136 . Integer)
+    (y19133 . Integer)
+    (z19134 . Integer)
+    (x19132 . Integer)
+    (tmp19141 . Integer))
    (conflicts . #<unweighted-graph>))
  (list
   (cons
@@ -8696,16 +9730,16 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (CProgram
  '((locals-types
-    (x19149 . Integer)
-    (tmp19158 . Integer)
-    (tmp19157 . Integer)
-    (tmp19156 . Integer)
     (tmp19155 . Integer)
-    (tmp19154 . Integer)
+    (tmp19156 . Integer)
     (tmp19153 . Integer)
-    (tmp19152 . Integer)
+    (tmp19154 . Integer)
     (z19151 . Integer)
-    (y19150 . Integer)))
+    (tmp19152 . Integer)
+    (x19149 . Integer)
+    (y19150 . Integer)
+    (tmp19157 . Integer)
+    (tmp19158 . Integer)))
  (list
   (cons
    'start
@@ -8753,16 +9787,16 @@ pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
  '((locals-types
-    (x19149 . Integer)
-    (tmp19158 . Integer)
-    (tmp19157 . Integer)
-    (tmp19156 . Integer)
     (tmp19155 . Integer)
-    (tmp19154 . Integer)
+    (tmp19156 . Integer)
     (tmp19153 . Integer)
-    (tmp19152 . Integer)
+    (tmp19154 . Integer)
     (z19151 . Integer)
-    (y19150 . Integer)))
+    (tmp19152 . Integer)
+    (x19149 . Integer)
+    (y19150 . Integer)
+    (tmp19157 . Integer)
+    (tmp19158 . Integer)))
  (list
   (cons
    'start
@@ -8806,16 +9840,16 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
  '((locals-types
-    (x19149 . Integer)
-    (tmp19158 . Integer)
-    (tmp19157 . Integer)
-    (tmp19156 . Integer)
     (tmp19155 . Integer)
-    (tmp19154 . Integer)
+    (tmp19156 . Integer)
     (tmp19153 . Integer)
-    (tmp19152 . Integer)
+    (tmp19154 . Integer)
     (z19151 . Integer)
-    (y19150 . Integer)))
+    (tmp19152 . Integer)
+    (x19149 . Integer)
+    (y19150 . Integer)
+    (tmp19157 . Integer)
+    (tmp19158 . Integer)))
  (list
   (cons
    'start
@@ -8870,20 +9904,144 @@ expected-result:
 
 running pass: uncover live @ utilities.rkt:2084
 
+I(K) ->#<Jmp: conclusion>
+R(K) ->#<set: rax rsp>
+W(K)-> #<set:>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Reg: rax>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: addq (#<Var: tmp19158> #<Reg: rax>)>
+R(K) ->#<set: rax tmp19158>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax tmp19158 rsp>
+I(K) ->#<Instr: movq (#<Var: tmp19156> #<Reg: rax>)>
+R(K) ->#<set: tmp19156>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: tmp19158 rsp tmp19156>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: tmp19158>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: tmp19158>
+Lafter(K)-> #<set: rax rsp tmp19156>
+I(K) ->#<Instr: subq (#<Imm: 5> #<Reg: rax>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax rsp tmp19156>
+I(K) ->#<Instr: movq (#<Var: x19149> #<Reg: rax>)>
+R(K) ->#<set: x19149>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: x19149 rsp tmp19156>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: tmp19156>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: tmp19156>
+Lafter(K)-> #<set: rax x19149 rsp>
+I(K) ->#<Instr: addq (#<Var: tmp19157> #<Reg: rax>)>
+R(K) ->#<set: rax tmp19157>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: x19149 rsp rax tmp19157>
+I(K) ->#<Instr: movq (#<Var: x19149> #<Reg: rax>)>
+R(K) ->#<set: x19149>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: tmp19157 x19149 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: tmp19157>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: tmp19157>
+Lafter(K)-> #<set: rax x19149 rsp>
+I(K) ->#<Instr: addq (#<Var: z19151> #<Reg: rax>)>
+R(K) ->#<set: rax z19151>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax x19149 z19151 rsp>
+I(K) ->#<Instr: movq (#<Imm: 25> #<Reg: rax>)>
+R(K) ->#<set:>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: x19149 z19151 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: z19151>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: z19151>
+Lafter(K)-> #<set: rax x19149 rsp>
+I(K) ->#<Instr: addq (#<Imm: 2> #<Reg: rax>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax x19149 rsp>
+I(K) ->#<Instr: movq (#<Imm: 10> #<Reg: rax>)>
+R(K) ->#<set:>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: x19149 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: y19150>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: y19150>
+Lafter(K)-> #<set: rax x19149 rsp>
+I(K) ->#<Instr: addq (#<Var: tmp19154> #<Reg: rax>)>
+R(K) ->#<set: rax tmp19154>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax x19149 tmp19154 rsp>
+I(K) ->#<Instr: movq (#<Var: x19149> #<Reg: rax>)>
+R(K) ->#<set: x19149>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: x19149 tmp19154 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: tmp19154>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: tmp19154>
+Lafter(K)-> #<set: rax x19149 rsp>
+I(K) ->#<Instr: subq (#<Var: tmp19155> #<Reg: rax>)>
+R(K) ->#<set: rax tmp19155>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax x19149 tmp19155 rsp>
+I(K) ->#<Instr: movq (#<Var: x19149> #<Reg: rax>)>
+R(K) ->#<set: x19149>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: x19149 tmp19155 rsp>
+I(K) ->#<Instr: negq (#<Var: tmp19155>)>
+R(K) ->#<set: tmp19155>
+W(K)-> #<set: tmp19155>
+Lafter(K)-> #<set: x19149 tmp19155 rsp>
+I(K) ->#<Instr: movq (#<Var: x19149> #<Var: tmp19155>)>
+R(K) ->#<set: x19149>
+W(K)-> #<set: tmp19155>
+Lafter(K)-> #<set: x19149 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: x19149>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: x19149>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: addq (#<Var: tmp19153> #<Reg: rax>)>
+R(K) ->#<set: rax tmp19153>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax tmp19153 rsp>
+I(K) ->#<Instr: movq (#<Var: tmp19152> #<Reg: rax>)>
+R(K) ->#<set: tmp19152>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: tmp19152 tmp19153 rsp>
+I(K) ->#<Instr: negq (#<Var: tmp19153>)>
+R(K) ->#<set: tmp19153>
+W(K)-> #<set: tmp19153>
+Lafter(K)-> #<set: tmp19152 tmp19153 rsp>
+I(K) ->#<Instr: movq (#<Imm: 5> #<Var: tmp19153>)>
+R(K) ->#<set:>
+W(K)-> #<set: tmp19153>
+Lafter(K)-> #<set: tmp19152 rsp>
+I(K) ->#<Instr: negq (#<Var: tmp19152>)>
+R(K) ->#<set: tmp19152>
+W(K)-> #<set: tmp19152>
+Lafter(K)-> #<set: tmp19152 rsp>
+I(K) ->#<Instr: movq (#<Imm: 4> #<Var: tmp19152>)>
+R(K) ->#<set:>
+W(K)-> #<set: tmp19152>
+Lafter(K)-> #<set: rsp>
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
  '((locals-types
-    (x19149 . Integer)
-    (tmp19158 . Integer)
-    (tmp19157 . Integer)
-    (tmp19156 . Integer)
     (tmp19155 . Integer)
-    (tmp19154 . Integer)
+    (tmp19156 . Integer)
     (tmp19153 . Integer)
-    (tmp19152 . Integer)
+    (tmp19154 . Integer)
     (z19151 . Integer)
-    (y19150 . Integer)))
+    (tmp19152 . Integer)
+    (x19149 . Integer)
+    (y19150 . Integer)
+    (tmp19157 . Integer)
+    (tmp19158 . Integer)))
  (list
   (cons
    'start
@@ -8898,26 +10056,26 @@ pass output:  @ utilities.rkt:2087
       (set 'rax 'tmp19153 'rsp)
       (set 'rax 'rsp)
       (set 'x19149 'rsp)
-      (set 'tmp19155 'x19149 'rsp)
-      (set 'tmp19155 'x19149 'rsp)
-      (set 'rax 'tmp19155 'x19149 'rsp)
+      (set 'x19149 'tmp19155 'rsp)
+      (set 'x19149 'tmp19155 'rsp)
+      (set 'rax 'x19149 'tmp19155 'rsp)
       (set 'rax 'x19149 'rsp)
-      (set 'tmp19154 'x19149 'rsp)
-      (set 'rax 'tmp19154 'x19149 'rsp)
+      (set 'x19149 'tmp19154 'rsp)
+      (set 'rax 'x19149 'tmp19154 'rsp)
       (set 'rax 'x19149 'rsp)
       (set 'x19149 'rsp)
       (set 'rax 'x19149 'rsp)
       (set 'rax 'x19149 'rsp)
-      (set 'z19151 'x19149 'rsp)
-      (set 'rax 'z19151 'x19149 'rsp)
+      (set 'x19149 'z19151 'rsp)
+      (set 'rax 'x19149 'z19151 'rsp)
       (set 'rax 'x19149 'rsp)
       (set 'tmp19157 'x19149 'rsp)
-      (set 'rax 'tmp19157 'x19149 'rsp)
+      (set 'x19149 'rsp 'rax 'tmp19157)
       (set 'rax 'x19149 'rsp)
-      (set 'tmp19156 'x19149 'rsp)
-      (set 'rax 'tmp19156 'rsp)
-      (set 'rax 'tmp19156 'rsp)
-      (set 'tmp19156 'tmp19158 'rsp)
+      (set 'x19149 'rsp 'tmp19156)
+      (set 'rax 'rsp 'tmp19156)
+      (set 'rax 'rsp 'tmp19156)
+      (set 'tmp19158 'rsp 'tmp19156)
       (set 'rax 'tmp19158 'rsp)
       (set 'rax 'rsp)
       (set 'rax 'rsp)
@@ -8960,16 +10118,16 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
  '((locals-types
-    (x19149 . Integer)
-    (tmp19158 . Integer)
-    (tmp19157 . Integer)
-    (tmp19156 . Integer)
     (tmp19155 . Integer)
-    (tmp19154 . Integer)
+    (tmp19156 . Integer)
     (tmp19153 . Integer)
-    (tmp19152 . Integer)
+    (tmp19154 . Integer)
     (z19151 . Integer)
-    (y19150 . Integer)))
+    (tmp19152 . Integer)
+    (x19149 . Integer)
+    (y19150 . Integer)
+    (tmp19157 . Integer)
+    (tmp19158 . Integer)))
  (list
   (cons
    'start
@@ -8984,26 +10142,26 @@ type-check output:  @ utilities.rkt:2092
       (set 'rax 'tmp19153 'rsp)
       (set 'rax 'rsp)
       (set 'x19149 'rsp)
-      (set 'tmp19155 'x19149 'rsp)
-      (set 'tmp19155 'x19149 'rsp)
-      (set 'rax 'tmp19155 'x19149 'rsp)
+      (set 'x19149 'tmp19155 'rsp)
+      (set 'x19149 'tmp19155 'rsp)
+      (set 'rax 'x19149 'tmp19155 'rsp)
       (set 'rax 'x19149 'rsp)
-      (set 'tmp19154 'x19149 'rsp)
-      (set 'rax 'tmp19154 'x19149 'rsp)
+      (set 'x19149 'tmp19154 'rsp)
+      (set 'rax 'x19149 'tmp19154 'rsp)
       (set 'rax 'x19149 'rsp)
       (set 'x19149 'rsp)
       (set 'rax 'x19149 'rsp)
       (set 'rax 'x19149 'rsp)
-      (set 'z19151 'x19149 'rsp)
-      (set 'rax 'z19151 'x19149 'rsp)
+      (set 'x19149 'z19151 'rsp)
+      (set 'rax 'x19149 'z19151 'rsp)
       (set 'rax 'x19149 'rsp)
       (set 'tmp19157 'x19149 'rsp)
-      (set 'rax 'tmp19157 'x19149 'rsp)
+      (set 'x19149 'rsp 'rax 'tmp19157)
       (set 'rax 'x19149 'rsp)
-      (set 'tmp19156 'x19149 'rsp)
-      (set 'rax 'tmp19156 'rsp)
-      (set 'rax 'tmp19156 'rsp)
-      (set 'tmp19156 'tmp19158 'rsp)
+      (set 'x19149 'rsp 'tmp19156)
+      (set 'rax 'rsp 'tmp19156)
+      (set 'rax 'rsp 'tmp19156)
+      (set 'tmp19158 'rsp 'tmp19156)
       (set 'rax 'tmp19158 'rsp)
       (set 'rax 'rsp)
       (set 'rax 'rsp)
@@ -9059,40 +10217,40 @@ running pass: build interference @ utilities.rkt:2084
 
 tmp19152 -> rsp Added 
 #<Instr: movq (#<Imm: 4> #<Var: tmp19152>)>   #<set: tmp19152 rsp>   
-tmp19152 -> tmp19152 Added 
+tmp19152 -> rsp Added 
 #<Instr: negq (#<Var: tmp19152>)>   #<set: tmp19152 rsp>   
 tmp19153 -> tmp19152 Added 
 tmp19153 -> rsp Added 
 #<Instr: movq (#<Imm: 5> #<Var: tmp19153>)>   #<set: tmp19152 tmp19153 rsp>   
-tmp19153 -> tmp19153 Added 
-tmp19153 -> tmp19153 Added 
+tmp19153 -> tmp19152 Added 
+tmp19153 -> rsp Added 
 #<Instr: negq (#<Var: tmp19153>)>   #<set: tmp19152 tmp19153 rsp>   
 rax -> tmp19153 Added 
 rax -> rsp Added 
 #<Instr: movq (#<Var: tmp19152> #<Reg: rax>)>   #<set: rax tmp19153 rsp>   
-rax -> rax Added 
+rax -> rsp Added 
 #<Instr: addq (#<Var: tmp19153> #<Reg: rax>)>   #<set: rax rsp>   
 x19149 -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Var: x19149>)>   #<set: x19149 rsp>   
 tmp19155 -> rsp Added 
-#<Instr: movq (#<Var: x19149> #<Var: tmp19155>)>   #<set: tmp19155 x19149 rsp>   
-tmp19155 -> tmp19155 Added 
-tmp19155 -> tmp19155 Added 
-#<Instr: negq (#<Var: tmp19155>)>   #<set: tmp19155 x19149 rsp>   
+#<Instr: movq (#<Var: x19149> #<Var: tmp19155>)>   #<set: x19149 tmp19155 rsp>   
+tmp19155 -> x19149 Added 
+tmp19155 -> rsp Added 
+#<Instr: negq (#<Var: tmp19155>)>   #<set: x19149 tmp19155 rsp>   
 rax -> tmp19155 Added 
 rax -> rsp Added 
-#<Instr: movq (#<Var: x19149> #<Reg: rax>)>   #<set: rax tmp19155 x19149 rsp>   
-rax -> rax Added 
-rax -> rax Added 
+#<Instr: movq (#<Var: x19149> #<Reg: rax>)>   #<set: rax x19149 tmp19155 rsp>   
+rax -> x19149 Added 
+rax -> rsp Added 
 #<Instr: subq (#<Var: tmp19155> #<Reg: rax>)>   #<set: rax x19149 rsp>   
 tmp19154 -> x19149 Added 
 tmp19154 -> rsp Added 
-#<Instr: movq (#<Reg: rax> #<Var: tmp19154>)>   #<set: tmp19154 x19149 rsp>   
+#<Instr: movq (#<Reg: rax> #<Var: tmp19154>)>   #<set: x19149 tmp19154 rsp>   
 rax -> tmp19154 Added 
 rax -> rsp Added 
-#<Instr: movq (#<Var: x19149> #<Reg: rax>)>   #<set: rax tmp19154 x19149 rsp>   
-rax -> rax Added 
-rax -> rax Added 
+#<Instr: movq (#<Var: x19149> #<Reg: rax>)>   #<set: rax x19149 tmp19154 rsp>   
+rax -> x19149 Added 
+rax -> rsp Added 
 #<Instr: addq (#<Var: tmp19154> #<Reg: rax>)>   #<set: rax x19149 rsp>   
 y19150 -> x19149 Added 
 y19150 -> rsp Added 
@@ -9100,118 +10258,116 @@ y19150 -> rsp Added
 rax -> x19149 Added 
 rax -> rsp Added 
 #<Instr: movq (#<Imm: 10> #<Reg: rax>)>   #<set: rax x19149 rsp>   
-rax -> rax Added 
-rax -> rax Added 
+rax -> x19149 Added 
+rax -> rsp Added 
 #<Instr: addq (#<Imm: 2> #<Reg: rax>)>   #<set: rax x19149 rsp>   
 z19151 -> x19149 Added 
 z19151 -> rsp Added 
-#<Instr: movq (#<Reg: rax> #<Var: z19151>)>   #<set: z19151 x19149 rsp>   
+#<Instr: movq (#<Reg: rax> #<Var: z19151>)>   #<set: x19149 z19151 rsp>   
+rax -> x19149 Added 
 rax -> z19151 Added 
+rax -> rsp Added 
+#<Instr: movq (#<Imm: 25> #<Reg: rax>)>   #<set: rax x19149 z19151 rsp>   
 rax -> x19149 Added 
 rax -> rsp Added 
-#<Instr: movq (#<Imm: 25> #<Reg: rax>)>   #<set: rax z19151 x19149 rsp>   
-rax -> rax Added 
-rax -> rax Added 
 #<Instr: addq (#<Var: z19151> #<Reg: rax>)>   #<set: rax x19149 rsp>   
 tmp19157 -> x19149 Added 
 tmp19157 -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Var: tmp19157>)>   #<set: tmp19157 x19149 rsp>   
-rax -> tmp19157 Added 
 rax -> rsp Added 
-#<Instr: movq (#<Var: x19149> #<Reg: rax>)>   #<set: rax tmp19157 x19149 rsp>   
-rax -> rax Added 
-rax -> rax Added 
+rax -> tmp19157 Added 
+#<Instr: movq (#<Var: x19149> #<Reg: rax>)>   #<set: x19149 rsp rax tmp19157>   
+rax -> x19149 Added 
+rax -> rsp Added 
 #<Instr: addq (#<Var: tmp19157> #<Reg: rax>)>   #<set: rax x19149 rsp>   
 tmp19156 -> x19149 Added 
 tmp19156 -> rsp Added 
-#<Instr: movq (#<Reg: rax> #<Var: tmp19156>)>   #<set: tmp19156 x19149 rsp>   
-rax -> tmp19156 Added 
+#<Instr: movq (#<Reg: rax> #<Var: tmp19156>)>   #<set: x19149 rsp tmp19156>   
 rax -> rsp Added 
-#<Instr: movq (#<Var: x19149> #<Reg: rax>)>   #<set: rax tmp19156 rsp>   
-rax -> rax Added 
-rax -> rax Added 
-#<Instr: subq (#<Imm: 5> #<Reg: rax>)>   #<set: rax tmp19156 rsp>   
-tmp19158 -> tmp19156 Added 
+rax -> tmp19156 Added 
+#<Instr: movq (#<Var: x19149> #<Reg: rax>)>   #<set: rax rsp tmp19156>   
+rax -> rsp Added 
+rax -> tmp19156 Added 
+#<Instr: subq (#<Imm: 5> #<Reg: rax>)>   #<set: rax rsp tmp19156>   
 tmp19158 -> rsp Added 
-#<Instr: movq (#<Reg: rax> #<Var: tmp19158>)>   #<set: tmp19156 tmp19158 rsp>   
+tmp19158 -> tmp19156 Added 
+#<Instr: movq (#<Reg: rax> #<Var: tmp19158>)>   #<set: tmp19158 rsp tmp19156>   
 rax -> tmp19158 Added 
 rax -> rsp Added 
 #<Instr: movq (#<Var: tmp19156> #<Reg: rax>)>   #<set: rax tmp19158 rsp>   
-rax -> rax Added 
+rax -> rsp Added 
 #<Instr: addq (#<Var: tmp19158> #<Reg: rax>)>   #<set: rax rsp>   
 rax -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Reg: rax>)>   #<set: rax rsp>   
 #<Jmp: conclusion>   #<set:>   
-rax -> rax;
+rax -> tmp19157;
+rax -> tmp19158;
+rax -> x19149;
 rax -> z19151;
 rax -> tmp19153;
 rax -> tmp19154;
 rax -> tmp19155;
-rax -> tmp19156;
-rax -> tmp19157;
-rax -> tmp19158;
-rax -> x19149;
 rax -> rsp;
-tmp19158 -> rax;
-tmp19158 -> tmp19156;
-tmp19158 -> rsp;
+rax -> tmp19156;
 tmp19157 -> rax;
 tmp19157 -> x19149;
 tmp19157 -> rsp;
+tmp19158 -> rax;
+tmp19158 -> rsp;
+tmp19158 -> tmp19156;
+tmp19155 -> rax;
+tmp19155 -> x19149;
+tmp19155 -> rsp;
 tmp19156 -> rax;
 tmp19156 -> tmp19158;
 tmp19156 -> x19149;
 tmp19156 -> rsp;
-tmp19155 -> rax;
-tmp19155 -> tmp19155;
-tmp19155 -> rsp;
+tmp19153 -> rax;
+tmp19153 -> tmp19152;
+tmp19153 -> rsp;
 tmp19154 -> rax;
 tmp19154 -> x19149;
 tmp19154 -> rsp;
-tmp19153 -> rax;
-tmp19153 -> tmp19152;
-tmp19153 -> tmp19153;
-tmp19153 -> rsp;
-tmp19152 -> tmp19152;
-tmp19152 -> tmp19153;
-tmp19152 -> rsp;
 z19151 -> rax;
 z19151 -> x19149;
 z19151 -> rsp;
-y19150 -> x19149;
-y19150 -> rsp;
+tmp19152 -> tmp19153;
+tmp19152 -> rsp;
+x19149 -> y19150;
 x19149 -> z19151;
 x19149 -> tmp19154;
-x19149 -> tmp19156;
+x19149 -> tmp19155;
+x19149 -> rax;
 x19149 -> tmp19157;
 x19149 -> rsp;
-x19149 -> y19150;
-x19149 -> rax;
+x19149 -> tmp19156;
+y19150 -> x19149;
+y19150 -> rsp;
+rsp -> tmp19158;
+rsp -> x19149;
+rsp -> y19150;
 rsp -> z19151;
 rsp -> tmp19152;
 rsp -> tmp19153;
 rsp -> tmp19154;
 rsp -> tmp19155;
 rsp -> tmp19156;
-rsp -> tmp19157;
-rsp -> tmp19158;
-rsp -> x19149;
-rsp -> y19150;
 rsp -> rax;
+rsp -> tmp19157;
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
  '((locals-types
-    (x19149 . Integer)
-    (tmp19158 . Integer)
-    (tmp19157 . Integer)
-    (tmp19156 . Integer)
     (tmp19155 . Integer)
-    (tmp19154 . Integer)
+    (tmp19156 . Integer)
     (tmp19153 . Integer)
-    (tmp19152 . Integer)
+    (tmp19154 . Integer)
     (z19151 . Integer)
-    (y19150 . Integer))
+    (tmp19152 . Integer)
+    (x19149 . Integer)
+    (y19150 . Integer)
+    (tmp19157 . Integer)
+    (tmp19158 . Integer))
    (conflicts . #<unweighted-graph>))
  (list
   (cons
@@ -9256,16 +10412,16 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
  '((locals-types
-    (x19149 . Integer)
-    (tmp19158 . Integer)
-    (tmp19157 . Integer)
-    (tmp19156 . Integer)
     (tmp19155 . Integer)
-    (tmp19154 . Integer)
+    (tmp19156 . Integer)
     (tmp19153 . Integer)
-    (tmp19152 . Integer)
+    (tmp19154 . Integer)
     (z19151 . Integer)
-    (y19150 . Integer))
+    (tmp19152 . Integer)
+    (x19149 . Integer)
+    (y19150 . Integer)
+    (tmp19157 . Integer)
+    (tmp19158 . Integer))
    (conflicts . #<unweighted-graph>))
  (list
   (cons
@@ -9478,6 +10634,26 @@ expected-result:
 
 running pass: uncover live @ utilities.rkt:2084
 
+I(K) ->#<Jmp: conclusion>
+R(K) ->#<set: rax rsp>
+W(K)-> #<set:>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Reg: rax>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: addq (#<Imm: 1> #<Reg: rax>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: movq (#<Var: x19166> #<Reg: rax>)>
+R(K) ->#<set: x19166>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: x19166 rsp>
+I(K) ->#<Instr: movq (#<Imm: 41> #<Var: x19166>)>
+R(K) ->#<set:>
+W(K)-> #<set: x19166>
+Lafter(K)-> #<set: rsp>
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
@@ -9545,16 +10721,15 @@ x19166 -> rsp Added
 #<Instr: movq (#<Imm: 41> #<Var: x19166>)>   #<set: x19166 rsp>   
 rax -> rsp Added 
 #<Instr: movq (#<Var: x19166> #<Reg: rax>)>   #<set: rax rsp>   
-rax -> rax Added 
+rax -> rsp Added 
 #<Instr: addq (#<Imm: 1> #<Reg: rax>)>   #<set: rax rsp>   
 rax -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Reg: rax>)>   #<set: rax rsp>   
 #<Jmp: conclusion>   #<set:>   
-rax -> rax;
-rax -> rsp;
 x19166 -> rsp;
-rsp -> x19166;
+rax -> rsp;
 rsp -> rax;
+rsp -> x19166;
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
@@ -9801,6 +10976,34 @@ expected-result:
 
 running pass: uncover live @ utilities.rkt:2084
 
+I(K) ->#<Jmp: conclusion>
+R(K) ->#<set: rax rsp>
+W(K)-> #<set:>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Reg: rax>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: addq (#<Var: x19174> #<Reg: rax>)>
+R(K) ->#<set: rax x19174>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax x19174 rsp>
+I(K) ->#<Instr: movq (#<Var: tmp19176> #<Reg: rax>)>
+R(K) ->#<set: tmp19176>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: x19174 tmp19176 rsp>
+I(K) ->#<Instr: movq (#<Var: x19175> #<Var: tmp19176>)>
+R(K) ->#<set: x19175>
+W(K)-> #<set: tmp19176>
+Lafter(K)-> #<set: x19174 x19175 rsp>
+I(K) ->#<Instr: movq (#<Imm: 2> #<Var: x19175>)>
+R(K) ->#<set:>
+W(K)-> #<set: x19175>
+Lafter(K)-> #<set: x19174 rsp>
+I(K) ->#<Instr: movq (#<Imm: 1> #<Var: x19174>)>
+R(K) ->#<set:>
+W(K)-> #<set: x19174>
+Lafter(K)-> #<set: rsp>
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
@@ -9883,11 +11086,17 @@ tmp19176 -> rsp Added
 rax -> x19174 Added 
 rax -> rsp Added 
 #<Instr: movq (#<Var: tmp19176> #<Reg: rax>)>   #<set: rax x19174 rsp>   
-rax -> rax Added 
+rax -> rsp Added 
 #<Instr: addq (#<Var: x19174> #<Reg: rax>)>   #<set: rax rsp>   
 rax -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Reg: rax>)>   #<set: rax rsp>   
 #<Jmp: conclusion>   #<set:>   
+rax -> x19174;
+rax -> rsp;
+rsp -> rax;
+rsp -> x19174;
+rsp -> x19175;
+rsp -> tmp19176;
 tmp19176 -> x19174;
 tmp19176 -> rsp;
 x19175 -> x19174;
@@ -9896,13 +11105,6 @@ x19174 -> rax;
 x19174 -> x19175;
 x19174 -> tmp19176;
 x19174 -> rsp;
-rax -> rax;
-rax -> x19174;
-rax -> rsp;
-rsp -> rax;
-rsp -> x19174;
-rsp -> x19175;
-rsp -> tmp19176;
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
@@ -10190,6 +11392,50 @@ expected-result:
 
 running pass: uncover live @ utilities.rkt:2084
 
+I(K) ->#<Jmp: conclusion>
+R(K) ->#<set: rax rsp>
+W(K)-> #<set:>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Reg: rax>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: addq (#<Var: y19185> #<Reg: rax>)>
+R(K) ->#<set: rax y19185>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax y19185 rsp>
+I(K) ->#<Instr: movq (#<Var: x19186> #<Reg: rax>)>
+R(K) ->#<set: x19186>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: y19185 x19186 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: x19186>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: x19186>
+Lafter(K)-> #<set: rax y19185 rsp>
+I(K) ->#<Instr: addq (#<Var: y19185> #<Reg: rax>)>
+R(K) ->#<set: rax y19185>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax y19185 rsp>
+I(K) ->#<Instr: movq (#<Var: y19185> #<Reg: rax>)>
+R(K) ->#<set: y19185>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: y19185 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: y19185>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: y19185>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: addq (#<Var: x19184> #<Reg: rax>)>
+R(K) ->#<set: rax x19184>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax x19184 rsp>
+I(K) ->#<Instr: movq (#<Var: x19184> #<Reg: rax>)>
+R(K) ->#<set: x19184>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: x19184 rsp>
+I(K) ->#<Instr: movq (#<Imm: 1> #<Var: x19184>)>
+R(K) ->#<set:>
+W(K)-> #<set: x19184>
+Lafter(K)-> #<set: rsp>
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
@@ -10281,14 +11527,14 @@ x19184 -> rsp Added
 #<Instr: movq (#<Imm: 1> #<Var: x19184>)>   #<set: x19184 rsp>   
 rax -> rsp Added 
 #<Instr: movq (#<Var: x19184> #<Reg: rax>)>   #<set: rax x19184 rsp>   
-rax -> rax Added 
+rax -> rsp Added 
 #<Instr: addq (#<Var: x19184> #<Reg: rax>)>   #<set: rax rsp>   
 y19185 -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Var: y19185>)>   #<set: y19185 rsp>   
 rax -> rsp Added 
 #<Instr: movq (#<Var: y19185> #<Reg: rax>)>   #<set: rax y19185 rsp>   
-rax -> rax Added 
-rax -> rax Added 
+rax -> y19185 Added 
+rax -> rsp Added 
 #<Instr: addq (#<Var: y19185> #<Reg: rax>)>   #<set: rax y19185 rsp>   
 x19186 -> y19185 Added 
 x19186 -> rsp Added 
@@ -10296,23 +11542,22 @@ x19186 -> rsp Added
 rax -> y19185 Added 
 rax -> rsp Added 
 #<Instr: movq (#<Var: x19186> #<Reg: rax>)>   #<set: rax y19185 rsp>   
-rax -> rax Added 
+rax -> rsp Added 
 #<Instr: addq (#<Var: y19185> #<Reg: rax>)>   #<set: rax rsp>   
 rax -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Reg: rax>)>   #<set: rax rsp>   
 #<Jmp: conclusion>   #<set:>   
-rax -> rax;
 rax -> y19185;
 rax -> rsp;
-rsp -> rax;
-rsp -> x19184;
-rsp -> y19185;
-rsp -> x19186;
 x19186 -> y19185;
 x19186 -> rsp;
 y19185 -> rax;
 y19185 -> x19186;
 y19185 -> rsp;
+rsp -> rax;
+rsp -> x19184;
+rsp -> y19185;
+rsp -> x19186;
 x19184 -> rsp;
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
@@ -10609,6 +11854,50 @@ expected-result:
 
 running pass: uncover live @ utilities.rkt:2084
 
+I(K) ->#<Jmp: conclusion>
+R(K) ->#<set: rax rsp>
+W(K)-> #<set:>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Reg: rax>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: addq (#<Var: y19195> #<Reg: rax>)>
+R(K) ->#<set: rax y19195>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax y19195 rsp>
+I(K) ->#<Instr: movq (#<Var: x19196> #<Reg: rax>)>
+R(K) ->#<set: x19196>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: y19195 x19196 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: x19196>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: x19196>
+Lafter(K)-> #<set: rax y19195 rsp>
+I(K) ->#<Instr: addq (#<Var: x19194> #<Reg: rax>)>
+R(K) ->#<set: rax x19194>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax x19194 y19195 rsp>
+I(K) ->#<Instr: movq (#<Var: x19194> #<Reg: rax>)>
+R(K) ->#<set: x19194>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: x19194 y19195 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: y19195>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: y19195>
+Lafter(K)-> #<set: rax x19194 rsp>
+I(K) ->#<Instr: addq (#<Var: x19194> #<Reg: rax>)>
+R(K) ->#<set: rax x19194>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax x19194 rsp>
+I(K) ->#<Instr: movq (#<Var: x19194> #<Reg: rax>)>
+R(K) ->#<set: x19194>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: x19194 rsp>
+I(K) ->#<Instr: movq (#<Imm: 1> #<Var: x19194>)>
+R(K) ->#<set:>
+W(K)-> #<set: x19194>
+Lafter(K)-> #<set: rsp>
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
@@ -10700,8 +11989,8 @@ x19194 -> rsp Added
 #<Instr: movq (#<Imm: 1> #<Var: x19194>)>   #<set: x19194 rsp>   
 rax -> rsp Added 
 #<Instr: movq (#<Var: x19194> #<Reg: rax>)>   #<set: rax x19194 rsp>   
-rax -> rax Added 
-rax -> rax Added 
+rax -> x19194 Added 
+rax -> rsp Added 
 #<Instr: addq (#<Var: x19194> #<Reg: rax>)>   #<set: rax x19194 rsp>   
 y19195 -> x19194 Added 
 y19195 -> rsp Added 
@@ -10709,8 +11998,8 @@ y19195 -> rsp Added
 rax -> y19195 Added 
 rax -> rsp Added 
 #<Instr: movq (#<Var: x19194> #<Reg: rax>)>   #<set: rax x19194 y19195 rsp>   
-rax -> rax Added 
-rax -> rax Added 
+rax -> y19195 Added 
+rax -> rsp Added 
 #<Instr: addq (#<Var: x19194> #<Reg: rax>)>   #<set: rax y19195 rsp>   
 x19196 -> y19195 Added 
 x19196 -> rsp Added 
@@ -10718,22 +12007,23 @@ x19196 -> rsp Added
 rax -> y19195 Added 
 rax -> rsp Added 
 #<Instr: movq (#<Var: x19196> #<Reg: rax>)>   #<set: rax y19195 rsp>   
-rax -> rax Added 
+rax -> rsp Added 
 #<Instr: addq (#<Var: y19195> #<Reg: rax>)>   #<set: rax rsp>   
 rax -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Reg: rax>)>   #<set: rax rsp>   
 #<Jmp: conclusion>   #<set:>   
-rax -> rax;
-rax -> y19195;
-rax -> rsp;
 x19196 -> y19195;
 x19196 -> rsp;
 y19195 -> rax;
 y19195 -> x19194;
 y19195 -> x19196;
 y19195 -> rsp;
+x19194 -> rax;
 x19194 -> y19195;
 x19194 -> rsp;
+rax -> x19194;
+rax -> y19195;
+rax -> rsp;
 rsp -> rax;
 rsp -> x19194;
 rsp -> y19195;
@@ -10979,11 +12269,11 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (CProgram
  '((locals-types
-    (y19205 . Integer)
     (x19204 . Integer)
     (x19208 . Integer)
     (y19207 . Integer)
-    (x19206 . Integer)))
+    (x19206 . Integer)
+    (y19205 . Integer)))
  (list
   (cons
    'start
@@ -11019,11 +12309,11 @@ pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
  '((locals-types
-    (y19205 . Integer)
     (x19204 . Integer)
     (x19208 . Integer)
     (y19207 . Integer)
-    (x19206 . Integer)))
+    (x19206 . Integer)
+    (y19205 . Integer)))
  (list
   (cons
    'start
@@ -11051,11 +12341,11 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
  '((locals-types
-    (y19205 . Integer)
     (x19204 . Integer)
     (x19208 . Integer)
     (y19207 . Integer)
-    (x19206 . Integer)))
+    (x19206 . Integer)
+    (y19205 . Integer)))
  (list
   (cons
    'start
@@ -11094,15 +12384,75 @@ expected-result:
 
 running pass: uncover live @ utilities.rkt:2084
 
+I(K) ->#<Jmp: conclusion>
+R(K) ->#<set: rax rsp>
+W(K)-> #<set:>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Reg: rax>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: addq (#<Var: x19206> #<Reg: rax>)>
+R(K) ->#<set: rax x19206>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax x19206 rsp>
+I(K) ->#<Instr: movq (#<Var: y19207> #<Reg: rax>)>
+R(K) ->#<set: y19207>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: x19206 y19207 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: y19207>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: y19207>
+Lafter(K)-> #<set: rax x19206 rsp>
+I(K) ->#<Instr: addq (#<Var: x19208> #<Reg: rax>)>
+R(K) ->#<set: rax x19208>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax x19206 x19208 rsp>
+I(K) ->#<Instr: movq (#<Var: x19208> #<Reg: rax>)>
+R(K) ->#<set: x19208>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: x19206 x19208 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: x19208>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: x19208>
+Lafter(K)-> #<set: rax x19206 rsp>
+I(K) ->#<Instr: addq (#<Var: x19206> #<Reg: rax>)>
+R(K) ->#<set: rax x19206>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax x19206 rsp>
+I(K) ->#<Instr: movq (#<Var: x19206> #<Reg: rax>)>
+R(K) ->#<set: x19206>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: x19206 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: x19206>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: x19206>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: addq (#<Var: x19204> #<Reg: rax>)>
+R(K) ->#<set: rax x19204>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax x19204 rsp>
+I(K) ->#<Instr: movq (#<Var: x19204> #<Reg: rax>)>
+R(K) ->#<set: x19204>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: x19204 rsp>
+I(K) ->#<Instr: movq (#<Var: x19204> #<Var: y19205>)>
+R(K) ->#<set: x19204>
+W(K)-> #<set: y19205>
+Lafter(K)-> #<set: x19204 rsp>
+I(K) ->#<Instr: movq (#<Imm: 1> #<Var: x19204>)>
+R(K) ->#<set:>
+W(K)-> #<set: x19204>
+Lafter(K)-> #<set: rsp>
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
  '((locals-types
-    (y19205 . Integer)
     (x19204 . Integer)
     (x19208 . Integer)
     (y19207 . Integer)
-    (x19206 . Integer)))
+    (x19206 . Integer)
+    (y19205 . Integer)))
  (list
   (cons
    'start
@@ -11147,11 +12497,11 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
  '((locals-types
-    (y19205 . Integer)
     (x19204 . Integer)
     (x19208 . Integer)
     (y19207 . Integer)
-    (x19206 . Integer)))
+    (x19206 . Integer)
+    (y19205 . Integer)))
  (list
   (cons
    'start
@@ -11213,14 +12563,14 @@ y19205 -> rsp Added
 #<Instr: movq (#<Var: x19204> #<Var: y19205>)>   #<set: x19204 rsp>   
 rax -> rsp Added 
 #<Instr: movq (#<Var: x19204> #<Reg: rax>)>   #<set: rax x19204 rsp>   
-rax -> rax Added 
+rax -> rsp Added 
 #<Instr: addq (#<Var: x19204> #<Reg: rax>)>   #<set: rax rsp>   
 x19206 -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Var: x19206>)>   #<set: x19206 rsp>   
 rax -> rsp Added 
 #<Instr: movq (#<Var: x19206> #<Reg: rax>)>   #<set: rax x19206 rsp>   
-rax -> rax Added 
-rax -> rax Added 
+rax -> x19206 Added 
+rax -> rsp Added 
 #<Instr: addq (#<Var: x19206> #<Reg: rax>)>   #<set: rax x19206 rsp>   
 x19208 -> x19206 Added 
 x19208 -> rsp Added 
@@ -11228,8 +12578,8 @@ x19208 -> rsp Added
 rax -> x19206 Added 
 rax -> rsp Added 
 #<Instr: movq (#<Var: x19208> #<Reg: rax>)>   #<set: rax x19206 x19208 rsp>   
-rax -> rax Added 
-rax -> rax Added 
+rax -> x19206 Added 
+rax -> rsp Added 
 #<Instr: addq (#<Var: x19208> #<Reg: rax>)>   #<set: rax x19206 rsp>   
 y19207 -> x19206 Added 
 y19207 -> rsp Added 
@@ -11237,11 +12587,20 @@ y19207 -> rsp Added
 rax -> x19206 Added 
 rax -> rsp Added 
 #<Instr: movq (#<Var: y19207> #<Reg: rax>)>   #<set: rax x19206 rsp>   
-rax -> rax Added 
+rax -> rsp Added 
 #<Instr: addq (#<Var: x19206> #<Reg: rax>)>   #<set: rax rsp>   
 rax -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Reg: rax>)>   #<set: rax rsp>   
 #<Jmp: conclusion>   #<set:>   
+x19204 -> rsp;
+rax -> x19206;
+rax -> rsp;
+rsp -> x19206;
+rsp -> y19207;
+rsp -> x19208;
+rsp -> x19204;
+rsp -> y19205;
+rsp -> rax;
 x19208 -> x19206;
 x19208 -> rsp;
 y19207 -> x19206;
@@ -11251,25 +12610,15 @@ x19206 -> y19207;
 x19206 -> x19208;
 x19206 -> rsp;
 y19205 -> rsp;
-x19204 -> rsp;
-rax -> rax;
-rax -> x19206;
-rax -> rsp;
-rsp -> rax;
-rsp -> x19204;
-rsp -> y19205;
-rsp -> x19206;
-rsp -> y19207;
-rsp -> x19208;
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
  '((locals-types
-    (y19205 . Integer)
     (x19204 . Integer)
     (x19208 . Integer)
     (y19207 . Integer)
-    (x19206 . Integer))
+    (x19206 . Integer)
+    (y19205 . Integer))
    (conflicts . #<unweighted-graph>))
  (list
   (cons
@@ -11298,11 +12647,11 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
  '((locals-types
-    (y19205 . Integer)
     (x19204 . Integer)
     (x19208 . Integer)
     (y19207 . Integer)
-    (x19206 . Integer))
+    (x19206 . Integer)
+    (y19205 . Integer))
    (conflicts . #<unweighted-graph>))
  (list
   (cons
@@ -11499,13 +12848,13 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (CProgram
  '((locals-types
-    (tmp19221 . Integer)
     (tmp19220 . Integer)
     (tmp19219 . Integer)
     (x19218 . Integer)
     (x19217 . Integer)
     (x19216 . Integer)
-    (tmp19222 . Integer)))
+    (tmp19222 . Integer)
+    (tmp19221 . Integer)))
  (list
   (cons
    'start
@@ -11547,13 +12896,13 @@ pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
  '((locals-types
-    (tmp19221 . Integer)
     (tmp19220 . Integer)
     (tmp19219 . Integer)
     (x19218 . Integer)
     (x19217 . Integer)
     (x19216 . Integer)
-    (tmp19222 . Integer)))
+    (tmp19222 . Integer)
+    (tmp19221 . Integer)))
  (list
   (cons
    'start
@@ -11581,13 +12930,13 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
  '((locals-types
-    (tmp19221 . Integer)
     (tmp19220 . Integer)
     (tmp19219 . Integer)
     (x19218 . Integer)
     (x19217 . Integer)
     (x19216 . Integer)
-    (tmp19222 . Integer)))
+    (tmp19222 . Integer)
+    (tmp19221 . Integer)))
  (list
   (cons
    'start
@@ -11626,17 +12975,77 @@ expected-result:
 
 running pass: uncover live @ utilities.rkt:2084
 
+I(K) ->#<Jmp: conclusion>
+R(K) ->#<set: rax rsp>
+W(K)-> #<set:>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Reg: rax>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: subq (#<Var: tmp19222> #<Reg: rax>)>
+R(K) ->#<set: rax tmp19222>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax tmp19222 rsp>
+I(K) ->#<Instr: movq (#<Var: tmp19219> #<Reg: rax>)>
+R(K) ->#<set: tmp19219>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: tmp19222 tmp19219 rsp>
+I(K) ->#<Instr: movq (#<Var: x19218> #<Var: tmp19222>)>
+R(K) ->#<set: x19218>
+W(K)-> #<set: tmp19222>
+Lafter(K)-> #<set: x19218 tmp19219 rsp>
+I(K) ->#<Instr: movq (#<Imm: 3> #<Var: x19218>)>
+R(K) ->#<set:>
+W(K)-> #<set: x19218>
+Lafter(K)-> #<set: tmp19219 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: tmp19219>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: tmp19219>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: addq (#<Var: tmp19221> #<Reg: rax>)>
+R(K) ->#<set: tmp19221 rax>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rsp tmp19221 rax>
+I(K) ->#<Instr: movq (#<Var: tmp19220> #<Reg: rax>)>
+R(K) ->#<set: tmp19220>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: tmp19221 tmp19220 rsp>
+I(K) ->#<Instr: movq (#<Var: x19217> #<Var: tmp19221>)>
+R(K) ->#<set: x19217>
+W(K)-> #<set: tmp19221>
+Lafter(K)-> #<set: x19217 tmp19220 rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Var: x19217>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: x19217>
+Lafter(K)-> #<set: rax tmp19220 rsp>
+I(K) ->#<Callq: read_int 0>
+R(K) ->#<set:>
+W(K)-> #<set: rdx rsi r8 r9 r10 rdi rcx>
+Lafter(K)-> #<set: rax tmp19220 rsp>
+I(K) ->#<Instr: negq (#<Var: tmp19220>)>
+R(K) ->#<set: tmp19220>
+W(K)-> #<set: tmp19220>
+Lafter(K)-> #<set: rax tmp19220 rsp>
+I(K) ->#<Instr: movq (#<Var: x19216> #<Var: tmp19220>)>
+R(K) ->#<set: x19216>
+W(K)-> #<set: tmp19220>
+Lafter(K)-> #<set: rax x19216 rsp>
+I(K) ->#<Instr: movq (#<Imm: 2> #<Var: x19216>)>
+R(K) ->#<set:>
+W(K)-> #<set: x19216>
+Lafter(K)-> #<set: rax rsp>
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
  '((locals-types
-    (tmp19221 . Integer)
     (tmp19220 . Integer)
     (tmp19219 . Integer)
     (x19218 . Integer)
     (x19217 . Integer)
     (x19216 . Integer)
-    (tmp19222 . Integer)))
+    (tmp19222 . Integer)
+    (tmp19221 . Integer)))
  (list
   (cons
    'start
@@ -11649,12 +13058,12 @@ pass output:  @ utilities.rkt:2087
       (set 'rax 'tmp19220 'rsp)
       (set 'rax 'tmp19220 'rsp)
       (set 'x19217 'tmp19220 'rsp)
-      (set 'tmp19220 'tmp19221 'rsp)
-      (set 'rax 'tmp19221 'rsp)
+      (set 'tmp19221 'tmp19220 'rsp)
+      (set 'rsp 'tmp19221 'rax)
       (set 'rax 'rsp)
       (set 'tmp19219 'rsp)
       (set 'x19218 'tmp19219 'rsp)
-      (set 'tmp19219 'tmp19222 'rsp)
+      (set 'tmp19222 'tmp19219 'rsp)
       (set 'rax 'tmp19222 'rsp)
       (set 'rax 'rsp)
       (set 'rax 'rsp)
@@ -11681,13 +13090,13 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
  '((locals-types
-    (tmp19221 . Integer)
     (tmp19220 . Integer)
     (tmp19219 . Integer)
     (x19218 . Integer)
     (x19217 . Integer)
     (x19216 . Integer)
-    (tmp19222 . Integer)))
+    (tmp19222 . Integer)
+    (tmp19221 . Integer)))
  (list
   (cons
    'start
@@ -11700,12 +13109,12 @@ type-check output:  @ utilities.rkt:2092
       (set 'rax 'tmp19220 'rsp)
       (set 'rax 'tmp19220 'rsp)
       (set 'x19217 'tmp19220 'rsp)
-      (set 'tmp19220 'tmp19221 'rsp)
-      (set 'rax 'tmp19221 'rsp)
+      (set 'tmp19221 'tmp19220 'rsp)
+      (set 'rsp 'tmp19221 'rax)
       (set 'rax 'rsp)
       (set 'tmp19219 'rsp)
       (set 'x19218 'tmp19219 'rsp)
-      (set 'tmp19219 'tmp19222 'rsp)
+      (set 'tmp19222 'tmp19219 'rsp)
       (set 'rax 'tmp19222 'rsp)
       (set 'rax 'rsp)
       (set 'rax 'rsp)
@@ -11749,41 +13158,41 @@ x19216 -> rsp Added
 tmp19220 -> rax Added 
 tmp19220 -> rsp Added 
 #<Instr: movq (#<Var: x19216> #<Var: tmp19220>)>   #<set: rax tmp19220 rsp>   
-tmp19220 -> tmp19220 Added 
-tmp19220 -> tmp19220 Added 
+tmp19220 -> rax Added 
+tmp19220 -> rsp Added 
 #<Instr: negq (#<Var: tmp19220>)>   #<set: rax tmp19220 rsp>   
-rdx -> rdx Added 
-rdx -> rdx Added 
-rdx -> rdx Added 
-rsi -> rsi Added 
-rsi -> rsi Added 
-rsi -> rsi Added 
-r8 -> r8 Added 
-r8 -> r8 Added 
-r8 -> r8 Added 
-r9 -> r9 Added 
-r9 -> r9 Added 
-r9 -> r9 Added 
-r10 -> r10 Added 
-r10 -> r10 Added 
-r10 -> r10 Added 
-rdi -> rdi Added 
-rdi -> rdi Added 
-rdi -> rdi Added 
-rcx -> rcx Added 
-rcx -> rcx Added 
-rcx -> rcx Added 
+rdx -> rax Added 
+rdx -> tmp19220 Added 
+rdx -> rsp Added 
+rsi -> rax Added 
+rsi -> tmp19220 Added 
+rsi -> rsp Added 
+r8 -> rax Added 
+r8 -> tmp19220 Added 
+r8 -> rsp Added 
+r9 -> rax Added 
+r9 -> tmp19220 Added 
+r9 -> rsp Added 
+r10 -> rax Added 
+r10 -> tmp19220 Added 
+r10 -> rsp Added 
+rdi -> rax Added 
+rdi -> tmp19220 Added 
+rdi -> rsp Added 
+rcx -> rax Added 
+rcx -> tmp19220 Added 
+rcx -> rsp Added 
 #<Callq: read_int 0>   #<set: rax tmp19220 rsp>   
 x19217 -> tmp19220 Added 
 x19217 -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Var: x19217>)>   #<set: x19217 tmp19220 rsp>   
 tmp19221 -> tmp19220 Added 
 tmp19221 -> rsp Added 
-#<Instr: movq (#<Var: x19217> #<Var: tmp19221>)>   #<set: tmp19220 tmp19221 rsp>   
-rax -> tmp19221 Added 
+#<Instr: movq (#<Var: x19217> #<Var: tmp19221>)>   #<set: tmp19221 tmp19220 rsp>   
 rax -> rsp Added 
-#<Instr: movq (#<Var: tmp19220> #<Reg: rax>)>   #<set: rax tmp19221 rsp>   
-rax -> rax Added 
+rax -> tmp19221 Added 
+#<Instr: movq (#<Var: tmp19220> #<Reg: rax>)>   #<set: rsp tmp19221 rax>   
+rax -> rsp Added 
 #<Instr: addq (#<Var: tmp19221> #<Reg: rax>)>   #<set: rax rsp>   
 tmp19219 -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Var: tmp19219>)>   #<set: tmp19219 rsp>   
@@ -11792,67 +13201,100 @@ x19218 -> rsp Added
 #<Instr: movq (#<Imm: 3> #<Var: x19218>)>   #<set: x19218 tmp19219 rsp>   
 tmp19222 -> tmp19219 Added 
 tmp19222 -> rsp Added 
-#<Instr: movq (#<Var: x19218> #<Var: tmp19222>)>   #<set: tmp19219 tmp19222 rsp>   
+#<Instr: movq (#<Var: x19218> #<Var: tmp19222>)>   #<set: tmp19222 tmp19219 rsp>   
 rax -> tmp19222 Added 
 rax -> rsp Added 
 #<Instr: movq (#<Var: tmp19219> #<Reg: rax>)>   #<set: rax tmp19222 rsp>   
-rax -> rax Added 
+rax -> rsp Added 
 #<Instr: subq (#<Var: tmp19222> #<Reg: rax>)>   #<set: rax rsp>   
 rax -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Reg: rax>)>   #<set: rax rsp>   
 #<Jmp: conclusion>   #<set:>   
-r10 -> r10;
-r9 -> r9;
-rdx -> rdx;
-rcx -> rcx;
-rax -> rax;
-rax -> x19216;
-rax -> tmp19220;
+r10 -> rax;
+r10 -> tmp19220;
+r10 -> rsp;
+r9 -> rax;
+r9 -> tmp19220;
+r9 -> rsp;
+rdx -> rax;
+rdx -> tmp19220;
+rdx -> rsp;
+rcx -> rax;
+rcx -> tmp19220;
+rcx -> rsp;
 rax -> tmp19221;
 rax -> tmp19222;
+rax -> rdx;
+rax -> rsi;
+rax -> r8;
+rax -> rdi;
+rax -> rcx;
+rax -> x19216;
+rax -> r9;
+rax -> tmp19220;
+rax -> r10;
 rax -> rsp;
-r8 -> r8;
-rdi -> rdi;
-rsp -> rax;
-rsp -> x19216;
-rsp -> x19217;
-rsp -> x19218;
-rsp -> tmp19219;
-rsp -> tmp19220;
-rsp -> tmp19221;
-rsp -> tmp19222;
-rsi -> rsi;
 tmp19222 -> rax;
 tmp19222 -> tmp19219;
 tmp19222 -> rsp;
 tmp19221 -> rax;
 tmp19221 -> tmp19220;
 tmp19221 -> rsp;
-tmp19220 -> rax;
+r8 -> rax;
+r8 -> tmp19220;
+r8 -> rsp;
+tmp19220 -> rdx;
+tmp19220 -> rsi;
+tmp19220 -> r8;
+tmp19220 -> r9;
 tmp19220 -> x19217;
-tmp19220 -> tmp19220;
 tmp19220 -> tmp19221;
+tmp19220 -> rax;
+tmp19220 -> rdi;
+tmp19220 -> rcx;
+tmp19220 -> r10;
 tmp19220 -> rsp;
-tmp19219 -> x19218;
 tmp19219 -> tmp19222;
+tmp19219 -> x19218;
 tmp19219 -> rsp;
 x19218 -> tmp19219;
 x19218 -> rsp;
+rdi -> rax;
+rdi -> tmp19220;
+rdi -> rsp;
 x19217 -> tmp19220;
 x19217 -> rsp;
+rsp -> tmp19222;
+rsp -> rdx;
+rsp -> rsi;
+rsp -> r8;
+rsp -> x19217;
+rsp -> x19218;
+rsp -> tmp19219;
+rsp -> tmp19221;
+rsp -> rax;
+rsp -> rdi;
+rsp -> rcx;
+rsp -> x19216;
+rsp -> r9;
+rsp -> tmp19220;
+rsp -> r10;
 x19216 -> rax;
 x19216 -> rsp;
+rsi -> rax;
+rsi -> tmp19220;
+rsi -> rsp;
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
  '((locals-types
-    (tmp19221 . Integer)
     (tmp19220 . Integer)
     (tmp19219 . Integer)
     (x19218 . Integer)
     (x19217 . Integer)
     (x19216 . Integer)
-    (tmp19222 . Integer))
+    (tmp19222 . Integer)
+    (tmp19221 . Integer))
    (conflicts . #<unweighted-graph>))
  (list
   (cons
@@ -11881,13 +13323,13 @@ type-check output:  @ utilities.rkt:2092
 (strip-has-type new-p):
 (X86Program
  '((locals-types
-    (tmp19221 . Integer)
     (tmp19220 . Integer)
     (tmp19219 . Integer)
     (x19218 . Integer)
     (x19217 . Integer)
     (x19216 . Integer)
-    (tmp19222 . Integer))
+    (tmp19222 . Integer)
+    (tmp19221 . Integer))
    (conflicts . #<unweighted-graph>))
  (list
   (cons
@@ -12124,6 +13566,34 @@ expected-result:
 
 running pass: uncover live @ utilities.rkt:2084
 
+I(K) ->#<Jmp: conclusion>
+R(K) ->#<set: rax rsp>
+W(K)-> #<set:>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: movq (#<Reg: rax> #<Reg: rax>)>
+R(K) ->#<set: rax>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax rsp>
+I(K) ->#<Instr: addq (#<Var: x19230> #<Reg: rax>)>
+R(K) ->#<set: rax x19230>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: rax x19230 rsp>
+I(K) ->#<Instr: movq (#<Var: tmp19232> #<Reg: rax>)>
+R(K) ->#<set: tmp19232>
+W(K)-> #<set: rax>
+Lafter(K)-> #<set: x19230 tmp19232 rsp>
+I(K) ->#<Instr: movq (#<Var: x19231> #<Var: tmp19232>)>
+R(K) ->#<set: x19231>
+W(K)-> #<set: tmp19232>
+Lafter(K)-> #<set: x19230 x19231 rsp>
+I(K) ->#<Instr: movq (#<Imm: 10> #<Var: x19231>)>
+R(K) ->#<set:>
+W(K)-> #<set: x19231>
+Lafter(K)-> #<set: x19230 rsp>
+I(K) ->#<Instr: movq (#<Imm: 32> #<Var: x19230>)>
+R(K) ->#<set:>
+W(K)-> #<set: x19230>
+Lafter(K)-> #<set: rsp>
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program
@@ -12138,7 +13608,7 @@ pass output:  @ utilities.rkt:2087
       (set 'x19230 'rsp)
       (set 'x19230 'x19231 'rsp)
       (set 'x19230 'tmp19232 'rsp)
-      (set 'rsp 'rax 'x19230)
+      (set 'rax 'x19230 'rsp)
       (set 'rax 'rsp)
       (set 'rax 'rsp)
       (set)))
@@ -12166,7 +13636,7 @@ type-check output:  @ utilities.rkt:2092
       (set 'x19230 'rsp)
       (set 'x19230 'x19231 'rsp)
       (set 'x19230 'tmp19232 'rsp)
-      (set 'rsp 'rax 'x19230)
+      (set 'rax 'x19230 'rsp)
       (set 'rax 'rsp)
       (set 'rax 'rsp)
       (set)))
@@ -12203,17 +13673,14 @@ x19231 -> rsp Added
 tmp19232 -> x19230 Added 
 tmp19232 -> rsp Added 
 #<Instr: movq (#<Var: x19231> #<Var: tmp19232>)>   #<set: x19230 tmp19232 rsp>   
-rax -> rsp Added 
 rax -> x19230 Added 
-#<Instr: movq (#<Var: tmp19232> #<Reg: rax>)>   #<set: rsp rax x19230>   
-rax -> rax Added 
+rax -> rsp Added 
+#<Instr: movq (#<Var: tmp19232> #<Reg: rax>)>   #<set: rax x19230 rsp>   
+rax -> rsp Added 
 #<Instr: addq (#<Var: x19230> #<Reg: rax>)>   #<set: rax rsp>   
 rax -> rsp Added 
 #<Instr: movq (#<Reg: rax> #<Reg: rax>)>   #<set: rax rsp>   
 #<Jmp: conclusion>   #<set:>   
-rax -> rsp;
-rax -> rax;
-rax -> x19230;
 tmp19232 -> x19230;
 tmp19232 -> rsp;
 x19231 -> x19230;
@@ -12222,10 +13689,12 @@ x19230 -> rax;
 x19230 -> x19231;
 x19230 -> tmp19232;
 x19230 -> rsp;
-rsp -> x19231;
-rsp -> tmp19232;
+rax -> x19230;
+rax -> rsp;
 rsp -> rax;
 rsp -> x19230;
+rsp -> x19231;
+rsp -> tmp19232;
 pass output:  @ utilities.rkt:2087
 (strip-has-type new-p^):
 (X86Program

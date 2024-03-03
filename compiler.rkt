@@ -240,6 +240,10 @@
 
 (define (patch-instruction instruction)
     (match instruction
+      [(Instr 'movq (list a b))
+       (if (equal? a b)
+           '() 
+           (list instruction))]
       [(Instr name (list (? check-arg? first-arg) (Deref reg off)))
         (list
           (Instr 'movq (list first-arg (Reg 'rax)))

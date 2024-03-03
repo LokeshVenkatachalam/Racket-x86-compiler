@@ -18767,6 +18767,7 @@ main:
 
 	.align 8
    
+
 start:
 	movq	$32, -8(%rbp)
 	movq	$10, -24(%rbp)

@@ -1,4 +1,0 @@
-840 success(es) 0 failure(s) 0 error(s) 840 test(s) run
-0
-28 success(es) 0 failure(s) 0 error(s) 28 test(s) run
-0

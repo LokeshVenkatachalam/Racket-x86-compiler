@@ -238,24 +238,27 @@
   )
 )
 
+(define (process-instr instruction args)
+  (match instruction
+    [(Instr name (list (? check-arg? first-arg) (Deref reg off)))
+     (list
+       (Instr 'movq (list first-arg (Reg 'rax)))
+       (Instr name (list (Reg 'rax) (Deref reg off)))
+     )]
+    [(Instr name (list (Deref reg off) (? check-arg? second-arg)))
+     (list
+       (Instr 'movq (list (Deref reg off) (Reg 'rax)))
+       (Instr name (list (Reg 'rax) second-arg))
+     )]
+    [_ (list instruction)]
+  ))
 (define (patch-instruction instruction)
-    (match instruction
-      [(Instr 'movq (list a b))
-       (if (equal? a b)
-           '() 
-           (list instruction))]
-      [(Instr name (list (? check-arg? first-arg) (Deref reg off)))
-        (list
-          (Instr 'movq (list first-arg (Reg 'rax)))
-          (Instr name (list (Reg 'rax) (Deref reg off)))
-        )]
-      [(Instr name (list (Deref reg off) (? check-arg? second-arg)))
-        (list
-          (Instr 'movq (list (Deref reg off) (Reg 'rax)))
-          (Instr name (list (Reg 'rax) second-arg))
-        )]
-      [_ (list instruction)]
-    ; )
+  (match instruction
+    [(Instr 'movq args)
+     (if (equal? (first args) (second args))
+         (list instruction)
+         (process-instr 'movq args))]
+    [_ (process-instr instruction)]
   ))
 (define (patch-instructions p)
   (match p

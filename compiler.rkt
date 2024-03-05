@@ -290,23 +290,37 @@
 )
 
 (define (generate-prelude info)
-  (let ([main-os 
-          (match (system-type 'os)
-              ['macos '_main]
-              [_ 'main])])
-    (list (cons main-os (Block '()
-                     (list (Instr 'pushq (list (Reg 'rbp)))
-                           (Instr 'movq (list (Reg 'rsp) (Reg 'rbp)))
-                           (Instr 'subq (list (Imm (round-16 (dict-ref info 'stack-space))) (Reg 'rsp)))
-                           (Jmp 'start)))))))
+  (let* ([main-os (if (eq? (system-type 'os) 'macos) '_main 'main)]
+         [used-callees (set->list (dict-ref info 'used_callee))]
+         [callee-save-instructions (map (lambda (var) (Instr 'pushq (list (Reg var)))) used-callees)]
+         [adjusted-stack-space (- (round-16 (+ (* 8 (length used-callees))
+                                               (dict-ref info 'stack-space)))
+                                  (* 8 (length used-callees)))]
+        )
+        (list (cons main-os (Block '() (append 
+                                          (list (Instr 'pushq (list (Reg 'rbp)))
+                                                (Instr 'movq (list (Reg 'rsp) (Reg 'rbp)))) 
+                                          callee-save-instructions 
+                                          (list (Instr 'subq (list (Imm adjusted-stack-space) (Reg 'rsp)))
+                                                (Jmp 'start)
+                                          )
+                                        ))))))
 
 (define (generate-conclusion info)
-  (list (cons
-         'conclusion
-         (Block '()
-                (list (Instr 'addq (list (Imm (round-16 (dict-ref info 'stack-space))) (Reg 'rsp)))
-                      (Instr 'popq (list (Reg 'rbp)))
-                      (Retq))))))
+  (let* ([used-callees (reverse (set->list (dict-ref info 'used_callee)))]
+         [stack-adjustment (- (round-16 (+ (* 8 (length used-callees))
+                                           (dict-ref info 'stack-space)))
+                              (* 8 (length used-callees)))
+         ]
+         [restore-callees (map (lambda (var) (Instr 'popq (list (Reg var)))) used-callees)]
+        )
+        (list (cons 'conclusion (Block '() (append 
+                                              (list (Instr 'addq (list (Imm stack-adjustment) (Reg 'rsp))))
+                                              restore-callees
+                                              (list (Instr 'popq (list (Reg 'rbp)))
+                                                    (Retq)
+                                              )
+                                           ))))))
 
 ;; prelude-and-conclusion : x86 -> x86
 (define (prelude-and-conclusion p)
@@ -736,7 +750,7 @@
      ("allocate registers", allocate-registers, interp-x86-0)
     ;  ("assign homes" ,assign-homes ,interp-x86-0)
      ("patch instructions" ,patch-instructions ,interp-x86-0)
-    ;  ("prelude-and-conclusion" ,prelude-and-conclusion ,interp-x86-0)
+     ("prelude-and-conclusion" ,prelude-and-conclusion ,interp-x86-0)
      ))
 ; ;---------------------------------------------------------------
 

@@ -240,6 +240,11 @@
 
 (define (patch-instruction instruction)
     (match instruction
+      [(Instr 'movq (list a a)) 
+       (when (at-debug-level? 1) (display "Same arg movq instruction found -> "))
+       (when (at-debug-level? 1) (display instruction))
+       (when (at-debug-level? 1) (display (newline)))
+      '()]
       [(Instr name (list (? check-arg? first-arg) (Deref reg off)))
         (list
           (Instr 'movq (list first-arg (Reg 'rax)))
@@ -306,6 +311,27 @@
 
 ; ; Assignment 4 
 
+
+; ;----------------------------------------------------------------
+
+; Predefined functions
+
+; Convert ('locals-types) into a single list with just variables
+(define (pairList->FirstSet listVar)
+  (when (at-debug-level? 1) (display "listVar -> "))
+  (when (at-debug-level? 1) (display listVar))
+  (when (at-debug-level? 1) (newline))
+  ; (when (at-debug-level? 1) (displayln (type-of listVar)))
+  (cond
+    [(empty? listVar)
+      (when (at-debug-level? 1) (displayln "Empty list"))
+      (set)    
+    ]
+    [else 
+    (set-add (pairList->FirstSet (cdr listVar)) (car (car listVar)))
+    ]
+  )
+)
 
 ; ;----------------------------------------------------------------
 
@@ -493,7 +519,8 @@
   (match p
     [(X86Program info blocks)
       (define interferenceGraph (unweighted-graph/undirected '()))
-      (add-vertices interferenceGraph (dict-ref info 'locals-types))
+      (add-vertices interferenceGraph (pairList->FirstSet (dict-ref info 'locals-types)))
+      ;registers  from ./utilities.rkt -> A set of registers
       (add-vertices interferenceGraph registers)
       (let (  [updatedBlocks (addEdges-InferenceGraph  interferenceGraph blocks)]
               [updatedInfo (dict-set info 'conflicts interferenceGraph)])
@@ -540,9 +567,270 @@
 ;     -1: rax, -2: rsp, -3: rbp, -4: r11, -5: r15
 ;   Stack
 ;     Larger indices >=11
+;  
+; (define color-reg-hash
+;   (make-hash '((rax . -1) (rsp . -2) (rbp . -3) (r11 . -4) (r15 . -5) (__flag . -6)
+;                (rcx . 0)  (rdx . 1)  (rsi . 2)  (rdi . 3)  (r8 . 5)   (r9 . -6)
+;                (r10 . 6)  (rbx . 7)  (r12 . 8)  (r13 . 9)  (r14 . 10) 
+;                ...)))
+
+; ;----------------------------------------------------------------
+
+; from ./utilities.rkt
+(define (reg-colors)
+  (define register-colors '((rax . -1) (rsp . -2) (rbp . -3) (r11 . -4)
+                                       (r15 . -5) (__flag . -6)))
+  (for ([r registers-for-alloc]
+        [i (in-naturals)])
+    (set! register-colors (cons (cons r i) register-colors)))
+  register-colors)
+
+; ;----------------------------------------------------------------
 
 
+(define (listPairs->hashset pairsVar boolReverese)
+  (define hash-setVar (make-hash))
+  (for ([pairVar pairsVar])
+    (if  boolReverese
+          (hash-set! hash-setVar (cdr pairVar) (car pairVar))
+          (hash-set! hash-setVar (car pairVar) (cdr pairVar))
+    )
+  )
+  hash-setVar
+)
 
+(define (color_graph graphVar variablesVar )
+  ;reg-colors from ./utilities.rkt -> Define register colors (List of Pairs)
+  ;registers  from ./utilities.rkt -> A set of registers
+  (when (at-debug-level? 1) (display "variablesVar -> "))
+  (when (at-debug-level? 1) (display variablesVar))
+  (when (at-debug-level? 1) (newline))
+
+  (define colorHash (listPairs->hashset (reg-colors) #f))
+  (when (at-debug-level? 1) (display "colorHash -> "))
+  (when (at-debug-level? 1) (display colorHash))
+  (when (at-debug-level? 1) (newline))
+
+  (define registerHash (listPairs->hashset (reg-colors) #t))
+  (when (at-debug-level? 1) (display "registerHash -> "))
+  (when (at-debug-level? 1) (display registerHash))
+  (when (at-debug-level? 1) (newline))
+
+  (define saturationSet (make-hash))
+
+  (define graphVarRegSet (list->set (get-vertices graphVar)))
+  (when (at-debug-level? 1) (display "graphVarRegSet -> "))
+  (when (at-debug-level? 1) (display graphVarRegSet))
+  (when (at-debug-level? 1) (newline))
+
+  (define graphRegSet (set-intersect graphVarRegSet registers))
+  (when (at-debug-level? 1) (display "graphRegSet -> "))
+  (when (at-debug-level? 1) (display graphRegSet))
+  (when (at-debug-level? 1) (newline))
+
+
+  (define graphVarSet (set-intersect graphVarRegSet variablesVar))
+  (when (at-debug-level? 1) (display "graphVarSet -> "))
+  (when (at-debug-level? 1) (display graphVarSet))
+  (when (at-debug-level? 1) (newline))
+
+ 
+
+  (define calleeSaveUsed (mutable-set))
+  (when (at-debug-level? 1) (displayln "Initailsed calleeSaveUsed"))
+
+
+  (define priorityQueue 
+    (make-pqueue 
+      (lambda (var1 var2)
+        ( > 
+          (set-count (hash-ref saturationSet var1)) 
+          (set-count (hash-ref saturationSet var2))
+        )
+      )
+    )
+  )
+  (when (at-debug-level? 1) (displayln "Defined priorityQueue"))
+
+  (define pqHandle (make-hash))
+  (when (at-debug-level? 1) (displayln "Defined pqHandle"))
+
+  ;Intialzing the saturationSet 
+  (for ([vertexVar graphVarRegSet])
+    (hash-set! saturationSet vertexVar (set))
+  )
+  (when (at-debug-level? 1) (display "saturationSet -> "))
+  (when (at-debug-level? 1) (display saturationSet))
+  (when (at-debug-level? 1) (newline))
+
+  ;Intialzing the priorityQueue
+  (for ([vertexVar graphVarSet])
+    (hash-set! pqHandle vertexVar (pqueue-push! priorityQueue vertexVar))
+  )
+  (when (at-debug-level? 1) (display "pqHandle -> "))
+  (when (at-debug-level? 1) (display pqHandle))
+  (when (at-debug-level? 1) (newline))
+
+  (define (updateNeighbours vertexVar colorVar)
+    (for ([neighbourVar (get-neighbors graphVar vertexVar)])
+      (when (set-member? graphVarSet neighbourVar)
+        (let ([neighbourSaturationSet (hash-ref saturationSet neighbourVar)])  
+            (define currentSetSize (set-count neighbourSaturationSet))
+            (hash-set! 
+              saturationSet 
+              neighbourVar 
+              (set-add neighbourSaturationSet colorVar)
+            )
+            (when
+              (< currentSetSize (set-count neighbourSaturationSet))
+              (pqueue-decrease-key! priorityQueue (hash-ref pqHandle neighbourVar))
+            )
+        )
+      )
+    )
+  )
+  (when (at-debug-level? 1) (displayln "Defined update Neignours"))
+  
+
+  ; Update the saturationSet and priorityQueue for Registers
+  (for ([vertexVar graphRegSet])
+    (updateNeighbours vertexVar (hash-ref colorHash vertexVar))
+  )
+  (when (at-debug-level? 1) (displayln "Registers Neighbours updated"))
+  (when (at-debug-level? 1) (display "saturationSet -> "))
+  (when (at-debug-level? 1) (display saturationSet))
+  (when (at-debug-level? 1) (newline))
+
+  (define (findColor setVar colorPred)
+    (cond
+      [(set-member? setVar colorPred)
+        (findColor setVar (+ 1 colorPred))]
+      [else colorPred]
+    )
+  )
+  (when (at-debug-level? 1) (displayln "findcolor defined"))
+
+  (define (colorGraph)
+    (cond
+      [(> (pqueue-count priorityQueue) 0)
+       (let ([vertex (pqueue-pop! priorityQueue)])
+        (let ([colorVar (findColor (hash-ref saturationSet vertex) 0)])
+         (hash-set! colorHash vertex colorVar)
+         (updateNeighbours vertex colorVar)
+         (when (at-debug-level? 1) (display "Vertex "))
+         (when (at-debug-level? 1) (display vertex))
+         (when (at-debug-level? 1) (display "-> color code"))
+         (when (at-debug-level? 1) (display colorVar))
+         (when (at-debug-level? 1) (newline))
+         (when (at-debug-level? 1) (display "saturationSet -> "))
+         (when (at-debug-level? 1) (display saturationSet))
+         (when (at-debug-level? 1) (newline))
+         (when 
+          (and (>= colorVar 7) (<= colorVar 10))
+          (set-add! calleeSaveUsed (hash-ref registerHash colorVar))
+         )
+        )
+       (colorGraph)
+       )
+      ]
+      [else colorHash]
+    )
+  )
+  (when (at-debug-level? 1) (displayln "colorgraph defined"))
+  (values (colorGraph) calleeSaveUsed)
+)
+
+(define (RegStackUpd colorCode)
+  (define registerHash (listPairs->hashset (reg-colors) #t))
+  (if (<= colorCode 10)
+      (Reg (hash-ref registerHash colorCode))
+      (Deref 'rbp (- (* 8 (- colorCode 6) )))
+  )
+)
+(define (assignStackRegHomes colorHash blocksVar)
+  (for/list  ([(labelVar blockVar) (in-dict blocksVar)])
+    (cons labelVar
+      (match blockVar
+        [(Block info instructionsVar)
+          (Block info
+            (for/list ([instruction instructionsVar])
+              (when (at-debug-level? 1) (newline))
+              (when (at-debug-level? 1) (display "Instruction Input -> "))
+              (when (at-debug-level? 1) (display instruction))
+              (when (at-debug-level? 1) (newline))
+              (match instruction
+                ; (when (at-debug-level? 1) (display "Output Input -> "))
+                [ (Instr name argument*)
+                  ; (when (at-debug-level? 1) (display Instr name))
+                  (Instr name 
+                    (for/list ([argument  argument*])
+                      (match argument
+                        [(Imm _) argument]
+                        [(Reg _) argument]
+                        [(Var v) (RegStackUpd (hash-ref colorHash v))]
+                        [_ argument]
+                      )
+                    )
+                  )
+                ]
+                [_ instruction]
+              )
+            )
+          )
+        ]
+        [_ blockVar]
+      )
+    )
+  )
+)
+
+
+(define (stackSpaceFind colorHash variablesVar)
+  (define stackspace 0)
+  (for [(variable variablesVar)]
+    (let ([stackCode (- (hash-ref colorHash variable) 10)])
+      (when 
+      (< stackspace stackCode)
+      (set! stackspace stackCode)
+      )
+    )
+  )
+  stackspace
+)
+
+(define (allocate-registers p)
+  (match p
+    [(X86Program info blocks)
+      (define-values 
+        (colorHash calleeSaveUsed) 
+        (color_graph 
+          (dict-ref info 'conflicts) 
+          (pairList->FirstSet (dict-ref info 'locals-types))
+        )
+      )
+      (when (at-debug-level? 1) (display "colorHash -> "))
+      (when (at-debug-level? 1) (display colorHash))
+      (when (at-debug-level? 1) (newline))
+
+      (when (at-debug-level? 1) (display "calleeSaveUsed -> "))
+      (when (at-debug-level? 1) (display calleeSaveUsed))
+      (when (at-debug-level? 1) (newline))
+
+      (define updatedInfoUsedCallee (dict-set info 'used_callee calleeSaveUsed))
+
+      (when (at-debug-level? 1) (display "blocks -> "))
+      (when (at-debug-level? 1) (display blocks))
+      (when (at-debug-level? 1) (newline))
+      (define updatedBlocks (assignStackRegHomes colorHash blocks))
+      (when (at-debug-level? 1) (display "updatedBlocks -> "))
+      (when (at-debug-level? 1) (display updatedBlocks))
+      (when (at-debug-level? 1) (newline))
+      (define updatedStackSpace 
+        (stackSpaceFind colorHash (pairList->FirstSet (dict-ref info 'locals-types))))
+      (define updatedInfo (dict-set updatedInfoUsedCallee 'stack-space updatedStackSpace))
+      (X86Program updatedInfo updatedBlocks)
+      ; (X86Program info updatedBlocks)
+    ]))
 
 ; ;----------------------------------------------------------------
 
@@ -558,9 +846,10 @@
      ("instruction selection" ,select-instructions ,interp-x86-0)
      ("uncover live" ,uncover-live ,interp-x86-0)
      ("build interference", build-interference, interp-x86-0)
+     ("allocate registers", allocate-registers, interp-x86-0)
     ;  ("vis", igviz)
     ;  ("assign homes" ,assign-homes ,interp-x86-0)
-    ;  ("patch instructions" ,patch-instructions ,interp-x86-0)
+     ("patch instructions" ,patch-instructions ,interp-x86-0)
     ;  ("prelude-and-conclusion" ,prelude-and-conclusion ,interp-x86-0)
      ))
 ; ;---------------------------------------------------------------

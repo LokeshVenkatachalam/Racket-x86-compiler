@@ -240,6 +240,7 @@
 
 (define (patch-instruction instruction)
     (match instruction
+      [(Instr 'movq (list a a)) '()]
       [(Instr name (list (? check-arg? first-arg) (Deref reg off)))
         (list
           (Instr 'movq (list first-arg (Reg 'rax)))
@@ -306,7 +307,12 @@
 
 ; ; Assignment 4 
 
-
+(define (pairList->FirstSet listVar)
+  (cond
+    [(empty? listVar) (set) ]
+    [else (set-add (pairList->FirstSet (cdr listVar)) (car (car listVar)))]
+  )
+)
 ; ;----------------------------------------------------------------
 
 ; ; Liveliness analysis
@@ -465,7 +471,8 @@
   (match p
     [(X86Program info blocks)
       (define interferenceGraph (unweighted-graph/undirected '()))
-      (add-vertices interferenceGraph (dict-ref info 'locals-types))
+      (add-vertices interferenceGraph (pairList->FirstSet (dict-ref info 'locals-types)))
+      ;registers  from ./utilities.rkt -> A set of registers
       (add-vertices interferenceGraph registers)
       (let (  [updatedBlocks (addEdges-InferenceGraph  interferenceGraph blocks)]
               [updatedInfo (dict-set info 'conflicts interferenceGraph)])
@@ -486,7 +493,6 @@
 ;            3. `allocate_registers`.
 ;     Temporarily remove the call to `compiler-tests`.
 ;     Run the script to test the register allocator.
-
 ; Saturation Definitions: 
 ;   saturation(u) = {c | ∃v.v ∈ adjacent(u) and color(v) = c};
 
@@ -512,10 +518,193 @@
 ;   Stack
 ;     Larger indices >=11
 
+; ;----------------------------------------------------------------
+; from ./utilities.rkt
+(define (reg-colors)
+  (define register-colors '((rax . -1) (rsp . -2) (rbp . -3) (r11 . -4)
+                                       (r15 . -5) (__flag . -6)))
+  (for ([r registers-for-alloc]
+        [i (in-naturals)])
+    (set! register-colors (cons (cons r i) register-colors)))
+  register-colors)
 
+; ;----------------------------------------------------------------
+
+(define (listPairs->hashset pairsVar boolReverese)
+  (define hash-setVar (make-hash))
+  (for ([pairVar pairsVar])
+    (if  boolReverese
+          (hash-set! hash-setVar (cdr pairVar) (car pairVar))
+          (hash-set! hash-setVar (car pairVar) (cdr pairVar))
+    )
+  )
+  hash-setVar
+)
+
+; DSatur 
+
+(define (color_graph graphVar variablesVar )
+  ;reg-colors from ./utilities.rkt -> Define register colors (List of Pairs)
+  ;registers  from ./utilities.rkt -> A set of registers
+  (define colorHash (listPairs->hashset (reg-colors) #f))
+  (define registerHash (listPairs->hashset (reg-colors) #t))
+  (define saturationSet (make-hash))
+  (define graphVarRegSet (list->set (get-vertices graphVar)))
+  (define graphRegSet (set-intersect graphVarRegSet registers))
+  (define graphVarSet (set-intersect graphVarRegSet variablesVar))
+  (define calleeSaveUsed (mutable-set))
+
+  (define priorityQueue 
+    (make-pqueue 
+      (lambda (var1 var2)
+        ( > 
+          (set-count (hash-ref saturationSet var1)) 
+          (set-count (hash-ref saturationSet var2))
+        )
+      )
+    )
+  )
+
+  (define pqHandle (make-hash))
+
+  ;Intialzing the saturationSet 
+  (for ([vertexVar graphVarRegSet])
+    (hash-set! saturationSet vertexVar (set))
+  )
+
+  ;Intialzing the priorityQueue
+  (for ([vertexVar graphVarSet])
+    (hash-set! pqHandle vertexVar (pqueue-push! priorityQueue vertexVar))
+  )
+
+  (define (updateNeighbours vertexVar colorVar)
+    (for ([neighbourVar (get-neighbors graphVar vertexVar)])
+      (when (set-member? graphVarSet neighbourVar)
+        (let ([neighbourSaturationSet (hash-ref saturationSet neighbourVar)])  
+            (define currentSetSize (set-count neighbourSaturationSet))
+            (hash-set! 
+              saturationSet 
+              neighbourVar 
+              (set-add neighbourSaturationSet colorVar)
+            )
+            (when
+              (< currentSetSize (set-count neighbourSaturationSet))
+              (pqueue-decrease-key! priorityQueue (hash-ref pqHandle neighbourVar))
+            )
+        )
+      )
+    )
+  )  
+
+  ; Update the saturationSet and priorityQueue for Registers
+  (for ([vertexVar graphRegSet])
+    (updateNeighbours vertexVar (hash-ref colorHash vertexVar))
+  )
+
+  (define (findColor setVar colorPred)
+    (cond
+      [(set-member? setVar colorPred)
+        (findColor setVar (+ 1 colorPred))]
+      [else colorPred]
+    )
+  )
+
+  (define (colorGraph)
+    (cond
+      [(> (pqueue-count priorityQueue) 0)
+       (let ([vertex (pqueue-pop! priorityQueue)])
+        (let ([colorVar (findColor (hash-ref saturationSet vertex) 0)])
+         (hash-set! colorHash vertex colorVar)
+         (updateNeighbours vertex colorVar)
+         (when 
+          (and (>= colorVar 7) (<= colorVar 10))
+          (set-add! calleeSaveUsed (hash-ref registerHash colorVar))
+         )
+        )
+       (colorGraph)
+       )
+      ]
+      [else colorHash]
+    )
+  )
+  (values (colorGraph) calleeSaveUsed)
+)
+
+
+(define (RegStackUpd colorCode)
+  (define registerHash (listPairs->hashset (reg-colors) #t))
+  (if (<= colorCode 10)
+      (Reg (hash-ref registerHash colorCode))
+      (Deref 'rbp (- (* 8 (- colorCode 6) )))
+  )
+)
+(define (assignStackRegHomes colorHash blocksVar)
+  (for/list  ([(labelVar blockVar) (in-dict blocksVar)])
+    (cons labelVar
+      (match blockVar
+        [(Block info instructionsVar)
+          (Block info
+            (for/list ([instruction instructionsVar])
+              (match instruction
+                [ (Instr name argument*)
+                  (Instr name 
+                    (for/list ([argument  argument*])
+                      (match argument
+                        [(Imm _) argument]
+                        [(Reg _) argument]
+                        [(Var v) (RegStackUpd (hash-ref colorHash v))]
+                        [_ argument]
+                      )
+                    )
+                  )
+                ]
+                [_ instruction]
+              )
+            )
+          )
+        ]
+        [_ blockVar]
+      )
+    )
+  )
+)
+
+
+(define (stackSpaceFind colorHash variablesVar)
+  (define stackspace 0)
+  (for [(variable variablesVar)]
+    (let ([stackCode (- (hash-ref colorHash variable) 10)])
+      (when 
+      (< stackspace stackCode)
+      (set! stackspace stackCode)
+      )
+    )
+  )
+  stackspace
+)
+
+(define (allocate-registers p)
+  (match p
+    [(X86Program info blocks)
+      (define-values 
+        (colorHash calleeSaveUsed) 
+        (color_graph 
+          (dict-ref info 'conflicts) 
+          (pairList->FirstSet (dict-ref info 'locals-types))
+        )
+      )
+      (define updatedInfoUsedCallee (dict-set info 'used_callee calleeSaveUsed))
+      (define updatedBlocks (assignStackRegHomes colorHash blocks))
+      (define updatedStackSpace 
+        (stackSpaceFind colorHash (pairList->FirstSet (dict-ref info 'locals-types))))
+      (define updatedInfo (dict-set updatedInfoUsedCallee 'stack-space updatedStackSpace))
+      (X86Program updatedInfo updatedBlocks)
+      ; (X86Program info updatedBlocks)
+    ]))
 
 
 ; ;----------------------------------------------------------------
+
 
 ;; Define the compiler passes to be used by interp-tests and the grader
 ;; Note that your compiler file (the file that defines the passes)
@@ -529,9 +718,9 @@
      ("instruction selection" ,select-instructions ,interp-x86-0)
      ("uncover live" ,uncover-live ,interp-x86-0)
      ("build interference", build-interference, interp-x86-0)
-    ;  ("vis", igviz)
+     ("allocate registers", allocate-registers, interp-x86-0)
     ;  ("assign homes" ,assign-homes ,interp-x86-0)
-    ;  ("patch instructions" ,patch-instructions ,interp-x86-0)
+     ("patch instructions" ,patch-instructions ,interp-x86-0)
     ;  ("prelude-and-conclusion" ,prelude-and-conclusion ,interp-x86-0)
      ))
 ; ;---------------------------------------------------------------

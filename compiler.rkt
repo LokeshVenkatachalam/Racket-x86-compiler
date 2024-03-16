@@ -4,12 +4,30 @@
 (require "interp-Lint.rkt")
 (require "interp-Lvar.rkt")
 (require "interp-Cvar.rkt")
+(require "interp-Lif.rkt")
+(require "type-check-Lif.rkt")
 (require "type-check-Lvar.rkt")
 (require "type-check-Cvar.rkt")
 (require "utilities.rkt")
 (require "interp.rkt")
 (provide (all-defined-out))
 
+;works fine, removes ands and ors and expands exactly, 4.2 done
+(define (shrink-expression expr)
+  (match expr
+    ;and e1 e2 -> if e1 then e2 else #f
+    [(Prim 'and (list e1 e2)) (If (shrink-expression e1) (shrink-expression e2) (Bool #f))]   
+    ;or e1 e2 -> if e1 then #t else e2
+    [(Prim 'or (list e1 e2)) (If (shrink-expression e1) (Bool #t) (shrink-expression e2))] 
+    [(Let var expr body) (Let var (shrink-expression expr) (shrink-expression body))]    
+    [(Prim op exprs) (Prim op (map shrink-expression exprs))]    
+    [(If cond then-branch else-branch)  (If (shrink-expression cond) (shrink-expression then-branch) (shrink-expression else-branch))]    
+    [else expr]))
+(define (shrink p)
+  (match p
+    [(Program info e) (Program info (shrink-expression e))]
+    )
+  )
 ;----------------------------------------------------------------
 ;Assignment 4 addition
 (require graph)
@@ -26,6 +44,7 @@
     (match e
       [(Var x) (Var (dict-ref env x))]
       [(Int n) (Int n)]
+      [(Bool b) (Bool b)]
       [(Let x e body)
         (let ([new-x (gensym x)])
           (let ([new-env (dict-set env x new-x)])
@@ -35,7 +54,13 @@
               ((uniquify-exp new-env) body)
             )))]
       [(Prim op es)
-       (Prim op (for/list ([e es]) ((uniquify-exp env) e)))])))
+       (Prim op (for/list ([e es]) ((uniquify-exp env) e)))]
+       [(If cond then-branch else-branch)
+        (If 
+          ((uniquify-exp env) cond) 
+          ((uniquify-exp env) then-branch) 
+          ((uniquify-exp env) else-branch)
+        )])))
 
 ;; uniquify : Lvar -> Lvar
 (define (uniquify p)
@@ -53,6 +78,7 @@
   (match e
     [(Var x) #t]
     [(Int n) #t]
+    [(Bool b) #t]
     [_ #f]))
 
 (define (split-atomic pred lst)
@@ -94,8 +120,11 @@
   (match exp1
     [(Var x) (Var x)]
     [(Int n) (Int n)]
+    [(Bool x) (Bool x)]
     [(Let x e body)
      (Let x (rco-exp e) (rco-exp body))]
+    [(If cond then else)
+     (If (rco-exp cond) (rco-exp then) (rco-exp else))]
     [(Prim op es)
       (let-values
          ([(atomic-front complex-back)
@@ -740,17 +769,18 @@
 ;; must be named "compiler.rkt"
 (define compiler-passes
   `(
+    ("shrink",shrink ,interp-Lif ,type-check-Lif)
      ;; Uncomment the following passes as you finish them.
-     ("uniquify" ,uniquify ,interp-Lvar ,type-check-Lvar)
-     ("remove complex opera*" ,remove-complex-opera* ,interp-Lvar ,type-check-Lvar)
-     ("explicate control" ,explicate-control ,interp-Cvar ,type-check-Cvar)
-     ("instruction selection" ,select-instructions ,interp-x86-0)
-     ("uncover live" ,uncover-live ,interp-x86-0)
-     ("build interference", build-interference, interp-x86-0)
-     ("allocate registers", allocate-registers, interp-x86-0)
+     ("uniquify" ,uniquify ,interp-Lif ,type-check-Lif)
+     ("remove complex opera*" ,remove-complex-opera* ,interp-Lif,type-check-Lif)
+     ;("explicate control" ,explicate-control ,interp-Cvar ,type-check-Cvar)
+     ;("instruction selection" ,select-instructions ,interp-x86-0)
+     ;("uncover live" ,uncover-live ,interp-x86-0)
+     ;("build interference", build-interference, interp-x86-0)
+     ;("allocate registers", allocate-registers, interp-x86-0)
     ;  ("assign homes" ,assign-homes ,interp-x86-0)
-     ("patch instructions" ,patch-instructions ,interp-x86-0)
-     ("prelude-and-conclusion" ,prelude-and-conclusion ,interp-x86-0)
+     ;("patch instructions" ,patch-instructions ,interp-x86-0)
+     ;("prelude-and-conclusion" ,prelude-and-conclusion ,interp-x86-0)
      ))
 ; ;---------------------------------------------------------------
 

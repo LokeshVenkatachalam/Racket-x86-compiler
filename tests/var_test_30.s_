@@ -1,0 +1,170 @@
+	.globl main
+	.align 8
+main:
+	pushq	%rbp
+	movq	%rsp, %rbp
+	pushq	%r12
+	pushq	%r14
+	pushq	%rbx
+	pushq	%r13
+	subq	$16, %rsp
+	jmp start
+
+	.align 8
+start:
+	movq	$4, %rdx
+	negq	%rdx
+	movq	$5, %rcx
+	negq	%rcx
+	movq	%rdx, %rax
+	addq	%rcx, %rax
+	movq	%rax, %r9
+	movq	%r9, %rcx
+	negq	%rcx
+	movq	%r9, %rax
+	subq	%rcx, %rax
+	movq	%rax, %rcx
+	movq	%r9, %rax
+	addq	%rcx, %rax
+	movq	%rax, -48(%rbp)
+	movq	$15, %rax
+	addq	$3, %rax
+	movq	%rax, %rsi
+	movq	%rsi, %rax
+	addq	$2, %rax
+	movq	%rax, %rbx
+	movq	%rbx, %rdx
+	negq	%rdx
+	movq	$7, %rcx
+	negq	%rcx
+	movq	%rdx, %rax
+	addq	%rcx, %rax
+	movq	%rax, -64(%rbp)
+	movq	$10, %rax
+	addq	$5, %rax
+	movq	%rax, %r13
+	movq	%r13, %rax
+	addq	$3, %rax
+	movq	%rax, %r12
+	movq	%r12, %rdx
+	negq	%rdx
+	movq	$4, %rcx
+	negq	%rcx
+	movq	%rdx, %rax
+	addq	%rcx, %rax
+	movq	%rax, -80(%rbp)
+	movq	$20, %rax
+	addq	$2, %rax
+	movq	%rax, %r8
+	movq	%r8, %rax
+	addq	$5, %rax
+	movq	%rax, -56(%rbp)
+	movq	-56(%rbp), %rdx
+	negq	%rdx
+	movq	$6, %rcx
+	negq	%rcx
+	movq	%rdx, %rax
+	addq	%rcx, %rax
+	movq	%rax, %rdx
+	movq	$30, %rax
+	addq	$3, %rax
+	movq	%rax, -96(%rbp)
+	movq	-96(%rbp), %rax
+	addq	$2, %rax
+	movq	%rax, -88(%rbp)
+	movq	-88(%rbp), %rdi
+	negq	%rdi
+	movq	$8, %rcx
+	negq	%rcx
+	movq	%rdi, %rax
+	addq	%rcx, %rax
+	movq	%rax, -72(%rbp)
+	movq	$40, %rax
+	addq	$4, %rax
+	movq	%rax, %rdi
+	movq	%rdi, %rax
+	addq	$5, %rax
+	movq	%rax, -40(%rbp)
+	movq	-40(%rbp), %r10
+	negq	%r10
+	movq	$9, %rcx
+	negq	%rcx
+	movq	%r10, %rax
+	addq	%rcx, %rax
+	movq	%rax, %rcx
+	movq	$50, %rax
+	addq	$5, %rax
+	movq	%rax, %r10
+	movq	%r10, %rax
+	addq	$2, %rax
+	movq	%rax, %r10
+	movq	%r9, %rax
+	subq	$5, %rax
+	movq	%rax, %r14
+	movq	%r10, %rax
+	addq	%r14, %rax
+	movq	%rax, %r10
+	movq	%rcx, %rax
+	addq	%r10, %rax
+	movq	%rax, %rcx
+	movq	-40(%rbp), %rax
+	addq	%rcx, %rax
+	movq	%rax, %rcx
+	movq	%rdi, %rax
+	addq	%rcx, %rax
+	movq	%rax, %rcx
+	movq	-72(%rbp), %rax
+	addq	%rcx, %rax
+	movq	%rax, %rcx
+	movq	-88(%rbp), %rax
+	addq	%rcx, %rax
+	movq	%rax, %rcx
+	movq	-96(%rbp), %rax
+	addq	%rcx, %rax
+	movq	%rax, %rcx
+	movq	%rdx, %rax
+	addq	%rcx, %rax
+	movq	%rax, %rcx
+	movq	-56(%rbp), %rax
+	addq	%rcx, %rax
+	movq	%rax, %rcx
+	movq	%r8, %rax
+	addq	%rcx, %rax
+	movq	%rax, %rcx
+	movq	-80(%rbp), %rax
+	addq	%rcx, %rax
+	movq	%rax, %rcx
+	movq	%r12, %rax
+	addq	%rcx, %rax
+	movq	%rax, %rcx
+	movq	%r13, %rax
+	addq	%rcx, %rax
+	movq	%rax, %rcx
+	movq	-64(%rbp), %rax
+	addq	%rcx, %rax
+	movq	%rax, %rcx
+	movq	%rbx, %rax
+	addq	%rcx, %rax
+	movq	%rax, %rcx
+	movq	%rsi, %rax
+	addq	%rcx, %rax
+	movq	%rax, %rcx
+	movq	-48(%rbp), %rax
+	addq	%rcx, %rax
+	movq	%rax, %rcx
+	movq	%r9, %rax
+	addq	%rcx, %rax
+	jmp conclusion
+
+	.align 8
+conclusion:
+	addq	$16, %rsp
+	popq	%r13
+	popq	%rbx
+	popq	%r14
+	popq	%r12
+	popq	%rbp
+	retq
+
+
+

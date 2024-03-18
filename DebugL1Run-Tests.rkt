@@ -7,6 +7,13 @@
 (require "interp.rkt")
 (require "DebugL1Compiler.rkt")
 (debug-level 1)
+
+;--------------------------------
+; Lif headers
+(require "type-check-Lif.rkt")
+(require "interp-Lif.rkt")
+;--------------------------------
+
 ;; (AST-output-syntax 'concrete-syntax)
 
 ;; all the files in the tests/ directory with extension ".rkt".
@@ -25,8 +32,10 @@
         all-tests)))
 
 ;; The following tests the intermediate-language outputs of the passes.
-(interp-tests "var" #f compiler-passes interp-Lvar "var_test" (tests-for "var"))
+; (interp-tests "var" #f compiler-passes interp-Lvar "var_test" (tests-for "var"))
+(interp-tests "cond" type-check-Lif compiler-passes interp-Lif "cond_test" (tests-for "cond"))
 
 ;; Uncomment the following when all the passes are complete to
 ;; test the final x86 code.
-(compiler-tests "var" #f compiler-passes "var_test" (tests-for "var"))
+; (compiler-tests "var" #f compiler-passes "var_test" (tests-for "var"))
+; (compiler-tests "cond" type-check-Lif compiler-passes "cond_test" (tests-for "cond_test"))

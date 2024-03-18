@@ -1,0 +1,2263 @@
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program '() (Let 'x (Bool #t) (Int 42)))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_1"
+
+expected-result:
+42
+
+
+running pass: shrink @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program '() (Let 'x (Bool #t) (Int 42)))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program '() (Let 'x (Bool #t) (Int 42)))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_1"
+
+expected-result:
+42
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program '() (Let 'x21781 (Bool #t) (Int 42)))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program '() (Let 'x21781 (Bool #t) (Int 42)))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_1"
+
+expected-result:
+42
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program '() (Let 'x21781 (Bool #t) (Int 42)))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program '() (Let 'x21781 (Bool #t) (Int 42)))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_1"
+
+expected-result:
+42
+
+
+type-check: Integer != Boolean
+in (If (Prim '+ (list (Int 1) (Int 2))) (Int 3) (Int 4))
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+#f
+
+
+type-check-exp: couldn't match #<Apply: #<Var: let> (#<Apply: #<Apply: #<Var: a> (#<Bool: #t>)> (#<Apply: #<Var: b> (#<Int: 5>)>)> #<If: #<Prim: and (#<Var: a> #<Var: b>)> #<Bool: #t> #<Bool: #f>>)>
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+#f
+
+
+type-check: Integer != Boolean
+in (Prim 'and (list (Bool #t) (Var 'x)))
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+#f
+
+
+type-check: Integer != Boolean
+in (If (Prim '+ (list (Var 'z) (Int 5))) (Var 'z) (Prim '- (list (Var 'z) (Int 5))))
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+#f
+
+
+type-check-exp: couldn't match #<Apply: #<Var: let> (#<Apply: #<Apply: #<Var: c> (#<Bool: #t>)> (#<Apply: #<Var: d> (#<Int: 5>)>)> #<If: #<Prim: > (#<Var: c> #<Var: d>)> #<Var: c> #<Var: d>>)>
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+#f
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let
+  'a
+  (Prim 'read '())
+  (If
+   (Prim
+    'and
+    (list
+     (Prim '> (list (Var 'a) (Int 25)))
+     (Prim '<= (list (Var 'a) (Int 35)))))
+   (Prim '+ (list (Var 'a) (Int 20)))
+   (If
+    (Prim
+     'or
+     (list
+      (Prim '< (list (Var 'a) (Int 10)))
+      (Prim '> (list (Var 'a) (Int 40)))))
+    (Prim '- (list (Var 'a) (Int 10)))
+    (Prim '+ (list (Var 'a) (Int 10)))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_15"
+
+expected-result:
+50
+
+
+running pass: shrink @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'a
+  (Prim 'read '())
+  (If
+   (If
+    (Prim '> (list (Var 'a) (Int 25)))
+    (Prim '<= (list (Var 'a) (Int 35)))
+    (Bool #f))
+   (Prim '+ (list (Var 'a) (Int 20)))
+   (If
+    (If
+     (Prim '< (list (Var 'a) (Int 10)))
+     (Bool #t)
+     (Prim '> (list (Var 'a) (Int 40))))
+    (Prim '- (list (Var 'a) (Int 10)))
+    (Prim '+ (list (Var 'a) (Int 10)))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'a
+  (Prim 'read '())
+  (If
+   (If
+    (Prim '> (list (Var 'a) (Int 25)))
+    (Prim '<= (list (Var 'a) (Int 35)))
+    (Bool #f))
+   (Prim '+ (list (Var 'a) (Int 20)))
+   (If
+    (If
+     (Prim '< (list (Var 'a) (Int 10)))
+     (Bool #t)
+     (Prim '> (list (Var 'a) (Int 40))))
+    (Prim '- (list (Var 'a) (Int 10)))
+    (Prim '+ (list (Var 'a) (Int 10)))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+50
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_15"
+
+expected-result:
+50
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'a21782
+  (Prim 'read '())
+  (If
+   (If
+    (Prim '> (list (Var 'a21782) (Int 25)))
+    (Prim '<= (list (Var 'a21782) (Int 35)))
+    (Bool #f))
+   (Prim '+ (list (Var 'a21782) (Int 20)))
+   (If
+    (If
+     (Prim '< (list (Var 'a21782) (Int 10)))
+     (Bool #t)
+     (Prim '> (list (Var 'a21782) (Int 40))))
+    (Prim '- (list (Var 'a21782) (Int 10)))
+    (Prim '+ (list (Var 'a21782) (Int 10)))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'a21782
+  (Prim 'read '())
+  (If
+   (If
+    (Prim '> (list (Var 'a21782) (Int 25)))
+    (Prim '<= (list (Var 'a21782) (Int 35)))
+    (Bool #f))
+   (Prim '+ (list (Var 'a21782) (Int 20)))
+   (If
+    (If
+     (Prim '< (list (Var 'a21782) (Int 10)))
+     (Bool #t)
+     (Prim '> (list (Var 'a21782) (Int 40))))
+    (Prim '- (list (Var 'a21782) (Int 10)))
+    (Prim '+ (list (Var 'a21782) (Int 10)))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+50
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_15"
+
+expected-result:
+50
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'a21782
+  (Prim 'read '())
+  (If
+   (If
+    (Prim '> (list (Var 'a21782) (Int 25)))
+    (Prim '<= (list (Var 'a21782) (Int 35)))
+    (Bool #f))
+   (Prim '+ (list (Var 'a21782) (Int 20)))
+   (If
+    (If
+     (Prim '< (list (Var 'a21782) (Int 10)))
+     (Bool #t)
+     (Prim '> (list (Var 'a21782) (Int 40))))
+    (Prim '- (list (Var 'a21782) (Int 10)))
+    (Prim '+ (list (Var 'a21782) (Int 10)))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'a21782
+  (Prim 'read '())
+  (If
+   (If
+    (Prim '> (list (Var 'a21782) (Int 25)))
+    (Prim '<= (list (Var 'a21782) (Int 35)))
+    (Bool #f))
+   (Prim '+ (list (Var 'a21782) (Int 20)))
+   (If
+    (If
+     (Prim '< (list (Var 'a21782) (Int 10)))
+     (Bool #t)
+     (Prim '> (list (Var 'a21782) (Int 40))))
+    (Prim '- (list (Var 'a21782) (Int 10)))
+    (Prim '+ (list (Var 'a21782) (Int 10)))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+50
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_15"
+
+expected-result:
+50
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let
+  'a
+  (Prim 'read '())
+  (If
+   (Prim
+    'and
+    (list
+     (Prim '> (list (Var 'a) (Int 25)))
+     (Prim '<= (list (Var 'a) (Int 35)))))
+   (Prim '+ (list (Var 'a) (Int 20)))
+   (If
+    (Prim
+     'or
+     (list
+      (Prim '< (list (Var 'a) (Int 10)))
+      (Prim '> (list (Var 'a) (Int 40)))))
+    (Prim '- (list (Var 'a) (Int 10)))
+    (Prim '+ (list (Var 'a) (Int 10)))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_16"
+
+expected-result:
+31
+
+
+running pass: shrink @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'a
+  (Prim 'read '())
+  (If
+   (If
+    (Prim '> (list (Var 'a) (Int 25)))
+    (Prim '<= (list (Var 'a) (Int 35)))
+    (Bool #f))
+   (Prim '+ (list (Var 'a) (Int 20)))
+   (If
+    (If
+     (Prim '< (list (Var 'a) (Int 10)))
+     (Bool #t)
+     (Prim '> (list (Var 'a) (Int 40))))
+    (Prim '- (list (Var 'a) (Int 10)))
+    (Prim '+ (list (Var 'a) (Int 10)))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'a
+  (Prim 'read '())
+  (If
+   (If
+    (Prim '> (list (Var 'a) (Int 25)))
+    (Prim '<= (list (Var 'a) (Int 35)))
+    (Bool #f))
+   (Prim '+ (list (Var 'a) (Int 20)))
+   (If
+    (If
+     (Prim '< (list (Var 'a) (Int 10)))
+     (Bool #t)
+     (Prim '> (list (Var 'a) (Int 40))))
+    (Prim '- (list (Var 'a) (Int 10)))
+    (Prim '+ (list (Var 'a) (Int 10)))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+31
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_16"
+
+expected-result:
+31
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'a21783
+  (Prim 'read '())
+  (If
+   (If
+    (Prim '> (list (Var 'a21783) (Int 25)))
+    (Prim '<= (list (Var 'a21783) (Int 35)))
+    (Bool #f))
+   (Prim '+ (list (Var 'a21783) (Int 20)))
+   (If
+    (If
+     (Prim '< (list (Var 'a21783) (Int 10)))
+     (Bool #t)
+     (Prim '> (list (Var 'a21783) (Int 40))))
+    (Prim '- (list (Var 'a21783) (Int 10)))
+    (Prim '+ (list (Var 'a21783) (Int 10)))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'a21783
+  (Prim 'read '())
+  (If
+   (If
+    (Prim '> (list (Var 'a21783) (Int 25)))
+    (Prim '<= (list (Var 'a21783) (Int 35)))
+    (Bool #f))
+   (Prim '+ (list (Var 'a21783) (Int 20)))
+   (If
+    (If
+     (Prim '< (list (Var 'a21783) (Int 10)))
+     (Bool #t)
+     (Prim '> (list (Var 'a21783) (Int 40))))
+    (Prim '- (list (Var 'a21783) (Int 10)))
+    (Prim '+ (list (Var 'a21783) (Int 10)))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+31
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_16"
+
+expected-result:
+31
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'a21783
+  (Prim 'read '())
+  (If
+   (If
+    (Prim '> (list (Var 'a21783) (Int 25)))
+    (Prim '<= (list (Var 'a21783) (Int 35)))
+    (Bool #f))
+   (Prim '+ (list (Var 'a21783) (Int 20)))
+   (If
+    (If
+     (Prim '< (list (Var 'a21783) (Int 10)))
+     (Bool #t)
+     (Prim '> (list (Var 'a21783) (Int 40))))
+    (Prim '- (list (Var 'a21783) (Int 10)))
+    (Prim '+ (list (Var 'a21783) (Int 10)))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'a21783
+  (Prim 'read '())
+  (If
+   (If
+    (Prim '> (list (Var 'a21783) (Int 25)))
+    (Prim '<= (list (Var 'a21783) (Int 35)))
+    (Bool #f))
+   (Prim '+ (list (Var 'a21783) (Int 20)))
+   (If
+    (If
+     (Prim '< (list (Var 'a21783) (Int 10)))
+     (Bool #t)
+     (Prim '> (list (Var 'a21783) (Int 40))))
+    (Prim '- (list (Var 'a21783) (Int 10)))
+    (Prim '+ (list (Var 'a21783) (Int 10)))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+31
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_16"
+
+expected-result:
+31
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let
+  'a
+  (Prim 'read '())
+  (If
+   (Prim
+    'and
+    (list
+     (Prim '> (list (Var 'a) (Int 25)))
+     (Prim '<= (list (Var 'a) (Int 35)))))
+   (Prim '+ (list (Var 'a) (Int 20)))
+   (If
+    (Prim
+     'or
+     (list
+      (Prim '< (list (Var 'a) (Int 10)))
+      (Prim '> (list (Var 'a) (Int 40)))))
+    (Prim '- (list (Var 'a) (Int 10)))
+    (Prim '+ (list (Var 'a) (Int 10)))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_17"
+
+expected-result:
+-5
+
+
+running pass: shrink @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'a
+  (Prim 'read '())
+  (If
+   (If
+    (Prim '> (list (Var 'a) (Int 25)))
+    (Prim '<= (list (Var 'a) (Int 35)))
+    (Bool #f))
+   (Prim '+ (list (Var 'a) (Int 20)))
+   (If
+    (If
+     (Prim '< (list (Var 'a) (Int 10)))
+     (Bool #t)
+     (Prim '> (list (Var 'a) (Int 40))))
+    (Prim '- (list (Var 'a) (Int 10)))
+    (Prim '+ (list (Var 'a) (Int 10)))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'a
+  (Prim 'read '())
+  (If
+   (If
+    (Prim '> (list (Var 'a) (Int 25)))
+    (Prim '<= (list (Var 'a) (Int 35)))
+    (Bool #f))
+   (Prim '+ (list (Var 'a) (Int 20)))
+   (If
+    (If
+     (Prim '< (list (Var 'a) (Int 10)))
+     (Bool #t)
+     (Prim '> (list (Var 'a) (Int 40))))
+    (Prim '- (list (Var 'a) (Int 10)))
+    (Prim '+ (list (Var 'a) (Int 10)))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+-5
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_17"
+
+expected-result:
+-5
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'a21784
+  (Prim 'read '())
+  (If
+   (If
+    (Prim '> (list (Var 'a21784) (Int 25)))
+    (Prim '<= (list (Var 'a21784) (Int 35)))
+    (Bool #f))
+   (Prim '+ (list (Var 'a21784) (Int 20)))
+   (If
+    (If
+     (Prim '< (list (Var 'a21784) (Int 10)))
+     (Bool #t)
+     (Prim '> (list (Var 'a21784) (Int 40))))
+    (Prim '- (list (Var 'a21784) (Int 10)))
+    (Prim '+ (list (Var 'a21784) (Int 10)))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'a21784
+  (Prim 'read '())
+  (If
+   (If
+    (Prim '> (list (Var 'a21784) (Int 25)))
+    (Prim '<= (list (Var 'a21784) (Int 35)))
+    (Bool #f))
+   (Prim '+ (list (Var 'a21784) (Int 20)))
+   (If
+    (If
+     (Prim '< (list (Var 'a21784) (Int 10)))
+     (Bool #t)
+     (Prim '> (list (Var 'a21784) (Int 40))))
+    (Prim '- (list (Var 'a21784) (Int 10)))
+    (Prim '+ (list (Var 'a21784) (Int 10)))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+-5
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_17"
+
+expected-result:
+-5
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'a21784
+  (Prim 'read '())
+  (If
+   (If
+    (Prim '> (list (Var 'a21784) (Int 25)))
+    (Prim '<= (list (Var 'a21784) (Int 35)))
+    (Bool #f))
+   (Prim '+ (list (Var 'a21784) (Int 20)))
+   (If
+    (If
+     (Prim '< (list (Var 'a21784) (Int 10)))
+     (Bool #t)
+     (Prim '> (list (Var 'a21784) (Int 40))))
+    (Prim '- (list (Var 'a21784) (Int 10)))
+    (Prim '+ (list (Var 'a21784) (Int 10)))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'a21784
+  (Prim 'read '())
+  (If
+   (If
+    (Prim '> (list (Var 'a21784) (Int 25)))
+    (Prim '<= (list (Var 'a21784) (Int 35)))
+    (Bool #f))
+   (Prim '+ (list (Var 'a21784) (Int 20)))
+   (If
+    (If
+     (Prim '< (list (Var 'a21784) (Int 10)))
+     (Bool #t)
+     (Prim '> (list (Var 'a21784) (Int 40))))
+    (Prim '- (list (Var 'a21784) (Int 10)))
+    (Prim '+ (list (Var 'a21784) (Int 10)))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+-5
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_17"
+
+expected-result:
+-5
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let
+  'a
+  (Prim 'read '())
+  (If
+   (Prim
+    'and
+    (list
+     (Prim '> (list (Var 'a) (Int 25)))
+     (Prim '<= (list (Var 'a) (Int 35)))))
+   (Prim '+ (list (Var 'a) (Int 20)))
+   (If
+    (Prim
+     'or
+     (list
+      (Prim '< (list (Var 'a) (Int 10)))
+      (Prim '> (list (Var 'a) (Int 40)))))
+    (Prim '- (list (Var 'a) (Int 10)))
+    (Prim '+ (list (Var 'a) (Int 10)))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_18"
+
+expected-result:
+25
+
+
+running pass: shrink @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'a
+  (Prim 'read '())
+  (If
+   (If
+    (Prim '> (list (Var 'a) (Int 25)))
+    (Prim '<= (list (Var 'a) (Int 35)))
+    (Bool #f))
+   (Prim '+ (list (Var 'a) (Int 20)))
+   (If
+    (If
+     (Prim '< (list (Var 'a) (Int 10)))
+     (Bool #t)
+     (Prim '> (list (Var 'a) (Int 40))))
+    (Prim '- (list (Var 'a) (Int 10)))
+    (Prim '+ (list (Var 'a) (Int 10)))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'a
+  (Prim 'read '())
+  (If
+   (If
+    (Prim '> (list (Var 'a) (Int 25)))
+    (Prim '<= (list (Var 'a) (Int 35)))
+    (Bool #f))
+   (Prim '+ (list (Var 'a) (Int 20)))
+   (If
+    (If
+     (Prim '< (list (Var 'a) (Int 10)))
+     (Bool #t)
+     (Prim '> (list (Var 'a) (Int 40))))
+    (Prim '- (list (Var 'a) (Int 10)))
+    (Prim '+ (list (Var 'a) (Int 10)))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+25
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_18"
+
+expected-result:
+25
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'a21785
+  (Prim 'read '())
+  (If
+   (If
+    (Prim '> (list (Var 'a21785) (Int 25)))
+    (Prim '<= (list (Var 'a21785) (Int 35)))
+    (Bool #f))
+   (Prim '+ (list (Var 'a21785) (Int 20)))
+   (If
+    (If
+     (Prim '< (list (Var 'a21785) (Int 10)))
+     (Bool #t)
+     (Prim '> (list (Var 'a21785) (Int 40))))
+    (Prim '- (list (Var 'a21785) (Int 10)))
+    (Prim '+ (list (Var 'a21785) (Int 10)))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'a21785
+  (Prim 'read '())
+  (If
+   (If
+    (Prim '> (list (Var 'a21785) (Int 25)))
+    (Prim '<= (list (Var 'a21785) (Int 35)))
+    (Bool #f))
+   (Prim '+ (list (Var 'a21785) (Int 20)))
+   (If
+    (If
+     (Prim '< (list (Var 'a21785) (Int 10)))
+     (Bool #t)
+     (Prim '> (list (Var 'a21785) (Int 40))))
+    (Prim '- (list (Var 'a21785) (Int 10)))
+    (Prim '+ (list (Var 'a21785) (Int 10)))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+25
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_18"
+
+expected-result:
+25
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'a21785
+  (Prim 'read '())
+  (If
+   (If
+    (Prim '> (list (Var 'a21785) (Int 25)))
+    (Prim '<= (list (Var 'a21785) (Int 35)))
+    (Bool #f))
+   (Prim '+ (list (Var 'a21785) (Int 20)))
+   (If
+    (If
+     (Prim '< (list (Var 'a21785) (Int 10)))
+     (Bool #t)
+     (Prim '> (list (Var 'a21785) (Int 40))))
+    (Prim '- (list (Var 'a21785) (Int 10)))
+    (Prim '+ (list (Var 'a21785) (Int 10)))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'a21785
+  (Prim 'read '())
+  (If
+   (If
+    (Prim '> (list (Var 'a21785) (Int 25)))
+    (Prim '<= (list (Var 'a21785) (Int 35)))
+    (Bool #f))
+   (Prim '+ (list (Var 'a21785) (Int 20)))
+   (If
+    (If
+     (Prim '< (list (Var 'a21785) (Int 10)))
+     (Bool #t)
+     (Prim '> (list (Var 'a21785) (Int 40))))
+    (Prim '- (list (Var 'a21785) (Int 10)))
+    (Prim '+ (list (Var 'a21785) (Int 10)))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+25
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_18"
+
+expected-result:
+25
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let
+  'a
+  (Prim 'read '())
+  (If
+   (Prim
+    'and
+    (list
+     (Prim '> (list (Var 'a) (Prim 'read '())))
+     (Prim '<= (list (Var 'a) (Prim 'read '())))))
+   (Prim '+ (list (Var 'a) (Int 20)))
+   (If
+    (Prim
+     'or
+     (list
+      (Prim '< (list (Var 'a) (Int 10)))
+      (Prim '> (list (Var 'a) (Int 40)))))
+    (Prim '- (list (Var 'a) (Int 10)))
+    (Prim '+ (list (Var 'a) (Int 10)))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_19"
+
+expected-result:
+50
+
+
+running pass: shrink @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'a
+  (Prim 'read '())
+  (If
+   (If
+    (Prim '> (list (Var 'a) (Prim 'read '())))
+    (Prim '<= (list (Var 'a) (Prim 'read '())))
+    (Bool #f))
+   (Prim '+ (list (Var 'a) (Int 20)))
+   (If
+    (If
+     (Prim '< (list (Var 'a) (Int 10)))
+     (Bool #t)
+     (Prim '> (list (Var 'a) (Int 40))))
+    (Prim '- (list (Var 'a) (Int 10)))
+    (Prim '+ (list (Var 'a) (Int 10)))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'a
+  (Prim 'read '())
+  (If
+   (If
+    (Prim '> (list (Var 'a) (Prim 'read '())))
+    (Prim '<= (list (Var 'a) (Prim 'read '())))
+    (Bool #f))
+   (Prim '+ (list (Var 'a) (Int 20)))
+   (If
+    (If
+     (Prim '< (list (Var 'a) (Int 10)))
+     (Bool #t)
+     (Prim '> (list (Var 'a) (Int 40))))
+    (Prim '- (list (Var 'a) (Int 10)))
+    (Prim '+ (list (Var 'a) (Int 10)))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+50
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_19"
+
+expected-result:
+50
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'a21786
+  (Prim 'read '())
+  (If
+   (If
+    (Prim '> (list (Var 'a21786) (Prim 'read '())))
+    (Prim '<= (list (Var 'a21786) (Prim 'read '())))
+    (Bool #f))
+   (Prim '+ (list (Var 'a21786) (Int 20)))
+   (If
+    (If
+     (Prim '< (list (Var 'a21786) (Int 10)))
+     (Bool #t)
+     (Prim '> (list (Var 'a21786) (Int 40))))
+    (Prim '- (list (Var 'a21786) (Int 10)))
+    (Prim '+ (list (Var 'a21786) (Int 10)))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'a21786
+  (Prim 'read '())
+  (If
+   (If
+    (Prim '> (list (Var 'a21786) (Prim 'read '())))
+    (Prim '<= (list (Var 'a21786) (Prim 'read '())))
+    (Bool #f))
+   (Prim '+ (list (Var 'a21786) (Int 20)))
+   (If
+    (If
+     (Prim '< (list (Var 'a21786) (Int 10)))
+     (Bool #t)
+     (Prim '> (list (Var 'a21786) (Int 40))))
+    (Prim '- (list (Var 'a21786) (Int 10)))
+    (Prim '+ (list (Var 'a21786) (Int 10)))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+50
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_19"
+
+expected-result:
+50
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'a21786
+  (Prim 'read '())
+  (If
+   (If
+    (Let
+     'tmp21787
+     (Prim 'read '())
+     (Prim '> (list (Var 'a21786) (Var 'tmp21787))))
+    (Let
+     'tmp21788
+     (Prim 'read '())
+     (Prim '<= (list (Var 'a21786) (Var 'tmp21788))))
+    (Bool #f))
+   (Prim '+ (list (Var 'a21786) (Int 20)))
+   (If
+    (If
+     (Prim '< (list (Var 'a21786) (Int 10)))
+     (Bool #t)
+     (Prim '> (list (Var 'a21786) (Int 40))))
+    (Prim '- (list (Var 'a21786) (Int 10)))
+    (Prim '+ (list (Var 'a21786) (Int 10)))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'a21786
+  (Prim 'read '())
+  (If
+   (If
+    (Let
+     'tmp21787
+     (Prim 'read '())
+     (Prim '> (list (Var 'a21786) (Var 'tmp21787))))
+    (Let
+     'tmp21788
+     (Prim 'read '())
+     (Prim '<= (list (Var 'a21786) (Var 'tmp21788))))
+    (Bool #f))
+   (Prim '+ (list (Var 'a21786) (Int 20)))
+   (If
+    (If
+     (Prim '< (list (Var 'a21786) (Int 10)))
+     (Bool #t)
+     (Prim '> (list (Var 'a21786) (Int 40))))
+    (Prim '- (list (Var 'a21786) (Int 10)))
+    (Prim '+ (list (Var 'a21786) (Int 10)))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+50
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_19"
+
+expected-result:
+50
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program '() (Let 'x (Bool #f) (Int 42)))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_2"
+
+expected-result:
+42
+
+
+running pass: shrink @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program '() (Let 'x (Bool #f) (Int 42)))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program '() (Let 'x (Bool #f) (Int 42)))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_2"
+
+expected-result:
+42
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program '() (Let 'x21789 (Bool #f) (Int 42)))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program '() (Let 'x21789 (Bool #f) (Int 42)))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_2"
+
+expected-result:
+42
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program '() (Let 'x21789 (Bool #f) (Int 42)))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program '() (Let 'x21789 (Bool #f) (Int 42)))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_2"
+
+expected-result:
+42
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program '() (If (Bool #t) (Int 42) (Int 0)))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_3"
+
+expected-result:
+42
+
+
+running pass: shrink @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program '() (If (Bool #t) (Int 42) (Int 0)))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program '() (If (Bool #t) (Int 42) (Int 0)))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_3"
+
+expected-result:
+42
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program '() (If (Bool #t) (Int 42) (Int 0)))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program '() (If (Bool #t) (Int 42) (Int 0)))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_3"
+
+expected-result:
+42
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program '() (If (Bool #t) (Int 42) (Int 0)))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program '() (If (Bool #t) (Int 42) (Int 0)))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_3"
+
+expected-result:
+42
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program '() (If (Prim '> (list (Int 5) (Int 4))) (Int 1) (Int -1)))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_4"
+
+expected-result:
+1
+
+
+running pass: shrink @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program '() (If (Prim '> (list (Int 5) (Int 4))) (Int 1) (Int -1)))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program '() (If (Prim '> (list (Int 5) (Int 4))) (Int 1) (Int -1)))
+
+
+output:  @ utilities.rkt:2099
+result:
+1
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_4"
+
+expected-result:
+1
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program '() (If (Prim '> (list (Int 5) (Int 4))) (Int 1) (Int -1)))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program '() (If (Prim '> (list (Int 5) (Int 4))) (Int 1) (Int -1)))
+
+
+output:  @ utilities.rkt:2099
+result:
+1
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_4"
+
+expected-result:
+1
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program '() (If (Prim '> (list (Int 5) (Int 4))) (Int 1) (Int -1)))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program '() (If (Prim '> (list (Int 5) (Int 4))) (Int 1) (Int -1)))
+
+
+output:  @ utilities.rkt:2099
+result:
+1
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_4"
+
+expected-result:
+1
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let
+  'x
+  (Int 25)
+  (If
+   (Prim
+    'and
+    (list
+     (Prim '> (list (Var 'x) (Int 20)))
+     (Prim '< (list (Var 'x) (Int 30)))))
+   (Prim '+ (list (Var 'x) (Int 5)))
+   (Prim '- (list (Var 'x) (Int 5))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_5"
+
+expected-result:
+30
+
+
+running pass: shrink @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x
+  (Int 25)
+  (If
+   (If
+    (Prim '> (list (Var 'x) (Int 20)))
+    (Prim '< (list (Var 'x) (Int 30)))
+    (Bool #f))
+   (Prim '+ (list (Var 'x) (Int 5)))
+   (Prim '- (list (Var 'x) (Int 5))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x
+  (Int 25)
+  (If
+   (If
+    (Prim '> (list (Var 'x) (Int 20)))
+    (Prim '< (list (Var 'x) (Int 30)))
+    (Bool #f))
+   (Prim '+ (list (Var 'x) (Int 5)))
+   (Prim '- (list (Var 'x) (Int 5))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+30
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_5"
+
+expected-result:
+30
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x21790
+  (Int 25)
+  (If
+   (If
+    (Prim '> (list (Var 'x21790) (Int 20)))
+    (Prim '< (list (Var 'x21790) (Int 30)))
+    (Bool #f))
+   (Prim '+ (list (Var 'x21790) (Int 5)))
+   (Prim '- (list (Var 'x21790) (Int 5))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x21790
+  (Int 25)
+  (If
+   (If
+    (Prim '> (list (Var 'x21790) (Int 20)))
+    (Prim '< (list (Var 'x21790) (Int 30)))
+    (Bool #f))
+   (Prim '+ (list (Var 'x21790) (Int 5)))
+   (Prim '- (list (Var 'x21790) (Int 5))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+30
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_5"
+
+expected-result:
+30
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x21790
+  (Int 25)
+  (If
+   (If
+    (Prim '> (list (Var 'x21790) (Int 20)))
+    (Prim '< (list (Var 'x21790) (Int 30)))
+    (Bool #f))
+   (Prim '+ (list (Var 'x21790) (Int 5)))
+   (Prim '- (list (Var 'x21790) (Int 5))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x21790
+  (Int 25)
+  (If
+   (If
+    (Prim '> (list (Var 'x21790) (Int 20)))
+    (Prim '< (list (Var 'x21790) (Int 30)))
+    (Bool #f))
+   (Prim '+ (list (Var 'x21790) (Int 5)))
+   (Prim '- (list (Var 'x21790) (Int 5))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+30
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_5"
+
+expected-result:
+30
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let
+  'x
+  (Int 40)
+  (If
+   (Prim
+    'or
+    (list
+     (Prim '< (list (Var 'x) (Int 10)))
+     (Prim '> (list (Var 'x) (Int 50)))))
+   (Prim '+ (list (Var 'x) (Int 2)))
+   (Prim '- (list (Var 'x) (Int 2))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_6"
+
+expected-result:
+38
+
+
+running pass: shrink @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x
+  (Int 40)
+  (If
+   (If
+    (Prim '< (list (Var 'x) (Int 10)))
+    (Bool #t)
+    (Prim '> (list (Var 'x) (Int 50))))
+   (Prim '+ (list (Var 'x) (Int 2)))
+   (Prim '- (list (Var 'x) (Int 2))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x
+  (Int 40)
+  (If
+   (If
+    (Prim '< (list (Var 'x) (Int 10)))
+    (Bool #t)
+    (Prim '> (list (Var 'x) (Int 50))))
+   (Prim '+ (list (Var 'x) (Int 2)))
+   (Prim '- (list (Var 'x) (Int 2))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+38
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_6"
+
+expected-result:
+38
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x21791
+  (Int 40)
+  (If
+   (If
+    (Prim '< (list (Var 'x21791) (Int 10)))
+    (Bool #t)
+    (Prim '> (list (Var 'x21791) (Int 50))))
+   (Prim '+ (list (Var 'x21791) (Int 2)))
+   (Prim '- (list (Var 'x21791) (Int 2))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x21791
+  (Int 40)
+  (If
+   (If
+    (Prim '< (list (Var 'x21791) (Int 10)))
+    (Bool #t)
+    (Prim '> (list (Var 'x21791) (Int 50))))
+   (Prim '+ (list (Var 'x21791) (Int 2)))
+   (Prim '- (list (Var 'x21791) (Int 2))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+38
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_6"
+
+expected-result:
+38
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x21791
+  (Int 40)
+  (If
+   (If
+    (Prim '< (list (Var 'x21791) (Int 10)))
+    (Bool #t)
+    (Prim '> (list (Var 'x21791) (Int 50))))
+   (Prim '+ (list (Var 'x21791) (Int 2)))
+   (Prim '- (list (Var 'x21791) (Int 2))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x21791
+  (Int 40)
+  (If
+   (If
+    (Prim '< (list (Var 'x21791) (Int 10)))
+    (Bool #t)
+    (Prim '> (list (Var 'x21791) (Int 50))))
+   (Prim '+ (list (Var 'x21791) (Int 2)))
+   (Prim '- (list (Var 'x21791) (Int 2))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+38
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_6"
+
+expected-result:
+38
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let
+  'y
+  (Int 15)
+  (If
+   (Prim
+    'and
+    (list
+     (Prim '>= (list (Var 'y) (Int 10)))
+     (Prim '< (list (Var 'y) (Int 20)))))
+   (Prim '+ (list (Var 'y) (Int 10)))
+   (If
+    (Prim '< (list (Var 'y) (Int 10)))
+    (Prim '- (list (Var 'y) (Int 2)))
+    (Prim '+ (list (Var 'y) (Int 2)))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_7"
+
+expected-result:
+25
+
+
+running pass: shrink @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'y
+  (Int 15)
+  (If
+   (If
+    (Prim '>= (list (Var 'y) (Int 10)))
+    (Prim '< (list (Var 'y) (Int 20)))
+    (Bool #f))
+   (Prim '+ (list (Var 'y) (Int 10)))
+   (If
+    (Prim '< (list (Var 'y) (Int 10)))
+    (Prim '- (list (Var 'y) (Int 2)))
+    (Prim '+ (list (Var 'y) (Int 2)))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'y
+  (Int 15)
+  (If
+   (If
+    (Prim '>= (list (Var 'y) (Int 10)))
+    (Prim '< (list (Var 'y) (Int 20)))
+    (Bool #f))
+   (Prim '+ (list (Var 'y) (Int 10)))
+   (If
+    (Prim '< (list (Var 'y) (Int 10)))
+    (Prim '- (list (Var 'y) (Int 2)))
+    (Prim '+ (list (Var 'y) (Int 2)))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+25
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_7"
+
+expected-result:
+25
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'y21792
+  (Int 15)
+  (If
+   (If
+    (Prim '>= (list (Var 'y21792) (Int 10)))
+    (Prim '< (list (Var 'y21792) (Int 20)))
+    (Bool #f))
+   (Prim '+ (list (Var 'y21792) (Int 10)))
+   (If
+    (Prim '< (list (Var 'y21792) (Int 10)))
+    (Prim '- (list (Var 'y21792) (Int 2)))
+    (Prim '+ (list (Var 'y21792) (Int 2)))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'y21792
+  (Int 15)
+  (If
+   (If
+    (Prim '>= (list (Var 'y21792) (Int 10)))
+    (Prim '< (list (Var 'y21792) (Int 20)))
+    (Bool #f))
+   (Prim '+ (list (Var 'y21792) (Int 10)))
+   (If
+    (Prim '< (list (Var 'y21792) (Int 10)))
+    (Prim '- (list (Var 'y21792) (Int 2)))
+    (Prim '+ (list (Var 'y21792) (Int 2)))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+25
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_7"
+
+expected-result:
+25
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'y21792
+  (Int 15)
+  (If
+   (If
+    (Prim '>= (list (Var 'y21792) (Int 10)))
+    (Prim '< (list (Var 'y21792) (Int 20)))
+    (Bool #f))
+   (Prim '+ (list (Var 'y21792) (Int 10)))
+   (If
+    (Prim '< (list (Var 'y21792) (Int 10)))
+    (Prim '- (list (Var 'y21792) (Int 2)))
+    (Prim '+ (list (Var 'y21792) (Int 2)))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'y21792
+  (Int 15)
+  (If
+   (If
+    (Prim '>= (list (Var 'y21792) (Int 10)))
+    (Prim '< (list (Var 'y21792) (Int 20)))
+    (Bool #f))
+   (Prim '+ (list (Var 'y21792) (Int 10)))
+   (If
+    (Prim '< (list (Var 'y21792) (Int 10)))
+    (Prim '- (list (Var 'y21792) (Int 2)))
+    (Prim '+ (list (Var 'y21792) (Int 2)))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+25
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_7"
+
+expected-result:
+25
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let
+  'a
+  (Int 30)
+  (If
+   (Prim
+    'and
+    (list
+     (Prim '> (list (Var 'a) (Int 25)))
+     (Prim '<= (list (Var 'a) (Int 35)))))
+   (Prim '+ (list (Var 'a) (Int 20)))
+   (If
+    (Prim
+     'or
+     (list
+      (Prim '< (list (Var 'a) (Int 10)))
+      (Prim '> (list (Var 'a) (Int 40)))))
+    (Prim '- (list (Var 'a) (Int 10)))
+    (Prim '+ (list (Var 'a) (Int 10)))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_8"
+
+expected-result:
+50
+
+
+running pass: shrink @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'a
+  (Int 30)
+  (If
+   (If
+    (Prim '> (list (Var 'a) (Int 25)))
+    (Prim '<= (list (Var 'a) (Int 35)))
+    (Bool #f))
+   (Prim '+ (list (Var 'a) (Int 20)))
+   (If
+    (If
+     (Prim '< (list (Var 'a) (Int 10)))
+     (Bool #t)
+     (Prim '> (list (Var 'a) (Int 40))))
+    (Prim '- (list (Var 'a) (Int 10)))
+    (Prim '+ (list (Var 'a) (Int 10)))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'a
+  (Int 30)
+  (If
+   (If
+    (Prim '> (list (Var 'a) (Int 25)))
+    (Prim '<= (list (Var 'a) (Int 35)))
+    (Bool #f))
+   (Prim '+ (list (Var 'a) (Int 20)))
+   (If
+    (If
+     (Prim '< (list (Var 'a) (Int 10)))
+     (Bool #t)
+     (Prim '> (list (Var 'a) (Int 40))))
+    (Prim '- (list (Var 'a) (Int 10)))
+    (Prim '+ (list (Var 'a) (Int 10)))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+50
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_8"
+
+expected-result:
+50
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'a21793
+  (Int 30)
+  (If
+   (If
+    (Prim '> (list (Var 'a21793) (Int 25)))
+    (Prim '<= (list (Var 'a21793) (Int 35)))
+    (Bool #f))
+   (Prim '+ (list (Var 'a21793) (Int 20)))
+   (If
+    (If
+     (Prim '< (list (Var 'a21793) (Int 10)))
+     (Bool #t)
+     (Prim '> (list (Var 'a21793) (Int 40))))
+    (Prim '- (list (Var 'a21793) (Int 10)))
+    (Prim '+ (list (Var 'a21793) (Int 10)))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'a21793
+  (Int 30)
+  (If
+   (If
+    (Prim '> (list (Var 'a21793) (Int 25)))
+    (Prim '<= (list (Var 'a21793) (Int 35)))
+    (Bool #f))
+   (Prim '+ (list (Var 'a21793) (Int 20)))
+   (If
+    (If
+     (Prim '< (list (Var 'a21793) (Int 10)))
+     (Bool #t)
+     (Prim '> (list (Var 'a21793) (Int 40))))
+    (Prim '- (list (Var 'a21793) (Int 10)))
+    (Prim '+ (list (Var 'a21793) (Int 10)))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+50
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_8"
+
+expected-result:
+50
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'a21793
+  (Int 30)
+  (If
+   (If
+    (Prim '> (list (Var 'a21793) (Int 25)))
+    (Prim '<= (list (Var 'a21793) (Int 35)))
+    (Bool #f))
+   (Prim '+ (list (Var 'a21793) (Int 20)))
+   (If
+    (If
+     (Prim '< (list (Var 'a21793) (Int 10)))
+     (Bool #t)
+     (Prim '> (list (Var 'a21793) (Int 40))))
+    (Prim '- (list (Var 'a21793) (Int 10)))
+    (Prim '+ (list (Var 'a21793) (Int 10)))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'a21793
+  (Int 30)
+  (If
+   (If
+    (Prim '> (list (Var 'a21793) (Int 25)))
+    (Prim '<= (list (Var 'a21793) (Int 35)))
+    (Bool #f))
+   (Prim '+ (list (Var 'a21793) (Int 20)))
+   (If
+    (If
+     (Prim '< (list (Var 'a21793) (Int 10)))
+     (Bool #t)
+     (Prim '> (list (Var 'a21793) (Int 40))))
+    (Prim '- (list (Var 'a21793) (Int 10)))
+    (Prim '+ (list (Var 'a21793) (Int 10)))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+50
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_8"
+
+expected-result:
+50
+
+
+type-check: Integer != Boolean
+in (If (Int 1) (Int 1) (Int 1))
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+#f
+
+
+162 success(es) 0 failure(s) 0 error(s) 162 test(s) run
+0

@@ -236,7 +236,7 @@
   )
 
 (define (select-instructions-converter exp)
-  (display "select-instructions-converter function started\n")
+  ; (display "select-instructions-converter function started\n")
   (match exp
     [(Assign v exp)
      (match exp
@@ -285,13 +285,13 @@
 
 
 (define (select-instructions-tail tail seq)
-  (display "select-instructions-tail function started\n")
-  (display tail)
+  ; (display "select-instructions-tail function started\n")
+  ; (display tail)
   (match tail
     [(Return exp) (append seq  (select-instructions-converter (Assign (Reg 'rax) exp))  (list (Jmp 'conclusion)))]
     [(Goto label) (append seq (list (Jmp label)))]
     [(IfStmt (Prim op (list v1 v2)) (Goto thn) (Goto els))
-      (display "is inside\n")
+      ; (display "is inside\n")
       (let ([cmp-instr (Instr 'cmpq (list (atomic-optimization v2) (atomic-optimization v1)))])
         (append seq
                 (list cmp-instr)
@@ -372,20 +372,20 @@
   )
 )
 
-(define (process-instr instruction args)
-  (match instruction
-    [(Instr name (list (? check-arg? first-arg) (Deref reg off)))
-     (list
-       (Instr 'movq (list first-arg (Reg 'rax)))
-       (Instr name (list (Reg 'rax) (Deref reg off)))
-     )]
-    [(Instr name (list (Deref reg off) (? check-arg? second-arg)))
-     (list
-       (Instr 'movq (list (Deref reg off) (Reg 'rax)))
-       (Instr name (list (Reg 'rax) second-arg))
-     )]
-    [_ (list instruction)]
-  ))
+; (define (process-instr instruction args)
+;   (match instruction
+;     [(Instr name (list (? check-arg? first-arg) (Deref reg off)))
+;      (list
+;        (Instr 'movq (list first-arg (Reg 'rax)))
+;        (Instr name (list (Reg 'rax) (Deref reg off)))
+;      )]
+;     [(Instr name (list (Deref reg off) (? check-arg? second-arg)))
+;      (list
+;        (Instr 'movq (list (Deref reg off) (Reg 'rax)))
+;        (Instr name (list (Reg 'rax) second-arg))
+;      )]
+;     [_ (list instruction)]
+;   ))
 (define (patch-instruction instruction)
     (match instruction
       [(Instr 'movq (list a a)) '()]
@@ -398,6 +398,16 @@
         (list
           (Instr 'movq (list (Deref reg off) (Reg 'rax)))
           (Instr name (list (Reg 'rax) second-arg))
+        )]
+       [(Instr 'cmpq (list a (Imm b)))
+        (list
+          (Instr 'movq (list (Imm b) (Reg 'rax)))
+          (Instr 'cmpq (list a (Reg 'rax)))
+        )]
+      [(Instr 'movzbq (list a (Deref b num)))
+        (list
+          (Instr 'movzbq (list a (Reg 'rax)))
+          (Instr 'movq (list (Reg 'rax) (Deref b num)))
         )]
       [_ (list instruction)]
     ; )
@@ -604,7 +614,7 @@
                                [label_v (outgoingLabels block)])
                               (list label_u label_v)  
                    ))
-  (display edgeList)
+  ; (display edgeList)
   (define mutligraphCFG (make-multigraph edgeList))
   (for ([label (in-dict-keys blockList)]) (add-vertex! mutligraphCFG label))
   mutligraphCFG
@@ -615,7 +625,7 @@
     [(X86Program info blockList)
      (define mutligraphCFG (controlFlowGraph blockList))
      (define label->live (make-hash))
-     (display "Done\n")
+    ;  (display "Done\n")
      (X86Program info (uncover-live-blockList blockList mutligraphCFG label->live))
     ]
   )
@@ -984,8 +994,8 @@
     ("uncover_live",uncover_live,interp-pseudo-x86-1)
     ("build_interference",build_interference,interp-pseudo-x86-1)
     ("allocate_registers",allocate_registers,interp-pseudo-x86-1)
-    ("patch_instructions",patch_instructions,interp-pseudo-x86-1)
-    ("prelude-and-conclusion" ,prelude-and-conclusion ,interp-pseudo-x86-1)
+    ("patch_instructions",patch_instructions,interp-x86-1);interp-pseudo-x86-1)
+    ("prelude-and-conclusion" ,prelude-and-conclusion ,interp-x86-1);interp-pseudo-x86-1)
     ;----------------------------------------------------------------
 
     ))

@@ -1,0 +1,3264 @@
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program '() (Let 'x (Bool #t) (Int 42)))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_1"
+
+expected-result:
+42
+
+
+running pass: shrink @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program '() (Let 'x (Bool #t) (Int 42)))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program '() (Let 'x (Bool #t) (Int 42)))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_1"
+
+expected-result:
+42
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program '() (Let 'x25187 (Bool #t) (Int 42)))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program '() (Let 'x25187 (Bool #t) (Int 42)))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_1"
+
+expected-result:
+42
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program '() (Let 'x25187 (Bool #t) (Int 42)))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program '() (Let 'x25187 (Bool #t) (Int 42)))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_1"
+
+expected-result:
+42
+
+
+running pass: explicate control @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(CProgram
+ '()
+ (list (cons 'start (Seq (Assign (Var 'x25187) (Bool #t)) (Return (Int 42))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(CProgram
+ '((locals-types (x25187 . Boolean)))
+ (list (cons 'start (Seq (Assign (Var 'x25187) (Bool #t)) (Return (Int 42))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_1"
+
+expected-result:
+42
+
+
+running pass: instruction selection @ utilities.rkt:2084
+
+select-instructions-tail function started
+#<Seq: #<Assign: #<Var: x25187> #<Bool: #t>> #<Return: #<Int: 42>>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Int: 42>>select-instructions-converter function started
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types (x25187 . Boolean)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 1) (Var 'x25187)))
+     (Instr 'movq (list (Imm 42) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types (x25187 . Boolean)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 1) (Var 'x25187)))
+     (Instr 'movq (list (Imm 42) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_1"
+
+expected-result:
+42
+
+
+type-check: Integer != Boolean
+in (If (Prim '+ (list (Int 1) (Int 2))) (Int 3) (Int 4))
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+#f
+
+
+type-check-exp: couldn't match #<Apply: #<Var: let> (#<Apply: #<Apply: #<Var: a> (#<Bool: #t>)> (#<Apply: #<Var: b> (#<Int: 5>)>)> #<If: #<Prim: and (#<Var: a> #<Var: b>)> #<Bool: #t> #<Bool: #f>>)>
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+#f
+
+
+type-check: Integer != Boolean
+in (Prim 'and (list (Bool #t) (Var 'x)))
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+#f
+
+
+type-check: Integer != Boolean
+in (If (Prim '+ (list (Var 'z) (Int 5))) (Var 'z) (Prim '- (list (Var 'z) (Int 5))))
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+#f
+
+
+type-check-exp: couldn't match #<Apply: #<Var: let> (#<Apply: #<Apply: #<Var: c> (#<Bool: #t>)> (#<Apply: #<Var: d> (#<Int: 5>)>)> #<If: #<Prim: > (#<Var: c> #<Var: d>)> #<Var: c> #<Var: d>>)>
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+#f
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program '() (Let 'x (Bool #f) (Int 42)))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_2"
+
+expected-result:
+42
+
+
+running pass: shrink @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program '() (Let 'x (Bool #f) (Int 42)))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program '() (Let 'x (Bool #f) (Int 42)))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_2"
+
+expected-result:
+42
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program '() (Let 'x25197 (Bool #f) (Int 42)))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program '() (Let 'x25197 (Bool #f) (Int 42)))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_2"
+
+expected-result:
+42
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program '() (Let 'x25197 (Bool #f) (Int 42)))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program '() (Let 'x25197 (Bool #f) (Int 42)))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_2"
+
+expected-result:
+42
+
+
+running pass: explicate control @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(CProgram
+ '()
+ (list (cons 'start (Seq (Assign (Var 'x25197) (Bool #f)) (Return (Int 42))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(CProgram
+ '((locals-types (x25197 . Boolean)))
+ (list (cons 'start (Seq (Assign (Var 'x25197) (Bool #f)) (Return (Int 42))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_2"
+
+expected-result:
+42
+
+
+running pass: instruction selection @ utilities.rkt:2084
+
+select-instructions-tail function started
+#<Seq: #<Assign: #<Var: x25197> #<Bool: #f>> #<Return: #<Int: 42>>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Int: 42>>select-instructions-converter function started
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types (x25197 . Boolean)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 0) (Var 'x25197)))
+     (Instr 'movq (list (Imm 42) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types (x25197 . Boolean)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 0) (Var 'x25197)))
+     (Instr 'movq (list (Imm 42) (Reg 'rax)))
+     (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_2"
+
+expected-result:
+42
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program '() (If (Bool #t) (Int 42) (Int 0)))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_3"
+
+expected-result:
+42
+
+
+running pass: shrink @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program '() (If (Bool #t) (Int 42) (Int 0)))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program '() (If (Bool #t) (Int 42) (Int 0)))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_3"
+
+expected-result:
+42
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program '() (If (Bool #t) (Int 42) (Int 0)))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program '() (If (Bool #t) (Int 42) (Int 0)))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_3"
+
+expected-result:
+42
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program '() (If (Bool #t) (Int 42) (Int 0)))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program '() (If (Bool #t) (Int 42) (Int 0)))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_3"
+
+expected-result:
+42
+
+
+running pass: explicate control @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(CProgram '() (list (cons 'start (Return (Int 42)))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(CProgram '((locals-types)) (list (cons 'start (Return (Int 42)))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_3"
+
+expected-result:
+42
+
+
+running pass: instruction selection @ utilities.rkt:2084
+
+select-instructions-tail function started
+#<Return: #<Int: 42>>select-instructions-converter function started
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list (Instr 'movq (list (Imm 42) (Reg 'rax))) (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list (Instr 'movq (list (Imm 42) (Reg 'rax))) (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_3"
+
+expected-result:
+42
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (If (Prim '> (list (Int 5) (Int 4))) (Int 1) (Prim '- (list (Int 1)))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_4"
+
+expected-result:
+1
+
+
+running pass: shrink @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (If (Prim '> (list (Int 5) (Int 4))) (Int 1) (Prim '- (list (Int 1)))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (If (Prim '> (list (Int 5) (Int 4))) (Int 1) (Prim '- (list (Int 1)))))
+
+
+output:  @ utilities.rkt:2099
+result:
+1
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_4"
+
+expected-result:
+1
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (If (Prim '> (list (Int 5) (Int 4))) (Int 1) (Prim '- (list (Int 1)))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (If (Prim '> (list (Int 5) (Int 4))) (Int 1) (Prim '- (list (Int 1)))))
+
+
+output:  @ utilities.rkt:2099
+result:
+1
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_4"
+
+expected-result:
+1
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (If (Prim '> (list (Int 5) (Int 4))) (Int 1) (Prim '- (list (Int 1)))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (If (Prim '> (list (Int 5) (Int 4))) (Int 1) (Prim '- (list (Int 1)))))
+
+
+output:  @ utilities.rkt:2099
+result:
+1
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_4"
+
+expected-result:
+1
+
+
+running pass: explicate control @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(CProgram
+ '()
+ (list
+  (cons
+   'start
+   (IfStmt
+    (Prim '> (list (Int 5) (Int 4)))
+    (Goto 'block25216)
+    (Goto 'block25217)))
+  (cons 'block25217 (Return (Prim '- (list (Int 1)))))
+  (cons 'block25216 (Return (Int 1)))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(CProgram
+ '((locals-types))
+ (list
+  (cons
+   'start
+   (IfStmt
+    (Prim '> (list (Int 5) (Int 4)))
+    (Goto 'block25216)
+    (Goto 'block25217)))
+  (cons 'block25217 (Return (Prim '- (list (Int 1)))))
+  (cons 'block25216 (Return (Int 1)))))
+
+
+output:  @ utilities.rkt:2099
+result:
+1
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_4"
+
+expected-result:
+1
+
+
+running pass: instruction selection @ utilities.rkt:2084
+
+select-instructions-tail function started
+#<IfStmt: #<Prim: > (#<Int: 5> #<Int: 4>)> #<Goto: block25216> #<Goto: block25217>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Int: 1>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Int: 1>>select-instructions-converter function started
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'cmpq (list (Imm 4) (Imm 5)))
+     (JmpIf 'g 'block25216)
+     (Jmp 'block25217))))
+  (cons
+   'block25217
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 1) (Reg 'rax)))
+     (Instr 'negq (list (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25216
+   (Block
+    '()
+    (list (Instr 'movq (list (Imm 1) (Reg 'rax))) (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'cmpq (list (Imm 4) (Imm 5)))
+     (JmpIf 'g 'block25216)
+     (Jmp 'block25217))))
+  (cons
+   'block25217
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 1) (Reg 'rax)))
+     (Instr 'negq (list (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25216
+   (Block
+    '()
+    (list (Instr 'movq (list (Imm 1) (Reg 'rax))) (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+1
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_4"
+
+expected-result:
+1
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let
+  'x
+  (Int 25)
+  (If
+   (Prim
+    'and
+    (list
+     (Prim '> (list (Var 'x) (Int 20)))
+     (Prim '< (list (Var 'x) (Int 30)))))
+   (Prim '+ (list (Var 'x) (Int 5)))
+   (Prim '- (list (Var 'x) (Int 5))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_5"
+
+expected-result:
+30
+
+
+running pass: shrink @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x
+  (Int 25)
+  (If
+   (If
+    (Prim '> (list (Var 'x) (Int 20)))
+    (Prim '< (list (Var 'x) (Int 30)))
+    (Bool #f))
+   (Prim '+ (list (Var 'x) (Int 5)))
+   (Prim '- (list (Var 'x) (Int 5))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x
+  (Int 25)
+  (If
+   (If
+    (Prim '> (list (Var 'x) (Int 20)))
+    (Prim '< (list (Var 'x) (Int 30)))
+    (Bool #f))
+   (Prim '+ (list (Var 'x) (Int 5)))
+   (Prim '- (list (Var 'x) (Int 5))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+30
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_5"
+
+expected-result:
+30
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x25227
+  (Int 25)
+  (If
+   (If
+    (Prim '> (list (Var 'x25227) (Int 20)))
+    (Prim '< (list (Var 'x25227) (Int 30)))
+    (Bool #f))
+   (Prim '+ (list (Var 'x25227) (Int 5)))
+   (Prim '- (list (Var 'x25227) (Int 5))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x25227
+  (Int 25)
+  (If
+   (If
+    (Prim '> (list (Var 'x25227) (Int 20)))
+    (Prim '< (list (Var 'x25227) (Int 30)))
+    (Bool #f))
+   (Prim '+ (list (Var 'x25227) (Int 5)))
+   (Prim '- (list (Var 'x25227) (Int 5))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+30
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_5"
+
+expected-result:
+30
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x25227
+  (Int 25)
+  (If
+   (If
+    (Prim '> (list (Var 'x25227) (Int 20)))
+    (Prim '< (list (Var 'x25227) (Int 30)))
+    (Bool #f))
+   (Prim '+ (list (Var 'x25227) (Int 5)))
+   (Prim '- (list (Var 'x25227) (Int 5))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x25227
+  (Int 25)
+  (If
+   (If
+    (Prim '> (list (Var 'x25227) (Int 20)))
+    (Prim '< (list (Var 'x25227) (Int 30)))
+    (Bool #f))
+   (Prim '+ (list (Var 'x25227) (Int 5)))
+   (Prim '- (list (Var 'x25227) (Int 5))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+30
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_5"
+
+expected-result:
+30
+
+
+running pass: explicate control @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(CProgram
+ '()
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 'x25227) (Int 25))
+    (IfStmt
+     (Prim '> (list (Var 'x25227) (Int 20)))
+     (Goto 'block25230)
+     (Goto 'block25231))))
+  (cons 'block25231 (Return (Prim '- (list (Var 'x25227) (Int 5)))))
+  (cons
+   'block25230
+   (IfStmt
+    (Prim '< (list (Var 'x25227) (Int 30)))
+    (Goto 'block25228)
+    (Goto 'block25229)))
+  (cons 'block25229 (Return (Prim '- (list (Var 'x25227) (Int 5)))))
+  (cons 'block25228 (Return (Prim '+ (list (Var 'x25227) (Int 5)))))
+  (cons 'block25217 (Return (Prim '- (list (Int 1)))))
+  (cons 'block25216 (Return (Int 1)))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(CProgram
+ '((locals-types (x25227 . Integer)))
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 'x25227) (Int 25))
+    (IfStmt
+     (Prim '> (list (Var 'x25227) (Int 20)))
+     (Goto 'block25230)
+     (Goto 'block25231))))
+  (cons 'block25231 (Return (Prim '- (list (Var 'x25227) (Int 5)))))
+  (cons
+   'block25230
+   (IfStmt
+    (Prim '< (list (Var 'x25227) (Int 30)))
+    (Goto 'block25228)
+    (Goto 'block25229)))
+  (cons 'block25229 (Return (Prim '- (list (Var 'x25227) (Int 5)))))
+  (cons 'block25228 (Return (Prim '+ (list (Var 'x25227) (Int 5)))))
+  (cons 'block25217 (Return (Prim '- (list (Int 1)))))
+  (cons 'block25216 (Return (Int 1)))))
+
+
+output:  @ utilities.rkt:2099
+result:
+30
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_5"
+
+expected-result:
+30
+
+
+running pass: instruction selection @ utilities.rkt:2084
+
+select-instructions-tail function started
+#<Seq: #<Assign: #<Var: x25227> #<Int: 25>> #<IfStmt: #<Prim: > (#<Var: x25227> #<Int: 20>)> #<Goto: block25230> #<Goto: block25231>>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: > (#<Var: x25227> #<Int: 20>)> #<Goto: block25230> #<Goto: block25231>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: x25227> #<Int: 5>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: x25227> #<Int: 30>)> #<Goto: block25228> #<Goto: block25229>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: x25227> #<Int: 5>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: x25227> #<Int: 5>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Int: 1>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Int: 1>>select-instructions-converter function started
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types (x25227 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 25) (Var 'x25227)))
+     (Instr 'cmpq (list (Imm 20) (Var 'x25227)))
+     (JmpIf 'g 'block25230)
+     (Jmp 'block25231))))
+  (cons
+   'block25231
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'x25227) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25230
+   (Block
+    '()
+    (list
+     (Instr 'cmpq (list (Imm 30) (Var 'x25227)))
+     (JmpIf 'l 'block25228)
+     (Jmp 'block25229))))
+  (cons
+   'block25229
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'x25227) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25228
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'x25227) (Reg 'rax)))
+     (Instr 'addq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25217
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 1) (Reg 'rax)))
+     (Instr 'negq (list (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25216
+   (Block
+    '()
+    (list (Instr 'movq (list (Imm 1) (Reg 'rax))) (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types (x25227 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 25) (Var 'x25227)))
+     (Instr 'cmpq (list (Imm 20) (Var 'x25227)))
+     (JmpIf 'g 'block25230)
+     (Jmp 'block25231))))
+  (cons
+   'block25231
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'x25227) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25230
+   (Block
+    '()
+    (list
+     (Instr 'cmpq (list (Imm 30) (Var 'x25227)))
+     (JmpIf 'l 'block25228)
+     (Jmp 'block25229))))
+  (cons
+   'block25229
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'x25227) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25228
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'x25227) (Reg 'rax)))
+     (Instr 'addq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25217
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 1) (Reg 'rax)))
+     (Instr 'negq (list (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25216
+   (Block
+    '()
+    (list (Instr 'movq (list (Imm 1) (Reg 'rax))) (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+30
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_5"
+
+expected-result:
+30
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let
+  'x
+  (Int 40)
+  (If
+   (Prim
+    'or
+    (list
+     (Prim '< (list (Var 'x) (Int 10)))
+     (Prim '> (list (Var 'x) (Int 50)))))
+   (Prim '+ (list (Var 'x) (Int 2)))
+   (Prim '- (list (Var 'x) (Int 2))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_6"
+
+expected-result:
+38
+
+
+running pass: shrink @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x
+  (Int 40)
+  (If
+   (If
+    (Prim '< (list (Var 'x) (Int 10)))
+    (Bool #t)
+    (Prim '> (list (Var 'x) (Int 50))))
+   (Prim '+ (list (Var 'x) (Int 2)))
+   (Prim '- (list (Var 'x) (Int 2))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x
+  (Int 40)
+  (If
+   (If
+    (Prim '< (list (Var 'x) (Int 10)))
+    (Bool #t)
+    (Prim '> (list (Var 'x) (Int 50))))
+   (Prim '+ (list (Var 'x) (Int 2)))
+   (Prim '- (list (Var 'x) (Int 2))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+38
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_6"
+
+expected-result:
+38
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x25241
+  (Int 40)
+  (If
+   (If
+    (Prim '< (list (Var 'x25241) (Int 10)))
+    (Bool #t)
+    (Prim '> (list (Var 'x25241) (Int 50))))
+   (Prim '+ (list (Var 'x25241) (Int 2)))
+   (Prim '- (list (Var 'x25241) (Int 2))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x25241
+  (Int 40)
+  (If
+   (If
+    (Prim '< (list (Var 'x25241) (Int 10)))
+    (Bool #t)
+    (Prim '> (list (Var 'x25241) (Int 50))))
+   (Prim '+ (list (Var 'x25241) (Int 2)))
+   (Prim '- (list (Var 'x25241) (Int 2))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+38
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_6"
+
+expected-result:
+38
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x25241
+  (Int 40)
+  (If
+   (If
+    (Prim '< (list (Var 'x25241) (Int 10)))
+    (Bool #t)
+    (Prim '> (list (Var 'x25241) (Int 50))))
+   (Prim '+ (list (Var 'x25241) (Int 2)))
+   (Prim '- (list (Var 'x25241) (Int 2))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x25241
+  (Int 40)
+  (If
+   (If
+    (Prim '< (list (Var 'x25241) (Int 10)))
+    (Bool #t)
+    (Prim '> (list (Var 'x25241) (Int 50))))
+   (Prim '+ (list (Var 'x25241) (Int 2)))
+   (Prim '- (list (Var 'x25241) (Int 2))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+38
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_6"
+
+expected-result:
+38
+
+
+running pass: explicate control @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(CProgram
+ '()
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 'x25241) (Int 40))
+    (IfStmt
+     (Prim '< (list (Var 'x25241) (Int 10)))
+     (Goto 'block25244)
+     (Goto 'block25245))))
+  (cons
+   'block25245
+   (IfStmt
+    (Prim '> (list (Var 'x25241) (Int 50)))
+    (Goto 'block25242)
+    (Goto 'block25243)))
+  (cons 'block25244 (Return (Prim '+ (list (Var 'x25241) (Int 2)))))
+  (cons 'block25243 (Return (Prim '- (list (Var 'x25241) (Int 2)))))
+  (cons 'block25242 (Return (Prim '+ (list (Var 'x25241) (Int 2)))))
+  (cons 'block25231 (Return (Prim '- (list (Var 'x25227) (Int 5)))))
+  (cons
+   'block25230
+   (IfStmt
+    (Prim '< (list (Var 'x25227) (Int 30)))
+    (Goto 'block25228)
+    (Goto 'block25229)))
+  (cons 'block25229 (Return (Prim '- (list (Var 'x25227) (Int 5)))))
+  (cons 'block25228 (Return (Prim '+ (list (Var 'x25227) (Int 5)))))
+  (cons 'block25217 (Return (Prim '- (list (Int 1)))))
+  (cons 'block25216 (Return (Int 1)))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(CProgram
+ '((locals-types (x25241 . Integer)))
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 'x25241) (Int 40))
+    (IfStmt
+     (Prim '< (list (Var 'x25241) (Int 10)))
+     (Goto 'block25244)
+     (Goto 'block25245))))
+  (cons
+   'block25245
+   (IfStmt
+    (Prim '> (list (Var 'x25241) (Int 50)))
+    (Goto 'block25242)
+    (Goto 'block25243)))
+  (cons 'block25244 (Return (Prim '+ (list (Var 'x25241) (Int 2)))))
+  (cons 'block25243 (Return (Prim '- (list (Var 'x25241) (Int 2)))))
+  (cons 'block25242 (Return (Prim '+ (list (Var 'x25241) (Int 2)))))
+  (cons 'block25231 (Return (Prim '- (list (Var 'x25227) (Int 5)))))
+  (cons
+   'block25230
+   (IfStmt
+    (Prim '< (list (Var 'x25227) (Int 30)))
+    (Goto 'block25228)
+    (Goto 'block25229)))
+  (cons 'block25229 (Return (Prim '- (list (Var 'x25227) (Int 5)))))
+  (cons 'block25228 (Return (Prim '+ (list (Var 'x25227) (Int 5)))))
+  (cons 'block25217 (Return (Prim '- (list (Int 1)))))
+  (cons 'block25216 (Return (Int 1)))))
+
+
+output:  @ utilities.rkt:2099
+result:
+38
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_6"
+
+expected-result:
+38
+
+
+running pass: instruction selection @ utilities.rkt:2084
+
+select-instructions-tail function started
+#<Seq: #<Assign: #<Var: x25241> #<Int: 40>> #<IfStmt: #<Prim: < (#<Var: x25241> #<Int: 10>)> #<Goto: block25244> #<Goto: block25245>>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: x25241> #<Int: 10>)> #<Goto: block25244> #<Goto: block25245>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: > (#<Var: x25241> #<Int: 50>)> #<Goto: block25242> #<Goto: block25243>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: x25241> #<Int: 2>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: x25241> #<Int: 2>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: x25241> #<Int: 2>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: x25227> #<Int: 5>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: x25227> #<Int: 30>)> #<Goto: block25228> #<Goto: block25229>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: x25227> #<Int: 5>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: x25227> #<Int: 5>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Int: 1>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Int: 1>>select-instructions-converter function started
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types (x25241 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 40) (Var 'x25241)))
+     (Instr 'cmpq (list (Imm 10) (Var 'x25241)))
+     (JmpIf 'l 'block25244)
+     (Jmp 'block25245))))
+  (cons
+   'block25245
+   (Block
+    '()
+    (list
+     (Instr 'cmpq (list (Imm 50) (Var 'x25241)))
+     (JmpIf 'g 'block25242)
+     (Jmp 'block25243))))
+  (cons
+   'block25244
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'x25241) (Reg 'rax)))
+     (Instr 'addq (list (Imm 2) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25243
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'x25241) (Reg 'rax)))
+     (Instr 'subq (list (Imm 2) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25242
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'x25241) (Reg 'rax)))
+     (Instr 'addq (list (Imm 2) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25231
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'x25227) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25230
+   (Block
+    '()
+    (list
+     (Instr 'cmpq (list (Imm 30) (Var 'x25227)))
+     (JmpIf 'l 'block25228)
+     (Jmp 'block25229))))
+  (cons
+   'block25229
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'x25227) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25228
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'x25227) (Reg 'rax)))
+     (Instr 'addq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25217
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 1) (Reg 'rax)))
+     (Instr 'negq (list (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25216
+   (Block
+    '()
+    (list (Instr 'movq (list (Imm 1) (Reg 'rax))) (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types (x25241 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 40) (Var 'x25241)))
+     (Instr 'cmpq (list (Imm 10) (Var 'x25241)))
+     (JmpIf 'l 'block25244)
+     (Jmp 'block25245))))
+  (cons
+   'block25245
+   (Block
+    '()
+    (list
+     (Instr 'cmpq (list (Imm 50) (Var 'x25241)))
+     (JmpIf 'g 'block25242)
+     (Jmp 'block25243))))
+  (cons
+   'block25244
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'x25241) (Reg 'rax)))
+     (Instr 'addq (list (Imm 2) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25243
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'x25241) (Reg 'rax)))
+     (Instr 'subq (list (Imm 2) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25242
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'x25241) (Reg 'rax)))
+     (Instr 'addq (list (Imm 2) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25231
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'x25227) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25230
+   (Block
+    '()
+    (list
+     (Instr 'cmpq (list (Imm 30) (Var 'x25227)))
+     (JmpIf 'l 'block25228)
+     (Jmp 'block25229))))
+  (cons
+   'block25229
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'x25227) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25228
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'x25227) (Reg 'rax)))
+     (Instr 'addq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25217
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 1) (Reg 'rax)))
+     (Instr 'negq (list (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25216
+   (Block
+    '()
+    (list (Instr 'movq (list (Imm 1) (Reg 'rax))) (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+38
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_6"
+
+expected-result:
+38
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let
+  'y
+  (Int 15)
+  (If
+   (Prim
+    'and
+    (list
+     (Prim '>= (list (Var 'y) (Int 10)))
+     (Prim '< (list (Var 'y) (Int 20)))))
+   (Prim '+ (list (Var 'y) (Int 10)))
+   (If
+    (Prim '< (list (Var 'y) (Int 10)))
+    (Prim '- (list (Var 'y) (Int 2)))
+    (Prim '+ (list (Var 'y) (Int 2)))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_7"
+
+expected-result:
+25
+
+
+running pass: shrink @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'y
+  (Int 15)
+  (If
+   (If
+    (Prim '>= (list (Var 'y) (Int 10)))
+    (Prim '< (list (Var 'y) (Int 20)))
+    (Bool #f))
+   (Prim '+ (list (Var 'y) (Int 10)))
+   (If
+    (Prim '< (list (Var 'y) (Int 10)))
+    (Prim '- (list (Var 'y) (Int 2)))
+    (Prim '+ (list (Var 'y) (Int 2)))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'y
+  (Int 15)
+  (If
+   (If
+    (Prim '>= (list (Var 'y) (Int 10)))
+    (Prim '< (list (Var 'y) (Int 20)))
+    (Bool #f))
+   (Prim '+ (list (Var 'y) (Int 10)))
+   (If
+    (Prim '< (list (Var 'y) (Int 10)))
+    (Prim '- (list (Var 'y) (Int 2)))
+    (Prim '+ (list (Var 'y) (Int 2)))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+25
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_7"
+
+expected-result:
+25
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'y25255
+  (Int 15)
+  (If
+   (If
+    (Prim '>= (list (Var 'y25255) (Int 10)))
+    (Prim '< (list (Var 'y25255) (Int 20)))
+    (Bool #f))
+   (Prim '+ (list (Var 'y25255) (Int 10)))
+   (If
+    (Prim '< (list (Var 'y25255) (Int 10)))
+    (Prim '- (list (Var 'y25255) (Int 2)))
+    (Prim '+ (list (Var 'y25255) (Int 2)))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'y25255
+  (Int 15)
+  (If
+   (If
+    (Prim '>= (list (Var 'y25255) (Int 10)))
+    (Prim '< (list (Var 'y25255) (Int 20)))
+    (Bool #f))
+   (Prim '+ (list (Var 'y25255) (Int 10)))
+   (If
+    (Prim '< (list (Var 'y25255) (Int 10)))
+    (Prim '- (list (Var 'y25255) (Int 2)))
+    (Prim '+ (list (Var 'y25255) (Int 2)))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+25
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_7"
+
+expected-result:
+25
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'y25255
+  (Int 15)
+  (If
+   (If
+    (Prim '>= (list (Var 'y25255) (Int 10)))
+    (Prim '< (list (Var 'y25255) (Int 20)))
+    (Bool #f))
+   (Prim '+ (list (Var 'y25255) (Int 10)))
+   (If
+    (Prim '< (list (Var 'y25255) (Int 10)))
+    (Prim '- (list (Var 'y25255) (Int 2)))
+    (Prim '+ (list (Var 'y25255) (Int 2)))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'y25255
+  (Int 15)
+  (If
+   (If
+    (Prim '>= (list (Var 'y25255) (Int 10)))
+    (Prim '< (list (Var 'y25255) (Int 20)))
+    (Bool #f))
+   (Prim '+ (list (Var 'y25255) (Int 10)))
+   (If
+    (Prim '< (list (Var 'y25255) (Int 10)))
+    (Prim '- (list (Var 'y25255) (Int 2)))
+    (Prim '+ (list (Var 'y25255) (Int 2)))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+25
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_7"
+
+expected-result:
+25
+
+
+running pass: explicate control @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(CProgram
+ '()
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 'y25255) (Int 15))
+    (IfStmt
+     (Prim '>= (list (Var 'y25255) (Int 10)))
+     (Goto 'block25260)
+     (Goto 'block25261))))
+  (cons
+   'block25261
+   (IfStmt
+    (Prim '< (list (Var 'y25255) (Int 10)))
+    (Goto 'block25256)
+    (Goto 'block25257)))
+  (cons
+   'block25260
+   (IfStmt
+    (Prim '< (list (Var 'y25255) (Int 20)))
+    (Goto 'block25258)
+    (Goto 'block25259)))
+  (cons
+   'block25259
+   (IfStmt
+    (Prim '< (list (Var 'y25255) (Int 10)))
+    (Goto 'block25256)
+    (Goto 'block25257)))
+  (cons 'block25258 (Return (Prim '+ (list (Var 'y25255) (Int 10)))))
+  (cons 'block25257 (Return (Prim '+ (list (Var 'y25255) (Int 2)))))
+  (cons 'block25256 (Return (Prim '- (list (Var 'y25255) (Int 2)))))
+  (cons
+   'block25245
+   (IfStmt
+    (Prim '> (list (Var 'x25241) (Int 50)))
+    (Goto 'block25242)
+    (Goto 'block25243)))
+  (cons 'block25244 (Return (Prim '+ (list (Var 'x25241) (Int 2)))))
+  (cons 'block25243 (Return (Prim '- (list (Var 'x25241) (Int 2)))))
+  (cons 'block25242 (Return (Prim '+ (list (Var 'x25241) (Int 2)))))
+  (cons 'block25231 (Return (Prim '- (list (Var 'x25227) (Int 5)))))
+  (cons
+   'block25230
+   (IfStmt
+    (Prim '< (list (Var 'x25227) (Int 30)))
+    (Goto 'block25228)
+    (Goto 'block25229)))
+  (cons 'block25229 (Return (Prim '- (list (Var 'x25227) (Int 5)))))
+  (cons 'block25228 (Return (Prim '+ (list (Var 'x25227) (Int 5)))))
+  (cons 'block25217 (Return (Prim '- (list (Int 1)))))
+  (cons 'block25216 (Return (Int 1)))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(CProgram
+ '((locals-types (y25255 . Integer)))
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 'y25255) (Int 15))
+    (IfStmt
+     (Prim '>= (list (Var 'y25255) (Int 10)))
+     (Goto 'block25260)
+     (Goto 'block25261))))
+  (cons
+   'block25261
+   (IfStmt
+    (Prim '< (list (Var 'y25255) (Int 10)))
+    (Goto 'block25256)
+    (Goto 'block25257)))
+  (cons
+   'block25260
+   (IfStmt
+    (Prim '< (list (Var 'y25255) (Int 20)))
+    (Goto 'block25258)
+    (Goto 'block25259)))
+  (cons
+   'block25259
+   (IfStmt
+    (Prim '< (list (Var 'y25255) (Int 10)))
+    (Goto 'block25256)
+    (Goto 'block25257)))
+  (cons 'block25258 (Return (Prim '+ (list (Var 'y25255) (Int 10)))))
+  (cons 'block25257 (Return (Prim '+ (list (Var 'y25255) (Int 2)))))
+  (cons 'block25256 (Return (Prim '- (list (Var 'y25255) (Int 2)))))
+  (cons
+   'block25245
+   (IfStmt
+    (Prim '> (list (Var 'x25241) (Int 50)))
+    (Goto 'block25242)
+    (Goto 'block25243)))
+  (cons 'block25244 (Return (Prim '+ (list (Var 'x25241) (Int 2)))))
+  (cons 'block25243 (Return (Prim '- (list (Var 'x25241) (Int 2)))))
+  (cons 'block25242 (Return (Prim '+ (list (Var 'x25241) (Int 2)))))
+  (cons 'block25231 (Return (Prim '- (list (Var 'x25227) (Int 5)))))
+  (cons
+   'block25230
+   (IfStmt
+    (Prim '< (list (Var 'x25227) (Int 30)))
+    (Goto 'block25228)
+    (Goto 'block25229)))
+  (cons 'block25229 (Return (Prim '- (list (Var 'x25227) (Int 5)))))
+  (cons 'block25228 (Return (Prim '+ (list (Var 'x25227) (Int 5)))))
+  (cons 'block25217 (Return (Prim '- (list (Int 1)))))
+  (cons 'block25216 (Return (Int 1)))))
+
+
+output:  @ utilities.rkt:2099
+result:
+25
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_7"
+
+expected-result:
+25
+
+
+running pass: instruction selection @ utilities.rkt:2084
+
+select-instructions-tail function started
+#<Seq: #<Assign: #<Var: y25255> #<Int: 15>> #<IfStmt: #<Prim: >= (#<Var: y25255> #<Int: 10>)> #<Goto: block25260> #<Goto: block25261>>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: >= (#<Var: y25255> #<Int: 10>)> #<Goto: block25260> #<Goto: block25261>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: y25255> #<Int: 10>)> #<Goto: block25256> #<Goto: block25257>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: y25255> #<Int: 20>)> #<Goto: block25258> #<Goto: block25259>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: y25255> #<Int: 10>)> #<Goto: block25256> #<Goto: block25257>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: y25255> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: y25255> #<Int: 2>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: y25255> #<Int: 2>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: > (#<Var: x25241> #<Int: 50>)> #<Goto: block25242> #<Goto: block25243>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: x25241> #<Int: 2>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: x25241> #<Int: 2>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: x25241> #<Int: 2>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: x25227> #<Int: 5>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: x25227> #<Int: 30>)> #<Goto: block25228> #<Goto: block25229>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: x25227> #<Int: 5>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: x25227> #<Int: 5>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Int: 1>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Int: 1>>select-instructions-converter function started
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types (y25255 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 15) (Var 'y25255)))
+     (Instr 'cmpq (list (Imm 10) (Var 'y25255)))
+     (JmpIf 'ge 'block25260)
+     (Jmp 'block25261))))
+  (cons
+   'block25261
+   (Block
+    '()
+    (list
+     (Instr 'cmpq (list (Imm 10) (Var 'y25255)))
+     (JmpIf 'l 'block25256)
+     (Jmp 'block25257))))
+  (cons
+   'block25260
+   (Block
+    '()
+    (list
+     (Instr 'cmpq (list (Imm 20) (Var 'y25255)))
+     (JmpIf 'l 'block25258)
+     (Jmp 'block25259))))
+  (cons
+   'block25259
+   (Block
+    '()
+    (list
+     (Instr 'cmpq (list (Imm 10) (Var 'y25255)))
+     (JmpIf 'l 'block25256)
+     (Jmp 'block25257))))
+  (cons
+   'block25258
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'y25255) (Reg 'rax)))
+     (Instr 'addq (list (Imm 10) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25257
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'y25255) (Reg 'rax)))
+     (Instr 'addq (list (Imm 2) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25256
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'y25255) (Reg 'rax)))
+     (Instr 'subq (list (Imm 2) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25245
+   (Block
+    '()
+    (list
+     (Instr 'cmpq (list (Imm 50) (Var 'x25241)))
+     (JmpIf 'g 'block25242)
+     (Jmp 'block25243))))
+  (cons
+   'block25244
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'x25241) (Reg 'rax)))
+     (Instr 'addq (list (Imm 2) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25243
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'x25241) (Reg 'rax)))
+     (Instr 'subq (list (Imm 2) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25242
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'x25241) (Reg 'rax)))
+     (Instr 'addq (list (Imm 2) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25231
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'x25227) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25230
+   (Block
+    '()
+    (list
+     (Instr 'cmpq (list (Imm 30) (Var 'x25227)))
+     (JmpIf 'l 'block25228)
+     (Jmp 'block25229))))
+  (cons
+   'block25229
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'x25227) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25228
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'x25227) (Reg 'rax)))
+     (Instr 'addq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25217
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 1) (Reg 'rax)))
+     (Instr 'negq (list (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25216
+   (Block
+    '()
+    (list (Instr 'movq (list (Imm 1) (Reg 'rax))) (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types (y25255 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 15) (Var 'y25255)))
+     (Instr 'cmpq (list (Imm 10) (Var 'y25255)))
+     (JmpIf 'ge 'block25260)
+     (Jmp 'block25261))))
+  (cons
+   'block25261
+   (Block
+    '()
+    (list
+     (Instr 'cmpq (list (Imm 10) (Var 'y25255)))
+     (JmpIf 'l 'block25256)
+     (Jmp 'block25257))))
+  (cons
+   'block25260
+   (Block
+    '()
+    (list
+     (Instr 'cmpq (list (Imm 20) (Var 'y25255)))
+     (JmpIf 'l 'block25258)
+     (Jmp 'block25259))))
+  (cons
+   'block25259
+   (Block
+    '()
+    (list
+     (Instr 'cmpq (list (Imm 10) (Var 'y25255)))
+     (JmpIf 'l 'block25256)
+     (Jmp 'block25257))))
+  (cons
+   'block25258
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'y25255) (Reg 'rax)))
+     (Instr 'addq (list (Imm 10) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25257
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'y25255) (Reg 'rax)))
+     (Instr 'addq (list (Imm 2) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25256
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'y25255) (Reg 'rax)))
+     (Instr 'subq (list (Imm 2) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25245
+   (Block
+    '()
+    (list
+     (Instr 'cmpq (list (Imm 50) (Var 'x25241)))
+     (JmpIf 'g 'block25242)
+     (Jmp 'block25243))))
+  (cons
+   'block25244
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'x25241) (Reg 'rax)))
+     (Instr 'addq (list (Imm 2) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25243
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'x25241) (Reg 'rax)))
+     (Instr 'subq (list (Imm 2) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25242
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'x25241) (Reg 'rax)))
+     (Instr 'addq (list (Imm 2) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25231
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'x25227) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25230
+   (Block
+    '()
+    (list
+     (Instr 'cmpq (list (Imm 30) (Var 'x25227)))
+     (JmpIf 'l 'block25228)
+     (Jmp 'block25229))))
+  (cons
+   'block25229
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'x25227) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25228
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'x25227) (Reg 'rax)))
+     (Instr 'addq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25217
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 1) (Reg 'rax)))
+     (Instr 'negq (list (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25216
+   (Block
+    '()
+    (list (Instr 'movq (list (Imm 1) (Reg 'rax))) (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+25
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_7"
+
+expected-result:
+25
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let
+  'a
+  (Int 30)
+  (If
+   (Prim
+    'and
+    (list
+     (Prim '> (list (Var 'a) (Int 25)))
+     (Prim '<= (list (Var 'a) (Int 35)))))
+   (Prim '+ (list (Var 'a) (Int 20)))
+   (If
+    (Prim
+     'or
+     (list
+      (Prim '< (list (Var 'a) (Int 10)))
+      (Prim '> (list (Var 'a) (Int 40)))))
+    (Prim '- (list (Var 'a) (Int 10)))
+    (Prim '+ (list (Var 'a) (Int 10)))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_8"
+
+expected-result:
+50
+
+
+running pass: shrink @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'a
+  (Int 30)
+  (If
+   (If
+    (Prim '> (list (Var 'a) (Int 25)))
+    (Prim '<= (list (Var 'a) (Int 35)))
+    (Bool #f))
+   (Prim '+ (list (Var 'a) (Int 20)))
+   (If
+    (If
+     (Prim '< (list (Var 'a) (Int 10)))
+     (Bool #t)
+     (Prim '> (list (Var 'a) (Int 40))))
+    (Prim '- (list (Var 'a) (Int 10)))
+    (Prim '+ (list (Var 'a) (Int 10)))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'a
+  (Int 30)
+  (If
+   (If
+    (Prim '> (list (Var 'a) (Int 25)))
+    (Prim '<= (list (Var 'a) (Int 35)))
+    (Bool #f))
+   (Prim '+ (list (Var 'a) (Int 20)))
+   (If
+    (If
+     (Prim '< (list (Var 'a) (Int 10)))
+     (Bool #t)
+     (Prim '> (list (Var 'a) (Int 40))))
+    (Prim '- (list (Var 'a) (Int 10)))
+    (Prim '+ (list (Var 'a) (Int 10)))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+50
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_8"
+
+expected-result:
+50
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'a25271
+  (Int 30)
+  (If
+   (If
+    (Prim '> (list (Var 'a25271) (Int 25)))
+    (Prim '<= (list (Var 'a25271) (Int 35)))
+    (Bool #f))
+   (Prim '+ (list (Var 'a25271) (Int 20)))
+   (If
+    (If
+     (Prim '< (list (Var 'a25271) (Int 10)))
+     (Bool #t)
+     (Prim '> (list (Var 'a25271) (Int 40))))
+    (Prim '- (list (Var 'a25271) (Int 10)))
+    (Prim '+ (list (Var 'a25271) (Int 10)))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'a25271
+  (Int 30)
+  (If
+   (If
+    (Prim '> (list (Var 'a25271) (Int 25)))
+    (Prim '<= (list (Var 'a25271) (Int 35)))
+    (Bool #f))
+   (Prim '+ (list (Var 'a25271) (Int 20)))
+   (If
+    (If
+     (Prim '< (list (Var 'a25271) (Int 10)))
+     (Bool #t)
+     (Prim '> (list (Var 'a25271) (Int 40))))
+    (Prim '- (list (Var 'a25271) (Int 10)))
+    (Prim '+ (list (Var 'a25271) (Int 10)))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+50
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_8"
+
+expected-result:
+50
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'a25271
+  (Int 30)
+  (If
+   (If
+    (Prim '> (list (Var 'a25271) (Int 25)))
+    (Prim '<= (list (Var 'a25271) (Int 35)))
+    (Bool #f))
+   (Prim '+ (list (Var 'a25271) (Int 20)))
+   (If
+    (If
+     (Prim '< (list (Var 'a25271) (Int 10)))
+     (Bool #t)
+     (Prim '> (list (Var 'a25271) (Int 40))))
+    (Prim '- (list (Var 'a25271) (Int 10)))
+    (Prim '+ (list (Var 'a25271) (Int 10)))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'a25271
+  (Int 30)
+  (If
+   (If
+    (Prim '> (list (Var 'a25271) (Int 25)))
+    (Prim '<= (list (Var 'a25271) (Int 35)))
+    (Bool #f))
+   (Prim '+ (list (Var 'a25271) (Int 20)))
+   (If
+    (If
+     (Prim '< (list (Var 'a25271) (Int 10)))
+     (Bool #t)
+     (Prim '> (list (Var 'a25271) (Int 40))))
+    (Prim '- (list (Var 'a25271) (Int 10)))
+    (Prim '+ (list (Var 'a25271) (Int 10)))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+50
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_8"
+
+expected-result:
+50
+
+
+running pass: explicate control @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(CProgram
+ '()
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 'a25271) (Int 30))
+    (IfStmt
+     (Prim '> (list (Var 'a25271) (Int 25)))
+     (Goto 'block25278)
+     (Goto 'block25279))))
+  (cons
+   'block25279
+   (IfStmt
+    (Prim '< (list (Var 'a25271) (Int 10)))
+    (Goto 'block25274)
+    (Goto 'block25275)))
+  (cons
+   'block25278
+   (IfStmt
+    (Prim '<= (list (Var 'a25271) (Int 35)))
+    (Goto 'block25276)
+    (Goto 'block25277)))
+  (cons
+   'block25277
+   (IfStmt
+    (Prim '< (list (Var 'a25271) (Int 10)))
+    (Goto 'block25274)
+    (Goto 'block25275)))
+  (cons 'block25276 (Return (Prim '+ (list (Var 'a25271) (Int 20)))))
+  (cons
+   'block25275
+   (IfStmt
+    (Prim '> (list (Var 'a25271) (Int 40)))
+    (Goto 'block25272)
+    (Goto 'block25273)))
+  (cons 'block25274 (Return (Prim '- (list (Var 'a25271) (Int 10)))))
+  (cons 'block25273 (Return (Prim '+ (list (Var 'a25271) (Int 10)))))
+  (cons 'block25272 (Return (Prim '- (list (Var 'a25271) (Int 10)))))
+  (cons
+   'block25261
+   (IfStmt
+    (Prim '< (list (Var 'y25255) (Int 10)))
+    (Goto 'block25256)
+    (Goto 'block25257)))
+  (cons
+   'block25260
+   (IfStmt
+    (Prim '< (list (Var 'y25255) (Int 20)))
+    (Goto 'block25258)
+    (Goto 'block25259)))
+  (cons
+   'block25259
+   (IfStmt
+    (Prim '< (list (Var 'y25255) (Int 10)))
+    (Goto 'block25256)
+    (Goto 'block25257)))
+  (cons 'block25258 (Return (Prim '+ (list (Var 'y25255) (Int 10)))))
+  (cons 'block25257 (Return (Prim '+ (list (Var 'y25255) (Int 2)))))
+  (cons 'block25256 (Return (Prim '- (list (Var 'y25255) (Int 2)))))
+  (cons
+   'block25245
+   (IfStmt
+    (Prim '> (list (Var 'x25241) (Int 50)))
+    (Goto 'block25242)
+    (Goto 'block25243)))
+  (cons 'block25244 (Return (Prim '+ (list (Var 'x25241) (Int 2)))))
+  (cons 'block25243 (Return (Prim '- (list (Var 'x25241) (Int 2)))))
+  (cons 'block25242 (Return (Prim '+ (list (Var 'x25241) (Int 2)))))
+  (cons 'block25231 (Return (Prim '- (list (Var 'x25227) (Int 5)))))
+  (cons
+   'block25230
+   (IfStmt
+    (Prim '< (list (Var 'x25227) (Int 30)))
+    (Goto 'block25228)
+    (Goto 'block25229)))
+  (cons 'block25229 (Return (Prim '- (list (Var 'x25227) (Int 5)))))
+  (cons 'block25228 (Return (Prim '+ (list (Var 'x25227) (Int 5)))))
+  (cons 'block25217 (Return (Prim '- (list (Int 1)))))
+  (cons 'block25216 (Return (Int 1)))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(CProgram
+ '((locals-types (a25271 . Integer)))
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 'a25271) (Int 30))
+    (IfStmt
+     (Prim '> (list (Var 'a25271) (Int 25)))
+     (Goto 'block25278)
+     (Goto 'block25279))))
+  (cons
+   'block25279
+   (IfStmt
+    (Prim '< (list (Var 'a25271) (Int 10)))
+    (Goto 'block25274)
+    (Goto 'block25275)))
+  (cons
+   'block25278
+   (IfStmt
+    (Prim '<= (list (Var 'a25271) (Int 35)))
+    (Goto 'block25276)
+    (Goto 'block25277)))
+  (cons
+   'block25277
+   (IfStmt
+    (Prim '< (list (Var 'a25271) (Int 10)))
+    (Goto 'block25274)
+    (Goto 'block25275)))
+  (cons 'block25276 (Return (Prim '+ (list (Var 'a25271) (Int 20)))))
+  (cons
+   'block25275
+   (IfStmt
+    (Prim '> (list (Var 'a25271) (Int 40)))
+    (Goto 'block25272)
+    (Goto 'block25273)))
+  (cons 'block25274 (Return (Prim '- (list (Var 'a25271) (Int 10)))))
+  (cons 'block25273 (Return (Prim '+ (list (Var 'a25271) (Int 10)))))
+  (cons 'block25272 (Return (Prim '- (list (Var 'a25271) (Int 10)))))
+  (cons
+   'block25261
+   (IfStmt
+    (Prim '< (list (Var 'y25255) (Int 10)))
+    (Goto 'block25256)
+    (Goto 'block25257)))
+  (cons
+   'block25260
+   (IfStmt
+    (Prim '< (list (Var 'y25255) (Int 20)))
+    (Goto 'block25258)
+    (Goto 'block25259)))
+  (cons
+   'block25259
+   (IfStmt
+    (Prim '< (list (Var 'y25255) (Int 10)))
+    (Goto 'block25256)
+    (Goto 'block25257)))
+  (cons 'block25258 (Return (Prim '+ (list (Var 'y25255) (Int 10)))))
+  (cons 'block25257 (Return (Prim '+ (list (Var 'y25255) (Int 2)))))
+  (cons 'block25256 (Return (Prim '- (list (Var 'y25255) (Int 2)))))
+  (cons
+   'block25245
+   (IfStmt
+    (Prim '> (list (Var 'x25241) (Int 50)))
+    (Goto 'block25242)
+    (Goto 'block25243)))
+  (cons 'block25244 (Return (Prim '+ (list (Var 'x25241) (Int 2)))))
+  (cons 'block25243 (Return (Prim '- (list (Var 'x25241) (Int 2)))))
+  (cons 'block25242 (Return (Prim '+ (list (Var 'x25241) (Int 2)))))
+  (cons 'block25231 (Return (Prim '- (list (Var 'x25227) (Int 5)))))
+  (cons
+   'block25230
+   (IfStmt
+    (Prim '< (list (Var 'x25227) (Int 30)))
+    (Goto 'block25228)
+    (Goto 'block25229)))
+  (cons 'block25229 (Return (Prim '- (list (Var 'x25227) (Int 5)))))
+  (cons 'block25228 (Return (Prim '+ (list (Var 'x25227) (Int 5)))))
+  (cons 'block25217 (Return (Prim '- (list (Int 1)))))
+  (cons 'block25216 (Return (Int 1)))))
+
+
+output:  @ utilities.rkt:2099
+result:
+50
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_8"
+
+expected-result:
+50
+
+
+running pass: instruction selection @ utilities.rkt:2084
+
+select-instructions-tail function started
+#<Seq: #<Assign: #<Var: a25271> #<Int: 30>> #<IfStmt: #<Prim: > (#<Var: a25271> #<Int: 25>)> #<Goto: block25278> #<Goto: block25279>>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: > (#<Var: a25271> #<Int: 25>)> #<Goto: block25278> #<Goto: block25279>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: a25271> #<Int: 10>)> #<Goto: block25274> #<Goto: block25275>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: <= (#<Var: a25271> #<Int: 35>)> #<Goto: block25276> #<Goto: block25277>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: a25271> #<Int: 10>)> #<Goto: block25274> #<Goto: block25275>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: a25271> #<Int: 20>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: > (#<Var: a25271> #<Int: 40>)> #<Goto: block25272> #<Goto: block25273>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: a25271> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: a25271> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: a25271> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: y25255> #<Int: 10>)> #<Goto: block25256> #<Goto: block25257>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: y25255> #<Int: 20>)> #<Goto: block25258> #<Goto: block25259>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: y25255> #<Int: 10>)> #<Goto: block25256> #<Goto: block25257>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: y25255> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: y25255> #<Int: 2>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: y25255> #<Int: 2>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: > (#<Var: x25241> #<Int: 50>)> #<Goto: block25242> #<Goto: block25243>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: x25241> #<Int: 2>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: x25241> #<Int: 2>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: x25241> #<Int: 2>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: x25227> #<Int: 5>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: x25227> #<Int: 30>)> #<Goto: block25228> #<Goto: block25229>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: x25227> #<Int: 5>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: x25227> #<Int: 5>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Int: 1>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Int: 1>>select-instructions-converter function started
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '((locals-types (a25271 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 30) (Var 'a25271)))
+     (Instr 'cmpq (list (Imm 25) (Var 'a25271)))
+     (JmpIf 'g 'block25278)
+     (Jmp 'block25279))))
+  (cons
+   'block25279
+   (Block
+    '()
+    (list
+     (Instr 'cmpq (list (Imm 10) (Var 'a25271)))
+     (JmpIf 'l 'block25274)
+     (Jmp 'block25275))))
+  (cons
+   'block25278
+   (Block
+    '()
+    (list
+     (Instr 'cmpq (list (Imm 35) (Var 'a25271)))
+     (JmpIf 'le 'block25276)
+     (Jmp 'block25277))))
+  (cons
+   'block25277
+   (Block
+    '()
+    (list
+     (Instr 'cmpq (list (Imm 10) (Var 'a25271)))
+     (JmpIf 'l 'block25274)
+     (Jmp 'block25275))))
+  (cons
+   'block25276
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'a25271) (Reg 'rax)))
+     (Instr 'addq (list (Imm 20) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25275
+   (Block
+    '()
+    (list
+     (Instr 'cmpq (list (Imm 40) (Var 'a25271)))
+     (JmpIf 'g 'block25272)
+     (Jmp 'block25273))))
+  (cons
+   'block25274
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'a25271) (Reg 'rax)))
+     (Instr 'subq (list (Imm 10) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25273
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'a25271) (Reg 'rax)))
+     (Instr 'addq (list (Imm 10) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25272
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'a25271) (Reg 'rax)))
+     (Instr 'subq (list (Imm 10) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25261
+   (Block
+    '()
+    (list
+     (Instr 'cmpq (list (Imm 10) (Var 'y25255)))
+     (JmpIf 'l 'block25256)
+     (Jmp 'block25257))))
+  (cons
+   'block25260
+   (Block
+    '()
+    (list
+     (Instr 'cmpq (list (Imm 20) (Var 'y25255)))
+     (JmpIf 'l 'block25258)
+     (Jmp 'block25259))))
+  (cons
+   'block25259
+   (Block
+    '()
+    (list
+     (Instr 'cmpq (list (Imm 10) (Var 'y25255)))
+     (JmpIf 'l 'block25256)
+     (Jmp 'block25257))))
+  (cons
+   'block25258
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'y25255) (Reg 'rax)))
+     (Instr 'addq (list (Imm 10) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25257
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'y25255) (Reg 'rax)))
+     (Instr 'addq (list (Imm 2) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25256
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'y25255) (Reg 'rax)))
+     (Instr 'subq (list (Imm 2) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25245
+   (Block
+    '()
+    (list
+     (Instr 'cmpq (list (Imm 50) (Var 'x25241)))
+     (JmpIf 'g 'block25242)
+     (Jmp 'block25243))))
+  (cons
+   'block25244
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'x25241) (Reg 'rax)))
+     (Instr 'addq (list (Imm 2) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25243
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'x25241) (Reg 'rax)))
+     (Instr 'subq (list (Imm 2) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25242
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'x25241) (Reg 'rax)))
+     (Instr 'addq (list (Imm 2) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25231
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'x25227) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25230
+   (Block
+    '()
+    (list
+     (Instr 'cmpq (list (Imm 30) (Var 'x25227)))
+     (JmpIf 'l 'block25228)
+     (Jmp 'block25229))))
+  (cons
+   'block25229
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'x25227) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25228
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'x25227) (Reg 'rax)))
+     (Instr 'addq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25217
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 1) (Reg 'rax)))
+     (Instr 'negq (list (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25216
+   (Block
+    '()
+    (list (Instr 'movq (list (Imm 1) (Reg 'rax))) (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '((locals-types (a25271 . Integer)))
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 30) (Var 'a25271)))
+     (Instr 'cmpq (list (Imm 25) (Var 'a25271)))
+     (JmpIf 'g 'block25278)
+     (Jmp 'block25279))))
+  (cons
+   'block25279
+   (Block
+    '()
+    (list
+     (Instr 'cmpq (list (Imm 10) (Var 'a25271)))
+     (JmpIf 'l 'block25274)
+     (Jmp 'block25275))))
+  (cons
+   'block25278
+   (Block
+    '()
+    (list
+     (Instr 'cmpq (list (Imm 35) (Var 'a25271)))
+     (JmpIf 'le 'block25276)
+     (Jmp 'block25277))))
+  (cons
+   'block25277
+   (Block
+    '()
+    (list
+     (Instr 'cmpq (list (Imm 10) (Var 'a25271)))
+     (JmpIf 'l 'block25274)
+     (Jmp 'block25275))))
+  (cons
+   'block25276
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'a25271) (Reg 'rax)))
+     (Instr 'addq (list (Imm 20) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25275
+   (Block
+    '()
+    (list
+     (Instr 'cmpq (list (Imm 40) (Var 'a25271)))
+     (JmpIf 'g 'block25272)
+     (Jmp 'block25273))))
+  (cons
+   'block25274
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'a25271) (Reg 'rax)))
+     (Instr 'subq (list (Imm 10) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25273
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'a25271) (Reg 'rax)))
+     (Instr 'addq (list (Imm 10) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25272
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'a25271) (Reg 'rax)))
+     (Instr 'subq (list (Imm 10) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25261
+   (Block
+    '()
+    (list
+     (Instr 'cmpq (list (Imm 10) (Var 'y25255)))
+     (JmpIf 'l 'block25256)
+     (Jmp 'block25257))))
+  (cons
+   'block25260
+   (Block
+    '()
+    (list
+     (Instr 'cmpq (list (Imm 20) (Var 'y25255)))
+     (JmpIf 'l 'block25258)
+     (Jmp 'block25259))))
+  (cons
+   'block25259
+   (Block
+    '()
+    (list
+     (Instr 'cmpq (list (Imm 10) (Var 'y25255)))
+     (JmpIf 'l 'block25256)
+     (Jmp 'block25257))))
+  (cons
+   'block25258
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'y25255) (Reg 'rax)))
+     (Instr 'addq (list (Imm 10) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25257
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'y25255) (Reg 'rax)))
+     (Instr 'addq (list (Imm 2) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25256
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'y25255) (Reg 'rax)))
+     (Instr 'subq (list (Imm 2) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25245
+   (Block
+    '()
+    (list
+     (Instr 'cmpq (list (Imm 50) (Var 'x25241)))
+     (JmpIf 'g 'block25242)
+     (Jmp 'block25243))))
+  (cons
+   'block25244
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'x25241) (Reg 'rax)))
+     (Instr 'addq (list (Imm 2) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25243
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'x25241) (Reg 'rax)))
+     (Instr 'subq (list (Imm 2) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25242
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'x25241) (Reg 'rax)))
+     (Instr 'addq (list (Imm 2) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25231
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'x25227) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25230
+   (Block
+    '()
+    (list
+     (Instr 'cmpq (list (Imm 30) (Var 'x25227)))
+     (JmpIf 'l 'block25228)
+     (Jmp 'block25229))))
+  (cons
+   'block25229
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'x25227) (Reg 'rax)))
+     (Instr 'subq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25228
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'x25227) (Reg 'rax)))
+     (Instr 'addq (list (Imm 5) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25217
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 1) (Reg 'rax)))
+     (Instr 'negq (list (Reg 'rax)))
+     (Jmp 'conclusion))))
+  (cons
+   'block25216
+   (Block
+    '()
+    (list (Instr 'movq (list (Imm 1) (Reg 'rax))) (Jmp 'conclusion))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+50
+
+
+testing @ utilities.rkt:2073
+test-name:
+"cond_test_8"
+
+expected-result:
+50
+
+
+type-check: Integer != Boolean
+in (If (Int 1) (Int 1) (Int 1))
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+#f
+
+
+150 success(es) 0 failure(s) 0 error(s) 150 test(s) run
+0
+0 success(es) 0 failure(s) 0 error(s) 0 test(s) run
+0

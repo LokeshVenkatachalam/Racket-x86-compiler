@@ -223,35 +223,36 @@
      (match exp
        [(? atomic? exp) (list (Instr 'movq (list (atomic-optimization exp) v)))]
        [(Prim 'read '()) (list (Callq 'read_int 0) (Instr 'movq (list (Reg 'rax) v)))]
-       [(Prim op (list v1 v2)) (case op
-                                 [('+) (list
-                                        (Instr 'movq (list (atomic-optimization v1) (Reg 'rax)))
-                                        (Instr 'addq (list (atomic-optimization v2) (Reg 'rax)))
-                                        (Instr 'movq (list (Reg 'rax) v)))]
-                                 [('-) (list
-                                        (Instr 'movq (list (atomic-optimization v1) (Reg 'rax)))
-                                        (Instr 'subq (list (atomic-optimization v2) (Reg 'rax)))
-                                        (Instr 'movq (list (Reg 'rax) v)))]
-                                 [('eq?) (list
-                                          (Instr 'cmpq (list (atomic-optimization v2) (atomic-optimization v1)))
-                                          (Instr 'set (list 'e (ByteReg 'al)))
-                                          (Instr 'movzbq (list (ByteReg 'al) v)))]
-                                 [('<) (list
-                                        (Instr 'cmpq (list (atomic-optimization v2) (atomic-optimization v1)))
-                                        (Instr 'set (list 'l (ByteReg 'al)))
-                                        (Instr 'movzbq (list (ByteReg 'al) v)))]
-                                 [('>) (list
-                                        (Instr 'cmpq (list (atomic-optimization v2) (atomic-optimization v1)))
-                                        (Instr 'set (list 'g (ByteReg 'al)))
-                                        (Instr 'movzbq (list (ByteReg 'al) v)))]
-                                 [('<=) (list
-                                         (Instr 'cmpq (list (atomic-optimization v2) (atomic-optimization v1)))
-                                         (Instr 'set (list 'le (ByteReg 'al)))
-                                         (Instr 'movzbq (list (ByteReg 'al) v)))]
-                                 [('>=) (list
-                                         (Instr 'cmpq (list (atomic-optimization v2) (atomic-optimization v1)))
-                                         (Instr 'set (list 'ge (Reg 'al)))
-                                         (Instr 'movzbq (list (Reg 'al) v)))])]
+       [(Prim op (list v1 v2))
+        (cond
+         [(eq? op '+) (list
+                       (Instr 'movq (list (atomic-optimization v1) (Reg 'rax)))
+                       (Instr 'addq (list (atomic-optimization v2) (Reg 'rax)))
+                       (Instr 'movq (list (Reg 'rax) v)))]
+         [(eq? op '-) (list
+                       (Instr 'movq (list (atomic-optimization v1) (Reg 'rax)))
+                       (Instr 'subq (list (atomic-optimization v2) (Reg 'rax)))
+                       (Instr 'movq (list (Reg 'rax) v)))]
+         [(eq? op 'eq?) (list
+                         (Instr 'cmpq (list (atomic-optimization v2) (atomic-optimization v1)))
+                         (Instr 'set (list 'e (ByteReg 'al)))
+                         (Instr 'movzbq (list (ByteReg 'al) v)))]
+         [(eq? op '<) (list
+                       (Instr 'cmpq (list (atomic-optimization v2) (atomic-optimization v1)))
+                       (Instr 'set (list 'l (ByteReg 'al)))
+                       (Instr 'movzbq (list (ByteReg 'al) v)))]
+         [(eq? op '>) (list
+                       (Instr 'cmpq (list (atomic-optimization v2) (atomic-optimization v1)))
+                       (Instr 'set (list 'g (ByteReg 'al)))
+                       (Instr 'movzbq (list (ByteReg 'al) v)))]
+         [(eq? op '<=) (list
+                        (Instr 'cmpq (list (atomic-optimization v2) (atomic-optimization v1)))
+                        (Instr 'set (list 'le (ByteReg 'al)))
+                        (Instr 'movzbq (list (ByteReg 'al) v)))]
+         [(eq? op '>=) (list
+                        (Instr 'cmpq (list (atomic-optimization v2) (atomic-optimization v1)))
+                        (Instr 'set (list 'ge (Reg 'al)))
+                        (Instr 'movzbq (list (Reg 'al) v)))])]
        [(Prim '- (list v1)) (list
                              (Instr 'movq (list (atomic-optimization v1) v))
                              (Instr 'negq (list v)))]
@@ -263,33 +264,26 @@
     )
 )
 
+
 (define (select-instructions-tail tail seq)
   (display "select-instructions-tail function started\n")
   (display tail)
   (match tail
-    [(Return exp) 
-     (append seq 
-             (select-instructions-converter (Assign (Reg 'rax) exp)) 
-             (list (Jmp 'conclusion)))]
-    [(Goto label) 
-     (append seq (list (Jmp label)))]
-    [(IfStmt (Prim op (list v1 v2)) thn els)
-      (display "this was entered\n")
-      (display (list op v1 v2))
-     (let ([cmp-instr (Instr 'cmpq (list (atomic-optimization v2) (atomic-optimization v1)))])
-       (append seq
-               (list cmp-instr)
-               (display op)
-               (cond
-                 [(eq? op 'eq?) (list (JmpIf 'e thn))]
-                 [(eq? op '<) (list (JmpIf 'l thn))]
-                 [(eq? op '>) (list (JmpIf 'g thn))]
-                 [(eq? op '>=) (list (JmpIf 'ge thn))]
-                 [(eq? op '<=) (list (JmpIf 'le thn))])
-               (list (Jmp els))))
-      (display "this was exited\n")]
-    [(Seq rest tail) 
-     (select-instructions-tail tail (append seq (select-instructions-converter rest)))]
+    [(Return exp) (append seq  (select-instructions-converter (Assign (Reg 'rax) exp))  (list (Jmp 'conclusion)))]
+    [(Goto label) (append seq (list (Jmp label)))]
+    [(IfStmt (Prim op (list v1 v2)) (Goto thn) (Goto els))
+      (display "is inside\n")
+      (let ([cmp-instr (Instr 'cmpq (list (atomic-optimization v2) (atomic-optimization v1)))])
+        (append seq
+                (list cmp-instr)
+                (cond
+                  [(eq? op 'eq?) (list (JmpIf 'e thn))]
+                  [(eq? op '<) (list (JmpIf 'l thn))]
+                  [(eq? op '>) (list (JmpIf 'g thn))]
+                  [(eq? op '>=) (list (JmpIf 'ge thn))]
+                  [(eq? op '<=) (list (JmpIf 'le thn))])
+                (list (Jmp els))))]
+    [(Seq rest tail) (select-instructions-tail tail (append seq (select-instructions-converter rest)))]
     [else (error 'select-instructions-tail tail)])
 )
 
@@ -865,7 +859,7 @@
      ("uniquify" ,uniquify ,interp-Lif ,type-check-Lif)
      ("remove complex opera*" ,remove-complex-opera* ,interp-Lif,type-check-Lif)
      ("explicate control" ,explicate-control ,interp-Cif ,type-check-Cif)
-     ("instruction selection" ,select-instructions ,interp-pseudo-x86-1)
+     ("instruction selection" ,select-instructions ,interp-x86-1)
      ;("uncover live" ,uncover-live ,interp-x86-0)
      ;("build interference", build-interference, interp-x86-0)
      ;("allocate registers", allocate-registers, interp-x86-0)

@@ -15,43 +15,30 @@
 (require "interp.rkt")
 (provide (all-defined-out))
 
-;----------------------------------------------------------------
-;Assignment 3 addition
-(require graph)
-(require "multigraph.rkt")
-(require "priority_queue.rkt")
-(require "graph-printing.rkt")
-
-;----------------------------------------------------------------
-;Assignment 4 addition
-
-(require "interp-Lif.rkt")
-(require "type-check-Lif.rkt")
-
-;----------------------------------------------------------------
-
 ;works fine, removes ands and ors and expands exactly, 4.2 done
 (define (shrink-expression expr)
   (match expr
-    ;or e1 e2 -> if e1 then #t else e2
-    [(Prim 'or (list e1 e2)) (If (shrink-expression e1) (Bool #t) (shrink-expression e2))] 
     ;and e1 e2 -> if e1 then e2 else #f
     [(Prim 'and (list e1 e2)) (If (shrink-expression e1) (shrink-expression e2) (Bool #f))]   
+    ;or e1 e2 -> if e1 then #t else e2
+    [(Prim 'or (list e1 e2)) (If (shrink-expression e1) (Bool #t) (shrink-expression e2))] 
     [(Let var expr body) (Let var (shrink-expression expr) (shrink-expression body))]    
-    [(Prim op exprs) (Prim op (for/list ([expr exprs]) (shrink-expression expr)))]    
-    [(If condition then-branch else-branch)  
-      (If (shrink-expression condition) 
-          (shrink-expression then-branch) 
-          (shrink-expression else-branch))]    
-    [_ expr]))
-
+    [(Prim op exprs) (Prim op (map shrink-expression exprs))]    
+    [(If cond then-branch else-branch)  (If (shrink-expression cond) (shrink-expression then-branch) (shrink-expression else-branch))]    
+    [else expr]))
 (define (shrink p)
   (match p
     [(Program info e) (Program info (shrink-expression e))]
     )
   )
-
 ;----------------------------------------------------------------
+;Assignment 4 addition
+(require graph)
+(require "multigraph.rkt")
+(require "priority_queue.rkt")
+(require "graph-printing.rkt")
+; (define debug-ass4-level 0)
+; (define debug-ass4-level 1)
 
 ;; uniquify : Lvar -> Lvar
 
@@ -69,14 +56,14 @@
               ((uniquify-exp env) e) 
               ((uniquify-exp new-env) body)
             )))]
-      [(If condition then-branch else-branch)
+      [(Prim op es)
+       (Prim op (for/list ([e es]) ((uniquify-exp env) e)))]
+       [(If cond then-branch else-branch)
         (If 
-          ((uniquify-exp env) condition) 
+          ((uniquify-exp env) cond) 
           ((uniquify-exp env) then-branch) 
           ((uniquify-exp env) else-branch)
-        )]
-      [(Prim op es)
-       (Prim op (for/list ([e es]) ((uniquify-exp env) e)))])))
+        )])))
 
 ;; uniquify : Lvar -> Lvar
 (define (uniquify p)
@@ -110,7 +97,6 @@
   (match exp1
     [(Var x) (values (Var x) '())]
     [(Int n) (values (Int n) '())]
-    [(Bool b) (values (Bool b) '())]
     [(Let x e body)
      (let ([temp-name (gensym 'tmp)])
        (values 
@@ -129,7 +115,6 @@
               (rco-exp (Prim op es))
             )
         ))]
-    [_ (values exp1 '())]
   ))
 
 ;; (rco-exp exp1) -> returns a monadic expression
@@ -141,8 +126,8 @@
     [(Bool x) (Bool x)]
     [(Let x e body)
      (Let x (rco-exp e) (rco-exp body))]
-    [(If condition then-branch else-branch)
-     (If (rco-exp condition) (rco-exp then-branch) (rco-exp else-branch))]
+    [(If cond then else)
+     (If (rco-exp cond) (rco-exp then) (rco-exp else))]
     [(Prim op es)
       (let-values
          ([(atomic-front complex-back)
@@ -400,24 +385,13 @@
   ))
 (define (patch-instructions p)
   (match p
-    [(X86Program info blocks)
-     (X86Program info 
-        (for/list ([(label,block) blocks]) 
-                  ( cons 
-                    label 
-                    (match block
-                      [(Block info instructions)
-                       (let ([updated-instructions (map (lambda (ins) (patch-instruction ins)) instructions)])
-                            (Block info  (apply append updated-instructions))
-                       )
-                      ]
-                    )
-                  )
-         )
-      )   
-    ]
+    [(X86Program info (list (cons label (Block '() instructions))))
+      (let ([updated-instructions (map (lambda (ins) (patch-instruction ins)) instructions)])
+        (X86Program info (list (cons label (Block '() (apply append updated-instructions)))))
+      )
+     ]
+    )
   )
-)
 
 ; ;----------------------------------------------------------------
 
@@ -493,7 +467,6 @@
     [(Var x) (set x)]
     [(Reg reg) (set reg)]
     [(Deref reg off) (set reg)]
-    [(ByteReg b) (set b)]
     [_ (set)]
   )
 )
@@ -502,7 +475,6 @@
     [(Var x) x]
     [(Reg reg) reg]
     [(Deref reg off) reg]
-    [(ByteReg b) b]
     [_ (void)]
   )
 )
@@ -517,96 +489,47 @@
      (if read-bool?
          (init-sets-atomic src)
          (init-sets-atomic dest))]
-    [(Instr 'movzbq (list src dest)) 
-     (if read-bool?
-         (set) ;src is EFLAGS register
-         (init-sets-atomic dest))]
-    [(Instr 'set _) (set)]
     [(Jmp 'conclusion)
      (if read-bool?
          (set 'rax 'rsp)
          (set))]
-    [(Jmp label) (set)]
-    [(JmpIf cc label) (set)]
     [(Instr _ args)
      (if read-bool?
          (foldr set-union (set) (map init-sets-atomic args)) 
          (init-sets-atomic (last args)))] 
     [_ (set)])) 
 
-(define (uncover-live-instrs instrs label->live live-after-list)
+(define (uncover-live-instrs instrs live-after)
   (match instrs
-    ['() live-after-list]
+    ['() live-after]
     [(cons first-instr rest-instrs)
      (let* ([read-vars (readWriteSet first-instr #t)]
             [written-vars (readWriteSet first-instr #f)]
-            [new-live-after (match first-instr
-                              [(Jmp 'conclusion) (set 'rax 'rsp)]
-                              [(Jmp label) (hash-ref label->live label)]
-                              [(JmpIf cc label) 
-                               (set-union (car live-after-list)) 
-                               (hash-ref label->live label)
-                              ]
-                              [_ (set-union 
-                                  (set-subtract (car live-after-list) written-vars) 
-                                  read-vars)
-                              ]
-                            )
-            ])
-       (uncover-live-instrs rest-instrs (cons new-live-after live-after-list)))]))
+            [new-live-after (set-union (set-subtract (car live-after) written-vars) read-vars)])
+       (uncover-live-instrs rest-instrs (cons new-live-after live-after)))]))
 
-(define (uncover-live-block block blockLabel label->live)
+(define (uncover-live-block block)
   (match block
-    [(Block info instrs)
-     (define LiveafterList (uncover-live-instrs (reverse instrs) label->live (list (set))))
-     (hash-set! label->live blockLabel (car LiveafterList))
+    [(  Block info instrs) 
      (  Block 
-        (dict-set info 'live-after (cdr LiveafterList)) 
+        (dict-set info 'live-after (cdr (uncover-live-instrs (reverse instrs) (list (set))))) 
         instrs
      )
     ]
   )
 )
 
-(define (uncover-live-blockList blockList mutligraphCFG label->live)
-  (define blockLiveness (make-hash))
-  (for ([blockLabel (tsort (transpose mutligraphCFG))])
-       (let ([block (dict-ref blockList blockLabel)])
-          (hash-set! blockLiveness blockLabel (uncover-live-block block blockLabel label->live))
-       )
-  )
-  (hash->list blockLiveness)
-)
-
-(define (controlFlowGraph blockList)
-  (define (outgoingLabels block) 
-    (match block
-      [(Block info instrs) 
-        (apply set-union (for/list ([instruction instructionList]) (outgoingLabels instruction)))
-      ]
-      [(Jmp 'conclusion) (set)]
-      [(Jmp label) (set label)]
-      [(JmpIf cc label) (set label)]
-      [_ (set)]
-    )
-  )
-  (define edgeList (for*/list ([(label_u block) (in-dict blockList)]
-                               [label_v (outgoingLabels block)])
-                              (cons label_u label_v)  
-                   ))
-  (define mutligraphCFG (make-multigraph edgeList))
-  mutligraphCFG
-)
-
 (define (uncover-live p)
   (match p
-    [(X86Program info blockList)
-     (define mutligraphCFG (controlFlowGraph blockList))
-     (define label->live (make-hash))
-     (X86Program info (uncover-live-blockList blockList mutligraphCFG label->live))
+    [(X86Program info blist)
+     (X86Program info (for/list ([(labelVar blockVar) (in-dict blist)]) 
+                                (cons labelVar (uncover-live-block blockVar))
+                      )
+     )
     ]
   )
 )
+
 
 ; ;----------------------------------------------------------------
 
@@ -667,24 +590,12 @@
                                  
                             )
                         ]
-                        [ (Instr 'movzbq (list src dest))
-                            (for  ([tempVar liveAfter-instr])
-                                  (cond [(and (not (equal? (var-regName src) tempVar)) 
-                                              (not (equal? (var-regName dest) tempVar))
-                                         ) 
-                                         (add-edge! graphVar (var-regName dest) tempVar)
-                                        ]
-                                  )
-                                 
-                            )
-                        ]
                         [ (Instr name args) 
                             (addEdge-!movq graphVar liveAfter-instr (readWriteSet instruction #f))
                         ]
                         [ (Callq label num-args)
                             (addEdge-!movq graphVar liveAfter-instr (readWriteSet instruction #f))
                         ]
-                        [(Instr 'set _) '()]
                         [ _  
                             (addEdge-!movq graphVar liveAfter-instr (readWriteSet instruction #f))
                         ]
@@ -878,14 +789,12 @@
           (Block info
             (for/list ([instruction instructionsVar])
               (match instruction
-                [ (Instr 'set _) instruction]
                 [ (Instr name argument*)
                   (Instr name 
                     (for/list ([argument  argument*])
                       (match argument
                         [(Imm _) argument]
                         [(Reg _) argument]
-                        [(ByteReg _) argument]
                         [(Var v) (RegStackUpd (hash-ref colorHash v))]
                         [_ argument]
                       )
@@ -930,7 +839,7 @@
       (define updatedInfoUsedCallee (dict-set info 'used_callee calleeSaveUsed))
       (define updatedBlocks (assignStackRegHomes colorHash blocks))
       (define updatedStackSpace 
-        (* 8 (stackSpaceFind colorHash (pairList->FirstSet (dict-ref info 'locals-types)))))
+        (stackSpaceFind colorHash (pairList->FirstSet (dict-ref info 'locals-types))))
       (define updatedInfo (dict-set updatedInfoUsedCallee 'stack-space updatedStackSpace))
       (X86Program updatedInfo updatedBlocks)
       ; (X86Program info updatedBlocks)
@@ -945,35 +854,19 @@
 ;; must be named "compiler.rkt"
 (define compiler-passes
   `(
-     ;; Uncomment the following passes as you finish them.
-
-    ;----------------------------------------------------------------
-     ;Lvar "compiler
-    ;  ("uniquify" ,uniquify ,interp-Lvar ,type-check-Lvar)
-    ;  ("remove complex opera*" ,remove-complex-opera* ,interp-Lvar ,type-check-Lvar)
-    ;  ("explicate control" ,explicate-control ,interp-Cvar ,type-check-Cvar)
-    ;  ("instruction selection" ,select-instructions ,interp_pseudo-x86-0)
-    ;  ("uncover live" ,uncover-live ,interp-x86-0)
-    ;  ("build interference", build-interference, interp-x86-0)
-    ;  ("allocate registers", allocate-registers, interp-x86-0)
-    ; ;  ("assign homes" ,assign-homes ,interp_pseudo-x86-0)
-    ;  ("patch instructions" ,patch-instructions ,interp-x86-0)
-    ;  ("prelude-and-conclusion" ,prelude-and-conclusion ,interp-x86-0)
-    ;----------------------------------------------------------------
-
-    ;----------------------------------------------------------------
-     ;Lif "compiler
     ("shrink",shrink ,interp-Lif ,type-check-Lif)
-    ("uniquify" ,uniquify ,interp-Lif ,type-check-Lif)
-    ("remove complex opera*" ,remove-complex-opera* ,interp-Lif,type-check-Lif)
-    ("uncover_live",uncover_live,interp-pseudo-x86-1)
-    ("build_interference",build_interference,interp-pseudo-x86-1)
-    ("allocate_registers",allocate_registers,interp-pseudo-x86-1)
-    ("patch_instructions",patch_instructions,interp-x86-1)
-    ("prelude-and-conclusion" ,prelude-and-conclusion ,interp-x86-1)
-    ;----------------------------------------------------------------
-
-    ))
+     ;; Uncomment the following passes as you finish them.
+     ("uniquify" ,uniquify ,interp-Lif ,type-check-Lif)
+     ("remove complex opera*" ,remove-complex-opera* ,interp-Lif,type-check-Lif)
+     ("explicate control" ,explicate-control ,interp-Cif ,type-check-Cif)
+     ("instruction selection" ,select-instructions ,interp-x86-1)
+     ;("uncover live" ,uncover-live ,interp-x86-0)
+     ;("build interference", build-interference, interp-x86-0)
+     ;("allocate registers", allocate-registers, interp-x86-0)
+    ;  ("assign homes" ,assign-homes ,interp-x86-0)
+     ;("patch instructions" ,patch-instructions ,interp-x86-0)
+     ;("prelude-and-conclusion" ,prelude-and-conclusion ,interp-x86-0)
+     ))
 ; ;---------------------------------------------------------------
 
 ; Garbage
@@ -1009,14 +902,3 @@
 ; )
 
 ; ;----------------------------------------------------------------
-
-; (define (uncover-live p)
-;   (match p
-;     [(X86Program info blist)
-;      (X86Program info (for/list ([(labelVar blockVar) (in-dict blist)]) 
-;                                 (cons labelVar (uncover-live-block blockVar))
-;                       )
-;      )
-;     ]
-;   )
-; )

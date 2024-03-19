@@ -268,9 +268,9 @@
 ; ;----------------------------------------------------------------
 
 
-;; patch-instructions : x86var -> x86int
-; (define (patch-instructions p)
-;   (error "TODO: code goes here (patch-instructions)"))
+;; patch_instructions : x86var -> x86int
+; (define (patch_instructions p)
+;   (error "TODO: code goes here (patch_instructions)"))
 
 (define (check-arg? argument)
   (match argument
@@ -311,11 +311,11 @@
     ; )
 
   ))
-(define (patch-instructions p)
+(define (patch_instructions p)
   (match p
     [(X86Program info blocks)
      (X86Program info 
-        (for/list ([(label,block) blocks]) 
+        (for/list ([(label block) blocks]) 
                   ( cons 
                     label 
                     (match block
@@ -494,7 +494,7 @@
 (define (controlFlowGraph blockList)
   (define (outgoingLabels block) 
     (match block
-      [(Block info instrs) 
+      [(Block info instructionList) 
         (apply set-union (for/list ([instruction instructionList]) (outgoingLabels instruction)))
       ]
       [(Jmp 'conclusion) (set)]
@@ -511,7 +511,7 @@
   mutligraphCFG
 )
 
-(define (uncover-live p)
+(define (uncover_live p)
   (match p
     [(X86Program info blockList)
      (define mutligraphCFG (controlFlowGraph blockList))
@@ -612,7 +612,7 @@
 )
 
 
-(define (build-interference p)
+(define (build_interference p)
   (match p
     [(X86Program info blocks)
       (define interferenceGraph (unweighted-graph/undirected '()))
@@ -830,7 +830,7 @@
   stackspace
 )
 
-(define (allocate-registers p)
+(define (allocate_registers p)
   (match p
     [(X86Program info blocks)
       (define-values 
@@ -866,11 +866,11 @@
     ;  ("remove complex opera*" ,remove-complex-opera* ,interp-Lvar ,type-check-Lvar)
     ;  ("explicate control" ,explicate-control ,interp-Cvar ,type-check-Cvar)
     ;  ("instruction selection" ,select-instructions ,interp_pseudo-x86-0)
-    ;  ("uncover live" ,uncover-live ,interp-x86-0)
-    ;  ("build interference", build-interference, interp-x86-0)
-    ;  ("allocate registers", allocate-registers, interp-x86-0)
+    ;  ("uncover live" ,uncover_live ,interp-x86-0)
+    ;  ("build interference", build_interference, interp-x86-0)
+    ;  ("allocate registers", allocate_registers, interp-x86-0)
     ; ;  ("assign homes" ,assign-homes ,interp_pseudo-x86-0)
-    ;  ("patch instructions" ,patch-instructions ,interp-x86-0)
+    ;  ("patch instructions" ,patch_instructions ,interp-x86-0)
     ;  ("prelude-and-conclusion" ,prelude-and-conclusion ,interp-x86-0)
     ;----------------------------------------------------------------
 

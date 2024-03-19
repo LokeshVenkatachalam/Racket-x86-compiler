@@ -212,33 +212,92 @@
   (match exp
     [(Var x) (Var x)]
     [(Int i) (Imm i)]
+    [(Bool b) (Imm (if b 1 0))] ;basically bools are encoded as 1 or 0
     )
   )
 
 (define (select-instructions-converter exp)
+  (display "select-instructions-converter function started\n")
   (match exp
     [(Assign v exp)
      (match exp
        [(? atomic? exp) (list (Instr 'movq (list (atomic-optimization exp) v)))]
        [(Prim 'read '()) (list (Callq 'read_int 0) (Instr 'movq (list (Reg 'rax) v)))]
-       [(Prim op (list v1 v2)) (let ([assembly_l1 (Instr 'movq (list (atomic-optimization v1) (Reg 'rax)))]
-                                     [assembly_l2 (Instr (if (eq? op '+) 'addq 'subq) (list (atomic-optimization v2) (Reg 'rax)))]
-                                     [assembly_l3 (Instr 'movq (list (Reg 'rax) v))])
-                                  (list assembly_l1 assembly_l2 assembly_l3))]
-       [(Prim '- (list v1)) (list (Instr 'movq (list (atomic-optimization v1) v))
-                                  (Instr 'negq (list  v)))]
-    )]
-  )
-)
-(define (select-instructions-tail tail seq)
-  (match tail
-    [(Return exp) (append seq (select-instructions-converter (Assign (Reg 'rax) exp)) (list (Jmp 'conclusion)))]
-    [(Seq rest tail) (select-instructions-tail tail (append seq (select-instructions-converter rest)))]
+       [(Prim op (list v1 v2)) (case op
+                                 [('+) (list
+                                        (Instr 'movq (list (atomic-optimization v1) (Reg 'rax)))
+                                        (Instr 'addq (list (atomic-optimization v2) (Reg 'rax)))
+                                        (Instr 'movq (list (Reg 'rax) v)))]
+                                 [('-) (list
+                                        (Instr 'movq (list (atomic-optimization v1) (Reg 'rax)))
+                                        (Instr 'subq (list (atomic-optimization v2) (Reg 'rax)))
+                                        (Instr 'movq (list (Reg 'rax) v)))]
+                                 [('eq?) (list
+                                          (Instr 'cmpq (list (atomic-optimization v2) (atomic-optimization v1)))
+                                          (Instr 'set (list 'e (ByteReg 'al)))
+                                          (Instr 'movzbq (list (ByteReg 'al) v)))]
+                                 [('<) (list
+                                        (Instr 'cmpq (list (atomic-optimization v2) (atomic-optimization v1)))
+                                        (Instr 'set (list 'l (ByteReg 'al)))
+                                        (Instr 'movzbq (list (ByteReg 'al) v)))]
+                                 [('>) (list
+                                        (Instr 'cmpq (list (atomic-optimization v2) (atomic-optimization v1)))
+                                        (Instr 'set (list 'g (ByteReg 'al)))
+                                        (Instr 'movzbq (list (ByteReg 'al) v)))]
+                                 [('<=) (list
+                                         (Instr 'cmpq (list (atomic-optimization v2) (atomic-optimization v1)))
+                                         (Instr 'set (list 'le (ByteReg 'al)))
+                                         (Instr 'movzbq (list (ByteReg 'al) v)))]
+                                 [('>=) (list
+                                         (Instr 'cmpq (list (atomic-optimization v2) (atomic-optimization v1)))
+                                         (Instr 'set (list 'ge (Reg 'al)))
+                                         (Instr 'movzbq (list (Reg 'al) v)))])]
+       [(Prim '- (list v1)) (list
+                             (Instr 'movq (list (atomic-optimization v1) v))
+                             (Instr 'negq (list v)))]
+       [(Prim 'not (list v1)) (if (eq? v1 v)
+                                  (list (Instr 'xorq (list (Imm 1) v)))
+                                  (list
+                                   (Instr 'movq (list (atomic-optimization v1) v))
+                                   (Instr 'xorq (list (Imm 1) v))))])]
     )
-  )
+)
+
+(define (select-instructions-tail tail seq)
+  (display "select-instructions-tail function started\n")
+  (display tail)
+  (match tail
+    [(Return exp) 
+     (append seq 
+             (select-instructions-converter (Assign (Reg 'rax) exp)) 
+             (list (Jmp 'conclusion)))]
+    [(Goto label) 
+     (append seq (list (Jmp label)))]
+    [(IfStmt (Prim op (list v1 v2)) thn els)
+      (display "this was entered\n")
+      (display (list op v1 v2))
+     (let ([cmp-instr (Instr 'cmpq (list (atomic-optimization v2) (atomic-optimization v1)))])
+       (append seq
+               (list cmp-instr)
+               (display op)
+               (cond
+                 [(eq? op 'eq?) (list (JmpIf 'e thn))]
+                 [(eq? op '<) (list (JmpIf 'l thn))]
+                 [(eq? op '>) (list (JmpIf 'g thn))]
+                 [(eq? op '>=) (list (JmpIf 'ge thn))]
+                 [(eq? op '<=) (list (JmpIf 'le thn))])
+               (list (Jmp els))))
+      (display "this was exited\n")]
+    [(Seq rest tail) 
+     (select-instructions-tail tail (append seq (select-instructions-converter rest)))]
+    [else (error 'select-instructions-tail tail)])
+)
+
+
+
 (define (select-instructions p)
   (match p
-    [(CProgram info (list (cons label exp))) (X86Program info (list (cons label (Block '() (select-instructions-tail exp '())))))]
+  [(CProgram info blocks) (X86Program info (for/list ([block blocks]) (cons (car block) (Block '() (select-instructions-tail (cdr block) '())))))]
 ))
 
 
@@ -806,7 +865,7 @@
      ("uniquify" ,uniquify ,interp-Lif ,type-check-Lif)
      ("remove complex opera*" ,remove-complex-opera* ,interp-Lif,type-check-Lif)
      ("explicate control" ,explicate-control ,interp-Cif ,type-check-Cif)
-     ;("instruction selection" ,select-instructions ,interp-x86-0)
+     ("instruction selection" ,select-instructions ,interp-pseudo-x86-1)
      ;("uncover live" ,uncover-live ,interp-x86-0)
      ;("build interference", build-interference, interp-x86-0)
      ;("allocate registers", allocate-registers, interp-x86-0)

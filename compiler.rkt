@@ -21,7 +21,9 @@
 ;Assignment 4 addition
 
 (require "interp-Lif.rkt")
+(require "interp-Cif.rkt")
 (require "type-check-Lif.rkt")
+(require "type-check-Cif.rkt")
 
 ;----------------------------------------------------------------
 
@@ -160,26 +162,62 @@
 ;----------------------------------------------------------------
 
 ;; explicate-control : Lvar^mon -> Cvar
+(define basic-blocks '())
+(define (create_block tail)
+  (match tail
+    [(Goto label) (Goto label)]
+    [else
+      (let ([label (gensym 'block)])
+      (set! basic-blocks (cons (cons label tail) basic-blocks))
+      (Goto label))]))
+
+(define (explicate_pred cnd thn els)
+  (match cnd
+    [(Var x) 
+    (IfStmt (Prim 'eq? (list (Var x) (Bool #t))) (create_block thn) (create_block els))
+    ;(IfStmt (Var x) (create_block thn) (create_block els))
+    ]
+    [(Let x rhs body) (explicate_assign rhs x (explicate_pred body thn els))]
+    [(Prim 'not (list e)) 
+    (IfStmt (Prim 'eq? (list e (Bool #f))) (create_block thn) (create_block els))
+    ;(IfStmt e (create_block els) (create_block thn))
+    ]
+    [(Prim op es) #:when (or (eq? op 'eq?) (eq? op '<) (eq? op '>) (eq? op '<=) (eq? op '>=))
+    (IfStmt (Prim op es) (create_block thn)
+                         (create_block els))]
+    [(Bool b) (if b thn els)]
+    [(If cnd^ thn^ els^) (explicate_pred cnd^
+                                        (explicate_pred thn^ thn els)
+                                        (explicate_pred els^ thn els))]
+    [else (error "explicate_pred unhandled case" cnd)]))
 
 (define (explicate_tail e)
   (match e
     [(Var x) (Return (Var x))]
     [(Int n) (Return (Int n))]
+    [(Bool b) (Return (Bool b))]
     [(Let x rhs body) (explicate_assign rhs x (explicate_tail body))]
     [(Prim op es) (Return (Prim op es))]
+    [(If cnd thn els) (explicate_pred cnd 
+                                    (explicate_tail thn) (explicate_tail els))]
     [else (error 'explicate_tail "unexpected expression")]))
 
 (define(explicate_assign e y cont)
   (match e
     [(Var x) (Seq (Assign (Var y) (Var x)) cont)]
     [(Int n) (Seq (Assign (Var y) (Int n)) cont)]
+    [(Bool b) (Seq (Assign (Var y) (Bool b)) cont)]
     [(Let x rhs body) (explicate_assign rhs x (explicate_assign body y cont))]
     [(Prim op es) (Seq (Assign (Var y) (Prim op es)) cont)]
+    [(If cnd thn els) (explicate_pred cnd 
+                                    (explicate_assign thn y cont) 
+                                    (explicate_assign els y cont))]
     [else (error 'explicate_assign "unexpected expression")]))
 
 (define (explicate-control p)
+  (set! basic-blocks '())
   (match p
-    [(Program info e) (CProgram info (list (cons 'start (explicate_tail e))))]))
+    [(Program info e) (CProgram info (cons (cons 'start (explicate_tail e)) basic-blocks))]))
 
 
 
@@ -193,34 +231,88 @@
   (match exp
     [(Var x) (Var x)]
     [(Int i) (Imm i)]
+    [(Bool b) (Imm (if b 1 0))] ;basically bools are encoded as 1 or 0
     )
   )
 
 (define (select-instructions-converter exp)
+  (display "select-instructions-converter function started\n")
   (match exp
     [(Assign v exp)
      (match exp
        [(? atomic? exp) (list (Instr 'movq (list (atomic-optimization exp) v)))]
        [(Prim 'read '()) (list (Callq 'read_int 0) (Instr 'movq (list (Reg 'rax) v)))]
-       [(Prim op (list v1 v2)) (let ([assembly_l1 (Instr 'movq (list (atomic-optimization v1) (Reg 'rax)))]
-                                     [assembly_l2 (Instr (if (eq? op '+) 'addq 'subq) (list (atomic-optimization v2) (Reg 'rax)))]
-                                     [assembly_l3 (Instr 'movq (list (Reg 'rax) v))])
-                                  (list assembly_l1 assembly_l2 assembly_l3))]
-       [(Prim '- (list v1)) (list (Instr 'movq (list (atomic-optimization v1) v))
-                                  (Instr 'negq (list  v)))]
-    )]
-  )
-)
-(define (select-instructions-tail tail seq)
-  (match tail
-    [(Return exp) (append seq (select-instructions-converter (Assign (Reg 'rax) exp)) (list (Jmp 'conclusion)))]
-    [(Seq rest tail) (select-instructions-tail tail (append seq (select-instructions-converter rest)))]
+       [(Prim op (list v1 v2))
+        (cond
+         [(eq? op '+) (list
+                       (Instr 'movq (list (atomic-optimization v1) (Reg 'rax)))
+                       (Instr 'addq (list (atomic-optimization v2) (Reg 'rax)))
+                       (Instr 'movq (list (Reg 'rax) v)))]
+         [(eq? op '-) (list
+                       (Instr 'movq (list (atomic-optimization v1) (Reg 'rax)))
+                       (Instr 'subq (list (atomic-optimization v2) (Reg 'rax)))
+                       (Instr 'movq (list (Reg 'rax) v)))]
+         [(eq? op 'eq?) (list
+                         (Instr 'cmpq (list (atomic-optimization v2) (atomic-optimization v1)))
+                         (Instr 'set (list 'e (ByteReg 'al)))
+                         (Instr 'movzbq (list (ByteReg 'al) v)))]
+         [(eq? op '<) (list
+                       (Instr 'cmpq (list (atomic-optimization v2) (atomic-optimization v1)))
+                       (Instr 'set (list 'l (ByteReg 'al)))
+                       (Instr 'movzbq (list (ByteReg 'al) v)))]
+         [(eq? op '>) (list
+                       (Instr 'cmpq (list (atomic-optimization v2) (atomic-optimization v1)))
+                       (Instr 'set (list 'g (ByteReg 'al)))
+                       (Instr 'movzbq (list (ByteReg 'al) v)))]
+         [(eq? op '<=) (list
+                        (Instr 'cmpq (list (atomic-optimization v2) (atomic-optimization v1)))
+                        (Instr 'set (list 'le (ByteReg 'al)))
+                        (Instr 'movzbq (list (ByteReg 'al) v)))]
+         [(eq? op '>=) (list
+                        (Instr 'cmpq (list (atomic-optimization v2) (atomic-optimization v1)))
+                        (Instr 'set (list 'ge (Reg 'al)))
+                        (Instr 'movzbq (list (Reg 'al) v)))])]
+       [(Prim '- (list v1)) (list
+                             (Instr 'movq (list (atomic-optimization v1) v))
+                             (Instr 'negq (list v)))]
+       [(Prim 'not (list v1)) (if (eq? v1 v)
+                                  (list (Instr 'xorq (list (Imm 1) v)))
+                                  (list
+                                   (Instr 'movq (list (atomic-optimization v1) v))
+                                   (Instr 'xorq (list (Imm 1) v))))])]
     )
-  )
+)
+
+
+(define (select-instructions-tail tail seq)
+  (display "select-instructions-tail function started\n")
+  (display tail)
+  (match tail
+    [(Return exp) (append seq  (select-instructions-converter (Assign (Reg 'rax) exp))  (list (Jmp 'conclusion)))]
+    [(Goto label) (append seq (list (Jmp label)))]
+    [(IfStmt (Prim op (list v1 v2)) (Goto thn) (Goto els))
+      (display "is inside\n")
+      (let ([cmp-instr (Instr 'cmpq (list (atomic-optimization v2) (atomic-optimization v1)))])
+        (append seq
+                (list cmp-instr)
+                (cond
+                  [(eq? op 'eq?) (list (JmpIf 'e thn))]
+                  [(eq? op '<) (list (JmpIf 'l thn))]
+                  [(eq? op '>) (list (JmpIf 'g thn))]
+                  [(eq? op '>=) (list (JmpIf 'ge thn))]
+                  [(eq? op '<=) (list (JmpIf 'le thn))])
+                (list (Jmp els))))]
+    [(Seq rest tail) (select-instructions-tail tail (append seq (select-instructions-converter rest)))]
+    [else (error 'select-instructions-tail tail)])
+)
+
+
+
 (define (select-instructions p)
   (match p
-    [(CProgram info (list (cons label exp))) (X86Program info (list (cons label (Block '() (select-instructions-tail exp '())))))]
+  [(CProgram info blocks) (X86Program info (for/list ([block blocks]) (cons (car block) (Block '() (select-instructions-tail (cdr block) '())))))]
 ))
+;----------------------------------------------------------------
 
 
 ; ;----------------------------------------------------------------
@@ -315,10 +407,10 @@
   (match p
     [(X86Program info blocks)
      (X86Program info 
-        (for/list ([(label block) blocks]) 
+        (for/list ([block blocks]) 
                   ( cons 
-                    label 
-                    (match block
+                    (car block) 
+                    (match (cdr block)
                       [(Block info instructions)
                        (let ([updated-instructions (map (lambda (ins) (patch-instruction ins)) instructions)])
                             (Block info  (apply append updated-instructions))
@@ -441,6 +533,11 @@
          (set))]
     [(Jmp label) (set)]
     [(JmpIf cc label) (set)]
+    [(Instr 'cmpq args) 
+      (if read-bool?
+         (foldr set-union (set) (map init-sets-atomic args)) 
+         (set))
+    ]
     [(Instr _ args)
      (if read-bool?
          (foldr set-union (set) (map init-sets-atomic args)) 
@@ -466,7 +563,7 @@
                               ]
                             )
             ])
-       (uncover-live-instrs rest-instrs (cons new-live-after live-after-list)))]))
+       (uncover-live-instrs rest-instrs label->live (cons new-live-after live-after-list)))]))
 
 (define (uncover-live-block block blockLabel label->live)
   (match block
@@ -505,9 +602,11 @@
   )
   (define edgeList (for*/list ([(label_u block) (in-dict blockList)]
                                [label_v (outgoingLabels block)])
-                              (cons label_u label_v)  
+                              (list label_u label_v)  
                    ))
+  (display edgeList)
   (define mutligraphCFG (make-multigraph edgeList))
+  (for ([label (in-dict-keys blockList)]) (add-vertex! mutligraphCFG label))
   mutligraphCFG
 )
 
@@ -516,6 +615,7 @@
     [(X86Program info blockList)
      (define mutligraphCFG (controlFlowGraph blockList))
      (define label->live (make-hash))
+     (display "Done\n")
      (X86Program info (uncover-live-blockList blockList mutligraphCFG label->live))
     ]
   )
@@ -879,11 +979,13 @@
     ("shrink",shrink ,interp-Lif ,type-check-Lif)
     ("uniquify" ,uniquify ,interp-Lif ,type-check-Lif)
     ("remove complex opera*" ,remove-complex-opera* ,interp-Lif,type-check-Lif)
+    ("explicate control" ,explicate-control ,interp-Cif ,type-check-Cif)
+    ("instruction selection" ,select-instructions ,interp-x86-1)
     ("uncover_live",uncover_live,interp-pseudo-x86-1)
     ("build_interference",build_interference,interp-pseudo-x86-1)
     ("allocate_registers",allocate_registers,interp-pseudo-x86-1)
-    ("patch_instructions",patch_instructions,interp-x86-1)
-    ("prelude-and-conclusion" ,prelude-and-conclusion ,interp-x86-1)
+    ("patch_instructions",patch_instructions,interp-pseudo-x86-1)
+    ("prelude-and-conclusion" ,prelude-and-conclusion ,interp-pseudo-x86-1)
     ;----------------------------------------------------------------
 
     ))
@@ -933,3 +1035,70 @@
 ;     ]
 ;   )
 ; )
+
+
+;; explicate-control : Lvar^mon -> Cvar
+
+; (define (explicate_tail e)
+;   (match e
+;     [(Var x) (Return (Var x))]
+;     [(Int n) (Return (Int n))]
+;     [(Let x rhs body) (explicate_assign rhs x (explicate_tail body))]
+;     [(Prim op es) (Return (Prim op es))]
+;     [else (error 'explicate_tail "unexpected expression")]))
+
+; (define(explicate_assign e y cont)
+;   (match e
+;     [(Var x) (Seq (Assign (Var y) (Var x)) cont)]
+;     [(Int n) (Seq (Assign (Var y) (Int n)) cont)]
+;     [(Let x rhs body) (explicate_assign rhs x (explicate_assign body y cont))]
+;     [(Prim op es) (Seq (Assign (Var y) (Prim op es)) cont)]
+;     [else (error 'explicate_assign "unexpected expression")]))
+
+; (define (explicate-control p)
+;   (match p
+;     [(Program info e) (CProgram info (list (cons 'start (explicate_tail e))))]))
+
+
+
+; ----------------------------------------------------------------
+
+
+; ; select-instructions : Cvar -> x86var
+
+; all cases exactly from textbook pg 31
+; (define (atomic-optimization exp)
+;   (match exp
+;     [(Var x) (Var x)]
+;     [(Int i) (Imm i)]
+;     )
+;   )
+
+; (define (select-instructions-converter exp)
+;   (match exp
+;     [(Assign v exp)
+;      (match exp
+;        [(? atomic? exp) (list (Instr 'movq (list (atomic-optimization exp) v)))]
+;        [(Prim 'read '()) (list (Callq 'read_int 0) (Instr 'movq (list (Reg 'rax) v)))]
+;        [(Prim op (list v1 v2)) (let ([assembly_l1 (Instr 'movq (list (atomic-optimization v1) (Reg 'rax)))]
+;                                      [assembly_l2 (Instr (if (eq? op '+) 'addq 'subq) (list (atomic-optimization v2) (Reg 'rax)))]
+;                                      [assembly_l3 (Instr 'movq (list (Reg 'rax) v))])
+;                                   (list assembly_l1 assembly_l2 assembly_l3))]
+;        [(Prim '- (list v1)) (list (Instr 'movq (list (atomic-optimization v1) v))
+;                                   (Instr 'negq (list  v)))]
+;     )]
+;   )
+; )
+; (define (select-instructions-tail tail seq)
+;   (match tail
+;     [(Return exp) (append seq (select-instructions-converter (Assign (Reg 'rax) exp)) (list (Jmp 'conclusion)))]
+;     [(Seq rest tail) (select-instructions-tail tail (append seq (select-instructions-converter rest)))]
+;     )
+;   )
+; (define (select-instructions p)
+;   (match p
+;     [(CProgram info (list (cons label exp))) (X86Program info (list (cons label (Block '() (select-instructions-tail exp '())))))]
+; ))
+
+
+; ;----------------------------------------------------------------

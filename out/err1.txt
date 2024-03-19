@@ -1,0 +1,354 @@
+select-instructions-tail function started
+#<Seq: #<Assign: #<Var: x25003> #<Bool: #t>> #<Return: #<Int: 42>>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Int: 42>>select-instructions-converter function started
+select-instructions-tail function started
+#<Seq: #<Assign: #<Var: a25013> #<Prim: read ()>> #<IfStmt: #<Prim: > (#<Var: a25013> #<Int: 25>)> #<Goto: block25020> #<Goto: block25021>>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: > (#<Var: a25013> #<Int: 25>)> #<Goto: block25020> #<Goto: block25021>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: a25013> #<Int: 10>)> #<Goto: block25016> #<Goto: block25017>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: <= (#<Var: a25013> #<Int: 35>)> #<Goto: block25018> #<Goto: block25019>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: a25013> #<Int: 10>)> #<Goto: block25016> #<Goto: block25017>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: a25013> #<Int: 20>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: > (#<Var: a25013> #<Int: 40>)> #<Goto: block25014> #<Goto: block25015>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: a25013> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: a25013> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: a25013> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Seq: #<Assign: #<Var: a25031> #<Prim: read ()>> #<IfStmt: #<Prim: > (#<Var: a25031> #<Int: 25>)> #<Goto: block25038> #<Goto: block25039>>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: > (#<Var: a25031> #<Int: 25>)> #<Goto: block25038> #<Goto: block25039>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: a25031> #<Int: 10>)> #<Goto: block25034> #<Goto: block25035>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: <= (#<Var: a25031> #<Int: 35>)> #<Goto: block25036> #<Goto: block25037>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: a25031> #<Int: 10>)> #<Goto: block25034> #<Goto: block25035>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: a25031> #<Int: 20>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: > (#<Var: a25031> #<Int: 40>)> #<Goto: block25032> #<Goto: block25033>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: a25031> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: a25031> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: a25031> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: a25013> #<Int: 10>)> #<Goto: block25016> #<Goto: block25017>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: <= (#<Var: a25013> #<Int: 35>)> #<Goto: block25018> #<Goto: block25019>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: a25013> #<Int: 10>)> #<Goto: block25016> #<Goto: block25017>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: a25013> #<Int: 20>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: > (#<Var: a25013> #<Int: 40>)> #<Goto: block25014> #<Goto: block25015>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: a25013> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: a25013> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: a25013> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Seq: #<Assign: #<Var: a25049> #<Prim: read ()>> #<IfStmt: #<Prim: > (#<Var: a25049> #<Int: 25>)> #<Goto: block25056> #<Goto: block25057>>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: > (#<Var: a25049> #<Int: 25>)> #<Goto: block25056> #<Goto: block25057>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: a25049> #<Int: 10>)> #<Goto: block25052> #<Goto: block25053>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: <= (#<Var: a25049> #<Int: 35>)> #<Goto: block25054> #<Goto: block25055>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: a25049> #<Int: 10>)> #<Goto: block25052> #<Goto: block25053>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: a25049> #<Int: 20>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: > (#<Var: a25049> #<Int: 40>)> #<Goto: block25050> #<Goto: block25051>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: a25049> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: a25049> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: a25049> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: a25031> #<Int: 10>)> #<Goto: block25034> #<Goto: block25035>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: <= (#<Var: a25031> #<Int: 35>)> #<Goto: block25036> #<Goto: block25037>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: a25031> #<Int: 10>)> #<Goto: block25034> #<Goto: block25035>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: a25031> #<Int: 20>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: > (#<Var: a25031> #<Int: 40>)> #<Goto: block25032> #<Goto: block25033>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: a25031> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: a25031> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: a25031> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: a25013> #<Int: 10>)> #<Goto: block25016> #<Goto: block25017>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: <= (#<Var: a25013> #<Int: 35>)> #<Goto: block25018> #<Goto: block25019>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: a25013> #<Int: 10>)> #<Goto: block25016> #<Goto: block25017>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: a25013> #<Int: 20>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: > (#<Var: a25013> #<Int: 40>)> #<Goto: block25014> #<Goto: block25015>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: a25013> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: a25013> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: a25013> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Seq: #<Assign: #<Var: a25067> #<Prim: read ()>> #<IfStmt: #<Prim: > (#<Var: a25067> #<Int: 25>)> #<Goto: block25074> #<Goto: block25075>>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: > (#<Var: a25067> #<Int: 25>)> #<Goto: block25074> #<Goto: block25075>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: a25067> #<Int: 10>)> #<Goto: block25070> #<Goto: block25071>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: <= (#<Var: a25067> #<Int: 35>)> #<Goto: block25072> #<Goto: block25073>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: a25067> #<Int: 10>)> #<Goto: block25070> #<Goto: block25071>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: a25067> #<Int: 20>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: > (#<Var: a25067> #<Int: 40>)> #<Goto: block25068> #<Goto: block25069>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: a25067> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: a25067> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: a25067> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: a25049> #<Int: 10>)> #<Goto: block25052> #<Goto: block25053>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: <= (#<Var: a25049> #<Int: 35>)> #<Goto: block25054> #<Goto: block25055>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: a25049> #<Int: 10>)> #<Goto: block25052> #<Goto: block25053>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: a25049> #<Int: 20>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: > (#<Var: a25049> #<Int: 40>)> #<Goto: block25050> #<Goto: block25051>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: a25049> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: a25049> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: a25049> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: a25031> #<Int: 10>)> #<Goto: block25034> #<Goto: block25035>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: <= (#<Var: a25031> #<Int: 35>)> #<Goto: block25036> #<Goto: block25037>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: a25031> #<Int: 10>)> #<Goto: block25034> #<Goto: block25035>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: a25031> #<Int: 20>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: > (#<Var: a25031> #<Int: 40>)> #<Goto: block25032> #<Goto: block25033>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: a25031> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: a25031> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: a25031> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: a25013> #<Int: 10>)> #<Goto: block25016> #<Goto: block25017>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: <= (#<Var: a25013> #<Int: 35>)> #<Goto: block25018> #<Goto: block25019>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: a25013> #<Int: 10>)> #<Goto: block25016> #<Goto: block25017>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: a25013> #<Int: 20>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: > (#<Var: a25013> #<Int: 40>)> #<Goto: block25014> #<Goto: block25015>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: a25013> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: a25013> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: a25013> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Seq: #<Assign: #<Var: a25085> #<Prim: read ()>> #<Seq: #<Assign: #<Var: tmp25086> #<Prim: read ()>> #<IfStmt: #<Prim: > (#<Var: a25085> #<Var: tmp25086>)> #<Goto: block25094> #<Goto: block25095>>>>select-instructions-converter function started
+select-instructions-tail function started
+#<Seq: #<Assign: #<Var: tmp25086> #<Prim: read ()>> #<IfStmt: #<Prim: > (#<Var: a25085> #<Var: tmp25086>)> #<Goto: block25094> #<Goto: block25095>>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: > (#<Var: a25085> #<Var: tmp25086>)> #<Goto: block25094> #<Goto: block25095>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: a25085> #<Int: 10>)> #<Goto: block25090> #<Goto: block25091>>is inside
+select-instructions-tail function started
+#<Seq: #<Assign: #<Var: tmp25087> #<Prim: read ()>> #<IfStmt: #<Prim: <= (#<Var: a25085> #<Var: tmp25087>)> #<Goto: block25092> #<Goto: block25093>>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: <= (#<Var: a25085> #<Var: tmp25087>)> #<Goto: block25092> #<Goto: block25093>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: a25085> #<Int: 10>)> #<Goto: block25090> #<Goto: block25091>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: a25085> #<Int: 20>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: > (#<Var: a25085> #<Int: 40>)> #<Goto: block25088> #<Goto: block25089>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: a25085> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: a25085> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: a25085> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: a25067> #<Int: 10>)> #<Goto: block25070> #<Goto: block25071>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: <= (#<Var: a25067> #<Int: 35>)> #<Goto: block25072> #<Goto: block25073>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: a25067> #<Int: 10>)> #<Goto: block25070> #<Goto: block25071>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: a25067> #<Int: 20>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: > (#<Var: a25067> #<Int: 40>)> #<Goto: block25068> #<Goto: block25069>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: a25067> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: a25067> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: a25067> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: a25049> #<Int: 10>)> #<Goto: block25052> #<Goto: block25053>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: <= (#<Var: a25049> #<Int: 35>)> #<Goto: block25054> #<Goto: block25055>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: a25049> #<Int: 10>)> #<Goto: block25052> #<Goto: block25053>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: a25049> #<Int: 20>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: > (#<Var: a25049> #<Int: 40>)> #<Goto: block25050> #<Goto: block25051>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: a25049> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: a25049> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: a25049> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: a25031> #<Int: 10>)> #<Goto: block25034> #<Goto: block25035>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: <= (#<Var: a25031> #<Int: 35>)> #<Goto: block25036> #<Goto: block25037>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: a25031> #<Int: 10>)> #<Goto: block25034> #<Goto: block25035>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: a25031> #<Int: 20>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: > (#<Var: a25031> #<Int: 40>)> #<Goto: block25032> #<Goto: block25033>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: a25031> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: a25031> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: a25031> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: a25013> #<Int: 10>)> #<Goto: block25016> #<Goto: block25017>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: <= (#<Var: a25013> #<Int: 35>)> #<Goto: block25018> #<Goto: block25019>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: a25013> #<Int: 10>)> #<Goto: block25016> #<Goto: block25017>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: a25013> #<Int: 20>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: > (#<Var: a25013> #<Int: 40>)> #<Goto: block25014> #<Goto: block25015>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: a25013> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: a25013> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: a25013> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Seq: #<Assign: #<Var: x25105> #<Bool: #f>> #<Return: #<Int: 42>>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Int: 42>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: a25085> #<Int: 10>)> #<Goto: block25090> #<Goto: block25091>>is inside
+select-instructions-tail function started
+#<Seq: #<Assign: #<Var: tmp25087> #<Prim: read ()>> #<IfStmt: #<Prim: <= (#<Var: a25085> #<Var: tmp25087>)> #<Goto: block25092> #<Goto: block25093>>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: <= (#<Var: a25085> #<Var: tmp25087>)> #<Goto: block25092> #<Goto: block25093>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: a25085> #<Int: 10>)> #<Goto: block25090> #<Goto: block25091>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: a25085> #<Int: 20>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: > (#<Var: a25085> #<Int: 40>)> #<Goto: block25088> #<Goto: block25089>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: a25085> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: a25085> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: a25085> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: a25067> #<Int: 10>)> #<Goto: block25070> #<Goto: block25071>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: <= (#<Var: a25067> #<Int: 35>)> #<Goto: block25072> #<Goto: block25073>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: a25067> #<Int: 10>)> #<Goto: block25070> #<Goto: block25071>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: a25067> #<Int: 20>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: > (#<Var: a25067> #<Int: 40>)> #<Goto: block25068> #<Goto: block25069>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: a25067> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: a25067> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: a25067> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: a25049> #<Int: 10>)> #<Goto: block25052> #<Goto: block25053>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: <= (#<Var: a25049> #<Int: 35>)> #<Goto: block25054> #<Goto: block25055>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: a25049> #<Int: 10>)> #<Goto: block25052> #<Goto: block25053>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: a25049> #<Int: 20>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: > (#<Var: a25049> #<Int: 40>)> #<Goto: block25050> #<Goto: block25051>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: a25049> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: a25049> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: a25049> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: a25031> #<Int: 10>)> #<Goto: block25034> #<Goto: block25035>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: <= (#<Var: a25031> #<Int: 35>)> #<Goto: block25036> #<Goto: block25037>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: a25031> #<Int: 10>)> #<Goto: block25034> #<Goto: block25035>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: a25031> #<Int: 20>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: > (#<Var: a25031> #<Int: 40>)> #<Goto: block25032> #<Goto: block25033>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: a25031> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: a25031> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: a25031> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: a25013> #<Int: 10>)> #<Goto: block25016> #<Goto: block25017>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: <= (#<Var: a25013> #<Int: 35>)> #<Goto: block25018> #<Goto: block25019>>is inside
+select-instructions-tail function started
+#<IfStmt: #<Prim: < (#<Var: a25013> #<Int: 10>)> #<Goto: block25016> #<Goto: block25017>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: a25013> #<Int: 20>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<IfStmt: #<Prim: > (#<Var: a25013> #<Int: 40>)> #<Goto: block25014> #<Goto: block25015>>is inside
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: a25013> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: + (#<Var: a25013> #<Int: 10>)>>select-instructions-converter function started
+select-instructions-tail function started
+#<Return: #<Prim: - (#<Var: a25013> #<Int: 10>)>>select-instructions-converter function started

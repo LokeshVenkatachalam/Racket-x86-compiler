@@ -5,9 +5,12 @@
 (require "interp-Lvar.rkt")
 (require "interp-Cvar.rkt")
 (require "interp-Lif.rkt")
+(require "interp-Cif.rkt")
+(require "type-check-Cif.rkt")
 (require "type-check-Lif.rkt")
 (require "type-check-Lvar.rkt")
 (require "type-check-Cvar.rkt")
+
 (require "utilities.rkt")
 (require "interp.rkt")
 (provide (all-defined-out))
@@ -147,26 +150,55 @@
 ;----------------------------------------------------------------
 
 ;; explicate-control : Lvar^mon -> Cvar
+(define basic-blocks '())
+(define (create_block tail)
+  (match tail
+    [(Goto label) (Goto label)]
+    [else
+      (let ([label (gensym 'block)])
+      (set! basic-blocks (cons (cons label tail) basic-blocks))
+      (Goto label))]))
+
+(define (explicate_pred cnd thn els)
+  (match cnd
+    [(Var x) (IfStmt (Var x) (create_block thn) (create_block els))]
+    [(Let x rhs body) (explicate_assign rhs x (explicate_pred body thn els))]
+    [(Prim 'not (list e)) (IfStmt e (create_block els) (create_block thn))]
+    [(Prim op es) #:when (or (eq? op 'eq?) (eq? op '<) (eq? op '>) (eq? op '<=) (eq? op '>=))
+    (IfStmt (Prim op es) (create_block thn)
+                         (create_block els))]
+    [(Bool b) (if b thn els)]
+    [(If cnd^ thn^ els^) (explicate_pred cnd^
+                                        (explicate_pred thn^ thn els)
+                                        (explicate_pred els^ thn els))]
+    [else (error "explicate_pred unhandled case" cnd)]))
 
 (define (explicate_tail e)
   (match e
     [(Var x) (Return (Var x))]
     [(Int n) (Return (Int n))]
+    [(Bool b) (Return (Bool b))]
     [(Let x rhs body) (explicate_assign rhs x (explicate_tail body))]
     [(Prim op es) (Return (Prim op es))]
+    [(If cnd thn els) (explicate_pred cnd 
+                                    (explicate_tail thn) (explicate_tail els))]
     [else (error 'explicate_tail "unexpected expression")]))
 
 (define(explicate_assign e y cont)
   (match e
     [(Var x) (Seq (Assign (Var y) (Var x)) cont)]
     [(Int n) (Seq (Assign (Var y) (Int n)) cont)]
+    [(Bool b) (Seq (Assign (Var y) (Bool b)) cont)]
     [(Let x rhs body) (explicate_assign rhs x (explicate_assign body y cont))]
     [(Prim op es) (Seq (Assign (Var y) (Prim op es)) cont)]
+    [(If cnd thn els) (explicate_pred cnd 
+                                    (explicate_assign thn y cont) 
+                                    (explicate_assign els y cont))]
     [else (error 'explicate_assign "unexpected expression")]))
 
 (define (explicate-control p)
   (match p
-    [(Program info e) (CProgram info (list (cons 'start (explicate_tail e))))]))
+    [(Program info e) (CProgram info (cons (cons 'start (explicate_tail e)) basic-blocks))]))
 
 
 
@@ -773,7 +805,7 @@
      ;; Uncomment the following passes as you finish them.
      ("uniquify" ,uniquify ,interp-Lif ,type-check-Lif)
      ("remove complex opera*" ,remove-complex-opera* ,interp-Lif,type-check-Lif)
-     ;("explicate control" ,explicate-control ,interp-Cvar ,type-check-Cvar)
+     ("explicate control" ,explicate-control ,interp-Cif ,type-check-Cif)
      ;("instruction selection" ,select-instructions ,interp-x86-0)
      ;("uncover live" ,uncover-live ,interp-x86-0)
      ;("build interference", build-interference, interp-x86-0)

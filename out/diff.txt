@@ -1,0 +1,1984 @@
+45c45
+< (Program '() (Let 'x21782 (Bool #t) (Int 42)))
+---
+> (Program '() (Let 'x21779 (Bool #t) (Int 42)))
+52c52
+< (Program '() (Let 'x21782 (Bool #t) (Int 42)))
+---
+> (Program '() (Let 'x21779 (Bool #t) (Int 42)))
+72c72
+< (Program '() (Let 'x21782 (Bool #t) (Int 42)))
+---
+> (Program '() (Let 'x21779 (Bool #t) (Int 42)))
+79c79
+< (Program '() (Let 'x21782 (Bool #t) (Int 42)))
+---
+> (Program '() (Let 'x21779 (Bool #t) (Int 42)))
+233c233
+<   'a21783
+---
+>   'a21780
+237,238c237,238
+<     (Prim '> (list (Var 'a21783) (Int 25)))
+<     (Prim '<= (list (Var 'a21783) (Int 35)))
+---
+>     (Prim '> (list (Var 'a21780) (Int 25)))
+>     (Prim '<= (list (Var 'a21780) (Int 35)))
+240c240
+<    (Prim '+ (list (Var 'a21783) (Int 20)))
+---
+>    (Prim '+ (list (Var 'a21780) (Int 20)))
+243c243
+<      (Prim '< (list (Var 'a21783) (Int 10)))
+---
+>      (Prim '< (list (Var 'a21780) (Int 10)))
+245,247c245,247
+<      (Prim '> (list (Var 'a21783) (Int 40))))
+<     (Prim '- (list (Var 'a21783) (Int 10)))
+<     (Prim '+ (list (Var 'a21783) (Int 10)))))))
+---
+>      (Prim '> (list (Var 'a21780) (Int 40))))
+>     (Prim '- (list (Var 'a21780) (Int 10)))
+>     (Prim '+ (list (Var 'a21780) (Int 10)))))))
+257c257
+<   'a21783
+---
+>   'a21780
+261,262c261,262
+<     (Prim '> (list (Var 'a21783) (Int 25)))
+<     (Prim '<= (list (Var 'a21783) (Int 35)))
+---
+>     (Prim '> (list (Var 'a21780) (Int 25)))
+>     (Prim '<= (list (Var 'a21780) (Int 35)))
+264c264
+<    (Prim '+ (list (Var 'a21783) (Int 20)))
+---
+>    (Prim '+ (list (Var 'a21780) (Int 20)))
+267c267
+<      (Prim '< (list (Var 'a21783) (Int 10)))
+---
+>      (Prim '< (list (Var 'a21780) (Int 10)))
+269,271c269,271
+<      (Prim '> (list (Var 'a21783) (Int 40))))
+<     (Prim '- (list (Var 'a21783) (Int 10)))
+<     (Prim '+ (list (Var 'a21783) (Int 10)))))))
+---
+>      (Prim '> (list (Var 'a21780) (Int 40))))
+>     (Prim '- (list (Var 'a21780) (Int 10)))
+>     (Prim '+ (list (Var 'a21780) (Int 10)))))))
+294c294
+<   'a21783
+---
+>   'a21780
+298,299c298,299
+<     (Prim '> (list (Var 'a21783) (Int 25)))
+<     (Prim '<= (list (Var 'a21783) (Int 35)))
+---
+>     (Prim '> (list (Var 'a21780) (Int 25)))
+>     (Prim '<= (list (Var 'a21780) (Int 35)))
+301c301
+<    (Prim '+ (list (Var 'a21783) (Int 20)))
+---
+>    (Prim '+ (list (Var 'a21780) (Int 20)))
+304c304
+<      (Prim '< (list (Var 'a21783) (Int 10)))
+---
+>      (Prim '< (list (Var 'a21780) (Int 10)))
+306,308c306,308
+<      (Prim '> (list (Var 'a21783) (Int 40))))
+<     (Prim '- (list (Var 'a21783) (Int 10)))
+<     (Prim '+ (list (Var 'a21783) (Int 10)))))))
+---
+>      (Prim '> (list (Var 'a21780) (Int 40))))
+>     (Prim '- (list (Var 'a21780) (Int 10)))
+>     (Prim '+ (list (Var 'a21780) (Int 10)))))))
+318c318
+<   'a21783
+---
+>   'a21780
+322,323c322,323
+<     (Prim '> (list (Var 'a21783) (Int 25)))
+<     (Prim '<= (list (Var 'a21783) (Int 35)))
+---
+>     (Prim '> (list (Var 'a21780) (Int 25)))
+>     (Prim '<= (list (Var 'a21780) (Int 35)))
+325c325
+<    (Prim '+ (list (Var 'a21783) (Int 20)))
+---
+>    (Prim '+ (list (Var 'a21780) (Int 20)))
+328c328
+<      (Prim '< (list (Var 'a21783) (Int 10)))
+---
+>      (Prim '< (list (Var 'a21780) (Int 10)))
+330,332c330,332
+<      (Prim '> (list (Var 'a21783) (Int 40))))
+<     (Prim '- (list (Var 'a21783) (Int 10)))
+<     (Prim '+ (list (Var 'a21783) (Int 10)))))))
+---
+>      (Prim '> (list (Var 'a21780) (Int 40))))
+>     (Prim '- (list (Var 'a21780) (Int 10)))
+>     (Prim '+ (list (Var 'a21780) (Int 10)))))))
+448c448
+<   'a21784
+---
+>   'a21781
+452,453c452,453
+<     (Prim '> (list (Var 'a21784) (Int 25)))
+<     (Prim '<= (list (Var 'a21784) (Int 35)))
+---
+>     (Prim '> (list (Var 'a21781) (Int 25)))
+>     (Prim '<= (list (Var 'a21781) (Int 35)))
+455c455
+<    (Prim '+ (list (Var 'a21784) (Int 20)))
+---
+>    (Prim '+ (list (Var 'a21781) (Int 20)))
+458c458
+<      (Prim '< (list (Var 'a21784) (Int 10)))
+---
+>      (Prim '< (list (Var 'a21781) (Int 10)))
+460,462c460,462
+<      (Prim '> (list (Var 'a21784) (Int 40))))
+<     (Prim '- (list (Var 'a21784) (Int 10)))
+<     (Prim '+ (list (Var 'a21784) (Int 10)))))))
+---
+>      (Prim '> (list (Var 'a21781) (Int 40))))
+>     (Prim '- (list (Var 'a21781) (Int 10)))
+>     (Prim '+ (list (Var 'a21781) (Int 10)))))))
+472c472
+<   'a21784
+---
+>   'a21781
+476,477c476,477
+<     (Prim '> (list (Var 'a21784) (Int 25)))
+<     (Prim '<= (list (Var 'a21784) (Int 35)))
+---
+>     (Prim '> (list (Var 'a21781) (Int 25)))
+>     (Prim '<= (list (Var 'a21781) (Int 35)))
+479c479
+<    (Prim '+ (list (Var 'a21784) (Int 20)))
+---
+>    (Prim '+ (list (Var 'a21781) (Int 20)))
+482c482
+<      (Prim '< (list (Var 'a21784) (Int 10)))
+---
+>      (Prim '< (list (Var 'a21781) (Int 10)))
+484,486c484,486
+<      (Prim '> (list (Var 'a21784) (Int 40))))
+<     (Prim '- (list (Var 'a21784) (Int 10)))
+<     (Prim '+ (list (Var 'a21784) (Int 10)))))))
+---
+>      (Prim '> (list (Var 'a21781) (Int 40))))
+>     (Prim '- (list (Var 'a21781) (Int 10)))
+>     (Prim '+ (list (Var 'a21781) (Int 10)))))))
+509c509
+<   'a21784
+---
+>   'a21781
+513,514c513,514
+<     (Prim '> (list (Var 'a21784) (Int 25)))
+<     (Prim '<= (list (Var 'a21784) (Int 35)))
+---
+>     (Prim '> (list (Var 'a21781) (Int 25)))
+>     (Prim '<= (list (Var 'a21781) (Int 35)))
+516c516
+<    (Prim '+ (list (Var 'a21784) (Int 20)))
+---
+>    (Prim '+ (list (Var 'a21781) (Int 20)))
+519c519
+<      (Prim '< (list (Var 'a21784) (Int 10)))
+---
+>      (Prim '< (list (Var 'a21781) (Int 10)))
+521,523c521,523
+<      (Prim '> (list (Var 'a21784) (Int 40))))
+<     (Prim '- (list (Var 'a21784) (Int 10)))
+<     (Prim '+ (list (Var 'a21784) (Int 10)))))))
+---
+>      (Prim '> (list (Var 'a21781) (Int 40))))
+>     (Prim '- (list (Var 'a21781) (Int 10)))
+>     (Prim '+ (list (Var 'a21781) (Int 10)))))))
+533c533
+<   'a21784
+---
+>   'a21781
+537,538c537,538
+<     (Prim '> (list (Var 'a21784) (Int 25)))
+<     (Prim '<= (list (Var 'a21784) (Int 35)))
+---
+>     (Prim '> (list (Var 'a21781) (Int 25)))
+>     (Prim '<= (list (Var 'a21781) (Int 35)))
+540c540
+<    (Prim '+ (list (Var 'a21784) (Int 20)))
+---
+>    (Prim '+ (list (Var 'a21781) (Int 20)))
+543c543
+<      (Prim '< (list (Var 'a21784) (Int 10)))
+---
+>      (Prim '< (list (Var 'a21781) (Int 10)))
+545,547c545,547
+<      (Prim '> (list (Var 'a21784) (Int 40))))
+<     (Prim '- (list (Var 'a21784) (Int 10)))
+<     (Prim '+ (list (Var 'a21784) (Int 10)))))))
+---
+>      (Prim '> (list (Var 'a21781) (Int 40))))
+>     (Prim '- (list (Var 'a21781) (Int 10)))
+>     (Prim '+ (list (Var 'a21781) (Int 10)))))))
+663c663
+<   'a21785
+---
+>   'a21782
+667,668c667,668
+<     (Prim '> (list (Var 'a21785) (Int 25)))
+<     (Prim '<= (list (Var 'a21785) (Int 35)))
+---
+>     (Prim '> (list (Var 'a21782) (Int 25)))
+>     (Prim '<= (list (Var 'a21782) (Int 35)))
+670c670
+<    (Prim '+ (list (Var 'a21785) (Int 20)))
+---
+>    (Prim '+ (list (Var 'a21782) (Int 20)))
+673c673
+<      (Prim '< (list (Var 'a21785) (Int 10)))
+---
+>      (Prim '< (list (Var 'a21782) (Int 10)))
+675,677c675,677
+<      (Prim '> (list (Var 'a21785) (Int 40))))
+<     (Prim '- (list (Var 'a21785) (Int 10)))
+<     (Prim '+ (list (Var 'a21785) (Int 10)))))))
+---
+>      (Prim '> (list (Var 'a21782) (Int 40))))
+>     (Prim '- (list (Var 'a21782) (Int 10)))
+>     (Prim '+ (list (Var 'a21782) (Int 10)))))))
+687c687
+<   'a21785
+---
+>   'a21782
+691,692c691,692
+<     (Prim '> (list (Var 'a21785) (Int 25)))
+<     (Prim '<= (list (Var 'a21785) (Int 35)))
+---
+>     (Prim '> (list (Var 'a21782) (Int 25)))
+>     (Prim '<= (list (Var 'a21782) (Int 35)))
+694c694
+<    (Prim '+ (list (Var 'a21785) (Int 20)))
+---
+>    (Prim '+ (list (Var 'a21782) (Int 20)))
+697c697
+<      (Prim '< (list (Var 'a21785) (Int 10)))
+---
+>      (Prim '< (list (Var 'a21782) (Int 10)))
+699,701c699,701
+<      (Prim '> (list (Var 'a21785) (Int 40))))
+<     (Prim '- (list (Var 'a21785) (Int 10)))
+<     (Prim '+ (list (Var 'a21785) (Int 10)))))))
+---
+>      (Prim '> (list (Var 'a21782) (Int 40))))
+>     (Prim '- (list (Var 'a21782) (Int 10)))
+>     (Prim '+ (list (Var 'a21782) (Int 10)))))))
+724c724
+<   'a21785
+---
+>   'a21782
+728,729c728,729
+<     (Prim '> (list (Var 'a21785) (Int 25)))
+<     (Prim '<= (list (Var 'a21785) (Int 35)))
+---
+>     (Prim '> (list (Var 'a21782) (Int 25)))
+>     (Prim '<= (list (Var 'a21782) (Int 35)))
+731c731
+<    (Prim '+ (list (Var 'a21785) (Int 20)))
+---
+>    (Prim '+ (list (Var 'a21782) (Int 20)))
+734c734
+<      (Prim '< (list (Var 'a21785) (Int 10)))
+---
+>      (Prim '< (list (Var 'a21782) (Int 10)))
+736,738c736,738
+<      (Prim '> (list (Var 'a21785) (Int 40))))
+<     (Prim '- (list (Var 'a21785) (Int 10)))
+<     (Prim '+ (list (Var 'a21785) (Int 10)))))))
+---
+>      (Prim '> (list (Var 'a21782) (Int 40))))
+>     (Prim '- (list (Var 'a21782) (Int 10)))
+>     (Prim '+ (list (Var 'a21782) (Int 10)))))))
+748c748
+<   'a21785
+---
+>   'a21782
+752,753c752,753
+<     (Prim '> (list (Var 'a21785) (Int 25)))
+<     (Prim '<= (list (Var 'a21785) (Int 35)))
+---
+>     (Prim '> (list (Var 'a21782) (Int 25)))
+>     (Prim '<= (list (Var 'a21782) (Int 35)))
+755c755
+<    (Prim '+ (list (Var 'a21785) (Int 20)))
+---
+>    (Prim '+ (list (Var 'a21782) (Int 20)))
+758c758
+<      (Prim '< (list (Var 'a21785) (Int 10)))
+---
+>      (Prim '< (list (Var 'a21782) (Int 10)))
+760,762c760,762
+<      (Prim '> (list (Var 'a21785) (Int 40))))
+<     (Prim '- (list (Var 'a21785) (Int 10)))
+<     (Prim '+ (list (Var 'a21785) (Int 10)))))))
+---
+>      (Prim '> (list (Var 'a21782) (Int 40))))
+>     (Prim '- (list (Var 'a21782) (Int 10)))
+>     (Prim '+ (list (Var 'a21782) (Int 10)))))))
+878c878
+<   'a21786
+---
+>   'a21783
+882,883c882,883
+<     (Prim '> (list (Var 'a21786) (Int 25)))
+<     (Prim '<= (list (Var 'a21786) (Int 35)))
+---
+>     (Prim '> (list (Var 'a21783) (Int 25)))
+>     (Prim '<= (list (Var 'a21783) (Int 35)))
+885c885
+<    (Prim '+ (list (Var 'a21786) (Int 20)))
+---
+>    (Prim '+ (list (Var 'a21783) (Int 20)))
+888c888
+<      (Prim '< (list (Var 'a21786) (Int 10)))
+---
+>      (Prim '< (list (Var 'a21783) (Int 10)))
+890,892c890,892
+<      (Prim '> (list (Var 'a21786) (Int 40))))
+<     (Prim '- (list (Var 'a21786) (Int 10)))
+<     (Prim '+ (list (Var 'a21786) (Int 10)))))))
+---
+>      (Prim '> (list (Var 'a21783) (Int 40))))
+>     (Prim '- (list (Var 'a21783) (Int 10)))
+>     (Prim '+ (list (Var 'a21783) (Int 10)))))))
+902c902
+<   'a21786
+---
+>   'a21783
+906,907c906,907
+<     (Prim '> (list (Var 'a21786) (Int 25)))
+<     (Prim '<= (list (Var 'a21786) (Int 35)))
+---
+>     (Prim '> (list (Var 'a21783) (Int 25)))
+>     (Prim '<= (list (Var 'a21783) (Int 35)))
+909c909
+<    (Prim '+ (list (Var 'a21786) (Int 20)))
+---
+>    (Prim '+ (list (Var 'a21783) (Int 20)))
+912c912
+<      (Prim '< (list (Var 'a21786) (Int 10)))
+---
+>      (Prim '< (list (Var 'a21783) (Int 10)))
+914,916c914,916
+<      (Prim '> (list (Var 'a21786) (Int 40))))
+<     (Prim '- (list (Var 'a21786) (Int 10)))
+<     (Prim '+ (list (Var 'a21786) (Int 10)))))))
+---
+>      (Prim '> (list (Var 'a21783) (Int 40))))
+>     (Prim '- (list (Var 'a21783) (Int 10)))
+>     (Prim '+ (list (Var 'a21783) (Int 10)))))))
+939c939
+<   'a21786
+---
+>   'a21783
+943,944c943,944
+<     (Prim '> (list (Var 'a21786) (Int 25)))
+<     (Prim '<= (list (Var 'a21786) (Int 35)))
+---
+>     (Prim '> (list (Var 'a21783) (Int 25)))
+>     (Prim '<= (list (Var 'a21783) (Int 35)))
+946c946
+<    (Prim '+ (list (Var 'a21786) (Int 20)))
+---
+>    (Prim '+ (list (Var 'a21783) (Int 20)))
+949c949
+<      (Prim '< (list (Var 'a21786) (Int 10)))
+---
+>      (Prim '< (list (Var 'a21783) (Int 10)))
+951,953c951,953
+<      (Prim '> (list (Var 'a21786) (Int 40))))
+<     (Prim '- (list (Var 'a21786) (Int 10)))
+<     (Prim '+ (list (Var 'a21786) (Int 10)))))))
+---
+>      (Prim '> (list (Var 'a21783) (Int 40))))
+>     (Prim '- (list (Var 'a21783) (Int 10)))
+>     (Prim '+ (list (Var 'a21783) (Int 10)))))))
+963c963
+<   'a21786
+---
+>   'a21783
+967,968c967,968
+<     (Prim '> (list (Var 'a21786) (Int 25)))
+<     (Prim '<= (list (Var 'a21786) (Int 35)))
+---
+>     (Prim '> (list (Var 'a21783) (Int 25)))
+>     (Prim '<= (list (Var 'a21783) (Int 35)))
+970c970
+<    (Prim '+ (list (Var 'a21786) (Int 20)))
+---
+>    (Prim '+ (list (Var 'a21783) (Int 20)))
+973c973
+<      (Prim '< (list (Var 'a21786) (Int 10)))
+---
+>      (Prim '< (list (Var 'a21783) (Int 10)))
+975,977c975,977
+<      (Prim '> (list (Var 'a21786) (Int 40))))
+<     (Prim '- (list (Var 'a21786) (Int 10)))
+<     (Prim '+ (list (Var 'a21786) (Int 10)))))))
+---
+>      (Prim '> (list (Var 'a21783) (Int 40))))
+>     (Prim '- (list (Var 'a21783) (Int 10)))
+>     (Prim '+ (list (Var 'a21783) (Int 10)))))))
+1093c1093
+<   'a21787
+---
+>   'a21784
+1097,1098c1097,1098
+<     (Prim '> (list (Var 'a21787) (Prim 'read '())))
+<     (Prim '<= (list (Var 'a21787) (Prim 'read '())))
+---
+>     (Prim '> (list (Var 'a21784) (Prim 'read '())))
+>     (Prim '<= (list (Var 'a21784) (Prim 'read '())))
+1100c1100
+<    (Prim '+ (list (Var 'a21787) (Int 20)))
+---
+>    (Prim '+ (list (Var 'a21784) (Int 20)))
+1103c1103
+<      (Prim '< (list (Var 'a21787) (Int 10)))
+---
+>      (Prim '< (list (Var 'a21784) (Int 10)))
+1105,1107c1105,1107
+<      (Prim '> (list (Var 'a21787) (Int 40))))
+<     (Prim '- (list (Var 'a21787) (Int 10)))
+<     (Prim '+ (list (Var 'a21787) (Int 10)))))))
+---
+>      (Prim '> (list (Var 'a21784) (Int 40))))
+>     (Prim '- (list (Var 'a21784) (Int 10)))
+>     (Prim '+ (list (Var 'a21784) (Int 10)))))))
+1117c1117
+<   'a21787
+---
+>   'a21784
+1121,1122c1121,1122
+<     (Prim '> (list (Var 'a21787) (Prim 'read '())))
+<     (Prim '<= (list (Var 'a21787) (Prim 'read '())))
+---
+>     (Prim '> (list (Var 'a21784) (Prim 'read '())))
+>     (Prim '<= (list (Var 'a21784) (Prim 'read '())))
+1124c1124
+<    (Prim '+ (list (Var 'a21787) (Int 20)))
+---
+>    (Prim '+ (list (Var 'a21784) (Int 20)))
+1127c1127
+<      (Prim '< (list (Var 'a21787) (Int 10)))
+---
+>      (Prim '< (list (Var 'a21784) (Int 10)))
+1129,1131c1129,1131
+<      (Prim '> (list (Var 'a21787) (Int 40))))
+<     (Prim '- (list (Var 'a21787) (Int 10)))
+<     (Prim '+ (list (Var 'a21787) (Int 10)))))))
+---
+>      (Prim '> (list (Var 'a21784) (Int 40))))
+>     (Prim '- (list (Var 'a21784) (Int 10)))
+>     (Prim '+ (list (Var 'a21784) (Int 10)))))))
+1154c1154
+<   'a21787
+---
+>   'a21784
+1159c1159
+<      'tmp21788
+---
+>      'tmp21785
+1161c1161
+<      (Prim '> (list (Var 'a21787) (Var 'tmp21788))))
+---
+>      (Prim '> (list (Var 'a21784) (Var 'tmp21785))))
+1163c1163
+<      'tmp21789
+---
+>      'tmp21786
+1165c1165
+<      (Prim '<= (list (Var 'a21787) (Var 'tmp21789))))
+---
+>      (Prim '<= (list (Var 'a21784) (Var 'tmp21786))))
+1167c1167
+<    (Prim '+ (list (Var 'a21787) (Int 20)))
+---
+>    (Prim '+ (list (Var 'a21784) (Int 20)))
+1170c1170
+<      (Prim '< (list (Var 'a21787) (Int 10)))
+---
+>      (Prim '< (list (Var 'a21784) (Int 10)))
+1172,1174c1172,1174
+<      (Prim '> (list (Var 'a21787) (Int 40))))
+<     (Prim '- (list (Var 'a21787) (Int 10)))
+<     (Prim '+ (list (Var 'a21787) (Int 10)))))))
+---
+>      (Prim '> (list (Var 'a21784) (Int 40))))
+>     (Prim '- (list (Var 'a21784) (Int 10)))
+>     (Prim '+ (list (Var 'a21784) (Int 10)))))))
+1184c1184
+<   'a21787
+---
+>   'a21784
+1189c1189
+<      'tmp21788
+---
+>      'tmp21785
+1191c1191
+<      (Prim '> (list (Var 'a21787) (Var 'tmp21788))))
+---
+>      (Prim '> (list (Var 'a21784) (Var 'tmp21785))))
+1193c1193
+<      'tmp21789
+---
+>      'tmp21786
+1195c1195
+<      (Prim '<= (list (Var 'a21787) (Var 'tmp21789))))
+---
+>      (Prim '<= (list (Var 'a21784) (Var 'tmp21786))))
+1197c1197
+<    (Prim '+ (list (Var 'a21787) (Int 20)))
+---
+>    (Prim '+ (list (Var 'a21784) (Int 20)))
+1200c1200
+<      (Prim '< (list (Var 'a21787) (Int 10)))
+---
+>      (Prim '< (list (Var 'a21784) (Int 10)))
+1202,1204c1202,1204
+<      (Prim '> (list (Var 'a21787) (Int 40))))
+<     (Prim '- (list (Var 'a21787) (Int 10)))
+<     (Prim '+ (list (Var 'a21787) (Int 10)))))))
+---
+>      (Prim '> (list (Var 'a21784) (Int 40))))
+>     (Prim '- (list (Var 'a21784) (Int 10)))
+>     (Prim '+ (list (Var 'a21784) (Int 10)))))))
+1264c1264
+< (Program '() (Let 'x21790 (Bool #f) (Int 42)))
+---
+> (Program '() (Let 'x21787 (Bool #f) (Int 42)))
+1271c1271
+< (Program '() (Let 'x21790 (Bool #f) (Int 42)))
+---
+> (Program '() (Let 'x21787 (Bool #f) (Int 42)))
+1291c1291
+< (Program '() (Let 'x21790 (Bool #f) (Int 42)))
+---
+> (Program '() (Let 'x21787 (Bool #f) (Int 42)))
+1298c1298
+< (Program '() (Let 'x21790 (Bool #f) (Int 42)))
+---
+> (Program '() (Let 'x21787 (Bool #f) (Int 42)))
+1385c1385
+<   'x21791
+---
+>   'x21788
+1387c1387
+<    'x21792
+---
+>    'x21789
+1389,1390c1389,1390
+<    (Let 'y21793 (Prim 'read '()) (Prim '> (list (Var 'x21792) (Var 'y21793)))))
+<   (If (Prim 'not (list (Var 'x21791))) (Int 0) (Int 1))))
+---
+>    (Let 'y21790 (Prim 'read '()) (Prim '> (list (Var 'x21789) (Var 'y21790)))))
+>   (If (Prim 'not (list (Var 'x21788))) (Int 0) (Int 1))))
+1400c1400
+<   'x21791
+---
+>   'x21788
+1402c1402
+<    'x21792
+---
+>    'x21789
+1404,1405c1404,1405
+<    (Let 'y21793 (Prim 'read '()) (Prim '> (list (Var 'x21792) (Var 'y21793)))))
+<   (If (Prim 'not (list (Var 'x21791))) (Int 0) (Int 1))))
+---
+>    (Let 'y21790 (Prim 'read '()) (Prim '> (list (Var 'x21789) (Var 'y21790)))))
+>   (If (Prim 'not (list (Var 'x21788))) (Int 0) (Int 1))))
+1428c1428
+<   'x21791
+---
+>   'x21788
+1430c1430
+<    'x21792
+---
+>    'x21789
+1432,1433c1432,1433
+<    (Let 'y21793 (Prim 'read '()) (Prim '> (list (Var 'x21792) (Var 'y21793)))))
+<   (If (Prim 'not (list (Var 'x21791))) (Int 0) (Int 1))))
+---
+>    (Let 'y21790 (Prim 'read '()) (Prim '> (list (Var 'x21789) (Var 'y21790)))))
+>   (If (Prim 'not (list (Var 'x21788))) (Int 0) (Int 1))))
+1443c1443
+<   'x21791
+---
+>   'x21788
+1445c1445
+<    'x21792
+---
+>    'x21789
+1447,1448c1447,1448
+<    (Let 'y21793 (Prim 'read '()) (Prim '> (list (Var 'x21792) (Var 'y21793)))))
+<   (If (Prim 'not (list (Var 'x21791))) (Int 0) (Int 1))))
+---
+>    (Let 'y21790 (Prim 'read '()) (Prim '> (list (Var 'x21789) (Var 'y21790)))))
+>   (If (Prim 'not (list (Var 'x21788))) (Int 0) (Int 1))))
+1600c1600
+<     'tmp21794
+---
+>     'tmp21791
+1602c1602
+<      'tmp21795
+---
+>      'tmp21792
+1604c1604
+<      (Prim '- (list (Int 5) (Var 'tmp21795))))
+---
+>      (Prim '- (list (Int 5) (Var 'tmp21792))))
+1606c1606
+<      'tmp21796
+---
+>      'tmp21793
+1608c1608
+<       'tmp21797
+---
+>       'tmp21794
+1611c1611
+<        'tmp21798
+---
+>        'tmp21795
+1613,1614c1613,1614
+<        (Prim '- (list (Var 'tmp21797) (Var 'tmp21798)))))
+<      (Prim '> (list (Var 'tmp21794) (Var 'tmp21796)))))
+---
+>        (Prim '- (list (Var 'tmp21794) (Var 'tmp21795)))))
+>      (Prim '> (list (Var 'tmp21791) (Var 'tmp21793)))))
+1618c1618
+<    'tmp21799
+---
+>    'tmp21796
+1621c1621
+<     'tmp21800
+---
+>     'tmp21797
+1623c1623
+<     (Prim '+ (list (Var 'tmp21799) (Var 'tmp21800)))))
+---
+>     (Prim '+ (list (Var 'tmp21796) (Var 'tmp21797)))))
+1625c1625
+<    'tmp21801
+---
+>    'tmp21798
+1628c1628
+<     'tmp21802
+---
+>     'tmp21799
+1630c1630
+<     (Prim '+ (list (Var 'tmp21801) (Var 'tmp21802)))))))
+---
+>     (Prim '+ (list (Var 'tmp21798) (Var 'tmp21799)))))))
+1642c1642
+<     'tmp21794
+---
+>     'tmp21791
+1644c1644
+<      'tmp21795
+---
+>      'tmp21792
+1646c1646
+<      (Prim '- (list (Int 5) (Var 'tmp21795))))
+---
+>      (Prim '- (list (Int 5) (Var 'tmp21792))))
+1648c1648
+<      'tmp21796
+---
+>      'tmp21793
+1650c1650
+<       'tmp21797
+---
+>       'tmp21794
+1653c1653
+<        'tmp21798
+---
+>        'tmp21795
+1655,1656c1655,1656
+<        (Prim '- (list (Var 'tmp21797) (Var 'tmp21798)))))
+<      (Prim '> (list (Var 'tmp21794) (Var 'tmp21796)))))
+---
+>        (Prim '- (list (Var 'tmp21794) (Var 'tmp21795)))))
+>      (Prim '> (list (Var 'tmp21791) (Var 'tmp21793)))))
+1660c1660
+<    'tmp21799
+---
+>    'tmp21796
+1663c1663
+<     'tmp21800
+---
+>     'tmp21797
+1665c1665
+<     (Prim '+ (list (Var 'tmp21799) (Var 'tmp21800)))))
+---
+>     (Prim '+ (list (Var 'tmp21796) (Var 'tmp21797)))))
+1667c1667
+<    'tmp21801
+---
+>    'tmp21798
+1670c1670
+<     'tmp21802
+---
+>     'tmp21799
+1672c1672
+<     (Prim '+ (list (Var 'tmp21801) (Var 'tmp21802)))))))
+---
+>     (Prim '+ (list (Var 'tmp21798) (Var 'tmp21799)))))))
+1918c1918
+<    'x21803
+---
+>    'x21800
+1921c1921
+<     'y21804
+---
+>     'y21801
+1925,1926c1925,1926
+<       (Var 'x21803)
+<       (Prim '- (list (Var 'x21803) (Prim '- (list (Var 'x21803)))))))
+---
+>       (Var 'x21800)
+>       (Prim '- (list (Var 'x21800) (Prim '- (list (Var 'x21800)))))))
+1933c1933
+<         (Var 'x21803)
+---
+>         (Var 'x21800)
+1935c1935
+<          'z21805
+---
+>          'z21802
+1937,1938c1937,1938
+<          (Prim '+ (list (Int 5) (Var 'z21805))))))
+<       (Prim '- (list (Int 3) (Var 'x21803)))))))
+---
+>          (Prim '+ (list (Int 5) (Var 'z21802))))))
+>       (Prim '- (list (Int 3) (Var 'x21800)))))))
+1940c1940
+<    'x21806
+---
+>    'x21803
+1943c1943
+<     'y21807
+---
+>     'y21804
+1947,1948c1947,1948
+<       (Var 'x21806)
+<       (Prim '- (list (Var 'x21806) (Prim '- (list (Var 'x21806)))))))
+---
+>       (Var 'x21803)
+>       (Prim '- (list (Var 'x21803) (Prim '- (list (Var 'x21803)))))))
+1955c1955
+<         (Var 'x21806)
+---
+>         (Var 'x21803)
+1957c1957
+<          'z21808
+---
+>          'z21805
+1959,1960c1959,1960
+<          (Prim '+ (list (Int 5) (Var 'z21808))))))
+<       (Prim '- (list (Var 'x21806) (Int 4)))))))))
+---
+>          (Prim '+ (list (Int 5) (Var 'z21805))))))
+>       (Prim '- (list (Var 'x21803) (Int 4)))))))))
+1985c1985
+<    'x21803
+---
+>    'x21800
+1988c1988
+<     'y21804
+---
+>     'y21801
+1992,1993c1992,1993
+<       (Var 'x21803)
+<       (Prim '- (list (Var 'x21803) (Prim '- (list (Var 'x21803)))))))
+---
+>       (Var 'x21800)
+>       (Prim '- (list (Var 'x21800) (Prim '- (list (Var 'x21800)))))))
+2000c2000
+<         (Var 'x21803)
+---
+>         (Var 'x21800)
+2002c2002
+<          'z21805
+---
+>          'z21802
+2004,2005c2004,2005
+<          (Prim '+ (list (Int 5) (Var 'z21805))))))
+<       (Prim '- (list (Int 3) (Var 'x21803)))))))
+---
+>          (Prim '+ (list (Int 5) (Var 'z21802))))))
+>       (Prim '- (list (Int 3) (Var 'x21800)))))))
+2007c2007
+<    'x21806
+---
+>    'x21803
+2010c2010
+<     'y21807
+---
+>     'y21804
+2014,2015c2014,2015
+<       (Var 'x21806)
+<       (Prim '- (list (Var 'x21806) (Prim '- (list (Var 'x21806)))))))
+---
+>       (Var 'x21803)
+>       (Prim '- (list (Var 'x21803) (Prim '- (list (Var 'x21803)))))))
+2022c2022
+<         (Var 'x21806)
+---
+>         (Var 'x21803)
+2024c2024
+<          'z21808
+---
+>          'z21805
+2026,2027c2026,2027
+<          (Prim '+ (list (Int 5) (Var 'z21808))))))
+<       (Prim '- (list (Var 'x21806) (Int 4)))))))))
+---
+>          (Prim '+ (list (Int 5) (Var 'z21805))))))
+>       (Prim '- (list (Var 'x21803) (Int 4)))))))))
+2052c2052
+<     'tmp21809
+---
+>     'tmp21806
+2054c2054
+<      'tmp21810
+---
+>      'tmp21807
+2056c2056
+<      (Prim '- (list (Int 5) (Var 'tmp21810))))
+---
+>      (Prim '- (list (Int 5) (Var 'tmp21807))))
+2058c2058
+<      'tmp21811
+---
+>      'tmp21808
+2060c2060
+<       'tmp21812
+---
+>       'tmp21809
+2063c2063
+<        'tmp21813
+---
+>        'tmp21810
+2065,2066c2065,2066
+<        (Prim '- (list (Var 'tmp21812) (Var 'tmp21813)))))
+<      (Prim '> (list (Var 'tmp21809) (Var 'tmp21811)))))
+---
+>        (Prim '- (list (Var 'tmp21809) (Var 'tmp21810)))))
+>      (Prim '> (list (Var 'tmp21806) (Var 'tmp21808)))))
+2076c2076
+<    'x21803
+---
+>    'x21800
+2078c2078
+<     'tmp21814
+---
+>     'tmp21811
+2081c2081
+<      'tmp21815
+---
+>      'tmp21812
+2083c2083
+<      (Prim '+ (list (Var 'tmp21814) (Var 'tmp21815)))))
+---
+>      (Prim '+ (list (Var 'tmp21811) (Var 'tmp21812)))))
+2085c2085
+<     'y21804
+---
+>     'y21801
+2087c2087
+<      'tmp21816
+---
+>      'tmp21813
+2089,2092c2089,2092
+<       'tmp21817
+<       (Prim '- (list (Var 'x21803)))
+<       (Prim '- (list (Var 'x21803) (Var 'tmp21817))))
+<      (Prim '+ (list (Var 'x21803) (Var 'tmp21816))))
+---
+>       'tmp21814
+>       (Prim '- (list (Var 'x21800)))
+>       (Prim '- (list (Var 'x21800) (Var 'tmp21814))))
+>      (Prim '+ (list (Var 'x21800) (Var 'tmp21813))))
+2094c2094
+<      'tmp21818
+---
+>      'tmp21815
+2096c2096
+<       'tmp21819
+---
+>       'tmp21816
+2098c2098
+<        'z21805
+---
+>        'z21802
+2100c2100
+<         'tmp21820
+---
+>         'tmp21817
+2102,2108c2102,2108
+<         (Prim '+ (list (Int 10) (Var 'tmp21820))))
+<        (Prim '+ (list (Int 5) (Var 'z21805))))
+<       (Prim '+ (list (Var 'x21803) (Var 'tmp21819))))
+<      (Let
+<       'tmp21821
+<       (Prim '- (list (Int 3) (Var 'x21803)))
+<       (Prim '+ (list (Var 'tmp21818) (Var 'tmp21821)))))))
+---
+>         (Prim '+ (list (Int 10) (Var 'tmp21817))))
+>        (Prim '+ (list (Int 5) (Var 'z21802))))
+>       (Prim '+ (list (Var 'x21800) (Var 'tmp21816))))
+>      (Let
+>       'tmp21818
+>       (Prim '- (list (Int 3) (Var 'x21800)))
+>       (Prim '+ (list (Var 'tmp21815) (Var 'tmp21818)))))))
+2110c2110
+<    'x21806
+---
+>    'x21803
+2112c2112
+<     'tmp21822
+---
+>     'tmp21819
+2115c2115
+<      'tmp21823
+---
+>      'tmp21820
+2117c2117
+<      (Prim '+ (list (Var 'tmp21822) (Var 'tmp21823)))))
+---
+>      (Prim '+ (list (Var 'tmp21819) (Var 'tmp21820)))))
+2119c2119
+<     'y21807
+---
+>     'y21804
+2121c2121
+<      'tmp21824
+---
+>      'tmp21821
+2123,2126c2123,2126
+<       'tmp21825
+<       (Prim '- (list (Var 'x21806)))
+<       (Prim '- (list (Var 'x21806) (Var 'tmp21825))))
+<      (Prim '+ (list (Var 'x21806) (Var 'tmp21824))))
+---
+>       'tmp21822
+>       (Prim '- (list (Var 'x21803)))
+>       (Prim '- (list (Var 'x21803) (Var 'tmp21822))))
+>      (Prim '+ (list (Var 'x21803) (Var 'tmp21821))))
+2128c2128
+<      'tmp21826
+---
+>      'tmp21823
+2130c2130
+<       'tmp21827
+---
+>       'tmp21824
+2132c2132
+<        'z21808
+---
+>        'z21805
+2134c2134
+<         'tmp21828
+---
+>         'tmp21825
+2136,2138c2136,2138
+<         (Prim '+ (list (Int 10) (Var 'tmp21828))))
+<        (Prim '+ (list (Int 5) (Var 'z21808))))
+<       (Prim '+ (list (Var 'x21806) (Var 'tmp21827))))
+---
+>         (Prim '+ (list (Int 10) (Var 'tmp21825))))
+>        (Prim '+ (list (Int 5) (Var 'z21805))))
+>       (Prim '+ (list (Var 'x21803) (Var 'tmp21824))))
+2140,2142c2140,2142
+<       'tmp21829
+<       (Prim '- (list (Var 'x21806) (Int 4)))
+<       (Prim '+ (list (Var 'tmp21826) (Var 'tmp21829)))))))))
+---
+>       'tmp21826
+>       (Prim '- (list (Var 'x21803) (Int 4)))
+>       (Prim '+ (list (Var 'tmp21823) (Var 'tmp21826)))))))))
+2154c2154
+<     'tmp21809
+---
+>     'tmp21806
+2156c2156
+<      'tmp21810
+---
+>      'tmp21807
+2158c2158
+<      (Prim '- (list (Int 5) (Var 'tmp21810))))
+---
+>      (Prim '- (list (Int 5) (Var 'tmp21807))))
+2160c2160
+<      'tmp21811
+---
+>      'tmp21808
+2162c2162
+<       'tmp21812
+---
+>       'tmp21809
+2165c2165
+<        'tmp21813
+---
+>        'tmp21810
+2167,2168c2167,2168
+<        (Prim '- (list (Var 'tmp21812) (Var 'tmp21813)))))
+<      (Prim '> (list (Var 'tmp21809) (Var 'tmp21811)))))
+---
+>        (Prim '- (list (Var 'tmp21809) (Var 'tmp21810)))))
+>      (Prim '> (list (Var 'tmp21806) (Var 'tmp21808)))))
+2178c2178
+<    'x21803
+---
+>    'x21800
+2180c2180
+<     'tmp21814
+---
+>     'tmp21811
+2183c2183
+<      'tmp21815
+---
+>      'tmp21812
+2185c2185
+<      (Prim '+ (list (Var 'tmp21814) (Var 'tmp21815)))))
+---
+>      (Prim '+ (list (Var 'tmp21811) (Var 'tmp21812)))))
+2187c2187
+<     'y21804
+---
+>     'y21801
+2189c2189
+<      'tmp21816
+---
+>      'tmp21813
+2191,2194c2191,2194
+<       'tmp21817
+<       (Prim '- (list (Var 'x21803)))
+<       (Prim '- (list (Var 'x21803) (Var 'tmp21817))))
+<      (Prim '+ (list (Var 'x21803) (Var 'tmp21816))))
+---
+>       'tmp21814
+>       (Prim '- (list (Var 'x21800)))
+>       (Prim '- (list (Var 'x21800) (Var 'tmp21814))))
+>      (Prim '+ (list (Var 'x21800) (Var 'tmp21813))))
+2196c2196
+<      'tmp21818
+---
+>      'tmp21815
+2198c2198
+<       'tmp21819
+---
+>       'tmp21816
+2200c2200
+<        'z21805
+---
+>        'z21802
+2202c2202
+<         'tmp21820
+---
+>         'tmp21817
+2204,2210c2204,2210
+<         (Prim '+ (list (Int 10) (Var 'tmp21820))))
+<        (Prim '+ (list (Int 5) (Var 'z21805))))
+<       (Prim '+ (list (Var 'x21803) (Var 'tmp21819))))
+<      (Let
+<       'tmp21821
+<       (Prim '- (list (Int 3) (Var 'x21803)))
+<       (Prim '+ (list (Var 'tmp21818) (Var 'tmp21821)))))))
+---
+>         (Prim '+ (list (Int 10) (Var 'tmp21817))))
+>        (Prim '+ (list (Int 5) (Var 'z21802))))
+>       (Prim '+ (list (Var 'x21800) (Var 'tmp21816))))
+>      (Let
+>       'tmp21818
+>       (Prim '- (list (Int 3) (Var 'x21800)))
+>       (Prim '+ (list (Var 'tmp21815) (Var 'tmp21818)))))))
+2212c2212
+<    'x21806
+---
+>    'x21803
+2214c2214
+<     'tmp21822
+---
+>     'tmp21819
+2217c2217
+<      'tmp21823
+---
+>      'tmp21820
+2219c2219
+<      (Prim '+ (list (Var 'tmp21822) (Var 'tmp21823)))))
+---
+>      (Prim '+ (list (Var 'tmp21819) (Var 'tmp21820)))))
+2221c2221
+<     'y21807
+---
+>     'y21804
+2223c2223
+<      'tmp21824
+---
+>      'tmp21821
+2225,2228c2225,2228
+<       'tmp21825
+<       (Prim '- (list (Var 'x21806)))
+<       (Prim '- (list (Var 'x21806) (Var 'tmp21825))))
+<      (Prim '+ (list (Var 'x21806) (Var 'tmp21824))))
+---
+>       'tmp21822
+>       (Prim '- (list (Var 'x21803)))
+>       (Prim '- (list (Var 'x21803) (Var 'tmp21822))))
+>      (Prim '+ (list (Var 'x21803) (Var 'tmp21821))))
+2230c2230
+<      'tmp21826
+---
+>      'tmp21823
+2232c2232
+<       'tmp21827
+---
+>       'tmp21824
+2234c2234
+<        'z21808
+---
+>        'z21805
+2236c2236
+<         'tmp21828
+---
+>         'tmp21825
+2238,2244c2238,2244
+<         (Prim '+ (list (Int 10) (Var 'tmp21828))))
+<        (Prim '+ (list (Int 5) (Var 'z21808))))
+<       (Prim '+ (list (Var 'x21806) (Var 'tmp21827))))
+<      (Let
+<       'tmp21829
+<       (Prim '- (list (Var 'x21806) (Int 4)))
+<       (Prim '+ (list (Var 'tmp21826) (Var 'tmp21829)))))))))
+---
+>         (Prim '+ (list (Int 10) (Var 'tmp21825))))
+>        (Prim '+ (list (Int 5) (Var 'z21805))))
+>       (Prim '+ (list (Var 'x21803) (Var 'tmp21824))))
+>      (Let
+>       'tmp21826
+>       (Prim '- (list (Var 'x21803) (Int 4)))
+>       (Prim '+ (list (Var 'tmp21823) (Var 'tmp21826)))))))))
+2482,2483c2482,2483
+<     (Let 'x21830 (Bool #t) (If (Var 'x21830) (Bool #t) (Var 'x21830)))
+<     (Let 'x21831 (Bool #t) (Prim 'not (list (Var 'x21831))))
+---
+>     (Let 'x21827 (Bool #t) (If (Var 'x21827) (Bool #t) (Var 'x21827)))
+>     (Let 'x21828 (Bool #t) (Prim 'not (list (Var 'x21828))))
+2489c2489
+<      'x21832
+---
+>      'x21829
+2491c2491
+<      (If (Var 'x21832) (Bool #t) (Prim 'not (list (Var 'x21832)))))))
+---
+>      (If (Var 'x21829) (Bool #t) (Prim 'not (list (Var 'x21829)))))))
+2493c2493
+<    'x21833
+---
+>    'x21830
+2496c2496
+<     'y21834
+---
+>     'y21831
+2500,2501c2500,2501
+<       (Var 'x21833)
+<       (Prim '- (list (Var 'x21833) (Prim '- (list (Var 'x21833)))))))
+---
+>       (Var 'x21830)
+>       (Prim '- (list (Var 'x21830) (Prim '- (list (Var 'x21830)))))))
+2508c2508
+<         (Var 'x21833)
+---
+>         (Var 'x21830)
+2510c2510
+<          'z21835
+---
+>          'z21832
+2512,2513c2512,2513
+<          (Prim '+ (list (Int 5) (Var 'z21835))))))
+<       (Prim '- (list (Int 3) (Var 'x21833)))))))
+---
+>          (Prim '+ (list (Int 5) (Var 'z21832))))))
+>       (Prim '- (list (Int 3) (Var 'x21830)))))))
+2515c2515
+<    'x21836
+---
+>    'x21833
+2518c2518
+<     'y21837
+---
+>     'y21834
+2522,2523c2522,2523
+<       (Var 'x21836)
+<       (Prim '- (list (Var 'x21836) (Prim '- (list (Var 'x21836)))))))
+---
+>       (Var 'x21833)
+>       (Prim '- (list (Var 'x21833) (Prim '- (list (Var 'x21833)))))))
+2530c2530
+<         (Var 'x21836)
+---
+>         (Var 'x21833)
+2532c2532
+<          'z21838
+---
+>          'z21835
+2534,2535c2534,2535
+<          (Prim '+ (list (Int 5) (Var 'z21838))))))
+<       (Prim '- (list (Int 4) (Var 'x21836)))))))))
+---
+>          (Prim '+ (list (Int 5) (Var 'z21835))))))
+>       (Prim '- (list (Int 4) (Var 'x21833)))))))))
+2552,2553c2552,2553
+<     (Let 'x21830 (Bool #t) (If (Var 'x21830) (Bool #t) (Var 'x21830)))
+<     (Let 'x21831 (Bool #t) (Prim 'not (list (Var 'x21831))))
+---
+>     (Let 'x21827 (Bool #t) (If (Var 'x21827) (Bool #t) (Var 'x21827)))
+>     (Let 'x21828 (Bool #t) (Prim 'not (list (Var 'x21828))))
+2559c2559
+<      'x21832
+---
+>      'x21829
+2561c2561
+<      (If (Var 'x21832) (Bool #t) (Prim 'not (list (Var 'x21832)))))))
+---
+>      (If (Var 'x21829) (Bool #t) (Prim 'not (list (Var 'x21829)))))))
+2563c2563
+<    'x21833
+---
+>    'x21830
+2566c2566
+<     'y21834
+---
+>     'y21831
+2570,2571c2570,2571
+<       (Var 'x21833)
+<       (Prim '- (list (Var 'x21833) (Prim '- (list (Var 'x21833)))))))
+---
+>       (Var 'x21830)
+>       (Prim '- (list (Var 'x21830) (Prim '- (list (Var 'x21830)))))))
+2578c2578
+<         (Var 'x21833)
+---
+>         (Var 'x21830)
+2580c2580
+<          'z21835
+---
+>          'z21832
+2582,2583c2582,2583
+<          (Prim '+ (list (Int 5) (Var 'z21835))))))
+<       (Prim '- (list (Int 3) (Var 'x21833)))))))
+---
+>          (Prim '+ (list (Int 5) (Var 'z21832))))))
+>       (Prim '- (list (Int 3) (Var 'x21830)))))))
+2585c2585
+<    'x21836
+---
+>    'x21833
+2588c2588
+<     'y21837
+---
+>     'y21834
+2592,2593c2592,2593
+<       (Var 'x21836)
+<       (Prim '- (list (Var 'x21836) (Prim '- (list (Var 'x21836)))))))
+---
+>       (Var 'x21833)
+>       (Prim '- (list (Var 'x21833) (Prim '- (list (Var 'x21833)))))))
+2600c2600
+<         (Var 'x21836)
+---
+>         (Var 'x21833)
+2602c2602
+<          'z21838
+---
+>          'z21835
+2604,2605c2604,2605
+<          (Prim '+ (list (Int 5) (Var 'z21838))))))
+<       (Prim '- (list (Int 4) (Var 'x21836)))))))))
+---
+>          (Prim '+ (list (Int 5) (Var 'z21835))))))
+>       (Prim '- (list (Int 4) (Var 'x21833)))))))))
+2630c2630
+<     'tmp21839
+---
+>     'tmp21836
+2632c2632
+<      'tmp21840
+---
+>      'tmp21837
+2634c2634
+<      (Prim '- (list (Int 5) (Var 'tmp21840))))
+---
+>      (Prim '- (list (Int 5) (Var 'tmp21837))))
+2636c2636
+<      'tmp21841
+---
+>      'tmp21838
+2638c2638
+<       'tmp21842
+---
+>       'tmp21839
+2641c2641
+<        'tmp21843
+---
+>        'tmp21840
+2643,2644c2643,2644
+<        (Prim '- (list (Var 'tmp21842) (Var 'tmp21843)))))
+<      (Prim '> (list (Var 'tmp21839) (Var 'tmp21841)))))
+---
+>        (Prim '- (list (Var 'tmp21839) (Var 'tmp21840)))))
+>      (Prim '> (list (Var 'tmp21836) (Var 'tmp21838)))))
+2646,2647c2646,2647
+<     (Let 'x21830 (Bool #t) (If (Var 'x21830) (Bool #t) (Var 'x21830)))
+<     (Let 'x21831 (Bool #t) (Prim 'not (list (Var 'x21831))))
+---
+>     (Let 'x21827 (Bool #t) (If (Var 'x21827) (Bool #t) (Var 'x21827)))
+>     (Let 'x21828 (Bool #t) (Prim 'not (list (Var 'x21828))))
+2653c2653
+<      'x21832
+---
+>      'x21829
+2655c2655
+<      (If (Var 'x21832) (Bool #t) (Prim 'not (list (Var 'x21832)))))))
+---
+>      (If (Var 'x21829) (Bool #t) (Prim 'not (list (Var 'x21829)))))))
+2657c2657
+<    'x21833
+---
+>    'x21830
+2659c2659
+<     'tmp21844
+---
+>     'tmp21841
+2662c2662
+<      'tmp21845
+---
+>      'tmp21842
+2664c2664
+<      (Prim '+ (list (Var 'tmp21844) (Var 'tmp21845)))))
+---
+>      (Prim '+ (list (Var 'tmp21841) (Var 'tmp21842)))))
+2666c2666
+<     'y21834
+---
+>     'y21831
+2668c2668
+<      'tmp21846
+---
+>      'tmp21843
+2670,2673c2670,2673
+<       'tmp21847
+<       (Prim '- (list (Var 'x21833)))
+<       (Prim '- (list (Var 'x21833) (Var 'tmp21847))))
+<      (Prim '+ (list (Var 'x21833) (Var 'tmp21846))))
+---
+>       'tmp21844
+>       (Prim '- (list (Var 'x21830)))
+>       (Prim '- (list (Var 'x21830) (Var 'tmp21844))))
+>      (Prim '+ (list (Var 'x21830) (Var 'tmp21843))))
+2675c2675
+<      'tmp21848
+---
+>      'tmp21845
+2677c2677
+<       'tmp21849
+---
+>       'tmp21846
+2679c2679
+<        'z21835
+---
+>        'z21832
+2681c2681
+<         'tmp21850
+---
+>         'tmp21847
+2683,2689c2683,2689
+<         (Prim '+ (list (Int 10) (Var 'tmp21850))))
+<        (Prim '+ (list (Int 5) (Var 'z21835))))
+<       (Prim '+ (list (Var 'x21833) (Var 'tmp21849))))
+<      (Let
+<       'tmp21851
+<       (Prim '- (list (Int 3) (Var 'x21833)))
+<       (Prim '+ (list (Var 'tmp21848) (Var 'tmp21851)))))))
+---
+>         (Prim '+ (list (Int 10) (Var 'tmp21847))))
+>        (Prim '+ (list (Int 5) (Var 'z21832))))
+>       (Prim '+ (list (Var 'x21830) (Var 'tmp21846))))
+>      (Let
+>       'tmp21848
+>       (Prim '- (list (Int 3) (Var 'x21830)))
+>       (Prim '+ (list (Var 'tmp21845) (Var 'tmp21848)))))))
+2691c2691
+<    'x21836
+---
+>    'x21833
+2693c2693
+<     'tmp21852
+---
+>     'tmp21849
+2696c2696
+<      'tmp21853
+---
+>      'tmp21850
+2698c2698
+<      (Prim '+ (list (Var 'tmp21852) (Var 'tmp21853)))))
+---
+>      (Prim '+ (list (Var 'tmp21849) (Var 'tmp21850)))))
+2700c2700
+<     'y21837
+---
+>     'y21834
+2702c2702
+<      'tmp21854
+---
+>      'tmp21851
+2704,2707c2704,2707
+<       'tmp21855
+<       (Prim '- (list (Var 'x21836)))
+<       (Prim '- (list (Var 'x21836) (Var 'tmp21855))))
+<      (Prim '+ (list (Var 'x21836) (Var 'tmp21854))))
+---
+>       'tmp21852
+>       (Prim '- (list (Var 'x21833)))
+>       (Prim '- (list (Var 'x21833) (Var 'tmp21852))))
+>      (Prim '+ (list (Var 'x21833) (Var 'tmp21851))))
+2709c2709
+<      'tmp21856
+---
+>      'tmp21853
+2711c2711
+<       'tmp21857
+---
+>       'tmp21854
+2713c2713
+<        'z21838
+---
+>        'z21835
+2715c2715
+<         'tmp21858
+---
+>         'tmp21855
+2717,2719c2717,2719
+<         (Prim '+ (list (Int 10) (Var 'tmp21858))))
+<        (Prim '+ (list (Int 5) (Var 'z21838))))
+<       (Prim '+ (list (Var 'x21836) (Var 'tmp21857))))
+---
+>         (Prim '+ (list (Int 10) (Var 'tmp21855))))
+>        (Prim '+ (list (Int 5) (Var 'z21835))))
+>       (Prim '+ (list (Var 'x21833) (Var 'tmp21854))))
+2721,2723c2721,2723
+<       'tmp21859
+<       (Prim '- (list (Int 4) (Var 'x21836)))
+<       (Prim '+ (list (Var 'tmp21856) (Var 'tmp21859)))))))))
+---
+>       'tmp21856
+>       (Prim '- (list (Int 4) (Var 'x21833)))
+>       (Prim '+ (list (Var 'tmp21853) (Var 'tmp21856)))))))))
+2735c2735
+<     'tmp21839
+---
+>     'tmp21836
+2737c2737
+<      'tmp21840
+---
+>      'tmp21837
+2739c2739
+<      (Prim '- (list (Int 5) (Var 'tmp21840))))
+---
+>      (Prim '- (list (Int 5) (Var 'tmp21837))))
+2741c2741
+<      'tmp21841
+---
+>      'tmp21838
+2743c2743
+<       'tmp21842
+---
+>       'tmp21839
+2746c2746
+<        'tmp21843
+---
+>        'tmp21840
+2748,2749c2748,2749
+<        (Prim '- (list (Var 'tmp21842) (Var 'tmp21843)))))
+<      (Prim '> (list (Var 'tmp21839) (Var 'tmp21841)))))
+---
+>        (Prim '- (list (Var 'tmp21839) (Var 'tmp21840)))))
+>      (Prim '> (list (Var 'tmp21836) (Var 'tmp21838)))))
+2751,2752c2751,2752
+<     (Let 'x21830 (Bool #t) (If (Var 'x21830) (Bool #t) (Var 'x21830)))
+<     (Let 'x21831 (Bool #t) (Prim 'not (list (Var 'x21831))))
+---
+>     (Let 'x21827 (Bool #t) (If (Var 'x21827) (Bool #t) (Var 'x21827)))
+>     (Let 'x21828 (Bool #t) (Prim 'not (list (Var 'x21828))))
+2758c2758
+<      'x21832
+---
+>      'x21829
+2760c2760
+<      (If (Var 'x21832) (Bool #t) (Prim 'not (list (Var 'x21832)))))))
+---
+>      (If (Var 'x21829) (Bool #t) (Prim 'not (list (Var 'x21829)))))))
+2762c2762
+<    'x21833
+---
+>    'x21830
+2764c2764
+<     'tmp21844
+---
+>     'tmp21841
+2767c2767
+<      'tmp21845
+---
+>      'tmp21842
+2769c2769
+<      (Prim '+ (list (Var 'tmp21844) (Var 'tmp21845)))))
+---
+>      (Prim '+ (list (Var 'tmp21841) (Var 'tmp21842)))))
+2771c2771
+<     'y21834
+---
+>     'y21831
+2773c2773
+<      'tmp21846
+---
+>      'tmp21843
+2775,2778c2775,2778
+<       'tmp21847
+<       (Prim '- (list (Var 'x21833)))
+<       (Prim '- (list (Var 'x21833) (Var 'tmp21847))))
+<      (Prim '+ (list (Var 'x21833) (Var 'tmp21846))))
+---
+>       'tmp21844
+>       (Prim '- (list (Var 'x21830)))
+>       (Prim '- (list (Var 'x21830) (Var 'tmp21844))))
+>      (Prim '+ (list (Var 'x21830) (Var 'tmp21843))))
+2780c2780
+<      'tmp21848
+---
+>      'tmp21845
+2782c2782
+<       'tmp21849
+---
+>       'tmp21846
+2784c2784
+<        'z21835
+---
+>        'z21832
+2786c2786
+<         'tmp21850
+---
+>         'tmp21847
+2788,2794c2788,2794
+<         (Prim '+ (list (Int 10) (Var 'tmp21850))))
+<        (Prim '+ (list (Int 5) (Var 'z21835))))
+<       (Prim '+ (list (Var 'x21833) (Var 'tmp21849))))
+<      (Let
+<       'tmp21851
+<       (Prim '- (list (Int 3) (Var 'x21833)))
+<       (Prim '+ (list (Var 'tmp21848) (Var 'tmp21851)))))))
+---
+>         (Prim '+ (list (Int 10) (Var 'tmp21847))))
+>        (Prim '+ (list (Int 5) (Var 'z21832))))
+>       (Prim '+ (list (Var 'x21830) (Var 'tmp21846))))
+>      (Let
+>       'tmp21848
+>       (Prim '- (list (Int 3) (Var 'x21830)))
+>       (Prim '+ (list (Var 'tmp21845) (Var 'tmp21848)))))))
+2796c2796
+<    'x21836
+---
+>    'x21833
+2798c2798
+<     'tmp21852
+---
+>     'tmp21849
+2801c2801
+<      'tmp21853
+---
+>      'tmp21850
+2803c2803
+<      (Prim '+ (list (Var 'tmp21852) (Var 'tmp21853)))))
+---
+>      (Prim '+ (list (Var 'tmp21849) (Var 'tmp21850)))))
+2805c2805
+<     'y21837
+---
+>     'y21834
+2807c2807
+<      'tmp21854
+---
+>      'tmp21851
+2809,2812c2809,2812
+<       'tmp21855
+<       (Prim '- (list (Var 'x21836)))
+<       (Prim '- (list (Var 'x21836) (Var 'tmp21855))))
+<      (Prim '+ (list (Var 'x21836) (Var 'tmp21854))))
+---
+>       'tmp21852
+>       (Prim '- (list (Var 'x21833)))
+>       (Prim '- (list (Var 'x21833) (Var 'tmp21852))))
+>      (Prim '+ (list (Var 'x21833) (Var 'tmp21851))))
+2814c2814
+<      'tmp21856
+---
+>      'tmp21853
+2816c2816
+<       'tmp21857
+---
+>       'tmp21854
+2818c2818
+<        'z21838
+---
+>        'z21835
+2820c2820
+<         'tmp21858
+---
+>         'tmp21855
+2822,2828c2822,2828
+<         (Prim '+ (list (Int 10) (Var 'tmp21858))))
+<        (Prim '+ (list (Int 5) (Var 'z21838))))
+<       (Prim '+ (list (Var 'x21836) (Var 'tmp21857))))
+<      (Let
+<       'tmp21859
+<       (Prim '- (list (Int 4) (Var 'x21836)))
+<       (Prim '+ (list (Var 'tmp21856) (Var 'tmp21859)))))))))
+---
+>         (Prim '+ (list (Int 10) (Var 'tmp21855))))
+>        (Prim '+ (list (Int 5) (Var 'z21835))))
+>       (Prim '+ (list (Var 'x21833) (Var 'tmp21854))))
+>      (Let
+>       'tmp21856
+>       (Prim '- (list (Int 4) (Var 'x21833)))
+>       (Prim '+ (list (Var 'tmp21853) (Var 'tmp21856)))))))))
+3113c3113
+<   'x21860
+---
+>   'x21857
+3117,3118c3117,3118
+<     (Prim '> (list (Var 'x21860) (Int 20)))
+<     (Prim '< (list (Var 'x21860) (Int 30)))
+---
+>     (Prim '> (list (Var 'x21857) (Int 20)))
+>     (Prim '< (list (Var 'x21857) (Int 30)))
+3120,3121c3120,3121
+<    (Prim '+ (list (Var 'x21860) (Int 5)))
+<    (Prim '- (list (Var 'x21860) (Int 5))))))
+---
+>    (Prim '+ (list (Var 'x21857) (Int 5)))
+>    (Prim '- (list (Var 'x21857) (Int 5))))))
+3131c3131
+<   'x21860
+---
+>   'x21857
+3135,3136c3135,3136
+<     (Prim '> (list (Var 'x21860) (Int 20)))
+<     (Prim '< (list (Var 'x21860) (Int 30)))
+---
+>     (Prim '> (list (Var 'x21857) (Int 20)))
+>     (Prim '< (list (Var 'x21857) (Int 30)))
+3138,3139c3138,3139
+<    (Prim '+ (list (Var 'x21860) (Int 5)))
+<    (Prim '- (list (Var 'x21860) (Int 5))))))
+---
+>    (Prim '+ (list (Var 'x21857) (Int 5)))
+>    (Prim '- (list (Var 'x21857) (Int 5))))))
+3162c3162
+<   'x21860
+---
+>   'x21857
+3166,3167c3166,3167
+<     (Prim '> (list (Var 'x21860) (Int 20)))
+<     (Prim '< (list (Var 'x21860) (Int 30)))
+---
+>     (Prim '> (list (Var 'x21857) (Int 20)))
+>     (Prim '< (list (Var 'x21857) (Int 30)))
+3169,3170c3169,3170
+<    (Prim '+ (list (Var 'x21860) (Int 5)))
+<    (Prim '- (list (Var 'x21860) (Int 5))))))
+---
+>    (Prim '+ (list (Var 'x21857) (Int 5)))
+>    (Prim '- (list (Var 'x21857) (Int 5))))))
+3180c3180
+<   'x21860
+---
+>   'x21857
+3184,3185c3184,3185
+<     (Prim '> (list (Var 'x21860) (Int 20)))
+<     (Prim '< (list (Var 'x21860) (Int 30)))
+---
+>     (Prim '> (list (Var 'x21857) (Int 20)))
+>     (Prim '< (list (Var 'x21857) (Int 30)))
+3187,3188c3187,3188
+<    (Prim '+ (list (Var 'x21860) (Int 5)))
+<    (Prim '- (list (Var 'x21860) (Int 5))))))
+---
+>    (Prim '+ (list (Var 'x21857) (Int 5)))
+>    (Prim '- (list (Var 'x21857) (Int 5))))))
+3285c3285
+<   'x21861
+---
+>   'x21858
+3289c3289
+<     (Prim '< (list (Var 'x21861) (Int 10)))
+---
+>     (Prim '< (list (Var 'x21858) (Int 10)))
+3291,3293c3291,3293
+<     (Prim '> (list (Var 'x21861) (Int 50))))
+<    (Prim '+ (list (Var 'x21861) (Int 2)))
+<    (Prim '- (list (Var 'x21861) (Int 2))))))
+---
+>     (Prim '> (list (Var 'x21858) (Int 50))))
+>    (Prim '+ (list (Var 'x21858) (Int 2)))
+>    (Prim '- (list (Var 'x21858) (Int 2))))))
+3303c3303
+<   'x21861
+---
+>   'x21858
+3307c3307
+<     (Prim '< (list (Var 'x21861) (Int 10)))
+---
+>     (Prim '< (list (Var 'x21858) (Int 10)))
+3309,3311c3309,3311
+<     (Prim '> (list (Var 'x21861) (Int 50))))
+<    (Prim '+ (list (Var 'x21861) (Int 2)))
+<    (Prim '- (list (Var 'x21861) (Int 2))))))
+---
+>     (Prim '> (list (Var 'x21858) (Int 50))))
+>    (Prim '+ (list (Var 'x21858) (Int 2)))
+>    (Prim '- (list (Var 'x21858) (Int 2))))))
+3334c3334
+<   'x21861
+---
+>   'x21858
+3338c3338
+<     (Prim '< (list (Var 'x21861) (Int 10)))
+---
+>     (Prim '< (list (Var 'x21858) (Int 10)))
+3340,3342c3340,3342
+<     (Prim '> (list (Var 'x21861) (Int 50))))
+<    (Prim '+ (list (Var 'x21861) (Int 2)))
+<    (Prim '- (list (Var 'x21861) (Int 2))))))
+---
+>     (Prim '> (list (Var 'x21858) (Int 50))))
+>    (Prim '+ (list (Var 'x21858) (Int 2)))
+>    (Prim '- (list (Var 'x21858) (Int 2))))))
+3352c3352
+<   'x21861
+---
+>   'x21858
+3356c3356
+<     (Prim '< (list (Var 'x21861) (Int 10)))
+---
+>     (Prim '< (list (Var 'x21858) (Int 10)))
+3358,3360c3358,3360
+<     (Prim '> (list (Var 'x21861) (Int 50))))
+<    (Prim '+ (list (Var 'x21861) (Int 2)))
+<    (Prim '- (list (Var 'x21861) (Int 2))))))
+---
+>     (Prim '> (list (Var 'x21858) (Int 50))))
+>    (Prim '+ (list (Var 'x21858) (Int 2)))
+>    (Prim '- (list (Var 'x21858) (Int 2))))))
+3466c3466
+<   'y21862
+---
+>   'y21859
+3470,3471c3470,3471
+<     (Prim '>= (list (Var 'y21862) (Int 10)))
+<     (Prim '< (list (Var 'y21862) (Int 20)))
+---
+>     (Prim '>= (list (Var 'y21859) (Int 10)))
+>     (Prim '< (list (Var 'y21859) (Int 20)))
+3473c3473
+<    (Prim '+ (list (Var 'y21862) (Int 10)))
+---
+>    (Prim '+ (list (Var 'y21859) (Int 10)))
+3475,3477c3475,3477
+<     (Prim '< (list (Var 'y21862) (Int 10)))
+<     (Prim '- (list (Var 'y21862) (Int 2)))
+<     (Prim '+ (list (Var 'y21862) (Int 2)))))))
+---
+>     (Prim '< (list (Var 'y21859) (Int 10)))
+>     (Prim '- (list (Var 'y21859) (Int 2)))
+>     (Prim '+ (list (Var 'y21859) (Int 2)))))))
+3487c3487
+<   'y21862
+---
+>   'y21859
+3491,3492c3491,3492
+<     (Prim '>= (list (Var 'y21862) (Int 10)))
+<     (Prim '< (list (Var 'y21862) (Int 20)))
+---
+>     (Prim '>= (list (Var 'y21859) (Int 10)))
+>     (Prim '< (list (Var 'y21859) (Int 20)))
+3494c3494
+<    (Prim '+ (list (Var 'y21862) (Int 10)))
+---
+>    (Prim '+ (list (Var 'y21859) (Int 10)))
+3496,3498c3496,3498
+<     (Prim '< (list (Var 'y21862) (Int 10)))
+<     (Prim '- (list (Var 'y21862) (Int 2)))
+<     (Prim '+ (list (Var 'y21862) (Int 2)))))))
+---
+>     (Prim '< (list (Var 'y21859) (Int 10)))
+>     (Prim '- (list (Var 'y21859) (Int 2)))
+>     (Prim '+ (list (Var 'y21859) (Int 2)))))))
+3521c3521
+<   'y21862
+---
+>   'y21859
+3525,3526c3525,3526
+<     (Prim '>= (list (Var 'y21862) (Int 10)))
+<     (Prim '< (list (Var 'y21862) (Int 20)))
+---
+>     (Prim '>= (list (Var 'y21859) (Int 10)))
+>     (Prim '< (list (Var 'y21859) (Int 20)))
+3528c3528
+<    (Prim '+ (list (Var 'y21862) (Int 10)))
+---
+>    (Prim '+ (list (Var 'y21859) (Int 10)))
+3530,3532c3530,3532
+<     (Prim '< (list (Var 'y21862) (Int 10)))
+<     (Prim '- (list (Var 'y21862) (Int 2)))
+<     (Prim '+ (list (Var 'y21862) (Int 2)))))))
+---
+>     (Prim '< (list (Var 'y21859) (Int 10)))
+>     (Prim '- (list (Var 'y21859) (Int 2)))
+>     (Prim '+ (list (Var 'y21859) (Int 2)))))))
+3542c3542
+<   'y21862
+---
+>   'y21859
+3546,3547c3546,3547
+<     (Prim '>= (list (Var 'y21862) (Int 10)))
+<     (Prim '< (list (Var 'y21862) (Int 20)))
+---
+>     (Prim '>= (list (Var 'y21859) (Int 10)))
+>     (Prim '< (list (Var 'y21859) (Int 20)))
+3549c3549
+<    (Prim '+ (list (Var 'y21862) (Int 10)))
+---
+>    (Prim '+ (list (Var 'y21859) (Int 10)))
+3551,3553c3551,3553
+<     (Prim '< (list (Var 'y21862) (Int 10)))
+<     (Prim '- (list (Var 'y21862) (Int 2)))
+<     (Prim '+ (list (Var 'y21862) (Int 2)))))))
+---
+>     (Prim '< (list (Var 'y21859) (Int 10)))
+>     (Prim '- (list (Var 'y21859) (Int 2)))
+>     (Prim '+ (list (Var 'y21859) (Int 2)))))))
+3669c3669
+<   'a21863
+---
+>   'a21860
+3673,3674c3673,3674
+<     (Prim '> (list (Var 'a21863) (Int 25)))
+<     (Prim '<= (list (Var 'a21863) (Int 35)))
+---
+>     (Prim '> (list (Var 'a21860) (Int 25)))
+>     (Prim '<= (list (Var 'a21860) (Int 35)))
+3676c3676
+<    (Prim '+ (list (Var 'a21863) (Int 20)))
+---
+>    (Prim '+ (list (Var 'a21860) (Int 20)))
+3679c3679
+<      (Prim '< (list (Var 'a21863) (Int 10)))
+---
+>      (Prim '< (list (Var 'a21860) (Int 10)))
+3681,3683c3681,3683
+<      (Prim '> (list (Var 'a21863) (Int 40))))
+<     (Prim '- (list (Var 'a21863) (Int 10)))
+<     (Prim '+ (list (Var 'a21863) (Int 10)))))))
+---
+>      (Prim '> (list (Var 'a21860) (Int 40))))
+>     (Prim '- (list (Var 'a21860) (Int 10)))
+>     (Prim '+ (list (Var 'a21860) (Int 10)))))))
+3693c3693
+<   'a21863
+---
+>   'a21860
+3697,3698c3697,3698
+<     (Prim '> (list (Var 'a21863) (Int 25)))
+<     (Prim '<= (list (Var 'a21863) (Int 35)))
+---
+>     (Prim '> (list (Var 'a21860) (Int 25)))
+>     (Prim '<= (list (Var 'a21860) (Int 35)))
+3700c3700
+<    (Prim '+ (list (Var 'a21863) (Int 20)))
+---
+>    (Prim '+ (list (Var 'a21860) (Int 20)))
+3703c3703
+<      (Prim '< (list (Var 'a21863) (Int 10)))
+---
+>      (Prim '< (list (Var 'a21860) (Int 10)))
+3705,3707c3705,3707
+<      (Prim '> (list (Var 'a21863) (Int 40))))
+<     (Prim '- (list (Var 'a21863) (Int 10)))
+<     (Prim '+ (list (Var 'a21863) (Int 10)))))))
+---
+>      (Prim '> (list (Var 'a21860) (Int 40))))
+>     (Prim '- (list (Var 'a21860) (Int 10)))
+>     (Prim '+ (list (Var 'a21860) (Int 10)))))))
+3730c3730
+<   'a21863
+---
+>   'a21860
+3734,3735c3734,3735
+<     (Prim '> (list (Var 'a21863) (Int 25)))
+<     (Prim '<= (list (Var 'a21863) (Int 35)))
+---
+>     (Prim '> (list (Var 'a21860) (Int 25)))
+>     (Prim '<= (list (Var 'a21860) (Int 35)))
+3737c3737
+<    (Prim '+ (list (Var 'a21863) (Int 20)))
+---
+>    (Prim '+ (list (Var 'a21860) (Int 20)))
+3740c3740
+<      (Prim '< (list (Var 'a21863) (Int 10)))
+---
+>      (Prim '< (list (Var 'a21860) (Int 10)))
+3742,3744c3742,3744
+<      (Prim '> (list (Var 'a21863) (Int 40))))
+<     (Prim '- (list (Var 'a21863) (Int 10)))
+<     (Prim '+ (list (Var 'a21863) (Int 10)))))))
+---
+>      (Prim '> (list (Var 'a21860) (Int 40))))
+>     (Prim '- (list (Var 'a21860) (Int 10)))
+>     (Prim '+ (list (Var 'a21860) (Int 10)))))))
+3754c3754
+<   'a21863
+---
+>   'a21860
+3758,3759c3758,3759
+<     (Prim '> (list (Var 'a21863) (Int 25)))
+<     (Prim '<= (list (Var 'a21863) (Int 35)))
+---
+>     (Prim '> (list (Var 'a21860) (Int 25)))
+>     (Prim '<= (list (Var 'a21860) (Int 35)))
+3761c3761
+<    (Prim '+ (list (Var 'a21863) (Int 20)))
+---
+>    (Prim '+ (list (Var 'a21860) (Int 20)))
+3764c3764
+<      (Prim '< (list (Var 'a21863) (Int 10)))
+---
+>      (Prim '< (list (Var 'a21860) (Int 10)))
+3766,3768c3766,3768
+<      (Prim '> (list (Var 'a21863) (Int 40))))
+<     (Prim '- (list (Var 'a21863) (Int 10)))
+<     (Prim '+ (list (Var 'a21863) (Int 10)))))))
+---
+>      (Prim '> (list (Var 'a21860) (Int 40))))
+>     (Prim '- (list (Var 'a21860) (Int 10)))
+>     (Prim '+ (list (Var 'a21860) (Int 10)))))))

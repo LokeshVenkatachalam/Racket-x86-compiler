@@ -26,6 +26,12 @@
 (require "type-check-Cif.rkt")
 
 ;----------------------------------------------------------------
+;Assignment 5 addition
+(require "interp-Lwhile.rkt")
+(require "interp-Cwhile.rkt")
+(require "type-check-Lwhile.rkt")
+(require "type-check-Cwhile.rkt")
+;----------------------------------------------------------------
 
 ;works fine, removes ands and ors and expands exactly, 4.2 done
 (define (shrink-expression expr)
@@ -39,7 +45,10 @@
     [(If condition then-branch else-branch)  
       (If (shrink-expression condition) 
           (shrink-expression then-branch) 
-          (shrink-expression else-branch))]    
+          (shrink-expression else-branch))]  
+    [(SetBang var expr) (SetBang var (shrink-expression expr))]
+    [(Begin es body) (Begin (map shrink-expression es) (shrink-expression body))]
+    [(WhileLoop cnd expr) (WhileLoop (shrink-expression cnd) (shrink-expression expr))]  
     [_ expr]))
 
 (define (shrink p)
@@ -986,18 +995,19 @@
 
     ;----------------------------------------------------------------
      ;Lif "compiler
-    ("shrink",shrink ,interp-Lif ,type-check-Lif)
-    ("uniquify" ,uniquify ,interp-Lif ,type-check-Lif)
-    ("remove complex opera*" ,remove-complex-opera* ,interp-Lif,type-check-Lif)
-    ("explicate control" ,explicate-control ,interp-Cif ,type-check-Cif)
-    ("instruction selection" ,select-instructions ,interp-x86-1)
-    ("uncover_live",uncover_live,interp-pseudo-x86-1)
-    ("build_interference",build_interference,interp-pseudo-x86-1)
-    ("allocate_registers",allocate_registers,interp-pseudo-x86-1)
-    ("patch_instructions",patch_instructions,interp-x86-1);interp-pseudo-x86-1)
-    ("prelude-and-conclusion" ,prelude-and-conclusion ,interp-x86-1);interp-pseudo-x86-1)
+    ; ("shrink",shrink ,interp-Lif ,type-check-Lif)
+    ; ("uniquify" ,uniquify ,interp-Lif ,type-check-Lif)
+    ; ("remove complex opera*" ,remove-complex-opera* ,interp-Lif,type-check-Lif)
+    ; ("explicate control" ,explicate-control ,interp-Cif ,type-check-Cif)
+    ; ("instruction selection" ,select-instructions ,interp-x86-1)
+    ; ("uncover_live",uncover_live,interp-pseudo-x86-1)
+    ; ("build_interference",build_interference,interp-pseudo-x86-1)
+    ; ("allocate_registers",allocate_registers,interp-pseudo-x86-1)
+    ; ("patch_instructions",patch_instructions,interp-x86-1);interp-pseudo-x86-1)
+    ; ("prelude-and-conclusion" ,prelude-and-conclusion ,interp-x86-1);interp-pseudo-x86-1)
     ;----------------------------------------------------------------
-
+    ;Lwhile "compiler
+    ("shrink" ,shrink, interp-Lwhile,type-check-Lwhile)
     ))
 ; ;---------------------------------------------------------------
 

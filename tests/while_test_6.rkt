@@ -1,0 +1,6 @@
+(let ([x 2])
+    (let ([y 0])
+        (let ([t1 x])
+            (let ([t2 (begin (set! x 40) x)])
+                (let ([t3 (+ t1 t2)])
+                    (+ y t3))))))

@@ -7,8 +7,16 @@
 (require "type-check-Lif.rkt")
 (require "interp-Lif.rkt")
 (require "interp.rkt")
+;----------------------------------------------------------------
+;Assignment 5 addition
+(require "interp-Lwhile.rkt")
+(require "interp-Cwhile.rkt")
+(require "type-check-Lwhile.rkt")
+(require "type-check-Cwhile.rkt")
+;----------------------------------------------------------------
+
 (require "compiler.rkt")
-; (debug-level 1)
+(debug-level 1)
 ;; (AST-output-syntax 'concrete-syntax)
 
 ;; all the files in the tests/ directory with extension ".rkt".
@@ -29,9 +37,10 @@
 ;; The following tests the intermediate-language outputs of the passes.
 ;(interp-tests "var" #f compiler-passes interp-Lvar "var_test" (tests-for "var"))
 ; the files are named cond_test_1.rkt, cond_test_2.rkt, etc.
-(interp-tests "cond" type-check-Lif compiler-passes interp-Lif "cond_test" (tests-for "cond"))
+; (interp-tests "cond" type-check-Lif compiler-passes interp-Lif "cond_test" (tests-for "cond"))
+(interp-tests "while" type-check-Lwhile compiler-passes interp-Lwhile "while_test" (tests-for "while"))
 
 ;; Uncomment the following when all the passes are complete to
 ;; test the final x86 code.
 ;(compiler-tests "var" #f compiler-passes "var_test" (tests-for "var"))
-(compiler-tests "cond" type-check-Lif compiler-passes "cond_test" (tests-for "cond"))
+; (compiler-tests "cond" type-check-Lif compiler-passes "cond_test" (tests-for "cond"))

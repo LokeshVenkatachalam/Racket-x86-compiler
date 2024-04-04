@@ -82,7 +82,13 @@
           ((uniquify-exp env) else-branch)
         )]
       [(Prim op es)
-       (Prim op (for/list ([e es]) ((uniquify-exp env) e)))])))
+       (Prim op (for/list ([esp es]) ((uniquify-exp env) esp)))]
+      [(Begin es body)
+       (Begin (map (uniquify-exp env) es) ((uniquify-exp env) body))]
+      [(SetBang var expr)
+       (SetBang (dict-ref env var) ((uniquify-exp env) expr))]
+      [(WhileLoop cnd expr)
+       (WhileLoop ((uniquify-exp env) cnd) ((uniquify-exp env) expr))])))
 
 ;; uniquify : Lvar -> Lvar
 (define (uniquify p)
@@ -1008,6 +1014,7 @@
     ;----------------------------------------------------------------
     ;Lwhile "compiler
     ("shrink" ,shrink, interp-Lwhile,type-check-Lwhile)
+    ("uniquify" ,uniquify ,interp-Lwhile,type-check-Lwhile)
     ))
 ; ;---------------------------------------------------------------
 

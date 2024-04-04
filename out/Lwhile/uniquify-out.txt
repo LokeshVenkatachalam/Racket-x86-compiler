@@ -1,0 +1,839 @@
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let
+  'sum
+  (Int 0)
+  (Let
+   'i
+   (Int 5)
+   (Begin
+    (list
+     (WhileLoop
+      (Prim '> (list (Var 'i) (Int 0)))
+      (Begin
+       (list (SetBang 'sum (Prim '+ (list (Var 'sum) (Var 'i)))))
+       (SetBang 'i (Prim '- (list (Var 'i) (Int 1)))))))
+    (Var 'sum)))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_1"
+
+expected-result:
+15
+
+
+running pass: shrink @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'sum
+  (Int 0)
+  (Let
+   'i
+   (Int 5)
+   (Begin
+    (list
+     (WhileLoop
+      (Prim '> (list (Var 'i) (Int 0)))
+      (Begin
+       (list (SetBang 'sum (Prim '+ (list (Var 'sum) (Var 'i)))))
+       (SetBang 'i (Prim '- (list (Var 'i) (Int 1)))))))
+    (Var 'sum)))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'sum
+  (Int 0)
+  (Let
+   'i
+   (Int 5)
+   (Begin
+    (list
+     (WhileLoop
+      (Prim '> (list (Var 'i) (Int 0)))
+      (Begin
+       (list (SetBang 'sum (Prim '+ (list (Var 'sum) (Var 'i)))))
+       (SetBang 'i (Prim '- (list (Var 'i) (Int 1)))))))
+    (Var 'sum)))))
+
+
+output:  @ utilities.rkt:2099
+result:
+15
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_1"
+
+expected-result:
+15
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'sum30901
+  (Int 0)
+  (Let
+   'i30902
+   (Int 5)
+   (Begin
+    (list
+     (WhileLoop
+      (Prim '> (list (Var 'i30902) (Int 0)))
+      (Begin
+       (list
+        (SetBang 'sum30901 (Prim '+ (list (Var 'sum30901) (Var 'i30902)))))
+       (SetBang 'i30902 (Prim '- (list (Var 'i30902) (Int 1)))))))
+    (Var 'sum30901)))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'sum30901
+  (Int 0)
+  (Let
+   'i30902
+   (Int 5)
+   (Begin
+    (list
+     (WhileLoop
+      (Prim '> (list (Var 'i30902) (Int 0)))
+      (Begin
+       (list
+        (SetBang 'sum30901 (Prim '+ (list (Var 'sum30901) (Var 'i30902)))))
+       (SetBang 'i30902 (Prim '- (list (Var 'i30902) (Int 1)))))))
+    (Var 'sum30901)))))
+
+
+output:  @ utilities.rkt:2099
+result:
+15
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_1"
+
+expected-result:
+15
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let
+  'x2
+  (Int 10)
+  (Let
+   'y3
+   (Int 0)
+   (Prim
+    '+
+    (list
+     (Prim
+      '+
+      (list
+       (Begin (list (SetBang 'y3 (Prim 'read '()))) (Var 'x2))
+       (Begin (list (SetBang 'x2 (Prim 'read '()))) (Var 'y3))))
+     (Var 'x2))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_2"
+
+expected-result:
+13
+
+
+running pass: shrink @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x2
+  (Int 10)
+  (Let
+   'y3
+   (Int 0)
+   (Prim
+    '+
+    (list
+     (Prim
+      '+
+      (list
+       (Begin (list (SetBang 'y3 (Prim 'read '()))) (Var 'x2))
+       (Begin (list (SetBang 'x2 (Prim 'read '()))) (Var 'y3))))
+     (Var 'x2))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x2
+  (Int 10)
+  (Let
+   'y3
+   (Int 0)
+   (Prim
+    '+
+    (list
+     (Prim
+      '+
+      (list
+       (Begin (list (SetBang 'y3 (Prim 'read '()))) (Var 'x2))
+       (Begin (list (SetBang 'x2 (Prim 'read '()))) (Var 'y3))))
+     (Var 'x2))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+13
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_2"
+
+expected-result:
+13
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x230903
+  (Int 10)
+  (Let
+   'y330904
+   (Int 0)
+   (Prim
+    '+
+    (list
+     (Prim
+      '+
+      (list
+       (Begin (list (SetBang 'y330904 (Prim 'read '()))) (Var 'x230903))
+       (Begin (list (SetBang 'x230903 (Prim 'read '()))) (Var 'y330904))))
+     (Var 'x230903))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x230903
+  (Int 10)
+  (Let
+   'y330904
+   (Int 0)
+   (Prim
+    '+
+    (list
+     (Prim
+      '+
+      (list
+       (Begin (list (SetBang 'y330904 (Prim 'read '()))) (Var 'x230903))
+       (Begin (list (SetBang 'x230903 (Prim 'read '()))) (Var 'y330904))))
+     (Var 'x230903))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+13
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_2"
+
+expected-result:
+13
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let
+  'x
+  (Int 2)
+  (Prim '+ (list (Var 'x) (Begin (list (SetBang 'x (Int 40))) (Var 'x))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_3"
+
+expected-result:
+42
+
+
+running pass: shrink @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x
+  (Int 2)
+  (Prim '+ (list (Var 'x) (Begin (list (SetBang 'x (Int 40))) (Var 'x))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x
+  (Int 2)
+  (Prim '+ (list (Var 'x) (Begin (list (SetBang 'x (Int 40))) (Var 'x))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_3"
+
+expected-result:
+42
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x30905
+  (Int 2)
+  (Prim
+   '+
+   (list (Var 'x30905) (Begin (list (SetBang 'x30905 (Int 40))) (Var 'x30905))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x30905
+  (Int 2)
+  (Prim
+   '+
+   (list (Var 'x30905) (Begin (list (SetBang 'x30905 (Int 40))) (Var 'x30905))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_3"
+
+expected-result:
+42
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let
+  'x
+  (Int 0)
+  (Let
+   'y
+   (Int 10)
+   (Let
+    'result
+    (Int 0)
+    (Begin
+     (list
+      (WhileLoop
+       (Prim '<= (list (Var 'x) (Var 'y)))
+       (Begin
+        (list (SetBang 'result (Prim '+ (list (Var 'result) (Var 'x)))))
+        (SetBang 'x (Prim '+ (list (Var 'x) (Int 1)))))))
+     (Var 'result))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_4"
+
+expected-result:
+55
+
+
+running pass: shrink @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x
+  (Int 0)
+  (Let
+   'y
+   (Int 10)
+   (Let
+    'result
+    (Int 0)
+    (Begin
+     (list
+      (WhileLoop
+       (Prim '<= (list (Var 'x) (Var 'y)))
+       (Begin
+        (list (SetBang 'result (Prim '+ (list (Var 'result) (Var 'x)))))
+        (SetBang 'x (Prim '+ (list (Var 'x) (Int 1)))))))
+     (Var 'result))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x
+  (Int 0)
+  (Let
+   'y
+   (Int 10)
+   (Let
+    'result
+    (Int 0)
+    (Begin
+     (list
+      (WhileLoop
+       (Prim '<= (list (Var 'x) (Var 'y)))
+       (Begin
+        (list (SetBang 'result (Prim '+ (list (Var 'result) (Var 'x)))))
+        (SetBang 'x (Prim '+ (list (Var 'x) (Int 1)))))))
+     (Var 'result))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+55
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_4"
+
+expected-result:
+55
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x30906
+  (Int 0)
+  (Let
+   'y30907
+   (Int 10)
+   (Let
+    'result30908
+    (Int 0)
+    (Begin
+     (list
+      (WhileLoop
+       (Prim '<= (list (Var 'x30906) (Var 'y30907)))
+       (Begin
+        (list
+         (SetBang
+          'result30908
+          (Prim '+ (list (Var 'result30908) (Var 'x30906)))))
+        (SetBang 'x30906 (Prim '+ (list (Var 'x30906) (Int 1)))))))
+     (Var 'result30908))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x30906
+  (Int 0)
+  (Let
+   'y30907
+   (Int 10)
+   (Let
+    'result30908
+    (Int 0)
+    (Begin
+     (list
+      (WhileLoop
+       (Prim '<= (list (Var 'x30906) (Var 'y30907)))
+       (Begin
+        (list
+         (SetBang
+          'result30908
+          (Prim '+ (list (Var 'result30908) (Var 'x30906)))))
+        (SetBang 'x30906 (Prim '+ (list (Var 'x30906) (Int 1)))))))
+     (Var 'result30908))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+55
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_4"
+
+expected-result:
+55
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let
+  'x
+  (Int 2)
+  (Let
+   'y
+   (Int 0)
+   (Prim
+    '+
+    (list
+     (Var 'y)
+     (Prim '+ (list (Var 'x) (Begin (list (SetBang 'x (Int 40))) (Var 'x)))))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_5"
+
+expected-result:
+42
+
+
+running pass: shrink @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x
+  (Int 2)
+  (Let
+   'y
+   (Int 0)
+   (Prim
+    '+
+    (list
+     (Var 'y)
+     (Prim '+ (list (Var 'x) (Begin (list (SetBang 'x (Int 40))) (Var 'x)))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x
+  (Int 2)
+  (Let
+   'y
+   (Int 0)
+   (Prim
+    '+
+    (list
+     (Var 'y)
+     (Prim '+ (list (Var 'x) (Begin (list (SetBang 'x (Int 40))) (Var 'x)))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_5"
+
+expected-result:
+42
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x30909
+  (Int 2)
+  (Let
+   'y30910
+   (Int 0)
+   (Prim
+    '+
+    (list
+     (Var 'y30910)
+     (Prim
+      '+
+      (list
+       (Var 'x30909)
+       (Begin (list (SetBang 'x30909 (Int 40))) (Var 'x30909)))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x30909
+  (Int 2)
+  (Let
+   'y30910
+   (Int 0)
+   (Prim
+    '+
+    (list
+     (Var 'y30910)
+     (Prim
+      '+
+      (list
+       (Var 'x30909)
+       (Begin (list (SetBang 'x30909 (Int 40))) (Var 'x30909)))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_5"
+
+expected-result:
+42
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let
+  'x
+  (Int 2)
+  (Let
+   'y
+   (Int 0)
+   (Let
+    't1
+    (Var 'x)
+    (Let
+     't2
+     (Begin (list (SetBang 'x (Int 40))) (Var 'x))
+     (Let
+      't3
+      (Prim '+ (list (Var 't1) (Var 't2)))
+      (Prim '+ (list (Var 'y) (Var 't3)))))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_6"
+
+expected-result:
+42
+
+
+running pass: shrink @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x
+  (Int 2)
+  (Let
+   'y
+   (Int 0)
+   (Let
+    't1
+    (Var 'x)
+    (Let
+     't2
+     (Begin (list (SetBang 'x (Int 40))) (Var 'x))
+     (Let
+      't3
+      (Prim '+ (list (Var 't1) (Var 't2)))
+      (Prim '+ (list (Var 'y) (Var 't3)))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x
+  (Int 2)
+  (Let
+   'y
+   (Int 0)
+   (Let
+    't1
+    (Var 'x)
+    (Let
+     't2
+     (Begin (list (SetBang 'x (Int 40))) (Var 'x))
+     (Let
+      't3
+      (Prim '+ (list (Var 't1) (Var 't2)))
+      (Prim '+ (list (Var 'y) (Var 't3)))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_6"
+
+expected-result:
+42
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x30911
+  (Int 2)
+  (Let
+   'y30912
+   (Int 0)
+   (Let
+    't130913
+    (Var 'x30911)
+    (Let
+     't230914
+     (Begin (list (SetBang 'x30911 (Int 40))) (Var 'x30911))
+     (Let
+      't330915
+      (Prim '+ (list (Var 't130913) (Var 't230914)))
+      (Prim '+ (list (Var 'y30912) (Var 't330915)))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x30911
+  (Int 2)
+  (Let
+   'y30912
+   (Int 0)
+   (Let
+    't130913
+    (Var 'x30911)
+    (Let
+     't230914
+     (Begin (list (SetBang 'x30911 (Int 40))) (Var 'x30911))
+     (Let
+      't330915
+      (Prim '+ (list (Var 't130913) (Var 't230914)))
+      (Prim '+ (list (Var 'y30912) (Var 't330915)))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_6"
+
+expected-result:
+42
+
+
+54 success(es) 0 failure(s) 0 error(s) 54 test(s) run
+0

@@ -102,6 +102,39 @@
 ;; (rco-atom exp1) -> returns a 2 values 
 ;;               ->(<atm exp> pair (<temp_var>,<mapped exp>) >)
 
+(define (collect-set! e)
+  (match e
+    [(or (Var _) (Int _) (Bool _) (Void)) (set)]
+    [(Prim op args) 
+     (foldr (lambda (arg acc) (set-union acc (collect-set! arg))) (set) args)]
+    [(Let x e t) (set-union (collect-set! e) (collect-set! t))]
+    [(If e1 e2 e3)
+     (set-union (collect-set! e1) (collect-set! e2) (collect-set! e3))]
+    [(SetBang var expr) (set-union (set var) (collect-set! expr))]
+    [(Begin es e) 
+     (foldr (lambda (expr acc) (set-union acc (collect-set! expr))) (collect-set! e) es)]
+    [(WhileLoop cnd e) (set-union (collect-set! cnd) (collect-set! e))]))
+
+(define (uncover-get!-exp set!-vars exp)
+  (define (recurse e) (uncover-get!-exp set!-vars e))
+  (match exp
+    [(Var x) (if (set-member? set!-vars x) (GetBang x) exp)]
+    [(Int _) exp]
+    [(Bool _) exp]
+    [(Void) exp]
+    [(Prim op args) (Prim op (map recurse args))]
+    [(Let x e t) (Let x (recurse e) (recurse t))]
+    [(If e1 e2 e3) (If (recurse e1) (recurse e2) (recurse e3))]
+    [(SetBang x e) (SetBang x (recurse e))]
+    [(Begin es e) (Begin (map recurse es) (recurse e))]
+    [(WhileLoop cnd e) (WhileLoop (recurse cnd) (recurse e))]))
+
+  
+(define (uncover-get! p)
+  (match p
+    [(Program info e)
+     (Program info  (uncover-get!-exp (collect-set! e) e))]))
+
 (define (atomic? e)
   (match e
     [(Var x) #t]
@@ -117,59 +150,70 @@
          (values '() lst)
          (let-values ([(before-split after-split) (split-atomic pred d)])
            (values (cons a before-split) after-split)))]))
-           
+
+(define (create-temp-expr ast)
+  (let ([tmp-var (gensym "tmp")])
+    (values
+     tmp-var
+     (list tmp-var (rco-exp ast)))))
+
 (define (rco-atom exp1) 
   (match exp1
     [(Var x) (values (Var x) '())]
     [(Int n) (values (Int n) '())]
     [(Bool b) (values (Bool b) '())]
+    [(Void) (values (Void) '())]
     [(Let x e body)
      (let ([temp-name (gensym 'tmp)])
        (values 
-          temp-name 
+          temp-name
           (list 
               temp-name 
               (rco-exp (Let x e body))
             )
         ))]
-    [(Prim op es)
-     (let ([temp-name (gensym 'tmp)])
-       (values 
-          temp-name
-          (list
-              temp-name 
-              (rco-exp (Prim op es))
-            )
-        ))]
+    [(Prim op es) (create-temp-expr exp1)]
+    [(If cnd thn els) (create-temp-expr exp1)]
+    [(SetBang var expr) (create-temp-expr exp1)]
+    [(Begin es e) (create-temp-expr exp1)]
+    [(WhileLoop cnd e) (create-temp-expr exp1)]
+    [(GetBang x) 
+      (let-values ([(val1 val2) (create-temp-expr exp1)])
+        (values val1 val2)
+      )
+    ]
     [_ (values exp1 '())]
-  ))
+  
+  )
+  ; (display "rco-atom end\n")
+)
 
 ;; (rco-exp exp1) -> returns a monadic expression
 
-(define (rco-exp exp1) 
+(define (rco-exp exp1)
   (match exp1
-    [(Var x) (Var x)]
-    [(Int n) (Int n)]
-    [(Bool x) (Bool x)]
-    [(Let x e body)
-     (Let x (rco-exp e) (rco-exp body))]
-    [(If condition then-branch else-branch)
-     (If (rco-exp condition) (rco-exp then-branch) (rco-exp else-branch))]
+    [(Var x) exp1]
+    [(Int n) exp1]
+    [(Bool x) exp1]
+    [(Void) exp1]
+    [(Let x e body) (Let x (rco-exp e) (rco-exp body))]
+    [(If condition then-branch else-branch) (If (rco-exp condition) (rco-exp then-branch) (rco-exp else-branch))]
     [(Prim op es)
-      (let-values
-         ([(atomic-front complex-back)
-           (split-atomic (lambda (e) (not (atomic? e))) es)])
-        (match complex-back
-          ['() (Prim op es)]
-          [(cons complex-first complex-rest)
-            (let-values ([(atm-exp bindings) (rco-atom complex-first)])
-              (let-values ([(temp-var temp-bound-expr) (values (car bindings) (cadr bindings))])
-                (let ([new-es (append atomic-front (list (Var temp-var)) complex-rest)])
-                  (Let atm-exp temp-bound-expr (rco-exp (Prim op new-es)))
-                )))
-          ]))
-    ]))
-
+     (let-values ([(atomic-front complex-back) (split-atomic (lambda (e) (not (atomic? e))) es)])
+       (match complex-back
+         ['() (Prim op es)]
+         [(cons complex-first complex-rest)
+          (let-values ([(atm-exp bindings) (rco-atom complex-first)])
+            (let-values ([(temp-var temp-bound-expr) (values (car bindings) (cadr bindings))])
+              (let ([new-es (append atomic-front (list (Var temp-var)) complex-rest)])
+                (Let atm-exp temp-bound-expr (rco-exp (Prim op new-es))))))]))]
+    [(GetBang x) (Var x)]
+    [(SetBang x e) (SetBang x (rco-exp e))]
+    [(Begin es e) (Begin (map rco-exp es) (rco-exp e))]
+    [(WhileLoop cnd e) (WhileLoop (rco-exp cnd) (rco-exp e))]
+    [_ (error "rco-exp: unrecognized expression")]
+    )
+  )
 ;; remove-complex-opera* : Lvar -> Lvar^mon
 (define (remove-complex-opera* p)
   (match p [(Program info e) (Program info (rco-exp e))]))
@@ -185,6 +229,35 @@
       (let ([label (gensym 'block)])
       (set! basic-blocks (cons (cons label tail) basic-blocks))
       (Goto label))]))
+
+(define (explicate_effect e cont)
+  (match e
+    [(Var x) cont]
+    [(Int n) cont]
+    [(Bool n) cont]
+    [(Void) cont]
+    [(Let y rhs body)
+     (explicate_assign rhs y (explicate_effect body cont))]
+    [(Prim 'read es) (Seq e cont)]
+    [(Prim op es) cont]
+    [(If cnd thn els)
+     (let ([cont-goto (create_block cont)])
+       (explicate_pred cnd
+                       (explicate_effect thn cont-goto)
+                       (explicate_effect els cont-goto)))]
+    [(WhileLoop cnd body)
+     (let* ([loop-label (gensym 'loop)]
+            [cont-goto (create_block cont)]
+            [loop-block (explicate_pred cnd
+                                         (create_block (explicate_effect body (Goto loop-label)))
+                                         (create_block cont-goto))])
+       (set! basic-blocks (cons (cons loop-label loop-block) basic-blocks))
+       (Goto loop-label))]
+   [(Begin es body) (let ([bodyx (explicate_effect body cont)])
+        (foldr explicate_effect bodyx es))]
+    [(SetBang var rhs) (explicate_assign rhs var cont)]
+    [else (error "explicate_effect unhandled case" e)]))
+
 
 (define (explicate_pred cnd thn els)
   (match cnd
@@ -211,10 +284,21 @@
     [(Var x) (Return (Var x))]
     [(Int n) (Return (Int n))]
     [(Bool b) (Return (Bool b))]
+    [(Void) (Return (Void))]
     [(Let x rhs body) (explicate_assign rhs x (explicate_tail body))]
     [(Prim op es) (Return (Prim op es))]
     [(If cnd thn els) (explicate_pred cnd 
                                     (explicate_tail thn) (explicate_tail els))]
+     [(Begin es body)  (let ([tailx (explicate_tail body)])
+        (foldr explicate_effect tailx es))]
+    [(SetBang var rhs) (explicate_assign rhs var (Return (Void)))]
+    [(WhileLoop cnd body)
+     (let* ([loop-label (gensym 'loop)]
+            [loop-block (explicate_pred cnd
+                                      (create_block (explicate_effect body (Goto loop-label)))
+                                      (create_block (Return (Void))))])
+       (set! basic-blocks (cons (cons loop-label loop-block) basic-blocks))
+       (Goto loop-label))]
     [else (error 'explicate_tail "unexpected expression")]))
 
 (define(explicate_assign e y cont)
@@ -222,11 +306,23 @@
     [(Var x) (Seq (Assign (Var y) (Var x)) cont)]
     [(Int n) (Seq (Assign (Var y) (Int n)) cont)]
     [(Bool b) (Seq (Assign (Var y) (Bool b)) cont)]
+    [(Void) (Seq (Assign (Var y) (Void)) cont)]
     [(Let x rhs body) (explicate_assign rhs x (explicate_assign body y cont))]
     [(Prim op es) (Seq (Assign (Var y) (Prim op es)) cont)]
     [(If cnd thn els) (explicate_pred cnd 
                                     (explicate_assign thn y cont) 
                                     (explicate_assign els y cont))]
+    [(SetBang var rhs) (explicate_assign rhs var (Seq (Assign (Var y) (Void)) cont))]
+    [(WhileLoop cnd body)
+     (let* ([loop-label (gensym 'loop)]
+            [cont-goto (create_block cont)]
+            [loop-block (explicate_pred cnd
+                                      (create_block (explicate_effect body (Goto loop-label)))
+                                      (create_block (explicate_assign (Void) y cont-goto)))])
+       (set! basic-blocks (cons (cons loop-label loop-block) basic-blocks))
+       (Goto loop-label))]
+    [(Begin es body) (let ([bodyx (explicate_assign body y cont)])
+        (foldr explicate_effect bodyx es))]
     [else (error 'explicate_assign "unexpected expression")]))
 
 (define (explicate-control p)
@@ -1015,6 +1111,10 @@
     ;Lwhile "compiler
     ("shrink" ,shrink, interp-Lwhile,type-check-Lwhile)
     ("uniquify" ,uniquify ,interp-Lwhile,type-check-Lwhile)
+    ("uncover get!" ,uncover-get!, interp-Lwhile)
+    ("remove complex opera*" ,remove-complex-opera* ,interp-Lwhile)
+    ("explicate control" ,explicate-control ,interp-Cwhile)
+    ("instruction selection" ,select-instructions ,#f)
     ))
 ; ;---------------------------------------------------------------
 

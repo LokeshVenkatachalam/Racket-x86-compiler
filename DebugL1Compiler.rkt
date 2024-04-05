@@ -1,1000 +1,1000 @@
-#lang racket
-(require racket/set racket/stream)
-(require racket/fixnum)
-(require "interp-Lint.rkt")
-(require "interp-Lvar.rkt")
-(require "interp-Cvar.rkt")
-(require "type-check-Lvar.rkt")
-(require "type-check-Cvar.rkt")
-(require "utilities.rkt")
-(require "interp.rkt")
-(provide (all-defined-out))
+; #lang racket
+; (require racket/set racket/stream)
+; (require racket/fixnum)
+; (require "interp-Lint.rkt")
+; (require "interp-Lvar.rkt")
+; (require "interp-Cvar.rkt")
+; (require "type-check-Lvar.rkt")
+; (require "type-check-Cvar.rkt")
+; (require "utilities.rkt")
+; (require "interp.rkt")
+; (provide (all-defined-out))
 
-;----------------------------------------------------------------
-;Assignment 3 addition
-(require graph)
-(require "multigraph.rkt")
-(require "priority_queue.rkt")
-(require "graph-printing.rkt")
+; ;----------------------------------------------------------------
+; ;Assignment 3 addition
+; (require graph)
+; (require "multigraph.rkt")
+; (require "priority_queue.rkt")
+; (require "graph-printing.rkt")
 
-;----------------------------------------------------------------
-;Assignment 4 addition
+; ;----------------------------------------------------------------
+; ;Assignment 4 addition
 
-(require "interp-Lif.rkt")
-(require "type-check-Lif.rkt")
+; (require "interp-Lif.rkt")
+; (require "type-check-Lif.rkt")
 
-;----------------------------------------------------------------
+; ;----------------------------------------------------------------
 
-;works fine, removes ands and ors and expands exactly, 4.2 done
-(define (shrink-expression expr)
-  (match expr
-    ;or e1 e2 -> if e1 then #t else e2
-    [(Prim 'or (list e1 e2)) (If (shrink-expression e1) (Bool #t) (shrink-expression e2))] 
-    ;and e1 e2 -> if e1 then e2 else #f
-    [(Prim 'and (list e1 e2)) (If (shrink-expression e1) (shrink-expression e2) (Bool #f))]   
-    [(Let var expr body) (Let var (shrink-expression expr) (shrink-expression body))]    
-    [(Prim op exprs) (Prim op (for/list ([expr exprs]) (shrink-expression expr)))]    
-    [(If condition then-branch else-branch)  
-      (If (shrink-expression condition) 
-          (shrink-expression then-branch) 
-          (shrink-expression else-branch))]    
-    [_ expr]))
+; ;works fine, removes ands and ors and expands exactly, 4.2 done
+; (define (shrink-expression expr)
+;   (match expr
+;     ;or e1 e2 -> if e1 then #t else e2
+;     [(Prim 'or (list e1 e2)) (If (shrink-expression e1) (Bool #t) (shrink-expression e2))] 
+;     ;and e1 e2 -> if e1 then e2 else #f
+;     [(Prim 'and (list e1 e2)) (If (shrink-expression e1) (shrink-expression e2) (Bool #f))]   
+;     [(Let var expr body) (Let var (shrink-expression expr) (shrink-expression body))]    
+;     [(Prim op exprs) (Prim op (for/list ([expr exprs]) (shrink-expression expr)))]    
+;     [(If condition then-branch else-branch)  
+;       (If (shrink-expression condition) 
+;           (shrink-expression then-branch) 
+;           (shrink-expression else-branch))]    
+;     [_ expr]))
 
-(define (shrink p)
-  (match p
-    [(Program info e) (Program info (shrink-expression e))]
-    )
-  )
-
-;----------------------------------------------------------------
-
-
-;; uniquify : Lvar -> Lvar
-
-(define (uniquify-exp env)   
-  (lambda (e)
-    (match e
-      [(Var x) (Var (dict-ref env x))]
-      [(Int n) (Int n)]
-      [(Bool b) (Bool b)]
-      [(Let x e body)
-        (let ([new-x (gensym x)])
-          (let ([new-env (dict-set env x new-x)])
-            (Let 
-              new-x 
-              ((uniquify-exp env) e) 
-              ((uniquify-exp new-env) body)
-            )))]
-      [(If condition then-branch else-branch)
-        (If 
-          ((uniquify-exp env) condition) 
-          ((uniquify-exp env) then-branch) 
-          ((uniquify-exp env) else-branch)
-        )]
-      [(Prim op es)
-       (Prim op (for/list ([e es]) ((uniquify-exp env) e)))])))
-
-;; uniquify : Lvar -> Lvar
-(define (uniquify p)
-  (match p
-    [(Program info e) (Program info ((uniquify-exp '()) e))]))
-
-;----------------------------------------------------------------
-
-;; remove-complex-opera* : Lvar -> Lvar^mon
-
-;; (rco-atom exp1) -> returns a 2 values 
-;;               ->(<atm exp> pair (<temp_var>,<mapped exp>) >)
-
-(define (atomic? e)
-  (match e
-    [(Var x) #t]
-    [(Int n) #t]
-    [(Bool b) #t]
-    [_ #f]))
-
-(define (split-atomic pred lst)
-  (match lst
-    ['() (values '() '())]
-    [(cons a d)
-     (if (pred a)
-         (values '() lst)
-         (let-values ([(before-split after-split) (split-atomic pred d)])
-           (values (cons a before-split) after-split)))]))
-           
-(define (rco-atom exp1) 
-  (match exp1
-    [(Var x) (values (Var x) '())]
-    [(Int n) (values (Int n) '())]
-    [(Bool b) (values (Bool b) '())]
-    [(Let x e body)
-     (let ([temp-name (gensym 'tmp)])
-       (values 
-          temp-name 
-          (list 
-              temp-name 
-              (rco-exp (Let x e body))
-            )
-        ))]
-    [(Prim op es)
-     (let ([temp-name (gensym 'tmp)])
-       (values 
-          temp-name
-          (list
-              temp-name 
-              (rco-exp (Prim op es))
-            )
-        ))]
-    [_ (values exp1 '())]
-  ))
-
-;; (rco-exp exp1) -> returns a monadic expression
-
-(define (rco-exp exp1) 
-  (match exp1
-    [(Var x) (Var x)]
-    [(Int n) (Int n)]
-    [(Bool x) (Bool x)]
-    [(Let x e body)
-     (Let x (rco-exp e) (rco-exp body))]
-    [(If condition then-branch else-branch)
-     (If (rco-exp condition) (rco-exp then-branch) (rco-exp else-branch))]
-    [(Prim op es)
-      (let-values
-         ([(atomic-front complex-back)
-           (split-atomic (lambda (e) (not (atomic? e))) es)])
-        (match complex-back
-          ['() (Prim op es)]
-          [(cons complex-first complex-rest)
-            (let-values ([(atm-exp bindings) (rco-atom complex-first)])
-              (let-values ([(temp-var temp-bound-expr) (values (car bindings) (cadr bindings))])
-                (let ([new-es (append atomic-front (list (Var temp-var)) complex-rest)])
-                  (Let atm-exp temp-bound-expr (rco-exp (Prim op new-es)))
-                )))
-          ]))
-    ]))
-
-;; remove-complex-opera* : Lvar -> Lvar^mon
-(define (remove-complex-opera* p)
-  (match p [(Program info e) (Program info (rco-exp e))]))
-
-;----------------------------------------------------------------
-
-;; explicate-control : Lvar^mon -> Cvar
-
-(define (explicate_tail e)
-  (match e
-    [(Var x) (Return (Var x))]
-    [(Int n) (Return (Int n))]
-    [(Let x rhs body) (explicate_assign rhs x (explicate_tail body))]
-    [(Prim op es) (Return (Prim op es))]
-    [else (error 'explicate_tail "unexpected expression")]))
-
-(define(explicate_assign e y cont)
-  (match e
-    [(Var x) (Seq (Assign (Var y) (Var x)) cont)]
-    [(Int n) (Seq (Assign (Var y) (Int n)) cont)]
-    [(Let x rhs body) (explicate_assign rhs x (explicate_assign body y cont))]
-    [(Prim op es) (Seq (Assign (Var y) (Prim op es)) cont)]
-    [else (error 'explicate_assign "unexpected expression")]))
-
-(define (explicate-control p)
-  (match p
-    [(Program info e) (CProgram info (list (cons 'start (explicate_tail e))))]))
-
-
-
-; ----------------------------------------------------------------
-
-
-; ; select-instructions : Cvar -> x86var
-
-; all cases exactly from textbook pg 31
-(define (atomic-optimization exp)
-  (match exp
-    [(Var x) (Var x)]
-    [(Int i) (Imm i)]
-    )
-  )
-
-(define (select-instructions-converter exp)
-  (match exp
-    [(Assign v exp)
-     (match exp
-       [(? atomic? exp) (list (Instr 'movq (list (atomic-optimization exp) v)))]
-       [(Prim 'read '()) (list (Callq 'read_int 0) (Instr 'movq (list (Reg 'rax) v)))]
-       [(Prim op (list v1 v2)) (let ([assembly_l1 (Instr 'movq (list (atomic-optimization v1) (Reg 'rax)))]
-                                     [assembly_l2 (Instr (if (eq? op '+) 'addq 'subq) (list (atomic-optimization v2) (Reg 'rax)))]
-                                     [assembly_l3 (Instr 'movq (list (Reg 'rax) v))])
-                                  (list assembly_l1 assembly_l2 assembly_l3))]
-       [(Prim '- (list v1)) (list (Instr 'movq (list (atomic-optimization v1) v))
-                                  (Instr 'negq (list  v)))]
-    )]
-  )
-)
-(define (select-instructions-tail tail seq)
-  (match tail
-    [(Return exp) (append seq (select-instructions-converter (Assign (Reg 'rax) exp)) (list (Jmp 'conclusion)))]
-    [(Seq rest tail) (select-instructions-tail tail (append seq (select-instructions-converter rest)))]
-    )
-  )
-(define (select-instructions p)
-  (match p
-    [(CProgram info (list (cons label exp))) (X86Program info (list (cons label (Block '() (select-instructions-tail exp '())))))]
-))
-
+; (define (shrink p)
+;   (match p
+;     [(Program info e) (Program info (shrink-expression e))]
+;     )
+;   )
 
 ; ;----------------------------------------------------------------
 
 
-;; assign-homes : x86var -> x86var
-
-; stack-upd is used to update stack pointer value:
-(define (stack-upd val) (+ val 8))
-
-
-(define (generate-locations locals-types env cnt)
-  (match locals-types
-    ['() (values env cnt)]
-    [(cons (cons var 'Integer) rest)
-      (let ([new-cnt (stack-upd cnt)])
-        (generate-locations rest (dict-set env var new-cnt) new-cnt))]
-    )
-  )
-
-(define (instr-update-homes env)
-  (lambda (instr)
-    (match instr
-      [(Instr name args) (Instr name (map (lambda (var)
-                                            (match var
-                                              [(Var v) (Deref 'rbp (- (dict-ref env v)))]
-                                              [_ var])) 
-                                      args))]
-      [_ instr])))
-
-(define (assign-homes p)
-  (match p
-    [(X86Program info (list (cons label (Block '() instructions))))
-     (let-values
-        ([(env cnt) (generate-locations (dict-ref info 'locals-types) '() 0)])
-        (X86Program (dict-set info 'stack-space cnt)
-                    (list (cons label
-                               (Block '()
-                                      (map (lambda (ins) ((instr-update-homes env) ins)) instructions)
-                                      )))))]
-    )
-)
-
-
-; ;----------------------------------------------------------------
-
-
-;; patch-instructions : x86var -> x86int
-; (define (patch-instructions p)
-;   (error "TODO: code goes here (patch-instructions)"))
-
-(define (check-arg? argument)
-  (match argument
-    [(Deref reg off) #t]
-    [(Imm n) (< 65536 n)]
-    [_ #f]
-  )
-)
-
-(define (patch-instruction instruction)
-    (match instruction
-      [(Instr 'movq (list a a)) 
-       (when (at-debug-level? 1) (display "Same arg movq instruction found -> "))
-       (when (at-debug-level? 1) (display instruction))
-       (when (at-debug-level? 1) (display (newline)))
-      '()]
-      [(Instr name (list (? check-arg? first-arg) (Deref reg off)))
-        (list
-          (Instr 'movq (list first-arg (Reg 'rax)))
-          (Instr name (list (Reg 'rax) (Deref reg off)))
-        )]
-      [(Instr name (list (Deref reg off) (? check-arg? second-arg)))
-        (list
-          (Instr 'movq (list (Deref reg off) (Reg 'rax)))
-          (Instr name (list (Reg 'rax) second-arg))
-        )]
-      [_ (list instruction)]
-    ; )
-  ))
-(define (patch-instructions p)
-  (match p
-    [(X86Program info (list (cons label (Block '() instructions))))
-      (let ([updated-instructions (map (lambda (ins) (patch-instruction ins)) instructions)])
-        (X86Program info (list (cons label (Block '() (apply append updated-instructions)))))
-      )
-     ]
-    )
-  )
-
-; ;----------------------------------------------------------------
-
-;; prelude-and-conclusion : x86int -> x86int
-; (define (prelude-and-conclusion p)
-;   (error "TODO: code goes here (prelude-and-conclusion)"))
-
-(define (round-16 n)
-  (if (equal? 0 (modulo n 16)) n (* 16 (+ (quotient n 16) 1)))
-)
-
-; (define (generate-prelude info)
-;   (let ([main-os 
-;           (match (system-type 'os)
-;               ['macos '_main]
-;               [_ 'main])])
-;     (list (cons main-os (Block '()
-;                           (append
-;                             (list (Instr 'pushq (list (Reg 'rbp)))
-;                                   (Instr 'movq (list (Reg 'rsp) (Reg 'rbp)))
-;                             )
-;                             (for/list ([var (set->list(dict-ref info 'used_callee))])
-;                                       (Instr 'pushq (list (Reg var)))
-;                             )
-;                             (list (Instr 'subq (list (Imm (- (round-16 ( + (* 8 (set-count (dict-ref info 'used_callee)))
-;                                                                           (dict-ref info 'stack-space))
-;                                                              )
-;                                                              (* 8 (set-count (dict-ref info 'used_callee))))
-;                                                      )
-;                                                      (Reg 'rsp)))
-;                                   (Jmp 'start)
-;                             )
-;                           )
-;                         )))))
-
-; (define (generate-conclusion info)
-;   (list (cons
-;          'conclusion
-;          (Block '()
-;                 (append
-;                   (list (Instr 'subq (list (Imm (- (round-16 ( + (* 8 (set-count (dict-ref info 'used_callee)))
-;                                                                  (dict-ref info 'stack-space)
-;                                                              ))
-;                                                    (* 8 (set-count (dict-ref info 'used_callee))))
-;                                            )
-;                                            (Reg 'rsp))))
-;                   (for/list ([var (reverse (set->list (dict-ref info 'used_callee)))])
-;                       (Instr 'popq (list (Reg var))))
-;                   (list
-;                       ; (Instr 'addq (list (Imm (round-16 (dict-ref info 'stack-space))) (Reg 'rsp)))
-;                     (Instr 'popq (list (Reg 'rbp)))
-;                     (Retq)
-;                   )
-;                 )))))
-
-(define (generate-prelude info)
-  (let* ([main-os (if (eq? (system-type 'os) 'macos) '_main 'main)]
-         [used-callees (set->list (dict-ref info 'used_callee))]
-         [callee-save-instructions (map (lambda (var) (Instr 'pushq (list (Reg var)))) used-callees)]
-         [adjusted-stack-space (- (round-16 (+ (* 8 (length used-callees))
-                                               (dict-ref info 'stack-space)))
-                                  (* 8 (length used-callees)))]
-        )
-        (list (cons main-os (Block '() (append 
-                                          (list (Instr 'pushq (list (Reg 'rbp)))
-                                                (Instr 'movq (list (Reg 'rsp) (Reg 'rbp)))) 
-                                          callee-save-instructions 
-                                          (list (Instr 'subq (list (Imm adjusted-stack-space) (Reg 'rsp)))
-                                                (Jmp 'start)
-                                          )
-                                        ))))))
-(define (generate-conclusion info)
-  (let* ([used-callees (reverse (set->list (dict-ref info 'used_callee)))]
-         [stack-adjustment (- (round-16 (+ (* 8 (length used-callees))
-                                           (dict-ref info 'stack-space)))
-                              (* 8 (length used-callees)))
-         ]
-         [restore-callees (map (lambda (var) (Instr 'popq (list (Reg var)))) used-callees)]
-        )
-        (list (cons 'conclusion (Block '() (append 
-                                              (list (Instr 'addq (list (Imm stack-adjustment) (Reg 'rsp))))
-                                              restore-callees
-                                              (list (Instr 'popq (list (Reg 'rbp)))
-                                                    (Retq)
-                                              )
-                                           ))))))
-
-;; prelude-and-conclusion : x86 -> x86
-(define (prelude-and-conclusion p)
-  (match p
-    [(X86Program info blocks)
-     (X86Program info (append (generate-prelude info)
-                              blocks
-                              (generate-conclusion info)))]))
-
-
-; ;----------------------------------------------------------------
-
-
-; ; Assignment 4 
-
-
-; ;----------------------------------------------------------------
-
-; Predefined functions
-
-; Convert ('locals-types) into a single list with just variables
-(define (pairList->FirstSet listVar)
-  (when (at-debug-level? 1) (display "listVar -> "))
-  (when (at-debug-level? 1) (display listVar))
-  (when (at-debug-level? 1) (newline))
-  ; (when (at-debug-level? 1) (displayln (type-of listVar)))
-  (cond
-    [(empty? listVar)
-      (when (at-debug-level? 1) (displayln "Empty list"))
-      (set)    
-    ]
-    [else 
-    (set-add (pairList->FirstSet (cdr listVar)) (car (car listVar)))
-    ]
-  )
-)
-
-; ;----------------------------------------------------------------
-
-; ; Liveliness analysis
-; ;uncover live : x86 -> x86
-
-
-(define (init-sets-atomic atm)
-  (match atm
-    [(Var x) (set x)]
-    [(Reg reg) (set reg)]
-    [(Deref reg off) (set reg)]
-    [_ (set)]
-  )
-)
-(define (var-regName atm)
-  (match atm
-    [(Var x) x]
-    [(Reg reg) reg]
-    [(Deref reg off) reg]
-    [_ (void)]
-  )
-)
-
-(define (readWriteSet instr read-bool?)
-  (match instr
-    [(Callq label num-args)
-     (if read-bool?
-        (set-union (init-sets-atomic label) (vector->set (vector-take arg-registers num-args)))
-        (caller-save-for-alloc))] 
-    [(Instr 'movq (list src dest))
-     (if read-bool?
-         (init-sets-atomic src)
-         (init-sets-atomic dest))]
-    [(Jmp 'conclusion)
-     (if read-bool?
-         (set 'rax 'rsp)
-         (set))]
-    [(Instr _ args)
-     (if read-bool?
-         (foldr set-union (set) (map init-sets-atomic args)) 
-         (init-sets-atomic (last args)))] 
-    [_ (set)])) 
-
-(define (uncover-live-instrs instrs live-after)
-  (match instrs
-    ['() live-after]
-    [(cons first-instr rest-instrs)
-     (let* ([read-vars (readWriteSet first-instr #t)]
-            [written-vars (readWriteSet first-instr #f)]
-            [new-live-after (set-union (set-subtract (car live-after) written-vars) read-vars)])
-       (when (at-debug-level? 1) (display "I(K) ->"))
-       (when (at-debug-level? 1) (display first-instr))
-       (when (at-debug-level? 1) (newline))
-       (when (at-debug-level? 1) (display "R(K) ->"))
-       (when (at-debug-level? 1) (display read-vars))
-       (when (at-debug-level? 1) (newline))
-       (when (at-debug-level? 1) (display "W(K)-> "))
-       (when (at-debug-level? 1) (display written-vars))
-       (when (at-debug-level? 1) (newline))
-       (when (at-debug-level? 1) (display "Lafter(K)-> "))
-       (when (at-debug-level? 1) (display new-live-after))
-       (when (at-debug-level? 1) (newline))
-       (uncover-live-instrs rest-instrs (cons new-live-after live-after)))]))
-
-(define (uncover-live-block block)
-  (match block
-    [(  Block info instrs) 
-     (  Block 
-        (dict-set info 'live-after (cdr (uncover-live-instrs (reverse instrs) (list (set))))) 
-        instrs
-     )
-    ]
-  )
-)
-
-(define (uncover-live p)
-  (match p
-    [(X86Program info blist)
-     (X86Program info (for/list ([(labelVar blockVar) (in-dict blist)]) 
-                                (cons labelVar (uncover-live-block blockVar))
-                      )
-     )
-    ]
-  )
-)
-
-
-; ;----------------------------------------------------------------
-
-; ; build_interference
-      ; Implement the compiler pass named build_interference 
-      ; according to the algorithm suggested here.
-      ; We recommend using the Racket graph package to create and inspect the interference graph.
-      ; The output graph of this pass should be stored in the info field of the program, 
-      ; under the key conflicts
-
-
-; Add vertices from list/set
-
-
-(define (add-vertices graphVar listVar)
-  (for ([listElementVar listVar])
-       (add-vertex! graphVar listElementVar)
-  )
-)
-
-; 2. For any other instruction Ik, for every d ∈ W(k) and every v ∈ Lafter(k), if v != d, add
-; the edge (d, v).
-
-(define (addEdge-!movq graphVar liveAfter writeSetVar)
-  (for ([tempVar1 writeSetVar])
-    (for ([tempVar2 liveAfter])
-      (when (not (equal? tempVar1 tempVar2))
-          (add-edge! graphVar tempVar1 tempVar2)
-          (when (at-debug-level? 1) (display tempVar1))
-          (when (at-debug-level? 1) (display " -> "))
-          (when (at-debug-level? 1) (display tempVar2))
-          (when (at-debug-level? 1) (display " Added "))
-          (when (at-debug-level? 1) (newline))
-      )
-    )
-  )
-)
-
-; 1. If instruction Ik is a move instruction of the form movq s, d, then for every
-; v ∈ Lafter(k), if v 6 = d and v 6 = s, add the edge (d, v).
-; 2. For any other instruction Ik, for every d ∈ W(k) and every v ∈ Lafter(k), if v != d, add
-; the edge (d, v).
-
-
-(define (addEdges-InferenceGraph graphVar blocksVar)
-  (for/list  ([(labelVar blockVar) (in-dict blocksVar)])
-    (cons labelVar
-      (match blockVar
-        [ (Block info instructionsVar)
-          (begin
-            (for/list ( [instruction instructionsVar]
-                        [liveAfter-instr  (dict-ref info 'live-after)]
-                      )
-                      (match instruction
-                        [ (Instr 'movq (list src dest))
-                            (for  ([tempVar liveAfter-instr])
-                                  (cond [(and (not (equal? (var-regName src) tempVar)) 
-                                              (not (equal? (var-regName dest) tempVar))
-                                         ) 
-                                         (add-edge! graphVar (var-regName dest) tempVar)
-                                         (when (at-debug-level? 1) (display (var-regName dest)))
-                                         (when (at-debug-level? 1) (display " -> "))
-                                         (when (at-debug-level? 1) (display tempVar))
-                                         (when (at-debug-level? 1) (display " Added "))
-                                         (when (at-debug-level? 1) (newline))
-                                        ]
-                                  )
-                                 
-                            )
-                        ]
-                        [ (Instr name args) 
-                            (addEdge-!movq graphVar liveAfter-instr (readWriteSet instruction #f))
-                        ]
-                        [ (Callq label num-args)
-                            (addEdge-!movq graphVar liveAfter-instr (readWriteSet instruction #f))
-                        ]
-                        [ _  
-                            (addEdge-!movq graphVar liveAfter-instr (readWriteSet instruction #f))
-                        ]
-                      )
-                      
-                      (when (at-debug-level? 1) (display instruction))
-                      (when (at-debug-level? 1) (display "   "))
-                      (when (at-debug-level? 1) (display liveAfter-instr))
-                      (when (at-debug-level? 1) (display "   "))
-                      (when (at-debug-level? 1) (newline))
-            )
-            (Block (dict-remove info 'live-after) instructionsVar)
-          )
-        ]
-      )
-    )
-  )
-)
-
-
-(define (build-interference p)
-  (match p
-    [(X86Program info blocks)
-      (define interferenceGraph (unweighted-graph/undirected '()))
-      (add-vertices interferenceGraph (pairList->FirstSet (dict-ref info 'locals-types)))
-      ;registers  from ./utilities.rkt -> A set of registers
-      (add-vertices interferenceGraph registers)
-      (let (  [updatedBlocks (addEdges-InferenceGraph  interferenceGraph blocks)]
-              [updatedInfo (dict-set info 'conflicts interferenceGraph)])
-           (when (at-debug-level? 1) (print-graph (dict-ref updatedInfo 'conflicts)))
-           (X86Program updatedInfo updatedBlocks))]))
-
-
-
-; ;----------------------------------------------------------------
-
-; allocate_registers
-;     Implement the allocate_registers pass.
-;     Create five programs that exercise all aspects of the register allocation algorithm, 
-;         including spilling variables to the stack.
-;     Replace `assign_homes` in the list of passes in the run-tests.rkt script 
-;        with the three new passes: 
-;            1. `uncover_live`, 
-;            2. `build_interference`
-;            3. `allocate_registers`.
-;     Temporarily remove the call to `compiler-tests`.
-;     Run the script to test the register allocator.
-
-; Saturation Definitions: 
-;   saturation(u) = {c | ∃v.v ∈ adjacent(u) and color(v) = c};
-
-; Algorithm: DSATUR
-;   Input: A graph G
-;   Output: An assignment color[v] for each vertex v ∈ G
-;
-;   Algorithm:
-;     W ← vertices(G)
-;     while W != ∅ do
-;       pick a vertex u from W with the highest saturation,
-;          breaking ties randomly
-;       find the lowest color c that is not in {color[v] : v ∈ adjacent(u)}
-;       color[u] ← c
-;       W ← W – {u}
-
-; Registers and number for their use;
-;   Used:
-;     0: rcx, 1: rdx, 2: rsi, 3: rdi, 4: r8, 5: r9,
-;     6: r10, 7: rbx, 8: r12, 9: r13, 10: r14
-;   Not-Available:
-;     -1: rax, -2: rsp, -3: rbp, -4: r11, -5: r15
-;   Stack
-;     Larger indices >=11
-;  
-; (define color-reg-hash
-;   (make-hash '((rax . -1) (rsp . -2) (rbp . -3) (r11 . -4) (r15 . -5) (__flag . -6)
-;                (rcx . 0)  (rdx . 1)  (rsi . 2)  (rdi . 3)  (r8 . 5)   (r9 . -6)
-;                (r10 . 6)  (rbx . 7)  (r12 . 8)  (r13 . 9)  (r14 . 10) 
-;                ...)))
-
-; ;----------------------------------------------------------------
-
-; from ./utilities.rkt
-(define (reg-colors)
-  (define register-colors '((rax . -1) (rsp . -2) (rbp . -3) (r11 . -4)
-                                       (r15 . -5) (__flag . -6)))
-  (for ([r registers-for-alloc]
-        [i (in-naturals)])
-    (set! register-colors (cons (cons r i) register-colors)))
-  register-colors)
-
-; ;----------------------------------------------------------------
-
-
-(define (listPairs->hashset pairsVar boolReverese)
-  (define hash-setVar (make-hash))
-  (for ([pairVar pairsVar])
-    (if  boolReverese
-          (hash-set! hash-setVar (cdr pairVar) (car pairVar))
-          (hash-set! hash-setVar (car pairVar) (cdr pairVar))
-    )
-  )
-  hash-setVar
-)
-
-(define (color_graph graphVar variablesVar )
-  ;reg-colors from ./utilities.rkt -> Define register colors (List of Pairs)
-  ;registers  from ./utilities.rkt -> A set of registers
-  (when (at-debug-level? 1) (display "variablesVar -> "))
-  (when (at-debug-level? 1) (display variablesVar))
-  (when (at-debug-level? 1) (newline))
-
-  (define colorHash (listPairs->hashset (reg-colors) #f))
-  (when (at-debug-level? 1) (display "colorHash -> "))
-  (when (at-debug-level? 1) (display colorHash))
-  (when (at-debug-level? 1) (newline))
-
-  (define registerHash (listPairs->hashset (reg-colors) #t))
-  (when (at-debug-level? 1) (display "registerHash -> "))
-  (when (at-debug-level? 1) (display registerHash))
-  (when (at-debug-level? 1) (newline))
-
-  (define saturationSet (make-hash))
-
-  (define graphVarRegSet (list->set (get-vertices graphVar)))
-  (when (at-debug-level? 1) (display "graphVarRegSet -> "))
-  (when (at-debug-level? 1) (display graphVarRegSet))
-  (when (at-debug-level? 1) (newline))
-
-  (define graphRegSet (set-intersect graphVarRegSet registers))
-  (when (at-debug-level? 1) (display "graphRegSet -> "))
-  (when (at-debug-level? 1) (display graphRegSet))
-  (when (at-debug-level? 1) (newline))
-
-
-  (define graphVarSet (set-intersect graphVarRegSet variablesVar))
-  (when (at-debug-level? 1) (display "graphVarSet -> "))
-  (when (at-debug-level? 1) (display graphVarSet))
-  (when (at-debug-level? 1) (newline))
-
- 
-
-  (define calleeSaveUsed (mutable-set))
-  (when (at-debug-level? 1) (displayln "Initailsed calleeSaveUsed"))
-
-
-  (define priorityQueue 
-    (make-pqueue 
-      (lambda (var1 var2)
-        ( > 
-          (set-count (hash-ref saturationSet var1)) 
-          (set-count (hash-ref saturationSet var2))
-        )
-      )
-    )
-  )
-  (when (at-debug-level? 1) (displayln "Defined priorityQueue"))
-
-  (define pqHandle (make-hash))
-  (when (at-debug-level? 1) (displayln "Defined pqHandle"))
-
-  ;Intialzing the saturationSet 
-  (for ([vertexVar graphVarRegSet])
-    (hash-set! saturationSet vertexVar (set))
-  )
-  (when (at-debug-level? 1) (display "saturationSet -> "))
-  (when (at-debug-level? 1) (display saturationSet))
-  (when (at-debug-level? 1) (newline))
-
-  ;Intialzing the priorityQueue
-  (for ([vertexVar graphVarSet])
-    (hash-set! pqHandle vertexVar (pqueue-push! priorityQueue vertexVar))
-  )
-  (when (at-debug-level? 1) (display "pqHandle -> "))
-  (when (at-debug-level? 1) (display pqHandle))
-  (when (at-debug-level? 1) (newline))
-
-  (define (updateNeighbours vertexVar colorVar)
-    (for ([neighbourVar (get-neighbors graphVar vertexVar)])
-      (when (set-member? graphVarSet neighbourVar)
-        (let ([neighbourSaturationSet (hash-ref saturationSet neighbourVar)])  
-            (define currentSetSize (set-count neighbourSaturationSet))
-            (hash-set! 
-              saturationSet 
-              neighbourVar 
-              (set-add neighbourSaturationSet colorVar)
-            )
-            (when
-              (< currentSetSize (set-count neighbourSaturationSet))
-              (pqueue-decrease-key! priorityQueue (hash-ref pqHandle neighbourVar))
-            )
-        )
-      )
-    )
-  )
-  (when (at-debug-level? 1) (displayln "Defined update Neignours"))
-  
-
-  ; Update the saturationSet and priorityQueue for Registers
-  (for ([vertexVar graphRegSet])
-    (updateNeighbours vertexVar (hash-ref colorHash vertexVar))
-  )
-  (when (at-debug-level? 1) (displayln "Registers Neighbours updated"))
-  (when (at-debug-level? 1) (display "saturationSet -> "))
-  (when (at-debug-level? 1) (display saturationSet))
-  (when (at-debug-level? 1) (newline))
-
-  (define (findColor setVar colorPred)
-    (cond
-      [(set-member? setVar colorPred)
-        (findColor setVar (+ 1 colorPred))]
-      [else colorPred]
-    )
-  )
-  (when (at-debug-level? 1) (displayln "findcolor defined"))
-
-  (define (colorGraph)
-    (cond
-      [(> (pqueue-count priorityQueue) 0)
-       (let ([vertex (pqueue-pop! priorityQueue)])
-        (let ([colorVar (findColor (hash-ref saturationSet vertex) 0)])
-         (hash-set! colorHash vertex colorVar)
-         (updateNeighbours vertex colorVar)
-         (when (at-debug-level? 1) (display "Vertex "))
-         (when (at-debug-level? 1) (display vertex))
-         (when (at-debug-level? 1) (display "-> color code"))
-         (when (at-debug-level? 1) (display colorVar))
-         (when (at-debug-level? 1) (newline))
-         (when (at-debug-level? 1) (display "saturationSet -> "))
-         (when (at-debug-level? 1) (display saturationSet))
-         (when (at-debug-level? 1) (newline))
-         (when 
-          (and (>= colorVar 7) (<= colorVar 10))
-          (set-add! calleeSaveUsed (hash-ref registerHash colorVar))
-         )
-        )
-       (colorGraph)
-       )
-      ]
-      [else colorHash]
-    )
-  )
-  (when (at-debug-level? 1) (displayln "colorgraph defined"))
-  (values (colorGraph) calleeSaveUsed)
-)
-
-(define (RegStackUpd colorCode)
-  (define registerHash (listPairs->hashset (reg-colors) #t))
-  (if (<= colorCode 10)
-      (Reg (hash-ref registerHash colorCode))
-      (Deref 'rbp (- (* 8 (- colorCode 6) )))
-  )
-)
-(define (assignStackRegHomes colorHash blocksVar)
-  (for/list  ([(labelVar blockVar) (in-dict blocksVar)])
-    (cons labelVar
-      (match blockVar
-        [(Block info instructionsVar)
-          (Block info
-            (for/list ([instruction instructionsVar])
-              (when (at-debug-level? 1) (newline))
-              (when (at-debug-level? 1) (display "Instruction Input -> "))
-              (when (at-debug-level? 1) (display instruction))
-              (when (at-debug-level? 1) (newline))
-              (match instruction
-                ; (when (at-debug-level? 1) (display "Output Input -> "))
-                [ (Instr name argument*)
-                  ; (when (at-debug-level? 1) (display Instr name))
-                  (Instr name 
-                    (for/list ([argument  argument*])
-                      (match argument
-                        [(Imm _) argument]
-                        [(Reg _) argument]
-                        [(Var v) (RegStackUpd (hash-ref colorHash v))]
-                        [_ argument]
-                      )
-                    )
-                  )
-                ]
-                [_ instruction]
-              )
-            )
-          )
-        ]
-        [_ blockVar]
-      )
-    )
-  )
-)
-
-
-(define (stackSpaceFind colorHash variablesVar)
-  (define stackspace 0)
-  (for [(variable variablesVar)]
-    (let ([stackCode (- (hash-ref colorHash variable) 10)])
-      (when 
-      (< stackspace stackCode)
-      (set! stackspace stackCode)
-      )
-    )
-  )
-  stackspace
-)
-
-(define (allocate-registers p)
-  (match p
-    [(X86Program info blocks)
-      (define-values 
-        (colorHash calleeSaveUsed) 
-        (color_graph 
-          (dict-ref info 'conflicts) 
-          (pairList->FirstSet (dict-ref info 'locals-types))
-        )
-      )
-      (when (at-debug-level? 1) (display "colorHash -> "))
-      (when (at-debug-level? 1) (display colorHash))
-      (when (at-debug-level? 1) (newline))
-
-      (when (at-debug-level? 1) (display "calleeSaveUsed -> "))
-      (when (at-debug-level? 1) (display calleeSaveUsed))
-      (when (at-debug-level? 1) (newline))
-
-      (define updatedInfoUsedCallee (dict-set info 'used_callee calleeSaveUsed))
-
-      (when (at-debug-level? 1) (display "blocks -> "))
-      (when (at-debug-level? 1) (display blocks))
-      (when (at-debug-level? 1) (newline))
-      (define updatedBlocks (assignStackRegHomes colorHash blocks))
-      (when (at-debug-level? 1) (display "updatedBlocks -> "))
-      (when (at-debug-level? 1) (display updatedBlocks))
-      (when (at-debug-level? 1) (newline))
-      (define updatedStackSpace 
-        (* 8 (stackSpaceFind colorHash (pairList->FirstSet (dict-ref info 'locals-types)))))
-      (define updatedInfo (dict-set updatedInfoUsedCallee 'stack-space updatedStackSpace))
-      (X86Program updatedInfo updatedBlocks)
-      ; (X86Program info updatedBlocks)
-    ]))
-
-; ;----------------------------------------------------------------
-
-;; Define the compiler passes to be used by interp-tests and the grader
-;; Note that your compiler file (the file that defines the passes)
-;; must be named "compiler.rkt"
-(define compiler-passes
-  `(
-     ;; Uncomment the following passes as you finish them.
-
-    ;----------------------------------------------------------------
-     ;Lvar "compiler
-    ;  ("uniquify" ,uniquify ,interp-Lvar ,type-check-Lvar)
-    ;  ("remove complex opera*" ,remove-complex-opera* ,interp-Lvar ,type-check-Lvar)
-    ;  ("explicate control" ,explicate-control ,interp-Cvar ,type-check-Cvar)
-    ;  ("instruction selection" ,select-instructions ,interp-x86-0)
-    ;  ("uncover live" ,uncover-live ,interp-x86-0)
-    ;  ("build interference", build-interference, interp-x86-0)
-    ;  ("allocate registers", allocate-registers, interp-x86-0)
-    ; ;  ("assign homes" ,assign-homes ,interp-x86-0)
-    ;  ("patch instructions" ,patch-instructions ,interp-x86-0)
-    ;  ("prelude-and-conclusion" ,prelude-and-conclusion ,interp-x86-0)
-    ;----------------------------------------------------------------
-
-    ;----------------------------------------------------------------
-     ;Lif "compiler
-    ("shrink",shrink ,interp-Lif ,type-check-Lif)
-    ("uniquify" ,uniquify ,interp-Lif ,type-check-Lif)
-    ("remove complex opera*" ,remove-complex-opera* ,interp-Lif,type-check-Lif)
-    ;----------------------------------------------------------------
-
-    ))
-; ;---------------------------------------------------------------
-
-; Garbage
-
-; (define (variables-in-instruction instr read-bool?)
-;   (match instr
-;     [(Instr 'movq (list src _)) (if read-bool? (init-sets-atomic src) (set))]
-;     [(Instr _ args) (foldr set-union (set) (map init-sets-atomic args))]
-;     [(Jmp 'conclusion) (if read-bool? (set 'rax 'rsp) (set))]
-;     [_ (set)]))
-
-;book(Uniquify):
-; (define (uniquify_exp env)
-;    (lambda (e)
-;       (match e
-;          [(Var x) ___]
-;          [(Int n) (Int n)]
-;          [(Let x e body) ___]
-;          [(Prim op es)
-;             (Prim op (for/list ([e es]) ((uniquify_exp env) e)))])))
+; ;; uniquify : Lvar -> Lvar
+
+; (define (uniquify-exp env)   
+;   (lambda (e)
+;     (match e
+;       [(Var x) (Var (dict-ref env x))]
+;       [(Int n) (Int n)]
+;       [(Bool b) (Bool b)]
+;       [(Let x e body)
+;         (let ([new-x (gensym x)])
+;           (let ([new-env (dict-set env x new-x)])
+;             (Let 
+;               new-x 
+;               ((uniquify-exp env) e) 
+;               ((uniquify-exp new-env) body)
+;             )))]
+;       [(If condition then-branch else-branch)
+;         (If 
+;           ((uniquify-exp env) condition) 
+;           ((uniquify-exp env) then-branch) 
+;           ((uniquify-exp env) else-branch)
+;         )]
+;       [(Prim op es)
+;        (Prim op (for/list ([e es]) ((uniquify-exp env) e)))])))
+
+; ;; uniquify : Lvar -> Lvar
 ; (define (uniquify p)
-;    (match p
-;       [(Program '() e) (Program '() ((uniquify_exp '()) e))]))
-;; TODO: this function currently does nothing. Your code goes here
+;   (match p
+;     [(Program info e) (Program info ((uniquify-exp '()) e))]))
+
+; ;----------------------------------------------------------------
+
+; ;; remove-complex-opera* : Lvar -> Lvar^mon
+
+; ;; (rco-atom exp1) -> returns a 2 values 
+; ;;               ->(<atm exp> pair (<temp_var>,<mapped exp>) >)
+
+; (define (atomic? e)
+;   (match e
+;     [(Var x) #t]
+;     [(Int n) #t]
+;     [(Bool b) #t]
+;     [_ #f]))
+
+; (define (split-atomic pred lst)
+;   (match lst
+;     ['() (values '() '())]
+;     [(cons a d)
+;      (if (pred a)
+;          (values '() lst)
+;          (let-values ([(before-split after-split) (split-atomic pred d)])
+;            (values (cons a before-split) after-split)))]))
+           
+; (define (rco-atom exp1) 
+;   (match exp1
+;     [(Var x) (values (Var x) '())]
+;     [(Int n) (values (Int n) '())]
+;     [(Bool b) (values (Bool b) '())]
+;     [(Let x e body)
+;      (let ([temp-name (gensym 'tmp)])
+;        (values 
+;           temp-name 
+;           (list 
+;               temp-name 
+;               (rco-exp (Let x e body))
+;             )
+;         ))]
+;     [(Prim op es)
+;      (let ([temp-name (gensym 'tmp)])
+;        (values 
+;           temp-name
+;           (list
+;               temp-name 
+;               (rco-exp (Prim op es))
+;             )
+;         ))]
+;     [_ (values exp1 '())]
+;   ))
+
+; ;; (rco-exp exp1) -> returns a monadic expression
+
+; (define (rco-exp exp1) 
+;   (match exp1
+;     [(Var x) (Var x)]
+;     [(Int n) (Int n)]
+;     [(Bool x) (Bool x)]
+;     [(Let x e body)
+;      (Let x (rco-exp e) (rco-exp body))]
+;     [(If condition then-branch else-branch)
+;      (If (rco-exp condition) (rco-exp then-branch) (rco-exp else-branch))]
+;     [(Prim op es)
+;       (let-values
+;          ([(atomic-front complex-back)
+;            (split-atomic (lambda (e) (not (atomic? e))) es)])
+;         (match complex-back
+;           ['() (Prim op es)]
+;           [(cons complex-first complex-rest)
+;             (let-values ([(atm-exp bindings) (rco-atom complex-first)])
+;               (let-values ([(temp-var temp-bound-expr) (values (car bindings) (cadr bindings))])
+;                 (let ([new-es (append atomic-front (list (Var temp-var)) complex-rest)])
+;                   (Let atm-exp temp-bound-expr (rco-exp (Prim op new-es)))
+;                 )))
+;           ]))
+;     ]))
+
+; ;; remove-complex-opera* : Lvar -> Lvar^mon
+; (define (remove-complex-opera* p)
+;   (match p [(Program info e) (Program info (rco-exp e))]))
+
+; ;----------------------------------------------------------------
+
+; ;; explicate-control : Lvar^mon -> Cvar
+
+; (define (explicate_tail e)
+;   (match e
+;     [(Var x) (Return (Var x))]
+;     [(Int n) (Return (Int n))]
+;     [(Let x rhs body) (explicate_assign rhs x (explicate_tail body))]
+;     [(Prim op es) (Return (Prim op es))]
+;     [else (error 'explicate_tail "unexpected expression")]))
+
+; (define(explicate_assign e y cont)
+;   (match e
+;     [(Var x) (Seq (Assign (Var y) (Var x)) cont)]
+;     [(Int n) (Seq (Assign (Var y) (Int n)) cont)]
+;     [(Let x rhs body) (explicate_assign rhs x (explicate_assign body y cont))]
+;     [(Prim op es) (Seq (Assign (Var y) (Prim op es)) cont)]
+;     [else (error 'explicate_assign "unexpected expression")]))
+
+; (define (explicate-control p)
+;   (match p
+;     [(Program info e) (CProgram info (list (cons 'start (explicate_tail e))))]))
 
 
-; (define (writeSet Instruction)
-;   (match Instruction
-;     [(Callq label num-args) (caller-save-for-alloc)] 
-;     [(Instr name args) (init-sets-atomic (last args))]
-;     [_ (set)]
+
+; ; ----------------------------------------------------------------
+
+
+; ; ; select-instructions : Cvar -> x86var
+
+; ; all cases exactly from textbook pg 31
+; (define (atomic-optimization exp)
+;   (match exp
+;     [(Var x) (Var x)]
+;     [(Int i) (Imm i)]
+;     )
+;   )
+
+; (define (select-instructions-converter exp)
+;   (match exp
+;     [(Assign v exp)
+;      (match exp
+;        [(? atomic? exp) (list (Instr 'movq (list (atomic-optimization exp) v)))]
+;        [(Prim 'read '()) (list (Callq 'read_int 0) (Instr 'movq (list (Reg 'rax) v)))]
+;        [(Prim op (list v1 v2)) (let ([assembly_l1 (Instr 'movq (list (atomic-optimization v1) (Reg 'rax)))]
+;                                      [assembly_l2 (Instr (if (eq? op '+) 'addq 'subq) (list (atomic-optimization v2) (Reg 'rax)))]
+;                                      [assembly_l3 (Instr 'movq (list (Reg 'rax) v))])
+;                                   (list assembly_l1 assembly_l2 assembly_l3))]
+;        [(Prim '- (list v1)) (list (Instr 'movq (list (atomic-optimization v1) v))
+;                                   (Instr 'negq (list  v)))]
+;     )]
+;   )
+; )
+; (define (select-instructions-tail tail seq)
+;   (match tail
+;     [(Return exp) (append seq (select-instructions-converter (Assign (Reg 'rax) exp)) (list (Jmp 'conclusion)))]
+;     [(Seq rest tail) (select-instructions-tail tail (append seq (select-instructions-converter rest)))]
+;     )
+;   )
+; (define (select-instructions p)
+;   (match p
+;     [(CProgram info (list (cons label exp))) (X86Program info (list (cons label (Block '() (select-instructions-tail exp '())))))]
+; ))
+
+
+; ; ;----------------------------------------------------------------
+
+
+; ;; assign-homes : x86var -> x86var
+
+; ; stack-upd is used to update stack pointer value:
+; (define (stack-upd val) (+ val 8))
+
+
+; (define (generate-locations locals-types env cnt)
+;   (match locals-types
+;     ['() (values env cnt)]
+;     [(cons (cons var 'Integer) rest)
+;       (let ([new-cnt (stack-upd cnt)])
+;         (generate-locations rest (dict-set env var new-cnt) new-cnt))]
+;     )
+;   )
+
+; (define (instr-update-homes env)
+;   (lambda (instr)
+;     (match instr
+;       [(Instr name args) (Instr name (map (lambda (var)
+;                                             (match var
+;                                               [(Var v) (Deref 'rbp (- (dict-ref env v)))]
+;                                               [_ var])) 
+;                                       args))]
+;       [_ instr])))
+
+; (define (assign-homes p)
+;   (match p
+;     [(X86Program info (list (cons label (Block '() instructions))))
+;      (let-values
+;         ([(env cnt) (generate-locations (dict-ref info 'locals-types) '() 0)])
+;         (X86Program (dict-set info 'stack-space cnt)
+;                     (list (cons label
+;                                (Block '()
+;                                       (map (lambda (ins) ((instr-update-homes env) ins)) instructions)
+;                                       )))))]
+;     )
+; )
+
+
+; ; ;----------------------------------------------------------------
+
+
+; ;; patch-instructions : x86var -> x86int
+; ; (define (patch-instructions p)
+; ;   (error "TODO: code goes here (patch-instructions)"))
+
+; (define (check-arg? argument)
+;   (match argument
+;     [(Deref reg off) #t]
+;     [(Imm n) (< 65536 n)]
+;     [_ #f]
 ;   )
 ; )
 
-; ;----------------------------------------------------------------
+; (define (patch-instruction instruction)
+;     (match instruction
+;       [(Instr 'movq (list a a)) 
+;        (when (at-debug-level? 1) (display "Same arg movq instruction found -> "))
+;        (when (at-debug-level? 1) (display instruction))
+;        (when (at-debug-level? 1) (display (newline)))
+;       '()]
+;       [(Instr name (list (? check-arg? first-arg) (Deref reg off)))
+;         (list
+;           (Instr 'movq (list first-arg (Reg 'rax)))
+;           (Instr name (list (Reg 'rax) (Deref reg off)))
+;         )]
+;       [(Instr name (list (Deref reg off) (? check-arg? second-arg)))
+;         (list
+;           (Instr 'movq (list (Deref reg off) (Reg 'rax)))
+;           (Instr name (list (Reg 'rax) second-arg))
+;         )]
+;       [_ (list instruction)]
+;     ; )
+;   ))
+; (define (patch-instructions p)
+;   (match p
+;     [(X86Program info (list (cons label (Block '() instructions))))
+;       (let ([updated-instructions (map (lambda (ins) (patch-instruction ins)) instructions)])
+;         (X86Program info (list (cons label (Block '() (apply append updated-instructions)))))
+;       )
+;      ]
+;     )
+;   )
+
+; ; ;----------------------------------------------------------------
+
+; ;; prelude-and-conclusion : x86int -> x86int
+; ; (define (prelude-and-conclusion p)
+; ;   (error "TODO: code goes here (prelude-and-conclusion)"))
+
+; (define (round-16 n)
+;   (if (equal? 0 (modulo n 16)) n (* 16 (+ (quotient n 16) 1)))
+; )
+
+; ; (define (generate-prelude info)
+; ;   (let ([main-os 
+; ;           (match (system-type 'os)
+; ;               ['macos '_main]
+; ;               [_ 'main])])
+; ;     (list (cons main-os (Block '()
+; ;                           (append
+; ;                             (list (Instr 'pushq (list (Reg 'rbp)))
+; ;                                   (Instr 'movq (list (Reg 'rsp) (Reg 'rbp)))
+; ;                             )
+; ;                             (for/list ([var (set->list(dict-ref info 'used_callee))])
+; ;                                       (Instr 'pushq (list (Reg var)))
+; ;                             )
+; ;                             (list (Instr 'subq (list (Imm (- (round-16 ( + (* 8 (set-count (dict-ref info 'used_callee)))
+; ;                                                                           (dict-ref info 'stack-space))
+; ;                                                              )
+; ;                                                              (* 8 (set-count (dict-ref info 'used_callee))))
+; ;                                                      )
+; ;                                                      (Reg 'rsp)))
+; ;                                   (Jmp 'start)
+; ;                             )
+; ;                           )
+; ;                         )))))
+
+; ; (define (generate-conclusion info)
+; ;   (list (cons
+; ;          'conclusion
+; ;          (Block '()
+; ;                 (append
+; ;                   (list (Instr 'subq (list (Imm (- (round-16 ( + (* 8 (set-count (dict-ref info 'used_callee)))
+; ;                                                                  (dict-ref info 'stack-space)
+; ;                                                              ))
+; ;                                                    (* 8 (set-count (dict-ref info 'used_callee))))
+; ;                                            )
+; ;                                            (Reg 'rsp))))
+; ;                   (for/list ([var (reverse (set->list (dict-ref info 'used_callee)))])
+; ;                       (Instr 'popq (list (Reg var))))
+; ;                   (list
+; ;                       ; (Instr 'addq (list (Imm (round-16 (dict-ref info 'stack-space))) (Reg 'rsp)))
+; ;                     (Instr 'popq (list (Reg 'rbp)))
+; ;                     (Retq)
+; ;                   )
+; ;                 )))))
+
+; (define (generate-prelude info)
+;   (let* ([main-os (if (eq? (system-type 'os) 'macos) '_main 'main)]
+;          [used-callees (set->list (dict-ref info 'used_callee))]
+;          [callee-save-instructions (map (lambda (var) (Instr 'pushq (list (Reg var)))) used-callees)]
+;          [adjusted-stack-space (- (round-16 (+ (* 8 (length used-callees))
+;                                                (dict-ref info 'stack-space)))
+;                                   (* 8 (length used-callees)))]
+;         )
+;         (list (cons main-os (Block '() (append 
+;                                           (list (Instr 'pushq (list (Reg 'rbp)))
+;                                                 (Instr 'movq (list (Reg 'rsp) (Reg 'rbp)))) 
+;                                           callee-save-instructions 
+;                                           (list (Instr 'subq (list (Imm adjusted-stack-space) (Reg 'rsp)))
+;                                                 (Jmp 'start)
+;                                           )
+;                                         ))))))
+; (define (generate-conclusion info)
+;   (let* ([used-callees (reverse (set->list (dict-ref info 'used_callee)))]
+;          [stack-adjustment (- (round-16 (+ (* 8 (length used-callees))
+;                                            (dict-ref info 'stack-space)))
+;                               (* 8 (length used-callees)))
+;          ]
+;          [restore-callees (map (lambda (var) (Instr 'popq (list (Reg var)))) used-callees)]
+;         )
+;         (list (cons 'conclusion (Block '() (append 
+;                                               (list (Instr 'addq (list (Imm stack-adjustment) (Reg 'rsp))))
+;                                               restore-callees
+;                                               (list (Instr 'popq (list (Reg 'rbp)))
+;                                                     (Retq)
+;                                               )
+;                                            ))))))
+
+; ;; prelude-and-conclusion : x86 -> x86
+; (define (prelude-and-conclusion p)
+;   (match p
+;     [(X86Program info blocks)
+;      (X86Program info (append (generate-prelude info)
+;                               blocks
+;                               (generate-conclusion info)))]))
+
+
+; ; ;----------------------------------------------------------------
+
+
+; ; ; Assignment 4 
+
+
+; ; ;----------------------------------------------------------------
+
+; ; Predefined functions
+
+; ; Convert ('locals-types) into a single list with just variables
+; (define (pairList->FirstSet listVar)
+;   (when (at-debug-level? 1) (display "listVar -> "))
+;   (when (at-debug-level? 1) (display listVar))
+;   (when (at-debug-level? 1) (newline))
+;   ; (when (at-debug-level? 1) (displayln (type-of listVar)))
+;   (cond
+;     [(empty? listVar)
+;       (when (at-debug-level? 1) (displayln "Empty list"))
+;       (set)    
+;     ]
+;     [else 
+;     (set-add (pairList->FirstSet (cdr listVar)) (car (car listVar)))
+;     ]
+;   )
+; )
+
+; ; ;----------------------------------------------------------------
+
+; ; ; Liveliness analysis
+; ; ;uncover live : x86 -> x86
+
+
+; (define (init-sets-atomic atm)
+;   (match atm
+;     [(Var x) (set x)]
+;     [(Reg reg) (set reg)]
+;     [(Deref reg off) (set reg)]
+;     [_ (set)]
+;   )
+; )
+; (define (var-regName atm)
+;   (match atm
+;     [(Var x) x]
+;     [(Reg reg) reg]
+;     [(Deref reg off) reg]
+;     [_ (void)]
+;   )
+; )
+
+; (define (readWriteSet instr read-bool?)
+;   (match instr
+;     [(Callq label num-args)
+;      (if read-bool?
+;         (set-union (init-sets-atomic label) (vector->set (vector-take arg-registers num-args)))
+;         (caller-save-for-alloc))] 
+;     [(Instr 'movq (list src dest))
+;      (if read-bool?
+;          (init-sets-atomic src)
+;          (init-sets-atomic dest))]
+;     [(Jmp 'conclusion)
+;      (if read-bool?
+;          (set 'rax 'rsp)
+;          (set))]
+;     [(Instr _ args)
+;      (if read-bool?
+;          (foldr set-union (set) (map init-sets-atomic args)) 
+;          (init-sets-atomic (last args)))] 
+;     [_ (set)])) 
+
+; (define (uncover-live-instrs instrs live-after)
+;   (match instrs
+;     ['() live-after]
+;     [(cons first-instr rest-instrs)
+;      (let* ([read-vars (readWriteSet first-instr #t)]
+;             [written-vars (readWriteSet first-instr #f)]
+;             [new-live-after (set-union (set-subtract (car live-after) written-vars) read-vars)])
+;        (when (at-debug-level? 1) (display "I(K) ->"))
+;        (when (at-debug-level? 1) (display first-instr))
+;        (when (at-debug-level? 1) (newline))
+;        (when (at-debug-level? 1) (display "R(K) ->"))
+;        (when (at-debug-level? 1) (display read-vars))
+;        (when (at-debug-level? 1) (newline))
+;        (when (at-debug-level? 1) (display "W(K)-> "))
+;        (when (at-debug-level? 1) (display written-vars))
+;        (when (at-debug-level? 1) (newline))
+;        (when (at-debug-level? 1) (display "Lafter(K)-> "))
+;        (when (at-debug-level? 1) (display new-live-after))
+;        (when (at-debug-level? 1) (newline))
+;        (uncover-live-instrs rest-instrs (cons new-live-after live-after)))]))
+
+; (define (uncover-live-block block)
+;   (match block
+;     [(  Block info instrs) 
+;      (  Block 
+;         (dict-set info 'live-after (cdr (uncover-live-instrs (reverse instrs) (list (set))))) 
+;         instrs
+;      )
+;     ]
+;   )
+; )
+
+; (define (uncover-live p)
+;   (match p
+;     [(X86Program info blist)
+;      (X86Program info (for/list ([(labelVar blockVar) (in-dict blist)]) 
+;                                 (cons labelVar (uncover-live-block blockVar))
+;                       )
+;      )
+;     ]
+;   )
+; )
+
+
+; ; ;----------------------------------------------------------------
+
+; ; ; build_interference
+;       ; Implement the compiler pass named build_interference 
+;       ; according to the algorithm suggested here.
+;       ; We recommend using the Racket graph package to create and inspect the interference graph.
+;       ; The output graph of this pass should be stored in the info field of the program, 
+;       ; under the key conflicts
+
+
+; ; Add vertices from list/set
+
+
+; (define (add-vertices graphVar listVar)
+;   (for ([listElementVar listVar])
+;        (add-vertex! graphVar listElementVar)
+;   )
+; )
+
+; ; 2. For any other instruction Ik, for every d ∈ W(k) and every v ∈ Lafter(k), if v != d, add
+; ; the edge (d, v).
+
+; (define (addEdge-!movq graphVar liveAfter writeSetVar)
+;   (for ([tempVar1 writeSetVar])
+;     (for ([tempVar2 liveAfter])
+;       (when (not (equal? tempVar1 tempVar2))
+;           (add-edge! graphVar tempVar1 tempVar2)
+;           (when (at-debug-level? 1) (display tempVar1))
+;           (when (at-debug-level? 1) (display " -> "))
+;           (when (at-debug-level? 1) (display tempVar2))
+;           (when (at-debug-level? 1) (display " Added "))
+;           (when (at-debug-level? 1) (newline))
+;       )
+;     )
+;   )
+; )
+
+; ; 1. If instruction Ik is a move instruction of the form movq s, d, then for every
+; ; v ∈ Lafter(k), if v 6 = d and v 6 = s, add the edge (d, v).
+; ; 2. For any other instruction Ik, for every d ∈ W(k) and every v ∈ Lafter(k), if v != d, add
+; ; the edge (d, v).
+
+
+; (define (addEdges-InferenceGraph graphVar blocksVar)
+;   (for/list  ([(labelVar blockVar) (in-dict blocksVar)])
+;     (cons labelVar
+;       (match blockVar
+;         [ (Block info instructionsVar)
+;           (begin
+;             (for/list ( [instruction instructionsVar]
+;                         [liveAfter-instr  (dict-ref info 'live-after)]
+;                       )
+;                       (match instruction
+;                         [ (Instr 'movq (list src dest))
+;                             (for  ([tempVar liveAfter-instr])
+;                                   (cond [(and (not (equal? (var-regName src) tempVar)) 
+;                                               (not (equal? (var-regName dest) tempVar))
+;                                          ) 
+;                                          (add-edge! graphVar (var-regName dest) tempVar)
+;                                          (when (at-debug-level? 1) (display (var-regName dest)))
+;                                          (when (at-debug-level? 1) (display " -> "))
+;                                          (when (at-debug-level? 1) (display tempVar))
+;                                          (when (at-debug-level? 1) (display " Added "))
+;                                          (when (at-debug-level? 1) (newline))
+;                                         ]
+;                                   )
+                                 
+;                             )
+;                         ]
+;                         [ (Instr name args) 
+;                             (addEdge-!movq graphVar liveAfter-instr (readWriteSet instruction #f))
+;                         ]
+;                         [ (Callq label num-args)
+;                             (addEdge-!movq graphVar liveAfter-instr (readWriteSet instruction #f))
+;                         ]
+;                         [ _  
+;                             (addEdge-!movq graphVar liveAfter-instr (readWriteSet instruction #f))
+;                         ]
+;                       )
+                      
+;                       (when (at-debug-level? 1) (display instruction))
+;                       (when (at-debug-level? 1) (display "   "))
+;                       (when (at-debug-level? 1) (display liveAfter-instr))
+;                       (when (at-debug-level? 1) (display "   "))
+;                       (when (at-debug-level? 1) (newline))
+;             )
+;             (Block (dict-remove info 'live-after) instructionsVar)
+;           )
+;         ]
+;       )
+;     )
+;   )
+; )
+
+
+; (define (build-interference p)
+;   (match p
+;     [(X86Program info blocks)
+;       (define interferenceGraph (unweighted-graph/undirected '()))
+;       (add-vertices interferenceGraph (pairList->FirstSet (dict-ref info 'locals-types)))
+;       ;registers  from ./utilities.rkt -> A set of registers
+;       (add-vertices interferenceGraph registers)
+;       (let (  [updatedBlocks (addEdges-InferenceGraph  interferenceGraph blocks)]
+;               [updatedInfo (dict-set info 'conflicts interferenceGraph)])
+;            (when (at-debug-level? 1) (print-graph (dict-ref updatedInfo 'conflicts)))
+;            (X86Program updatedInfo updatedBlocks))]))
+
+
+
+; ; ;----------------------------------------------------------------
+
+; ; allocate_registers
+; ;     Implement the allocate_registers pass.
+; ;     Create five programs that exercise all aspects of the register allocation algorithm, 
+; ;         including spilling variables to the stack.
+; ;     Replace `assign_homes` in the list of passes in the run-tests.rkt script 
+; ;        with the three new passes: 
+; ;            1. `uncover_live`, 
+; ;            2. `build_interference`
+; ;            3. `allocate_registers`.
+; ;     Temporarily remove the call to `compiler-tests`.
+; ;     Run the script to test the register allocator.
+
+; ; Saturation Definitions: 
+; ;   saturation(u) = {c | ∃v.v ∈ adjacent(u) and color(v) = c};
+
+; ; Algorithm: DSATUR
+; ;   Input: A graph G
+; ;   Output: An assignment color[v] for each vertex v ∈ G
+; ;
+; ;   Algorithm:
+; ;     W ← vertices(G)
+; ;     while W != ∅ do
+; ;       pick a vertex u from W with the highest saturation,
+; ;          breaking ties randomly
+; ;       find the lowest color c that is not in {color[v] : v ∈ adjacent(u)}
+; ;       color[u] ← c
+; ;       W ← W – {u}
+
+; ; Registers and number for their use;
+; ;   Used:
+; ;     0: rcx, 1: rdx, 2: rsi, 3: rdi, 4: r8, 5: r9,
+; ;     6: r10, 7: rbx, 8: r12, 9: r13, 10: r14
+; ;   Not-Available:
+; ;     -1: rax, -2: rsp, -3: rbp, -4: r11, -5: r15
+; ;   Stack
+; ;     Larger indices >=11
+; ;  
+; ; (define color-reg-hash
+; ;   (make-hash '((rax . -1) (rsp . -2) (rbp . -3) (r11 . -4) (r15 . -5) (__flag . -6)
+; ;                (rcx . 0)  (rdx . 1)  (rsi . 2)  (rdi . 3)  (r8 . 5)   (r9 . -6)
+; ;                (r10 . 6)  (rbx . 7)  (r12 . 8)  (r13 . 9)  (r14 . 10) 
+; ;                ...)))
+
+; ; ;----------------------------------------------------------------
+
+; ; from ./utilities.rkt
+; (define (reg-colors)
+;   (define register-colors '((rax . -1) (rsp . -2) (rbp . -3) (r11 . -4)
+;                                        (r15 . -5) (__flag . -6)))
+;   (for ([r registers-for-alloc]
+;         [i (in-naturals)])
+;     (set! register-colors (cons (cons r i) register-colors)))
+;   register-colors)
+
+; ; ;----------------------------------------------------------------
+
+
+; (define (listPairs->hashset pairsVar boolReverese)
+;   (define hash-setVar (make-hash))
+;   (for ([pairVar pairsVar])
+;     (if  boolReverese
+;           (hash-set! hash-setVar (cdr pairVar) (car pairVar))
+;           (hash-set! hash-setVar (car pairVar) (cdr pairVar))
+;     )
+;   )
+;   hash-setVar
+; )
+
+; (define (color_graph graphVar variablesVar )
+;   ;reg-colors from ./utilities.rkt -> Define register colors (List of Pairs)
+;   ;registers  from ./utilities.rkt -> A set of registers
+;   (when (at-debug-level? 1) (display "variablesVar -> "))
+;   (when (at-debug-level? 1) (display variablesVar))
+;   (when (at-debug-level? 1) (newline))
+
+;   (define colorHash (listPairs->hashset (reg-colors) #f))
+;   (when (at-debug-level? 1) (display "colorHash -> "))
+;   (when (at-debug-level? 1) (display colorHash))
+;   (when (at-debug-level? 1) (newline))
+
+;   (define registerHash (listPairs->hashset (reg-colors) #t))
+;   (when (at-debug-level? 1) (display "registerHash -> "))
+;   (when (at-debug-level? 1) (display registerHash))
+;   (when (at-debug-level? 1) (newline))
+
+;   (define saturationSet (make-hash))
+
+;   (define graphVarRegSet (list->set (get-vertices graphVar)))
+;   (when (at-debug-level? 1) (display "graphVarRegSet -> "))
+;   (when (at-debug-level? 1) (display graphVarRegSet))
+;   (when (at-debug-level? 1) (newline))
+
+;   (define graphRegSet (set-intersect graphVarRegSet registers))
+;   (when (at-debug-level? 1) (display "graphRegSet -> "))
+;   (when (at-debug-level? 1) (display graphRegSet))
+;   (when (at-debug-level? 1) (newline))
+
+
+;   (define graphVarSet (set-intersect graphVarRegSet variablesVar))
+;   (when (at-debug-level? 1) (display "graphVarSet -> "))
+;   (when (at-debug-level? 1) (display graphVarSet))
+;   (when (at-debug-level? 1) (newline))
+
+ 
+
+;   (define calleeSaveUsed (mutable-set))
+;   (when (at-debug-level? 1) (displayln "Initailsed calleeSaveUsed"))
+
+
+;   (define priorityQueue 
+;     (make-pqueue 
+;       (lambda (var1 var2)
+;         ( > 
+;           (set-count (hash-ref saturationSet var1)) 
+;           (set-count (hash-ref saturationSet var2))
+;         )
+;       )
+;     )
+;   )
+;   (when (at-debug-level? 1) (displayln "Defined priorityQueue"))
+
+;   (define pqHandle (make-hash))
+;   (when (at-debug-level? 1) (displayln "Defined pqHandle"))
+
+;   ;Intialzing the saturationSet 
+;   (for ([vertexVar graphVarRegSet])
+;     (hash-set! saturationSet vertexVar (set))
+;   )
+;   (when (at-debug-level? 1) (display "saturationSet -> "))
+;   (when (at-debug-level? 1) (display saturationSet))
+;   (when (at-debug-level? 1) (newline))
+
+;   ;Intialzing the priorityQueue
+;   (for ([vertexVar graphVarSet])
+;     (hash-set! pqHandle vertexVar (pqueue-push! priorityQueue vertexVar))
+;   )
+;   (when (at-debug-level? 1) (display "pqHandle -> "))
+;   (when (at-debug-level? 1) (display pqHandle))
+;   (when (at-debug-level? 1) (newline))
+
+;   (define (updateNeighbours vertexVar colorVar)
+;     (for ([neighbourVar (get-neighbors graphVar vertexVar)])
+;       (when (set-member? graphVarSet neighbourVar)
+;         (let ([neighbourSaturationSet (hash-ref saturationSet neighbourVar)])  
+;             (define currentSetSize (set-count neighbourSaturationSet))
+;             (hash-set! 
+;               saturationSet 
+;               neighbourVar 
+;               (set-add neighbourSaturationSet colorVar)
+;             )
+;             (when
+;               (< currentSetSize (set-count neighbourSaturationSet))
+;               (pqueue-decrease-key! priorityQueue (hash-ref pqHandle neighbourVar))
+;             )
+;         )
+;       )
+;     )
+;   )
+;   (when (at-debug-level? 1) (displayln "Defined update Neignours"))
+  
+
+;   ; Update the saturationSet and priorityQueue for Registers
+;   (for ([vertexVar graphRegSet])
+;     (updateNeighbours vertexVar (hash-ref colorHash vertexVar))
+;   )
+;   (when (at-debug-level? 1) (displayln "Registers Neighbours updated"))
+;   (when (at-debug-level? 1) (display "saturationSet -> "))
+;   (when (at-debug-level? 1) (display saturationSet))
+;   (when (at-debug-level? 1) (newline))
+
+;   (define (findColor setVar colorPred)
+;     (cond
+;       [(set-member? setVar colorPred)
+;         (findColor setVar (+ 1 colorPred))]
+;       [else colorPred]
+;     )
+;   )
+;   (when (at-debug-level? 1) (displayln "findcolor defined"))
+
+;   (define (colorGraph)
+;     (cond
+;       [(> (pqueue-count priorityQueue) 0)
+;        (let ([vertex (pqueue-pop! priorityQueue)])
+;         (let ([colorVar (findColor (hash-ref saturationSet vertex) 0)])
+;          (hash-set! colorHash vertex colorVar)
+;          (updateNeighbours vertex colorVar)
+;          (when (at-debug-level? 1) (display "Vertex "))
+;          (when (at-debug-level? 1) (display vertex))
+;          (when (at-debug-level? 1) (display "-> color code"))
+;          (when (at-debug-level? 1) (display colorVar))
+;          (when (at-debug-level? 1) (newline))
+;          (when (at-debug-level? 1) (display "saturationSet -> "))
+;          (when (at-debug-level? 1) (display saturationSet))
+;          (when (at-debug-level? 1) (newline))
+;          (when 
+;           (and (>= colorVar 7) (<= colorVar 10))
+;           (set-add! calleeSaveUsed (hash-ref registerHash colorVar))
+;          )
+;         )
+;        (colorGraph)
+;        )
+;       ]
+;       [else colorHash]
+;     )
+;   )
+;   (when (at-debug-level? 1) (displayln "colorgraph defined"))
+;   (values (colorGraph) calleeSaveUsed)
+; )
+
+; (define (RegStackUpd colorCode)
+;   (define registerHash (listPairs->hashset (reg-colors) #t))
+;   (if (<= colorCode 10)
+;       (Reg (hash-ref registerHash colorCode))
+;       (Deref 'rbp (- (* 8 (- colorCode 6) )))
+;   )
+; )
+; (define (assignStackRegHomes colorHash blocksVar)
+;   (for/list  ([(labelVar blockVar) (in-dict blocksVar)])
+;     (cons labelVar
+;       (match blockVar
+;         [(Block info instructionsVar)
+;           (Block info
+;             (for/list ([instruction instructionsVar])
+;               (when (at-debug-level? 1) (newline))
+;               (when (at-debug-level? 1) (display "Instruction Input -> "))
+;               (when (at-debug-level? 1) (display instruction))
+;               (when (at-debug-level? 1) (newline))
+;               (match instruction
+;                 ; (when (at-debug-level? 1) (display "Output Input -> "))
+;                 [ (Instr name argument*)
+;                   ; (when (at-debug-level? 1) (display Instr name))
+;                   (Instr name 
+;                     (for/list ([argument  argument*])
+;                       (match argument
+;                         [(Imm _) argument]
+;                         [(Reg _) argument]
+;                         [(Var v) (RegStackUpd (hash-ref colorHash v))]
+;                         [_ argument]
+;                       )
+;                     )
+;                   )
+;                 ]
+;                 [_ instruction]
+;               )
+;             )
+;           )
+;         ]
+;         [_ blockVar]
+;       )
+;     )
+;   )
+; )
+
+
+; (define (stackSpaceFind colorHash variablesVar)
+;   (define stackspace 0)
+;   (for [(variable variablesVar)]
+;     (let ([stackCode (- (hash-ref colorHash variable) 10)])
+;       (when 
+;       (< stackspace stackCode)
+;       (set! stackspace stackCode)
+;       )
+;     )
+;   )
+;   stackspace
+; )
+
+; (define (allocate-registers p)
+;   (match p
+;     [(X86Program info blocks)
+;       (define-values 
+;         (colorHash calleeSaveUsed) 
+;         (color_graph 
+;           (dict-ref info 'conflicts) 
+;           (pairList->FirstSet (dict-ref info 'locals-types))
+;         )
+;       )
+;       (when (at-debug-level? 1) (display "colorHash -> "))
+;       (when (at-debug-level? 1) (display colorHash))
+;       (when (at-debug-level? 1) (newline))
+
+;       (when (at-debug-level? 1) (display "calleeSaveUsed -> "))
+;       (when (at-debug-level? 1) (display calleeSaveUsed))
+;       (when (at-debug-level? 1) (newline))
+
+;       (define updatedInfoUsedCallee (dict-set info 'used_callee calleeSaveUsed))
+
+;       (when (at-debug-level? 1) (display "blocks -> "))
+;       (when (at-debug-level? 1) (display blocks))
+;       (when (at-debug-level? 1) (newline))
+;       (define updatedBlocks (assignStackRegHomes colorHash blocks))
+;       (when (at-debug-level? 1) (display "updatedBlocks -> "))
+;       (when (at-debug-level? 1) (display updatedBlocks))
+;       (when (at-debug-level? 1) (newline))
+;       (define updatedStackSpace 
+;         (* 8 (stackSpaceFind colorHash (pairList->FirstSet (dict-ref info 'locals-types)))))
+;       (define updatedInfo (dict-set updatedInfoUsedCallee 'stack-space updatedStackSpace))
+;       (X86Program updatedInfo updatedBlocks)
+;       ; (X86Program info updatedBlocks)
+;     ]))
+
+; ; ;----------------------------------------------------------------
+
+; ;; Define the compiler passes to be used by interp-tests and the grader
+; ;; Note that your compiler file (the file that defines the passes)
+; ;; must be named "compiler.rkt"
+; (define compiler-passes
+;   `(
+;      ;; Uncomment the following passes as you finish them.
+
+;     ;----------------------------------------------------------------
+;      ;Lvar "compiler
+;     ;  ("uniquify" ,uniquify ,interp-Lvar ,type-check-Lvar)
+;     ;  ("remove complex opera*" ,remove-complex-opera* ,interp-Lvar ,type-check-Lvar)
+;     ;  ("explicate control" ,explicate-control ,interp-Cvar ,type-check-Cvar)
+;     ;  ("instruction selection" ,select-instructions ,interp-x86-0)
+;     ;  ("uncover live" ,uncover-live ,interp-x86-0)
+;     ;  ("build interference", build-interference, interp-x86-0)
+;     ;  ("allocate registers", allocate-registers, interp-x86-0)
+;     ; ;  ("assign homes" ,assign-homes ,interp-x86-0)
+;     ;  ("patch instructions" ,patch-instructions ,interp-x86-0)
+;     ;  ("prelude-and-conclusion" ,prelude-and-conclusion ,interp-x86-0)
+;     ;----------------------------------------------------------------
+
+;     ;----------------------------------------------------------------
+;      ;Lif "compiler
+;     ("shrink",shrink ,interp-Lif ,type-check-Lif)
+;     ("uniquify" ,uniquify ,interp-Lif ,type-check-Lif)
+;     ("remove complex opera*" ,remove-complex-opera* ,interp-Lif,type-check-Lif)
+;     ;----------------------------------------------------------------
+
+;     ))
+; ; ;---------------------------------------------------------------
+
+; ; Garbage
+
+; ; (define (variables-in-instruction instr read-bool?)
+; ;   (match instr
+; ;     [(Instr 'movq (list src _)) (if read-bool? (init-sets-atomic src) (set))]
+; ;     [(Instr _ args) (foldr set-union (set) (map init-sets-atomic args))]
+; ;     [(Jmp 'conclusion) (if read-bool? (set 'rax 'rsp) (set))]
+; ;     [_ (set)]))
+
+; ;book(Uniquify):
+; ; (define (uniquify_exp env)
+; ;    (lambda (e)
+; ;       (match e
+; ;          [(Var x) ___]
+; ;          [(Int n) (Int n)]
+; ;          [(Let x e body) ___]
+; ;          [(Prim op es)
+; ;             (Prim op (for/list ([e es]) ((uniquify_exp env) e)))])))
+; ; (define (uniquify p)
+; ;    (match p
+; ;       [(Program '() e) (Program '() ((uniquify_exp '()) e))]))
+; ;; TODO: this function currently does nothing. Your code goes here
+
+
+; ; (define (writeSet Instruction)
+; ;   (match Instruction
+; ;     [(Callq label num-args) (caller-save-for-alloc)] 
+; ;     [(Instr name args) (init-sets-atomic (last args))]
+; ;     [_ (set)]
+; ;   )
+; ; )
+
+; ; ;----------------------------------------------------------------

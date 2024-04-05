@@ -31,6 +31,7 @@
 (require "interp-Cwhile.rkt")
 (require "type-check-Lwhile.rkt")
 (require "type-check-Cwhile.rkt")
+(require data/queue)
 ;----------------------------------------------------------------
 
 ;works fine, removes ands and ors and expands exactly, 4.2 done
@@ -569,6 +570,7 @@
 
 ; ; Liveliness analysis
 ; ;uncover live : x86 -> x86
+(define blocklabels->blockLiveness (make-hash))
 
 
 (define (init-sets-atomic atm)
@@ -629,13 +631,19 @@
      (let* ([read-vars (readWriteSet first-instr #t)]
             [written-vars (readWriteSet first-instr #f)]
             [new-live-after (match first-instr
-                              [(Jmp 'conclusion) (set 'rax 'rsp)]
-                              [(Jmp label) (hash-ref label->live label)]
+                              ; [(Jmp 'conclusion) (set 'rax 'rsp)]
+                              ; [(Jmp label) (hash-ref label->live label)]
+                              ; [(JmpIf cc label) 
+                              ;  (set-union (car live-after-list) 
+                              ;  (hash-ref label->live label))
+                              ; ]
+                              [(Jmp 'conclusion) (car live-after-list)]
+                              [(Jmp label)  (car live-after-list)]
                               [(JmpIf cc label) 
-                               (set-union (car live-after-list) 
-                               (hash-ref label->live label))
+                               (car live-after-list)
                               ]
-                              [_ (set-union 
+                              [_ 
+                                (set-union 
                                   (set-subtract (car live-after-list) written-vars) 
                                   read-vars)
                               ]
@@ -643,28 +651,75 @@
             ])
        (uncover-live-instrs rest-instrs label->live (cons new-live-after live-after-list)))]))
 
-(define (uncover-live-block block blockLabel label->live)
+(define (uncover-live-block block blockLabel live-after-set blockLiveness label->live)
+  (displayln "(uncover-live-block) started") 
+  (displayln block)
+  (displayln blockLabel)
+  (displayln live-after-set)
+  (displayln blockLiveness)
   (match block
     [(Block info instrs)
-     (define LiveafterList (uncover-live-instrs (reverse instrs) label->live (list (set))))
-     (hash-set! label->live blockLabel (car LiveafterList))
+     (define new-LiveafterList (uncover-live-instrs (reverse instrs) label->live (list live-after-set)))
+     (displayln new-LiveafterList)
+     (hash-set! label->live blockLabel (car new-LiveafterList))
      (  Block 
-        (dict-set info 'live-after (cdr LiveafterList)) 
+        (dict-set info 'live-after (cdr new-LiveafterList)) 
         instrs
      )
     ]
   )
 )
 
+(define (analyze_dataflow G transfer bottom join blockLiveness label->live)
+  (define mapping (make-hash))
+  (for ([v (in-vertices G)])
+    (hash-set! mapping v bottom))
+  (define worklist (make-queue))
+  (for ([v (in-vertices G)])
+    (enqueue! worklist v))
+  (define trans-G (transpose G))
+  (while (not (queue-empty? worklist))
+         (define node (dequeue! worklist))
+         (define input (for/fold ([state bottom])
+                                 ([pred (in-neighbors trans-G node)])
+                         (join state (hash-ref mapping pred))))
+         (displayln node)
+         (displayln input)
+         (displayln blockLiveness)
+         (displayln label->live)
+         (define output (transfer node input blockLiveness label->live))
+         (displayln "(transfer node input blockLiveness label->live)")
+         (displayln output)
+         (displayln mapping)
+         (displayln (hash-ref mapping node))
+         (cond [(not (equal? output (hash-ref mapping node)))
+                (hash-set! mapping node output)
+                (for ([v (in-neighbors G node)])
+                  (enqueue! worklist v))]))
+  mapping)
+
+(define (uncover-live-blocklabel blocklabel live-after-set blockLiveness label->live)
+  (if (eq? blocklabel 'conclusion)
+      (set 'rax 'rsp)
+      (let ([block (hash-ref blockLiveness blocklabel)])
+        (define update-block (uncover-live-block block blocklabel live-after-set blockLiveness label->live))
+        (hash-set! blockLiveness blocklabel update-block)
+        (hash-ref label->live blocklabel))))
+
 (define (uncover-live-blockList blockList mutligraphCFG label->live)
+  (define transposeCFG (transpose mutligraphCFG))
   (define blockLiveness (make-hash))
-  (for ([blockLabel (tsort (transpose mutligraphCFG))])
-       (let ([block (dict-ref blockList blockLabel)])
-          (hash-set! blockLiveness blockLabel (uncover-live-block block blockLabel label->live))
-       )
-  )
+  (for ([blockvar blockList])
+      (match blockvar
+        [(cons blockLabel block) (hash-set! blockLiveness blockLabel block)]))
+
+  (analyze_dataflow transposeCFG uncover-live-blocklabel (set) set-union blockLiveness label->live) 
   (hash->list blockLiveness)
 )
+
+
+
+
 
 (define (controlFlowGraph blockList)
   (define (outgoingLabels block) 
@@ -710,8 +765,17 @@
 
 
 ; Add vertices from list/set
+; stack-upd is used to update stack pointer value:
+(define (stack-upd val) (+ val 8))
 
-
+(define (generate-locations locals-types env cnt)
+  (match locals-types
+    ['() (values env cnt)]
+    [(cons (cons var 'Integer) rest)
+      (let ([new-cnt (stack-upd cnt)])
+        (generate-locations rest (dict-set env var new-cnt) new-cnt))]
+    )
+  )
 (define (add-vertices graphVar listVar)
   (for ([listElementVar listVar])
        (add-vertex! graphVar listElementVar)
@@ -788,6 +852,8 @@
     )
   )
 )
+
+
 
 
 (define (build_interference p)
@@ -1072,6 +1138,11 @@
     ("remove complex opera*" ,remove-complex-opera* ,interp-Lwhile)
     ("explicate control" ,explicate-control ,interp-Cwhile)
     ("instruction selection" ,select-instructions ,#f)
+    ("uncover live" ,uncover_live ,#f)
+    ("build interference graph" ,build_interference ,#f)
+    ("allocate registers" ,allocate_registers ,#f)
+    ("patch instructions" ,patch_instructions ,#f)
+    ("prelude-and-conclusion" ,prelude-and-conclusion ,#f)
     ))
 ; ;---------------------------------------------------------------
 
@@ -1191,18 +1262,10 @@
 
 ;; assign-homes : x86var -> x86var
 
-; stack-upd is used to update stack pointer value:
-; (define (stack-upd val) (+ val 8))
 
 
-; (define (generate-locations locals-types env cnt)
-;   (match locals-types
-;     ['() (values env cnt)]
-;     [(cons (cons var 'Integer) rest)
-;       (let ([new-cnt (stack-upd cnt)])
-;         (generate-locations rest (dict-set env var new-cnt) new-cnt))]
-;     )
-;   )
+
+
 
 ; (define (instr-update-homes env)
 ;   (lambda (instr)

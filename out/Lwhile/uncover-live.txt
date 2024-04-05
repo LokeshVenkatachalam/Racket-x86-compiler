@@ -1,0 +1,722 @@
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let
+  'sum
+  (Int 0)
+  (Let
+   'i
+   (Int 5)
+   (Begin
+    (list
+     (WhileLoop
+      (Prim '> (list (Var 'i) (Int 0)))
+      (Begin
+       (list (SetBang 'sum (Prim '+ (list (Var 'sum) (Var 'i)))))
+       (SetBang 'i (Prim '- (list (Var 'i) (Int 1)))))))
+    (Var 'sum)))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_1"
+
+expected-result:
+15
+
+
+running pass: shrink @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'sum
+  (Int 0)
+  (Let
+   'i
+   (Int 5)
+   (Begin
+    (list
+     (WhileLoop
+      (Prim '> (list (Var 'i) (Int 0)))
+      (Begin
+       (list (SetBang 'sum (Prim '+ (list (Var 'sum) (Var 'i)))))
+       (SetBang 'i (Prim '- (list (Var 'i) (Int 1)))))))
+    (Var 'sum)))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'sum
+  (Int 0)
+  (Let
+   'i
+   (Int 5)
+   (Begin
+    (list
+     (WhileLoop
+      (Prim '> (list (Var 'i) (Int 0)))
+      (Begin
+       (list (SetBang 'sum (Prim '+ (list (Var 'sum) (Var 'i)))))
+       (SetBang 'i (Prim '- (list (Var 'i) (Int 1)))))))
+    (Var 'sum)))))
+
+
+output:  @ utilities.rkt:2099
+result:
+15
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_1"
+
+expected-result:
+15
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'sum30952
+  (Int 0)
+  (Let
+   'i30953
+   (Int 5)
+   (Begin
+    (list
+     (WhileLoop
+      (Prim '> (list (Var 'i30953) (Int 0)))
+      (Begin
+       (list
+        (SetBang 'sum30952 (Prim '+ (list (Var 'sum30952) (Var 'i30953)))))
+       (SetBang 'i30953 (Prim '- (list (Var 'i30953) (Int 1)))))))
+    (Var 'sum30952)))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'sum30952
+  (Int 0)
+  (Let
+   'i30953
+   (Int 5)
+   (Begin
+    (list
+     (WhileLoop
+      (Prim '> (list (Var 'i30953) (Int 0)))
+      (Begin
+       (list
+        (SetBang 'sum30952 (Prim '+ (list (Var 'sum30952) (Var 'i30953)))))
+       (SetBang 'i30953 (Prim '- (list (Var 'i30953) (Int 1)))))))
+    (Var 'sum30952)))))
+
+
+output:  @ utilities.rkt:2099
+result:
+15
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_1"
+
+expected-result:
+15
+
+
+running pass: uncover get! @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'sum30952
+  (Int 0)
+  (Let
+   'i30953
+   (Int 5)
+   (Begin
+    (list
+     (WhileLoop
+      (Prim '> (list (GetBang 'i30953) (Int 0)))
+      (Begin
+       (list
+        (SetBang
+         'sum30952
+         (Prim '+ (list (GetBang 'sum30952) (GetBang 'i30953)))))
+       (SetBang 'i30953 (Prim '- (list (GetBang 'i30953) (Int 1)))))))
+    (GetBang 'sum30952)))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'sum30952
+  (Int 0)
+  (Let
+   'i30953
+   (Int 5)
+   (Begin
+    (list
+     (WhileLoop
+      (Prim '> (list (GetBang 'i30953) (Int 0)))
+      (Begin
+       (list
+        (SetBang
+         'sum30952
+         (Prim '+ (list (GetBang 'sum30952) (GetBang 'i30953)))))
+       (SetBang 'i30953 (Prim '- (list (GetBang 'i30953) (Int 1)))))))
+    (GetBang 'sum30952)))))
+
+
+output:  @ utilities.rkt:2099
+result:
+15
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_1"
+
+expected-result:
+15
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'sum30952
+  (Int 0)
+  (Let
+   'i30953
+   (Int 5)
+   (Begin
+    (list
+     (WhileLoop
+      (Let 'tmp30954 (Var 'i30953) (Prim '> (list (Var 'tmp30954) (Int 0))))
+      (Begin
+       (list
+        (SetBang
+         'sum30952
+         (Let
+          'tmp30955
+          (Var 'sum30952)
+          (Let
+           'tmp30956
+           (Var 'i30953)
+           (Prim '+ (list (Var 'tmp30955) (Var 'tmp30956)))))))
+       (SetBang
+        'i30953
+        (Let 'tmp30957 (Var 'i30953) (Prim '- (list (Var 'tmp30957) (Int 1))))))))
+    (Var 'sum30952)))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'sum30952
+  (Int 0)
+  (Let
+   'i30953
+   (Int 5)
+   (Begin
+    (list
+     (WhileLoop
+      (Let 'tmp30954 (Var 'i30953) (Prim '> (list (Var 'tmp30954) (Int 0))))
+      (Begin
+       (list
+        (SetBang
+         'sum30952
+         (Let
+          'tmp30955
+          (Var 'sum30952)
+          (Let
+           'tmp30956
+           (Var 'i30953)
+           (Prim '+ (list (Var 'tmp30955) (Var 'tmp30956)))))))
+       (SetBang
+        'i30953
+        (Let 'tmp30957 (Var 'i30953) (Prim '- (list (Var 'tmp30957) (Int 1))))))))
+    (Var 'sum30952)))))
+
+
+output:  @ utilities.rkt:2099
+result:
+15
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_1"
+
+expected-result:
+15
+
+
+running pass: explicate control @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(CProgram
+ '()
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 'sum30952) (Int 0))
+    (Seq (Assign (Var 'i30953) (Int 5)) (Goto 'loop30958))))
+  (cons
+   'loop30958
+   (Seq
+    (Assign (Var 'tmp30954) (Var 'i30953))
+    (IfStmt
+     (Prim '> (list (Var 'tmp30954) (Int 0)))
+     (Goto 'block30960)
+     (Goto 'block30959))))
+  (cons
+   'block30960
+   (Seq
+    (Assign (Var 'tmp30955) (Var 'sum30952))
+    (Seq
+     (Assign (Var 'tmp30956) (Var 'i30953))
+     (Seq
+      (Assign (Var 'sum30952) (Prim '+ (list (Var 'tmp30955) (Var 'tmp30956))))
+      (Seq
+       (Assign (Var 'tmp30957) (Var 'i30953))
+       (Seq
+        (Assign (Var 'i30953) (Prim '- (list (Var 'tmp30957) (Int 1))))
+        (Goto 'loop30958)))))))
+  (cons 'block30959 (Return (Var 'sum30952)))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(CProgram
+ '()
+ (list
+  (cons
+   'start
+   (Seq
+    (Assign (Var 'sum30952) (Int 0))
+    (Seq (Assign (Var 'i30953) (Int 5)) (Goto 'loop30958))))
+  (cons
+   'loop30958
+   (Seq
+    (Assign (Var 'tmp30954) (Var 'i30953))
+    (IfStmt
+     (Prim '> (list (Var 'tmp30954) (Int 0)))
+     (Goto 'block30960)
+     (Goto 'block30959))))
+  (cons
+   'block30960
+   (Seq
+    (Assign (Var 'tmp30955) (Var 'sum30952))
+    (Seq
+     (Assign (Var 'tmp30956) (Var 'i30953))
+     (Seq
+      (Assign (Var 'sum30952) (Prim '+ (list (Var 'tmp30955) (Var 'tmp30956))))
+      (Seq
+       (Assign (Var 'tmp30957) (Var 'i30953))
+       (Seq
+        (Assign (Var 'i30953) (Prim '- (list (Var 'tmp30957) (Int 1))))
+        (Goto 'loop30958)))))))
+  (cons 'block30959 (Return (Var 'sum30952)))))
+
+
+output:  @ utilities.rkt:2099
+result:
+15
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_1"
+
+expected-result:
+15
+
+
+running pass: instruction selection @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '()
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 0) (Var 'sum30952)))
+     (Instr 'movq (list (Imm 5) (Var 'i30953)))
+     (Jmp 'loop30958))))
+  (cons
+   'loop30958
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'i30953) (Var 'tmp30954)))
+     (Instr 'cmpq (list (Imm 0) (Var 'tmp30954)))
+     (JmpIf 'g 'block30960)
+     (Jmp 'block30959))))
+  (cons
+   'block30960
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'sum30952) (Var 'tmp30955)))
+     (Instr 'movq (list (Var 'i30953) (Var 'tmp30956)))
+     (Instr 'movq (list (Var 'tmp30955) (Reg 'rax)))
+     (Instr 'addq (list (Var 'tmp30956) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'sum30952)))
+     (Instr 'movq (list (Var 'i30953) (Var 'tmp30957)))
+     (Instr 'movq (list (Var 'tmp30957) (Reg 'rax)))
+     (Instr 'subq (list (Imm 1) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'i30953)))
+     (Jmp 'loop30958))))
+  (cons
+   'block30959
+   (Block
+    '()
+    (list (Instr 'movq (list (Var 'sum30952) (Reg 'rax))) (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '()
+ (list
+  (cons
+   'start
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Imm 0) (Var 'sum30952)))
+     (Instr 'movq (list (Imm 5) (Var 'i30953)))
+     (Jmp 'loop30958))))
+  (cons
+   'loop30958
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'i30953) (Var 'tmp30954)))
+     (Instr 'cmpq (list (Imm 0) (Var 'tmp30954)))
+     (JmpIf 'g 'block30960)
+     (Jmp 'block30959))))
+  (cons
+   'block30960
+   (Block
+    '()
+    (list
+     (Instr 'movq (list (Var 'sum30952) (Var 'tmp30955)))
+     (Instr 'movq (list (Var 'i30953) (Var 'tmp30956)))
+     (Instr 'movq (list (Var 'tmp30955) (Reg 'rax)))
+     (Instr 'addq (list (Var 'tmp30956) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'sum30952)))
+     (Instr 'movq (list (Var 'i30953) (Var 'tmp30957)))
+     (Instr 'movq (list (Var 'tmp30957) (Reg 'rax)))
+     (Instr 'subq (list (Imm 1) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'i30953)))
+     (Jmp 'loop30958))))
+  (cons
+   'block30959
+   (Block
+    '()
+    (list (Instr 'movq (list (Var 'sum30952) (Reg 'rax))) (Jmp 'conclusion))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_1"
+
+expected-result:
+15
+
+
+running pass: uncover live @ utilities.rkt:2084
+
+start
+#<set:>
+#hash((block30959 . #<Block: () (#<Instr: movq (#<Var: sum30952> #<Reg: rax>)> #<Jmp: conclusion>)>) (block30960 . #<Block: () (#<Instr: movq (#<Var: sum30952> #<Var: tmp30955>)> #<Instr: movq (#<Var: i30953> #<Var: tmp30956>)> #<Instr: movq (#<Var: tmp30955> #<Reg: rax>)> #<Instr: addq (#<Var: tmp30956> #<Reg: rax>)> #<Instr: movq (#<Reg: rax> #<Var: sum30952>)> #<Instr: movq (#<Var: i30953> #<Var: tmp30957>)> #<Instr: movq (#<Var: tmp30957> #<Reg: rax>)> #<Instr: subq (#<Imm: 1> #<Reg: rax>)> #<Instr: movq (#<Reg: rax> #<Var: i30953>)> #<Jmp: loop30958>)>) (loop30958 . #<Block: () (#<Instr: movq (#<Var: i30953> #<Var: tmp30954>)> #<Instr: cmpq (#<Imm: 0> #<Var: tmp30954>)> #<JmpIf: g block30960> #<Jmp: block30959>)>) (start . #<Block: () (#<Instr: movq (#<Imm: 0> #<Var: sum30952>)> #<Instr: movq (#<Imm: 5> #<Var: i30953>)> #<Jmp: loop30958>)>))
+#hash()
+(uncover-live-block) started
+#<Block: () (#<Instr: movq (#<Imm: 0> #<Var: sum30952>)> #<Instr: movq (#<Imm: 5> #<Var: i30953>)> #<Jmp: loop30958>)>
+start
+#<set:>
+#hash((block30959 . #<Block: () (#<Instr: movq (#<Var: sum30952> #<Reg: rax>)> #<Jmp: conclusion>)>) (block30960 . #<Block: () (#<Instr: movq (#<Var: sum30952> #<Var: tmp30955>)> #<Instr: movq (#<Var: i30953> #<Var: tmp30956>)> #<Instr: movq (#<Var: tmp30955> #<Reg: rax>)> #<Instr: addq (#<Var: tmp30956> #<Reg: rax>)> #<Instr: movq (#<Reg: rax> #<Var: sum30952>)> #<Instr: movq (#<Var: i30953> #<Var: tmp30957>)> #<Instr: movq (#<Var: tmp30957> #<Reg: rax>)> #<Instr: subq (#<Imm: 1> #<Reg: rax>)> #<Instr: movq (#<Reg: rax> #<Var: i30953>)> #<Jmp: loop30958>)>) (loop30958 . #<Block: () (#<Instr: movq (#<Var: i30953> #<Var: tmp30954>)> #<Instr: cmpq (#<Imm: 0> #<Var: tmp30954>)> #<JmpIf: g block30960> #<Jmp: block30959>)>) (start . #<Block: () (#<Instr: movq (#<Imm: 0> #<Var: sum30952>)> #<Instr: movq (#<Imm: 5> #<Var: i30953>)> #<Jmp: loop30958>)>))
+(#<set:> #<set:> #<set:> #<set:>)
+(transfer node input blockLiveness label->live)
+#<set:>
+#hash((block30959 . #<set:>) (block30960 . #<set:>) (loop30958 . #<set:>) (start . #<set:>))
+#<set:>
+block30960
+#<set:>
+#hash((block30959 . #<Block: () (#<Instr: movq (#<Var: sum30952> #<Reg: rax>)> #<Jmp: conclusion>)>) (block30960 . #<Block: () (#<Instr: movq (#<Var: sum30952> #<Var: tmp30955>)> #<Instr: movq (#<Var: i30953> #<Var: tmp30956>)> #<Instr: movq (#<Var: tmp30955> #<Reg: rax>)> #<Instr: addq (#<Var: tmp30956> #<Reg: rax>)> #<Instr: movq (#<Reg: rax> #<Var: sum30952>)> #<Instr: movq (#<Var: i30953> #<Var: tmp30957>)> #<Instr: movq (#<Var: tmp30957> #<Reg: rax>)> #<Instr: subq (#<Imm: 1> #<Reg: rax>)> #<Instr: movq (#<Reg: rax> #<Var: i30953>)> #<Jmp: loop30958>)>) (loop30958 . #<Block: () (#<Instr: movq (#<Var: i30953> #<Var: tmp30954>)> #<Instr: cmpq (#<Imm: 0> #<Var: tmp30954>)> #<JmpIf: g block30960> #<Jmp: block30959>)>) (start . #<Block: ((live-after #<set:> #<set:> #<set:>)) (#<Instr: movq (#<Imm: 0> #<Var: sum30952>)> #<Instr: movq (#<Imm: 5> #<Var: i30953>)> #<Jmp: loop30958>)>))
+#hash((start . #<set:>))
+(uncover-live-block) started
+#<Block: () (#<Instr: movq (#<Var: sum30952> #<Var: tmp30955>)> #<Instr: movq (#<Var: i30953> #<Var: tmp30956>)> #<Instr: movq (#<Var: tmp30955> #<Reg: rax>)> #<Instr: addq (#<Var: tmp30956> #<Reg: rax>)> #<Instr: movq (#<Reg: rax> #<Var: sum30952>)> #<Instr: movq (#<Var: i30953> #<Var: tmp30957>)> #<Instr: movq (#<Var: tmp30957> #<Reg: rax>)> #<Instr: subq (#<Imm: 1> #<Reg: rax>)> #<Instr: movq (#<Reg: rax> #<Var: i30953>)> #<Jmp: loop30958>)>
+block30960
+#<set:>
+#hash((block30959 . #<Block: () (#<Instr: movq (#<Var: sum30952> #<Reg: rax>)> #<Jmp: conclusion>)>) (block30960 . #<Block: () (#<Instr: movq (#<Var: sum30952> #<Var: tmp30955>)> #<Instr: movq (#<Var: i30953> #<Var: tmp30956>)> #<Instr: movq (#<Var: tmp30955> #<Reg: rax>)> #<Instr: addq (#<Var: tmp30956> #<Reg: rax>)> #<Instr: movq (#<Reg: rax> #<Var: sum30952>)> #<Instr: movq (#<Var: i30953> #<Var: tmp30957>)> #<Instr: movq (#<Var: tmp30957> #<Reg: rax>)> #<Instr: subq (#<Imm: 1> #<Reg: rax>)> #<Instr: movq (#<Reg: rax> #<Var: i30953>)> #<Jmp: loop30958>)>) (loop30958 . #<Block: () (#<Instr: movq (#<Var: i30953> #<Var: tmp30954>)> #<Instr: cmpq (#<Imm: 0> #<Var: tmp30954>)> #<JmpIf: g block30960> #<Jmp: block30959>)>) (start . #<Block: ((live-after #<set:> #<set:> #<set:>)) (#<Instr: movq (#<Imm: 0> #<Var: sum30952>)> #<Instr: movq (#<Imm: 5> #<Var: i30953>)> #<Jmp: loop30958>)>))
+(#<set: sum30952 i30953> #<set: i30953 tmp30955> #<set: i30953 tmp30955 tmp30956> #<set: rax i30953 tmp30956> #<set: rax i30953> #<set: i30953> #<set: tmp30957> #<set: rax> #<set: rax> #<set:> #<set:>)
+(transfer node input blockLiveness label->live)
+#<set: sum30952 i30953>
+#hash((block30959 . #<set:>) (block30960 . #<set:>) (loop30958 . #<set:>) (start . #<set:>))
+#<set:>
+loop30958
+#<set: sum30952 i30953>
+#hash((block30959 . #<Block: () (#<Instr: movq (#<Var: sum30952> #<Reg: rax>)> #<Jmp: conclusion>)>) (block30960 . #<Block: ((live-after #<set: i30953 tmp30955> #<set: i30953 tmp30955 tmp30956> #<set: rax i30953 tmp30956> #<set: rax i30953> #<set: i30953> #<set: tmp30957> #<set: rax> #<set: rax> #<set:> #<set:>)) (#<Instr: movq (#<Var: sum30952> #<Var: tmp30955>)> #<Instr: movq (#<Var: i30953> #<Var: tmp30956>)> #<Instr: movq (#<Var: tmp30955> #<Reg: rax>)> #<Instr: addq (#<Var: tmp30956> #<Reg: rax>)> #<Instr: movq (#<Reg: rax> #<Var: sum30952>)> #<Instr: movq (#<Var: i30953> #<Var: tmp30957>)> #<Instr: movq (#<Var: tmp30957> #<Reg: rax>)> #<Instr: subq (#<Imm: 1> #<Reg: rax>)> #<Instr: movq (#<Reg: rax> #<Var: i30953>)> #<Jmp: loop30958>)>) (loop30958 . #<Block: () (#<Instr: movq (#<Var: i30953> #<Var: tmp30954>)> #<Instr: cmpq (#<Imm: 0> #<Var: tmp30954>)> #<JmpIf: g block30960> #<Jmp: block30959>)>) (start . #<Block: ((live-after #<set:> #<set:> #<set:>)) (#<Instr: movq (#<Imm: 0> #<Var: sum30952>)> #<Instr: movq (#<Imm: 5> #<Var: i30953>)> #<Jmp: loop30958>)>))
+#hash((block30960 . #<set: sum30952 i30953>) (start . #<set:>))
+(uncover-live-block) started
+#<Block: () (#<Instr: movq (#<Var: i30953> #<Var: tmp30954>)> #<Instr: cmpq (#<Imm: 0> #<Var: tmp30954>)> #<JmpIf: g block30960> #<Jmp: block30959>)>
+loop30958
+#<set: sum30952 i30953>
+#hash((block30959 . #<Block: () (#<Instr: movq (#<Var: sum30952> #<Reg: rax>)> #<Jmp: conclusion>)>) (block30960 . #<Block: ((live-after #<set: i30953 tmp30955> #<set: i30953 tmp30955 tmp30956> #<set: rax i30953 tmp30956> #<set: rax i30953> #<set: i30953> #<set: tmp30957> #<set: rax> #<set: rax> #<set:> #<set:>)) (#<Instr: movq (#<Var: sum30952> #<Var: tmp30955>)> #<Instr: movq (#<Var: i30953> #<Var: tmp30956>)> #<Instr: movq (#<Var: tmp30955> #<Reg: rax>)> #<Instr: addq (#<Var: tmp30956> #<Reg: rax>)> #<Instr: movq (#<Reg: rax> #<Var: sum30952>)> #<Instr: movq (#<Var: i30953> #<Var: tmp30957>)> #<Instr: movq (#<Var: tmp30957> #<Reg: rax>)> #<Instr: subq (#<Imm: 1> #<Reg: rax>)> #<Instr: movq (#<Reg: rax> #<Var: i30953>)> #<Jmp: loop30958>)>) (loop30958 . #<Block: () (#<Instr: movq (#<Var: i30953> #<Var: tmp30954>)> #<Instr: cmpq (#<Imm: 0> #<Var: tmp30954>)> #<JmpIf: g block30960> #<Jmp: block30959>)>) (start . #<Block: ((live-after #<set:> #<set:> #<set:>)) (#<Instr: movq (#<Imm: 0> #<Var: sum30952>)> #<Instr: movq (#<Imm: 5> #<Var: i30953>)> #<Jmp: loop30958>)>))
+(#<set: sum30952 i30953> #<set: sum30952 i30953 tmp30954> #<set: sum30952 i30953> #<set: sum30952 i30953> #<set: sum30952 i30953>)
+(transfer node input blockLiveness label->live)
+#<set: sum30952 i30953>
+#hash((block30959 . #<set:>) (block30960 . #<set: sum30952 i30953>) (loop30958 . #<set:>) (start . #<set:>))
+#<set:>
+block30959
+#<set:>
+#hash((block30959 . #<Block: () (#<Instr: movq (#<Var: sum30952> #<Reg: rax>)> #<Jmp: conclusion>)>) (block30960 . #<Block: ((live-after #<set: i30953 tmp30955> #<set: i30953 tmp30955 tmp30956> #<set: rax i30953 tmp30956> #<set: rax i30953> #<set: i30953> #<set: tmp30957> #<set: rax> #<set: rax> #<set:> #<set:>)) (#<Instr: movq (#<Var: sum30952> #<Var: tmp30955>)> #<Instr: movq (#<Var: i30953> #<Var: tmp30956>)> #<Instr: movq (#<Var: tmp30955> #<Reg: rax>)> #<Instr: addq (#<Var: tmp30956> #<Reg: rax>)> #<Instr: movq (#<Reg: rax> #<Var: sum30952>)> #<Instr: movq (#<Var: i30953> #<Var: tmp30957>)> #<Instr: movq (#<Var: tmp30957> #<Reg: rax>)> #<Instr: subq (#<Imm: 1> #<Reg: rax>)> #<Instr: movq (#<Reg: rax> #<Var: i30953>)> #<Jmp: loop30958>)>) (loop30958 . #<Block: ((live-after #<set: sum30952 i30953 tmp30954> #<set: sum30952 i30953> #<set: sum30952 i30953> #<set: sum30952 i30953>)) (#<Instr: movq (#<Var: i30953> #<Var: tmp30954>)> #<Instr: cmpq (#<Imm: 0> #<Var: tmp30954>)> #<JmpIf: g block30960> #<Jmp: block30959>)>) (start . #<Block: ((live-after #<set:> #<set:> #<set:>)) (#<Instr: movq (#<Imm: 0> #<Var: sum30952>)> #<Instr: movq (#<Imm: 5> #<Var: i30953>)> #<Jmp: loop30958>)>))
+#hash((block30960 . #<set: sum30952 i30953>) (loop30958 . #<set: sum30952 i30953>) (start . #<set:>))
+(uncover-live-block) started
+#<Block: () (#<Instr: movq (#<Var: sum30952> #<Reg: rax>)> #<Jmp: conclusion>)>
+block30959
+#<set:>
+#hash((block30959 . #<Block: () (#<Instr: movq (#<Var: sum30952> #<Reg: rax>)> #<Jmp: conclusion>)>) (block30960 . #<Block: ((live-after #<set: i30953 tmp30955> #<set: i30953 tmp30955 tmp30956> #<set: rax i30953 tmp30956> #<set: rax i30953> #<set: i30953> #<set: tmp30957> #<set: rax> #<set: rax> #<set:> #<set:>)) (#<Instr: movq (#<Var: sum30952> #<Var: tmp30955>)> #<Instr: movq (#<Var: i30953> #<Var: tmp30956>)> #<Instr: movq (#<Var: tmp30955> #<Reg: rax>)> #<Instr: addq (#<Var: tmp30956> #<Reg: rax>)> #<Instr: movq (#<Reg: rax> #<Var: sum30952>)> #<Instr: movq (#<Var: i30953> #<Var: tmp30957>)> #<Instr: movq (#<Var: tmp30957> #<Reg: rax>)> #<Instr: subq (#<Imm: 1> #<Reg: rax>)> #<Instr: movq (#<Reg: rax> #<Var: i30953>)> #<Jmp: loop30958>)>) (loop30958 . #<Block: ((live-after #<set: sum30952 i30953 tmp30954> #<set: sum30952 i30953> #<set: sum30952 i30953> #<set: sum30952 i30953>)) (#<Instr: movq (#<Var: i30953> #<Var: tmp30954>)> #<Instr: cmpq (#<Imm: 0> #<Var: tmp30954>)> #<JmpIf: g block30960> #<Jmp: block30959>)>) (start . #<Block: ((live-after #<set:> #<set:> #<set:>)) (#<Instr: movq (#<Imm: 0> #<Var: sum30952>)> #<Instr: movq (#<Imm: 5> #<Var: i30953>)> #<Jmp: loop30958>)>))
+(#<set: sum30952> #<set:> #<set:>)
+(transfer node input blockLiveness label->live)
+#<set: sum30952>
+#hash((block30959 . #<set:>) (block30960 . #<set: sum30952 i30953>) (loop30958 . #<set: sum30952 i30953>) (start . #<set:>))
+#<set:>
+loop30958
+#<set: sum30952 i30953>
+#hash((block30959 . #<Block: ((live-after #<set:> #<set:>)) (#<Instr: movq (#<Var: sum30952> #<Reg: rax>)> #<Jmp: conclusion>)>) (block30960 . #<Block: ((live-after #<set: i30953 tmp30955> #<set: i30953 tmp30955 tmp30956> #<set: rax i30953 tmp30956> #<set: rax i30953> #<set: i30953> #<set: tmp30957> #<set: rax> #<set: rax> #<set:> #<set:>)) (#<Instr: movq (#<Var: sum30952> #<Var: tmp30955>)> #<Instr: movq (#<Var: i30953> #<Var: tmp30956>)> #<Instr: movq (#<Var: tmp30955> #<Reg: rax>)> #<Instr: addq (#<Var: tmp30956> #<Reg: rax>)> #<Instr: movq (#<Reg: rax> #<Var: sum30952>)> #<Instr: movq (#<Var: i30953> #<Var: tmp30957>)> #<Instr: movq (#<Var: tmp30957> #<Reg: rax>)> #<Instr: subq (#<Imm: 1> #<Reg: rax>)> #<Instr: movq (#<Reg: rax> #<Var: i30953>)> #<Jmp: loop30958>)>) (loop30958 . #<Block: ((live-after #<set: sum30952 i30953 tmp30954> #<set: sum30952 i30953> #<set: sum30952 i30953> #<set: sum30952 i30953>)) (#<Instr: movq (#<Var: i30953> #<Var: tmp30954>)> #<Instr: cmpq (#<Imm: 0> #<Var: tmp30954>)> #<JmpIf: g block30960> #<Jmp: block30959>)>) (start . #<Block: ((live-after #<set:> #<set:> #<set:>)) (#<Instr: movq (#<Imm: 0> #<Var: sum30952>)> #<Instr: movq (#<Imm: 5> #<Var: i30953>)> #<Jmp: loop30958>)>))
+#hash((block30959 . #<set: sum30952>) (block30960 . #<set: sum30952 i30953>) (loop30958 . #<set: sum30952 i30953>) (start . #<set:>))
+(uncover-live-block) started
+#<Block: ((live-after #<set: sum30952 i30953 tmp30954> #<set: sum30952 i30953> #<set: sum30952 i30953> #<set: sum30952 i30953>)) (#<Instr: movq (#<Var: i30953> #<Var: tmp30954>)> #<Instr: cmpq (#<Imm: 0> #<Var: tmp30954>)> #<JmpIf: g block30960> #<Jmp: block30959>)>
+loop30958
+#<set: sum30952 i30953>
+#hash((block30959 . #<Block: ((live-after #<set:> #<set:>)) (#<Instr: movq (#<Var: sum30952> #<Reg: rax>)> #<Jmp: conclusion>)>) (block30960 . #<Block: ((live-after #<set: i30953 tmp30955> #<set: i30953 tmp30955 tmp30956> #<set: rax i30953 tmp30956> #<set: rax i30953> #<set: i30953> #<set: tmp30957> #<set: rax> #<set: rax> #<set:> #<set:>)) (#<Instr: movq (#<Var: sum30952> #<Var: tmp30955>)> #<Instr: movq (#<Var: i30953> #<Var: tmp30956>)> #<Instr: movq (#<Var: tmp30955> #<Reg: rax>)> #<Instr: addq (#<Var: tmp30956> #<Reg: rax>)> #<Instr: movq (#<Reg: rax> #<Var: sum30952>)> #<Instr: movq (#<Var: i30953> #<Var: tmp30957>)> #<Instr: movq (#<Var: tmp30957> #<Reg: rax>)> #<Instr: subq (#<Imm: 1> #<Reg: rax>)> #<Instr: movq (#<Reg: rax> #<Var: i30953>)> #<Jmp: loop30958>)>) (loop30958 . #<Block: ((live-after #<set: sum30952 i30953 tmp30954> #<set: sum30952 i30953> #<set: sum30952 i30953> #<set: sum30952 i30953>)) (#<Instr: movq (#<Var: i30953> #<Var: tmp30954>)> #<Instr: cmpq (#<Imm: 0> #<Var: tmp30954>)> #<JmpIf: g block30960> #<Jmp: block30959>)>) (start . #<Block: ((live-after #<set:> #<set:> #<set:>)) (#<Instr: movq (#<Imm: 0> #<Var: sum30952>)> #<Instr: movq (#<Imm: 5> #<Var: i30953>)> #<Jmp: loop30958>)>))
+(#<set: sum30952 i30953> #<set: sum30952 i30953 tmp30954> #<set: sum30952 i30953> #<set: sum30952 i30953> #<set: sum30952 i30953>)
+(transfer node input blockLiveness label->live)
+#<set: sum30952 i30953>
+#hash((block30959 . #<set: sum30952>) (block30960 . #<set: sum30952 i30953>) (loop30958 . #<set: sum30952 i30953>) (start . #<set:>))
+#<set: sum30952 i30953>
+block30960
+#<set: sum30952 i30953>
+#hash((block30959 . #<Block: ((live-after #<set:> #<set:>)) (#<Instr: movq (#<Var: sum30952> #<Reg: rax>)> #<Jmp: conclusion>)>) (block30960 . #<Block: ((live-after #<set: i30953 tmp30955> #<set: i30953 tmp30955 tmp30956> #<set: rax i30953 tmp30956> #<set: rax i30953> #<set: i30953> #<set: tmp30957> #<set: rax> #<set: rax> #<set:> #<set:>)) (#<Instr: movq (#<Var: sum30952> #<Var: tmp30955>)> #<Instr: movq (#<Var: i30953> #<Var: tmp30956>)> #<Instr: movq (#<Var: tmp30955> #<Reg: rax>)> #<Instr: addq (#<Var: tmp30956> #<Reg: rax>)> #<Instr: movq (#<Reg: rax> #<Var: sum30952>)> #<Instr: movq (#<Var: i30953> #<Var: tmp30957>)> #<Instr: movq (#<Var: tmp30957> #<Reg: rax>)> #<Instr: subq (#<Imm: 1> #<Reg: rax>)> #<Instr: movq (#<Reg: rax> #<Var: i30953>)> #<Jmp: loop30958>)>) (loop30958 . #<Block: ((live-after #<set: sum30952 i30953 tmp30954> #<set: sum30952 i30953> #<set: sum30952 i30953> #<set: sum30952 i30953>)) (#<Instr: movq (#<Var: i30953> #<Var: tmp30954>)> #<Instr: cmpq (#<Imm: 0> #<Var: tmp30954>)> #<JmpIf: g block30960> #<Jmp: block30959>)>) (start . #<Block: ((live-after #<set:> #<set:> #<set:>)) (#<Instr: movq (#<Imm: 0> #<Var: sum30952>)> #<Instr: movq (#<Imm: 5> #<Var: i30953>)> #<Jmp: loop30958>)>))
+#hash((block30959 . #<set: sum30952>) (block30960 . #<set: sum30952 i30953>) (loop30958 . #<set: sum30952 i30953>) (start . #<set:>))
+(uncover-live-block) started
+#<Block: ((live-after #<set: i30953 tmp30955> #<set: i30953 tmp30955 tmp30956> #<set: rax i30953 tmp30956> #<set: rax i30953> #<set: i30953> #<set: tmp30957> #<set: rax> #<set: rax> #<set:> #<set:>)) (#<Instr: movq (#<Var: sum30952> #<Var: tmp30955>)> #<Instr: movq (#<Var: i30953> #<Var: tmp30956>)> #<Instr: movq (#<Var: tmp30955> #<Reg: rax>)> #<Instr: addq (#<Var: tmp30956> #<Reg: rax>)> #<Instr: movq (#<Reg: rax> #<Var: sum30952>)> #<Instr: movq (#<Var: i30953> #<Var: tmp30957>)> #<Instr: movq (#<Var: tmp30957> #<Reg: rax>)> #<Instr: subq (#<Imm: 1> #<Reg: rax>)> #<Instr: movq (#<Reg: rax> #<Var: i30953>)> #<Jmp: loop30958>)>
+block30960
+#<set: sum30952 i30953>
+#hash((block30959 . #<Block: ((live-after #<set:> #<set:>)) (#<Instr: movq (#<Var: sum30952> #<Reg: rax>)> #<Jmp: conclusion>)>) (block30960 . #<Block: ((live-after #<set: i30953 tmp30955> #<set: i30953 tmp30955 tmp30956> #<set: rax i30953 tmp30956> #<set: rax i30953> #<set: i30953> #<set: tmp30957> #<set: rax> #<set: rax> #<set:> #<set:>)) (#<Instr: movq (#<Var: sum30952> #<Var: tmp30955>)> #<Instr: movq (#<Var: i30953> #<Var: tmp30956>)> #<Instr: movq (#<Var: tmp30955> #<Reg: rax>)> #<Instr: addq (#<Var: tmp30956> #<Reg: rax>)> #<Instr: movq (#<Reg: rax> #<Var: sum30952>)> #<Instr: movq (#<Var: i30953> #<Var: tmp30957>)> #<Instr: movq (#<Var: tmp30957> #<Reg: rax>)> #<Instr: subq (#<Imm: 1> #<Reg: rax>)> #<Instr: movq (#<Reg: rax> #<Var: i30953>)> #<Jmp: loop30958>)>) (loop30958 . #<Block: ((live-after #<set: sum30952 i30953 tmp30954> #<set: sum30952 i30953> #<set: sum30952 i30953> #<set: sum30952 i30953>)) (#<Instr: movq (#<Var: i30953> #<Var: tmp30954>)> #<Instr: cmpq (#<Imm: 0> #<Var: tmp30954>)> #<JmpIf: g block30960> #<Jmp: block30959>)>) (start . #<Block: ((live-after #<set:> #<set:> #<set:>)) (#<Instr: movq (#<Imm: 0> #<Var: sum30952>)> #<Instr: movq (#<Imm: 5> #<Var: i30953>)> #<Jmp: loop30958>)>))
+(#<set: sum30952 i30953> #<set: i30953 tmp30955> #<set: i30953 tmp30955 tmp30956> #<set: rax i30953 tmp30956> #<set: rax i30953> #<set: sum30952 i30953> #<set: sum30952 tmp30957> #<set: rax sum30952> #<set: rax sum30952> #<set: sum30952 i30953> #<set: sum30952 i30953>)
+(transfer node input blockLiveness label->live)
+#<set: sum30952 i30953>
+#hash((block30959 . #<set: sum30952>) (block30960 . #<set: sum30952 i30953>) (loop30958 . #<set: sum30952 i30953>) (start . #<set:>))
+#<set: sum30952 i30953>
+start
+#<set: sum30952 i30953>
+#hash((block30959 . #<Block: ((live-after #<set:> #<set:>)) (#<Instr: movq (#<Var: sum30952> #<Reg: rax>)> #<Jmp: conclusion>)>) (block30960 . #<Block: ((live-after #<set: i30953 tmp30955> #<set: i30953 tmp30955 tmp30956> #<set: rax i30953 tmp30956> #<set: rax i30953> #<set: sum30952 i30953> #<set: sum30952 tmp30957> #<set: rax sum30952> #<set: rax sum30952> #<set: sum30952 i30953> #<set: sum30952 i30953>)) (#<Instr: movq (#<Var: sum30952> #<Var: tmp30955>)> #<Instr: movq (#<Var: i30953> #<Var: tmp30956>)> #<Instr: movq (#<Var: tmp30955> #<Reg: rax>)> #<Instr: addq (#<Var: tmp30956> #<Reg: rax>)> #<Instr: movq (#<Reg: rax> #<Var: sum30952>)> #<Instr: movq (#<Var: i30953> #<Var: tmp30957>)> #<Instr: movq (#<Var: tmp30957> #<Reg: rax>)> #<Instr: subq (#<Imm: 1> #<Reg: rax>)> #<Instr: movq (#<Reg: rax> #<Var: i30953>)> #<Jmp: loop30958>)>) (loop30958 . #<Block: ((live-after #<set: sum30952 i30953 tmp30954> #<set: sum30952 i30953> #<set: sum30952 i30953> #<set: sum30952 i30953>)) (#<Instr: movq (#<Var: i30953> #<Var: tmp30954>)> #<Instr: cmpq (#<Imm: 0> #<Var: tmp30954>)> #<JmpIf: g block30960> #<Jmp: block30959>)>) (start . #<Block: ((live-after #<set:> #<set:> #<set:>)) (#<Instr: movq (#<Imm: 0> #<Var: sum30952>)> #<Instr: movq (#<Imm: 5> #<Var: i30953>)> #<Jmp: loop30958>)>))
+#hash((block30959 . #<set: sum30952>) (block30960 . #<set: sum30952 i30953>) (loop30958 . #<set: sum30952 i30953>) (start . #<set:>))
+(uncover-live-block) started
+#<Block: ((live-after #<set:> #<set:> #<set:>)) (#<Instr: movq (#<Imm: 0> #<Var: sum30952>)> #<Instr: movq (#<Imm: 5> #<Var: i30953>)> #<Jmp: loop30958>)>
+start
+#<set: sum30952 i30953>
+#hash((block30959 . #<Block: ((live-after #<set:> #<set:>)) (#<Instr: movq (#<Var: sum30952> #<Reg: rax>)> #<Jmp: conclusion>)>) (block30960 . #<Block: ((live-after #<set: i30953 tmp30955> #<set: i30953 tmp30955 tmp30956> #<set: rax i30953 tmp30956> #<set: rax i30953> #<set: sum30952 i30953> #<set: sum30952 tmp30957> #<set: rax sum30952> #<set: rax sum30952> #<set: sum30952 i30953> #<set: sum30952 i30953>)) (#<Instr: movq (#<Var: sum30952> #<Var: tmp30955>)> #<Instr: movq (#<Var: i30953> #<Var: tmp30956>)> #<Instr: movq (#<Var: tmp30955> #<Reg: rax>)> #<Instr: addq (#<Var: tmp30956> #<Reg: rax>)> #<Instr: movq (#<Reg: rax> #<Var: sum30952>)> #<Instr: movq (#<Var: i30953> #<Var: tmp30957>)> #<Instr: movq (#<Var: tmp30957> #<Reg: rax>)> #<Instr: subq (#<Imm: 1> #<Reg: rax>)> #<Instr: movq (#<Reg: rax> #<Var: i30953>)> #<Jmp: loop30958>)>) (loop30958 . #<Block: ((live-after #<set: sum30952 i30953 tmp30954> #<set: sum30952 i30953> #<set: sum30952 i30953> #<set: sum30952 i30953>)) (#<Instr: movq (#<Var: i30953> #<Var: tmp30954>)> #<Instr: cmpq (#<Imm: 0> #<Var: tmp30954>)> #<JmpIf: g block30960> #<Jmp: block30959>)>) (start . #<Block: ((live-after #<set:> #<set:> #<set:>)) (#<Instr: movq (#<Imm: 0> #<Var: sum30952>)> #<Instr: movq (#<Imm: 5> #<Var: i30953>)> #<Jmp: loop30958>)>))
+(#<set:> #<set: sum30952> #<set: sum30952 i30953> #<set: sum30952 i30953>)
+(transfer node input blockLiveness label->live)
+#<set:>
+#hash((block30959 . #<set: sum30952>) (block30960 . #<set: sum30952 i30953>) (loop30958 . #<set: sum30952 i30953>) (start . #<set:>))
+#<set:>
+loop30958
+#<set: sum30952 i30953>
+#hash((block30959 . #<Block: ((live-after #<set:> #<set:>)) (#<Instr: movq (#<Var: sum30952> #<Reg: rax>)> #<Jmp: conclusion>)>) (block30960 . #<Block: ((live-after #<set: i30953 tmp30955> #<set: i30953 tmp30955 tmp30956> #<set: rax i30953 tmp30956> #<set: rax i30953> #<set: sum30952 i30953> #<set: sum30952 tmp30957> #<set: rax sum30952> #<set: rax sum30952> #<set: sum30952 i30953> #<set: sum30952 i30953>)) (#<Instr: movq (#<Var: sum30952> #<Var: tmp30955>)> #<Instr: movq (#<Var: i30953> #<Var: tmp30956>)> #<Instr: movq (#<Var: tmp30955> #<Reg: rax>)> #<Instr: addq (#<Var: tmp30956> #<Reg: rax>)> #<Instr: movq (#<Reg: rax> #<Var: sum30952>)> #<Instr: movq (#<Var: i30953> #<Var: tmp30957>)> #<Instr: movq (#<Var: tmp30957> #<Reg: rax>)> #<Instr: subq (#<Imm: 1> #<Reg: rax>)> #<Instr: movq (#<Reg: rax> #<Var: i30953>)> #<Jmp: loop30958>)>) (loop30958 . #<Block: ((live-after #<set: sum30952 i30953 tmp30954> #<set: sum30952 i30953> #<set: sum30952 i30953> #<set: sum30952 i30953>)) (#<Instr: movq (#<Var: i30953> #<Var: tmp30954>)> #<Instr: cmpq (#<Imm: 0> #<Var: tmp30954>)> #<JmpIf: g block30960> #<Jmp: block30959>)>) (start . #<Block: ((live-after #<set: sum30952> #<set: sum30952 i30953> #<set: sum30952 i30953>)) (#<Instr: movq (#<Imm: 0> #<Var: sum30952>)> #<Instr: movq (#<Imm: 5> #<Var: i30953>)> #<Jmp: loop30958>)>))
+#hash((block30959 . #<set: sum30952>) (block30960 . #<set: sum30952 i30953>) (loop30958 . #<set: sum30952 i30953>) (start . #<set:>))
+(uncover-live-block) started
+#<Block: ((live-after #<set: sum30952 i30953 tmp30954> #<set: sum30952 i30953> #<set: sum30952 i30953> #<set: sum30952 i30953>)) (#<Instr: movq (#<Var: i30953> #<Var: tmp30954>)> #<Instr: cmpq (#<Imm: 0> #<Var: tmp30954>)> #<JmpIf: g block30960> #<Jmp: block30959>)>
+loop30958
+#<set: sum30952 i30953>
+#hash((block30959 . #<Block: ((live-after #<set:> #<set:>)) (#<Instr: movq (#<Var: sum30952> #<Reg: rax>)> #<Jmp: conclusion>)>) (block30960 . #<Block: ((live-after #<set: i30953 tmp30955> #<set: i30953 tmp30955 tmp30956> #<set: rax i30953 tmp30956> #<set: rax i30953> #<set: sum30952 i30953> #<set: sum30952 tmp30957> #<set: rax sum30952> #<set: rax sum30952> #<set: sum30952 i30953> #<set: sum30952 i30953>)) (#<Instr: movq (#<Var: sum30952> #<Var: tmp30955>)> #<Instr: movq (#<Var: i30953> #<Var: tmp30956>)> #<Instr: movq (#<Var: tmp30955> #<Reg: rax>)> #<Instr: addq (#<Var: tmp30956> #<Reg: rax>)> #<Instr: movq (#<Reg: rax> #<Var: sum30952>)> #<Instr: movq (#<Var: i30953> #<Var: tmp30957>)> #<Instr: movq (#<Var: tmp30957> #<Reg: rax>)> #<Instr: subq (#<Imm: 1> #<Reg: rax>)> #<Instr: movq (#<Reg: rax> #<Var: i30953>)> #<Jmp: loop30958>)>) (loop30958 . #<Block: ((live-after #<set: sum30952 i30953 tmp30954> #<set: sum30952 i30953> #<set: sum30952 i30953> #<set: sum30952 i30953>)) (#<Instr: movq (#<Var: i30953> #<Var: tmp30954>)> #<Instr: cmpq (#<Imm: 0> #<Var: tmp30954>)> #<JmpIf: g block30960> #<Jmp: block30959>)>) (start . #<Block: ((live-after #<set: sum30952> #<set: sum30952 i30953> #<set: sum30952 i30953>)) (#<Instr: movq (#<Imm: 0> #<Var: sum30952>)> #<Instr: movq (#<Imm: 5> #<Var: i30953>)> #<Jmp: loop30958>)>))
+(#<set: sum30952 i30953> #<set: sum30952 i30953 tmp30954> #<set: sum30952 i30953> #<set: sum30952 i30953> #<set: sum30952 i30953>)
+(transfer node input blockLiveness label->live)
+#<set: sum30952 i30953>
+#hash((block30959 . #<set: sum30952>) (block30960 . #<set: sum30952 i30953>) (loop30958 . #<set: sum30952 i30953>) (start . #<set:>))
+#<set: sum30952 i30953>
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(X86Program
+ '()
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'sum30952)
+      (set 'sum30952 'i30953)
+      (set 'sum30952 'i30953)))
+    (list
+     (Instr 'movq (list (Imm 0) (Var 'sum30952)))
+     (Instr 'movq (list (Imm 5) (Var 'i30953)))
+     (Jmp 'loop30958))))
+  (cons
+   'block30960
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'i30953 'tmp30955)
+      (set 'i30953 'tmp30955 'tmp30956)
+      (set 'rax 'i30953 'tmp30956)
+      (set 'rax 'i30953)
+      (set 'sum30952 'i30953)
+      (set 'sum30952 'tmp30957)
+      (set 'rax 'sum30952)
+      (set 'rax 'sum30952)
+      (set 'sum30952 'i30953)
+      (set 'sum30952 'i30953)))
+    (list
+     (Instr 'movq (list (Var 'sum30952) (Var 'tmp30955)))
+     (Instr 'movq (list (Var 'i30953) (Var 'tmp30956)))
+     (Instr 'movq (list (Var 'tmp30955) (Reg 'rax)))
+     (Instr 'addq (list (Var 'tmp30956) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'sum30952)))
+     (Instr 'movq (list (Var 'i30953) (Var 'tmp30957)))
+     (Instr 'movq (list (Var 'tmp30957) (Reg 'rax)))
+     (Instr 'subq (list (Imm 1) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'i30953)))
+     (Jmp 'loop30958))))
+  (cons
+   'loop30958
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'sum30952 'i30953 'tmp30954)
+      (set 'sum30952 'i30953)
+      (set 'sum30952 'i30953)
+      (set 'sum30952 'i30953)))
+    (list
+     (Instr 'movq (list (Var 'i30953) (Var 'tmp30954)))
+     (Instr 'cmpq (list (Imm 0) (Var 'tmp30954)))
+     (JmpIf 'g 'block30960)
+     (Jmp 'block30959))))
+  (cons
+   'block30959
+   (Block
+    (list (list 'live-after (set) (set)))
+    (list (Instr 'movq (list (Var 'sum30952) (Reg 'rax))) (Jmp 'conclusion))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(X86Program
+ '()
+ (list
+  (cons
+   'start
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'sum30952)
+      (set 'sum30952 'i30953)
+      (set 'sum30952 'i30953)))
+    (list
+     (Instr 'movq (list (Imm 0) (Var 'sum30952)))
+     (Instr 'movq (list (Imm 5) (Var 'i30953)))
+     (Jmp 'loop30958))))
+  (cons
+   'block30960
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'i30953 'tmp30955)
+      (set 'i30953 'tmp30955 'tmp30956)
+      (set 'rax 'i30953 'tmp30956)
+      (set 'rax 'i30953)
+      (set 'sum30952 'i30953)
+      (set 'sum30952 'tmp30957)
+      (set 'rax 'sum30952)
+      (set 'rax 'sum30952)
+      (set 'sum30952 'i30953)
+      (set 'sum30952 'i30953)))
+    (list
+     (Instr 'movq (list (Var 'sum30952) (Var 'tmp30955)))
+     (Instr 'movq (list (Var 'i30953) (Var 'tmp30956)))
+     (Instr 'movq (list (Var 'tmp30955) (Reg 'rax)))
+     (Instr 'addq (list (Var 'tmp30956) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'sum30952)))
+     (Instr 'movq (list (Var 'i30953) (Var 'tmp30957)))
+     (Instr 'movq (list (Var 'tmp30957) (Reg 'rax)))
+     (Instr 'subq (list (Imm 1) (Reg 'rax)))
+     (Instr 'movq (list (Reg 'rax) (Var 'i30953)))
+     (Jmp 'loop30958))))
+  (cons
+   'loop30958
+   (Block
+    (list
+     (list
+      'live-after
+      (set 'sum30952 'i30953 'tmp30954)
+      (set 'sum30952 'i30953)
+      (set 'sum30952 'i30953)
+      (set 'sum30952 'i30953)))
+    (list
+     (Instr 'movq (list (Var 'i30953) (Var 'tmp30954)))
+     (Instr 'cmpq (list (Imm 0) (Var 'tmp30954)))
+     (JmpIf 'g 'block30960)
+     (Jmp 'block30959))))
+  (cons
+   'block30959
+   (Block
+    (list (list 'live-after (set) (set)))
+    (list (Instr 'movq (list (Var 'sum30952) (Reg 'rax))) (Jmp 'conclusion))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_1"
+
+expected-result:
+15
+
+
+running pass: build interference graph @ utilities.rkt:2084
+
+encountered exception while testing 'while`, case while_test_1

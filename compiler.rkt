@@ -652,15 +652,15 @@
        (uncover-live-instrs rest-instrs label->live (cons new-live-after live-after-list)))]))
 
 (define (uncover-live-block block blockLabel live-after-set blockLiveness label->live)
-  (displayln "(uncover-live-block) started") 
-  (displayln block)
-  (displayln blockLabel)
-  (displayln live-after-set)
-  (displayln blockLiveness)
+  ; (displayln "(uncover-live-block) started") 
+  ; (displayln block)
+  ; (displayln blockLabel)
+  ; (displayln live-after-set)
+  ; (displayln blockLiveness)
   (match block
     [(Block info instrs)
      (define new-LiveafterList (uncover-live-instrs (reverse instrs) label->live (list live-after-set)))
-     (displayln new-LiveafterList)
+    ;  (displayln new-LiveafterList)
      (hash-set! label->live blockLabel (car new-LiveafterList))
      (  Block 
         (dict-set info 'live-after (cdr new-LiveafterList)) 
@@ -683,15 +683,15 @@
          (define input (for/fold ([state bottom])
                                  ([pred (in-neighbors trans-G node)])
                          (join state (hash-ref mapping pred))))
-         (displayln node)
-         (displayln input)
-         (displayln blockLiveness)
-         (displayln label->live)
+        ;  (displayln node)
+        ;  (displayln input)
+        ;  (displayln blockLiveness)
+        ;  (displayln label->live)
          (define output (transfer node input blockLiveness label->live))
-         (displayln "(transfer node input blockLiveness label->live)")
-         (displayln output)
-         (displayln mapping)
-         (displayln (hash-ref mapping node))
+        ;  (displayln "(transfer node input blockLiveness label->live)")
+        ;  (displayln output)
+        ;  (displayln mapping)
+        ;  (displayln (hash-ref mapping node))
          (cond [(not (equal? output (hash-ref mapping node)))
                 (hash-set! mapping node output)
                 (for ([v (in-neighbors G node)])
@@ -763,6 +763,8 @@
       ; The output graph of this pass should be stored in the info field of the program, 
       ; under the key conflicts
 
+(define locals-types-Var (mutable-set))
+
 
 ; Add vertices from list/set
 ; stack-upd is used to update stack pointer value:
@@ -799,6 +801,30 @@
 ; v ∈ Lafter(k), if v 6 = d and v 6 = s, add the edge (d, v).
 ; 2. For any other instruction Ik, for every d ∈ W(k) and every v ∈ Lafter(k), if v != d, add
 ; the edge (d, v).
+
+(define (addVertices-InferenceGraph graphVar blocksVar)
+  (for/list  ([(labelVar blockVar) (in-dict blocksVar)])
+    (cons labelVar
+      (match blockVar
+        [ (Block info instructionsVar)
+          (begin
+            (for ( [instruction instructionsVar])
+              (match instruction
+                [(Instr op args)
+                (for ([arg args])
+                  (if (not (Imm? arg))
+                      (begin
+                        ; (display "arg:")
+                        ; (displayln arg)
+                        (add-vertex! graphVar (var-regName arg))
+                        ; (display " (get-vertices graphVar):")
+                        ; (displayln (get-vertices graphVar))
+                        (set-add! locals-types-Var (var-regName arg))
+                        ; (display " (locals-types-Var):")
+                        ; (displayln locals-types-Var)
+                      )
+                      void))]
+                  [_ void])))]))))
 
 
 (define (addEdges-InferenceGraph graphVar blocksVar)
@@ -860,11 +886,20 @@
   (match p
     [(X86Program info blocks)
       (define interferenceGraph (unweighted-graph/undirected '()))
-      (add-vertices interferenceGraph (pairList->FirstSet (dict-ref info 'locals-types)))
+      (set-clear! locals-types-Var)
+      ; (display "locals-types-Var:")
+      ; (displayln locals-types-Var)
+      (addVertices-InferenceGraph interferenceGraph blocks)
+      ; (display "locals-types-Var:")
+      ; (displayln locals-types-Var)
       ;registers  from ./utilities.rkt -> A set of registers
       (add-vertices interferenceGraph registers)
       (let (  [updatedBlocks (addEdges-InferenceGraph  interferenceGraph blocks)]
               [updatedInfo (dict-set info 'conflicts interferenceGraph)])
+          ;  (display "locals-types-Var:")
+          ;  (displayln locals-types-Var)
+          ;  (displayln " (get-vertices interferenceGraph):")
+          ;  (displayln (get-vertices interferenceGraph))
            (X86Program updatedInfo updatedBlocks))]))
 
 
@@ -942,7 +977,12 @@
   (define graphRegSet (set-intersect graphVarRegSet registers))
   (define graphVarSet (set-intersect graphVarRegSet variablesVar))
   (define calleeSaveUsed (mutable-set))
-
+  ; (display "graphVarRegSet:")
+  ; (displayln graphVarRegSet)
+  ; (display "graphRegSet")
+  ; (displayln graphRegSet)
+  ; (display "graphVarSet")
+  ; (displayln graphVarSet)
   (define priorityQueue 
     (make-pqueue 
       (lambda (var1 var2)
@@ -1063,6 +1103,8 @@
 
 (define (stackSpaceFind colorHash variablesVar)
   (define stackspace 0)
+  ; (display "colorHash:")
+  ; (displayln colorHash)
   (for [(variable variablesVar)]
     (let ([stackCode (- (hash-ref colorHash variable) 10)])
       (when 
@@ -1081,13 +1123,14 @@
         (colorHash calleeSaveUsed) 
         (color_graph 
           (dict-ref info 'conflicts) 
-          (pairList->FirstSet (dict-ref info 'locals-types))
+          locals-types-Var
+          ; (pairList->FirstSet (dict-ref info 'locals-types))
         )
       )
       (define updatedInfoUsedCallee (dict-set info 'used_callee calleeSaveUsed))
       (define updatedBlocks (assignStackRegHomes colorHash blocks))
       (define updatedStackSpace 
-        (* 8 (stackSpaceFind colorHash (pairList->FirstSet (dict-ref info 'locals-types)))))
+        (* 8 (stackSpaceFind colorHash locals-types-Var)))
       (define updatedInfo (dict-set updatedInfoUsedCallee 'stack-space updatedStackSpace))
       (X86Program updatedInfo updatedBlocks)
       ; (X86Program info updatedBlocks)

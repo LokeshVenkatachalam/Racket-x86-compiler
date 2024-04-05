@@ -18,7 +18,7 @@
 (require "compiler.rkt")
 ; (require "compiler-semi.rkt")
 
-(debug-level 1)
+; (debug-level 1)
 ;; (AST-output-syntax 'concrete-syntax)
 
 ;; all the files in the tests/ directory with extension ".rkt".
@@ -46,3 +46,4 @@
 ;; test the final x86 code.
 ;(compiler-tests "var" #f compiler-passes "var_test" (tests-for "var"))
 ; (compiler-tests "cond" type-check-Lif compiler-passes "cond_test" (tests-for "cond"))
+(compiler-tests "while" type-check-Lwhile compiler-passes "while_test" (tests-for "while"))

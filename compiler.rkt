@@ -381,8 +381,8 @@
                         (Instr 'movzbq (list (ByteReg 'al) v)))]
          [(eq? op '>=) (list
                         (Instr 'cmpq (list (atomic-optimization v2) (atomic-optimization v1)))
-                        (Instr 'set (list 'ge (Reg 'al)))
-                        (Instr 'movzbq (list (Reg 'al) v)))])]
+                        (Instr 'set (list 'ge (ByteReg 'al)))
+                        (Instr 'movzbq (list (ByteReg 'al) v)))])]
        [(Prim '- (list v1)) (list
                              (Instr 'movq (list (atomic-optimization v1) v))
                              (Instr 'negq (list v)))]
@@ -424,49 +424,6 @@
   [(CProgram info blocks) (X86Program info (for/list ([block blocks]) (cons (car block) (Block '() (select-instructions-tail (cdr block) '())))))]
 ))
 ;----------------------------------------------------------------
-
-
-; ;----------------------------------------------------------------
-
-
-;; assign-homes : x86var -> x86var
-
-; stack-upd is used to update stack pointer value:
-(define (stack-upd val) (+ val 8))
-
-
-(define (generate-locations locals-types env cnt)
-  (match locals-types
-    ['() (values env cnt)]
-    [(cons (cons var 'Integer) rest)
-      (let ([new-cnt (stack-upd cnt)])
-        (generate-locations rest (dict-set env var new-cnt) new-cnt))]
-    )
-  )
-
-(define (instr-update-homes env)
-  (lambda (instr)
-    (match instr
-      [(Instr name args) (Instr name (map (lambda (var)
-                                            (match var
-                                              [(Var v) (Deref 'rbp (- (dict-ref env v)))]
-                                              [_ var])) 
-                                      args))]
-      [_ instr])))
-
-(define (assign-homes p)
-  (match p
-    [(X86Program info (list (cons label (Block '() instructions))))
-     (let-values
-        ([(env cnt) (generate-locations (dict-ref info 'locals-types) '() 0)])
-        (X86Program (dict-set info 'stack-space cnt)
-                    (list (cons label
-                               (Block '()
-                                      (map (lambda (ins) ((instr-update-homes env) ins)) instructions)
-                                      )))))]
-    )
-)
-
 
 ; ;----------------------------------------------------------------
 
@@ -675,8 +632,8 @@
                               [(Jmp 'conclusion) (set 'rax 'rsp)]
                               [(Jmp label) (hash-ref label->live label)]
                               [(JmpIf cc label) 
-                               (set-union (car live-after-list)) 
-                               (hash-ref label->live label)
+                               (set-union (car live-after-list) 
+                               (hash-ref label->live label))
                               ]
                               [_ (set-union 
                                   (set-subtract (car live-after-list) written-vars) 
@@ -1227,5 +1184,47 @@
 ;     [(CProgram info (list (cons label exp))) (X86Program info (list (cons label (Block '() (select-instructions-tail exp '())))))]
 ; ))
 
+
+; ;----------------------------------------------------------------
+
+
+
+;; assign-homes : x86var -> x86var
+
+; stack-upd is used to update stack pointer value:
+; (define (stack-upd val) (+ val 8))
+
+
+; (define (generate-locations locals-types env cnt)
+;   (match locals-types
+;     ['() (values env cnt)]
+;     [(cons (cons var 'Integer) rest)
+;       (let ([new-cnt (stack-upd cnt)])
+;         (generate-locations rest (dict-set env var new-cnt) new-cnt))]
+;     )
+;   )
+
+; (define (instr-update-homes env)
+;   (lambda (instr)
+;     (match instr
+;       [(Instr name args) (Instr name (map (lambda (var)
+;                                             (match var
+;                                               [(Var v) (Deref 'rbp (- (dict-ref env v)))]
+;                                               [_ var])) 
+;                                       args))]
+;       [_ instr])))
+
+; (define (assign-homes p)
+;   (match p
+;     [(X86Program info (list (cons label (Block '() instructions))))
+;      (let-values
+;         ([(env cnt) (generate-locations (dict-ref info 'locals-types) '() 0)])
+;         (X86Program (dict-set info 'stack-space cnt)
+;                     (list (cons label
+;                                (Block '()
+;                                       (map (lambda (ins) ((instr-update-homes env) ins)) instructions)
+;                                       )))))]
+;     )
+; )
 
 ; ;----------------------------------------------------------------

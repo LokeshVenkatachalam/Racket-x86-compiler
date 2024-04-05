@@ -16,6 +16,8 @@
 ;----------------------------------------------------------------
 
 (require "compiler.rkt")
+; (require "compiler-semi.rkt")
+
 (debug-level 1)
 ;; (AST-output-syntax 'concrete-syntax)
 

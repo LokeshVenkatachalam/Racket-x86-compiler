@@ -1,0 +1,2461 @@
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let
+  'sum
+  (Int 0)
+  (Let
+   'i
+   (Int 5)
+   (Begin
+    (list
+     (WhileLoop
+      (Prim '> (list (Var 'i) (Int 0)))
+      (Begin
+       (list (SetBang 'sum (Prim '+ (list (Var 'sum) (Var 'i)))))
+       (SetBang 'i (Prim '- (list (Var 'i) (Int 1)))))))
+    (Var 'sum)))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_1"
+
+expected-result:
+15
+
+
+running pass: shrink @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'sum
+  (Int 0)
+  (Let
+   'i
+   (Int 5)
+   (Begin
+    (list
+     (WhileLoop
+      (Prim '> (list (Var 'i) (Int 0)))
+      (Begin
+       (list (SetBang 'sum (Prim '+ (list (Var 'sum) (Var 'i)))))
+       (SetBang 'i (Prim '- (list (Var 'i) (Int 1)))))))
+    (Var 'sum)))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'sum
+  (Int 0)
+  (Let
+   'i
+   (Int 5)
+   (Begin
+    (list
+     (WhileLoop
+      (Prim '> (list (Var 'i) (Int 0)))
+      (Begin
+       (list (SetBang 'sum (Prim '+ (list (Var 'sum) (Var 'i)))))
+       (SetBang 'i (Prim '- (list (Var 'i) (Int 1)))))))
+    (Var 'sum)))))
+
+
+output:  @ utilities.rkt:2099
+result:
+15
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_1"
+
+expected-result:
+15
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'sum30951
+  (Int 0)
+  (Let
+   'i30952
+   (Int 5)
+   (Begin
+    (list
+     (WhileLoop
+      (Prim '> (list (Var 'i30952) (Int 0)))
+      (Begin
+       (list
+        (SetBang 'sum30951 (Prim '+ (list (Var 'sum30951) (Var 'i30952)))))
+       (SetBang 'i30952 (Prim '- (list (Var 'i30952) (Int 1)))))))
+    (Var 'sum30951)))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'sum30951
+  (Int 0)
+  (Let
+   'i30952
+   (Int 5)
+   (Begin
+    (list
+     (WhileLoop
+      (Prim '> (list (Var 'i30952) (Int 0)))
+      (Begin
+       (list
+        (SetBang 'sum30951 (Prim '+ (list (Var 'sum30951) (Var 'i30952)))))
+       (SetBang 'i30952 (Prim '- (list (Var 'i30952) (Int 1)))))))
+    (Var 'sum30951)))))
+
+
+output:  @ utilities.rkt:2099
+result:
+15
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_1"
+
+expected-result:
+15
+
+
+running pass: uncover get! @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'sum30951
+  (Int 0)
+  (Let
+   'i30952
+   (Int 5)
+   (Begin
+    (list
+     (WhileLoop
+      (Prim '> (list (GetBang 'i30952) (Int 0)))
+      (Begin
+       (list
+        (SetBang
+         'sum30951
+         (Prim '+ (list (GetBang 'sum30951) (GetBang 'i30952)))))
+       (SetBang 'i30952 (Prim '- (list (GetBang 'i30952) (Int 1)))))))
+    (GetBang 'sum30951)))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'sum30951
+  (Int 0)
+  (Let
+   'i30952
+   (Int 5)
+   (Begin
+    (list
+     (WhileLoop
+      (Prim '> (list (GetBang 'i30952) (Int 0)))
+      (Begin
+       (list
+        (SetBang
+         'sum30951
+         (Prim '+ (list (GetBang 'sum30951) (GetBang 'i30952)))))
+       (SetBang 'i30952 (Prim '- (list (GetBang 'i30952) (Int 1)))))))
+    (GetBang 'sum30951)))))
+
+
+output:  @ utilities.rkt:2099
+result:
+15
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_1"
+
+expected-result:
+15
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+rco-exp
+#<Let: sum30951 #<Int: 0> #<Let: i30952 #<Int: 5> #<Begin: (#<WhileLoop: #<Prim: > (#<GetBang: i30952> #<Int: 0>)> #<Begin: (#<SetBang: sum30951 #<Prim: + (#<GetBang: sum30951> #<GetBang: i30952>)>>) #<SetBang: i30952 #<Prim: - (#<GetBang: i30952> #<Int: 1>)>>>>) #<GetBang: sum30951>>>>
+rco-exp
+#<Int: 0>
+rco-exp
+#<Let: i30952 #<Int: 5> #<Begin: (#<WhileLoop: #<Prim: > (#<GetBang: i30952> #<Int: 0>)> #<Begin: (#<SetBang: sum30951 #<Prim: + (#<GetBang: sum30951> #<GetBang: i30952>)>>) #<SetBang: i30952 #<Prim: - (#<GetBang: i30952> #<Int: 1>)>>>>) #<GetBang: sum30951>>>
+rco-exp
+#<Int: 5>
+rco-exp
+#<Begin: (#<WhileLoop: #<Prim: > (#<GetBang: i30952> #<Int: 0>)> #<Begin: (#<SetBang: sum30951 #<Prim: + (#<GetBang: sum30951> #<GetBang: i30952>)>>) #<SetBang: i30952 #<Prim: - (#<GetBang: i30952> #<Int: 1>)>>>>) #<GetBang: sum30951>>
+rco-exp
+#<WhileLoop: #<Prim: > (#<GetBang: i30952> #<Int: 0>)> #<Begin: (#<SetBang: sum30951 #<Prim: + (#<GetBang: sum30951> #<GetBang: i30952>)>>) #<SetBang: i30952 #<Prim: - (#<GetBang: i30952> #<Int: 1>)>>>>
+rco-exp
+#<Prim: > (#<GetBang: i30952> #<Int: 0>)>
+Entered RCO-exp Prim op es
+(#<GetBang: i30952> #<Int: 0>)
+atomic-front: ()
+Complex-back: (#<GetBang: i30952> #<Int: 0>)
+Split-atomic done
+Complex first and rest done
+Complex-first: #<GetBang: i30952>
+Complex-rest: (#<Int: 0>)
+rco-atom
+#<GetBang: i30952>
+rco-atom Get-Bang x:#<GetBang: i30952>
+create-temp-expr:#<GetBang: i30952>
+rco-exp
+#<GetBang: i30952>
+GetBang x:#<GetBang: i30952>
+output :#<Var: i30952>
+#<Var: i30952>
+rco-exp
+#<GetBang: i30952>
+GetBang x:#<GetBang: i30952>
+output :#<Var: i30952>
+tmp30953
+(tmp30953 #<Var: i30952>)
+completed rco-atom Get-Bang x
+rco-atom done
+atm-exp: tmp30953
+bindings: (tmp30953 #<Var: i30952>)
+rco-exp
+#<Prim: > (#<Var: tmp30953> #<Int: 0>)>
+Entered RCO-exp Prim op es
+(#<Var: tmp30953> #<Int: 0>)
+atomic-front: (#<Var: tmp30953> #<Int: 0>)
+Complex-back: ()
+Split-atomic done
+rco-exp
+#<Begin: (#<SetBang: sum30951 #<Prim: + (#<GetBang: sum30951> #<GetBang: i30952>)>>) #<SetBang: i30952 #<Prim: - (#<GetBang: i30952> #<Int: 1>)>>>
+rco-exp
+#<SetBang: sum30951 #<Prim: + (#<GetBang: sum30951> #<GetBang: i30952>)>>
+rco-exp
+#<Prim: + (#<GetBang: sum30951> #<GetBang: i30952>)>
+Entered RCO-exp Prim op es
+(#<GetBang: sum30951> #<GetBang: i30952>)
+atomic-front: ()
+Complex-back: (#<GetBang: sum30951> #<GetBang: i30952>)
+Split-atomic done
+Complex first and rest done
+Complex-first: #<GetBang: sum30951>
+Complex-rest: (#<GetBang: i30952>)
+rco-atom
+#<GetBang: sum30951>
+rco-atom Get-Bang x:#<GetBang: sum30951>
+create-temp-expr:#<GetBang: sum30951>
+rco-exp
+#<GetBang: sum30951>
+GetBang x:#<GetBang: sum30951>
+output :#<Var: sum30951>
+#<Var: sum30951>
+rco-exp
+#<GetBang: sum30951>
+GetBang x:#<GetBang: sum30951>
+output :#<Var: sum30951>
+tmp30954
+(tmp30954 #<Var: sum30951>)
+completed rco-atom Get-Bang x
+rco-atom done
+atm-exp: tmp30954
+bindings: (tmp30954 #<Var: sum30951>)
+rco-exp
+#<Prim: + (#<Var: tmp30954> #<GetBang: i30952>)>
+Entered RCO-exp Prim op es
+(#<Var: tmp30954> #<GetBang: i30952>)
+atomic-front: (#<Var: tmp30954>)
+Complex-back: (#<GetBang: i30952>)
+Split-atomic done
+Complex first and rest done
+Complex-first: #<GetBang: i30952>
+Complex-rest: ()
+rco-atom
+#<GetBang: i30952>
+rco-atom Get-Bang x:#<GetBang: i30952>
+create-temp-expr:#<GetBang: i30952>
+rco-exp
+#<GetBang: i30952>
+GetBang x:#<GetBang: i30952>
+output :#<Var: i30952>
+#<Var: i30952>
+rco-exp
+#<GetBang: i30952>
+GetBang x:#<GetBang: i30952>
+output :#<Var: i30952>
+tmp30955
+(tmp30955 #<Var: i30952>)
+completed rco-atom Get-Bang x
+rco-atom done
+atm-exp: tmp30955
+bindings: (tmp30955 #<Var: i30952>)
+rco-exp
+#<Prim: + (#<Var: tmp30954> #<Var: tmp30955>)>
+Entered RCO-exp Prim op es
+(#<Var: tmp30954> #<Var: tmp30955>)
+atomic-front: (#<Var: tmp30954> #<Var: tmp30955>)
+Complex-back: ()
+Split-atomic done
+rco-exp
+#<SetBang: i30952 #<Prim: - (#<GetBang: i30952> #<Int: 1>)>>
+rco-exp
+#<Prim: - (#<GetBang: i30952> #<Int: 1>)>
+Entered RCO-exp Prim op es
+(#<GetBang: i30952> #<Int: 1>)
+atomic-front: ()
+Complex-back: (#<GetBang: i30952> #<Int: 1>)
+Split-atomic done
+Complex first and rest done
+Complex-first: #<GetBang: i30952>
+Complex-rest: (#<Int: 1>)
+rco-atom
+#<GetBang: i30952>
+rco-atom Get-Bang x:#<GetBang: i30952>
+create-temp-expr:#<GetBang: i30952>
+rco-exp
+#<GetBang: i30952>
+GetBang x:#<GetBang: i30952>
+output :#<Var: i30952>
+#<Var: i30952>
+rco-exp
+#<GetBang: i30952>
+GetBang x:#<GetBang: i30952>
+output :#<Var: i30952>
+tmp30956
+(tmp30956 #<Var: i30952>)
+completed rco-atom Get-Bang x
+rco-atom done
+atm-exp: tmp30956
+bindings: (tmp30956 #<Var: i30952>)
+rco-exp
+#<Prim: - (#<Var: tmp30956> #<Int: 1>)>
+Entered RCO-exp Prim op es
+(#<Var: tmp30956> #<Int: 1>)
+atomic-front: (#<Var: tmp30956> #<Int: 1>)
+Complex-back: ()
+Split-atomic done
+rco-exp
+#<GetBang: sum30951>
+GetBang x:#<GetBang: sum30951>
+output :#<Var: sum30951>
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'sum30951
+  (Int 0)
+  (Let
+   'i30952
+   (Int 5)
+   (Begin
+    (list
+     (WhileLoop
+      (Let 'tmp30953 (Var 'i30952) (Prim '> (list (Var 'tmp30953) (Int 0))))
+      (Begin
+       (list
+        (SetBang
+         'sum30951
+         (Let
+          'tmp30954
+          (Var 'sum30951)
+          (Let
+           'tmp30955
+           (Var 'i30952)
+           (Prim '+ (list (Var 'tmp30954) (Var 'tmp30955)))))))
+       (SetBang
+        'i30952
+        (Let 'tmp30956 (Var 'i30952) (Prim '- (list (Var 'tmp30956) (Int 1))))))))
+    (Var 'sum30951)))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'sum30951
+  (Int 0)
+  (Let
+   'i30952
+   (Int 5)
+   (Begin
+    (list
+     (WhileLoop
+      (Let 'tmp30953 (Var 'i30952) (Prim '> (list (Var 'tmp30953) (Int 0))))
+      (Begin
+       (list
+        (SetBang
+         'sum30951
+         (Let
+          'tmp30954
+          (Var 'sum30951)
+          (Let
+           'tmp30955
+           (Var 'i30952)
+           (Prim '+ (list (Var 'tmp30954) (Var 'tmp30955)))))))
+       (SetBang
+        'i30952
+        (Let 'tmp30956 (Var 'i30952) (Prim '- (list (Var 'tmp30956) (Int 1))))))))
+    (Var 'sum30951)))))
+
+
+output:  @ utilities.rkt:2099
+result:
+15
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_1"
+
+expected-result:
+15
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let
+  'x2
+  (Int 10)
+  (Let
+   'y3
+   (Int 0)
+   (Prim
+    '+
+    (list
+     (Prim
+      '+
+      (list
+       (Begin (list (SetBang 'y3 (Prim 'read '()))) (Var 'x2))
+       (Begin (list (SetBang 'x2 (Prim 'read '()))) (Var 'y3))))
+     (Var 'x2))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_2"
+
+expected-result:
+13
+
+
+running pass: shrink @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x2
+  (Int 10)
+  (Let
+   'y3
+   (Int 0)
+   (Prim
+    '+
+    (list
+     (Prim
+      '+
+      (list
+       (Begin (list (SetBang 'y3 (Prim 'read '()))) (Var 'x2))
+       (Begin (list (SetBang 'x2 (Prim 'read '()))) (Var 'y3))))
+     (Var 'x2))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x2
+  (Int 10)
+  (Let
+   'y3
+   (Int 0)
+   (Prim
+    '+
+    (list
+     (Prim
+      '+
+      (list
+       (Begin (list (SetBang 'y3 (Prim 'read '()))) (Var 'x2))
+       (Begin (list (SetBang 'x2 (Prim 'read '()))) (Var 'y3))))
+     (Var 'x2))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+13
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_2"
+
+expected-result:
+13
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x230957
+  (Int 10)
+  (Let
+   'y330958
+   (Int 0)
+   (Prim
+    '+
+    (list
+     (Prim
+      '+
+      (list
+       (Begin (list (SetBang 'y330958 (Prim 'read '()))) (Var 'x230957))
+       (Begin (list (SetBang 'x230957 (Prim 'read '()))) (Var 'y330958))))
+     (Var 'x230957))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x230957
+  (Int 10)
+  (Let
+   'y330958
+   (Int 0)
+   (Prim
+    '+
+    (list
+     (Prim
+      '+
+      (list
+       (Begin (list (SetBang 'y330958 (Prim 'read '()))) (Var 'x230957))
+       (Begin (list (SetBang 'x230957 (Prim 'read '()))) (Var 'y330958))))
+     (Var 'x230957))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+13
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_2"
+
+expected-result:
+13
+
+
+running pass: uncover get! @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x230957
+  (Int 10)
+  (Let
+   'y330958
+   (Int 0)
+   (Prim
+    '+
+    (list
+     (Prim
+      '+
+      (list
+       (Begin (list (SetBang 'y330958 (Prim 'read '()))) (GetBang 'x230957))
+       (Begin (list (SetBang 'x230957 (Prim 'read '()))) (GetBang 'y330958))))
+     (GetBang 'x230957))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x230957
+  (Int 10)
+  (Let
+   'y330958
+   (Int 0)
+   (Prim
+    '+
+    (list
+     (Prim
+      '+
+      (list
+       (Begin (list (SetBang 'y330958 (Prim 'read '()))) (GetBang 'x230957))
+       (Begin (list (SetBang 'x230957 (Prim 'read '()))) (GetBang 'y330958))))
+     (GetBang 'x230957))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+13
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_2"
+
+expected-result:
+13
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+rco-exp
+#<Let: x230957 #<Int: 10> #<Let: y330958 #<Int: 0> #<Prim: + (#<Prim: + (#<Begin: (#<SetBang: y330958 #<Prim: read ()>>) #<GetBang: x230957>> #<Begin: (#<SetBang: x230957 #<Prim: read ()>>) #<GetBang: y330958>>)> #<GetBang: x230957>)>>>
+rco-exp
+#<Int: 10>
+rco-exp
+#<Let: y330958 #<Int: 0> #<Prim: + (#<Prim: + (#<Begin: (#<SetBang: y330958 #<Prim: read ()>>) #<GetBang: x230957>> #<Begin: (#<SetBang: x230957 #<Prim: read ()>>) #<GetBang: y330958>>)> #<GetBang: x230957>)>>
+rco-exp
+#<Int: 0>
+rco-exp
+#<Prim: + (#<Prim: + (#<Begin: (#<SetBang: y330958 #<Prim: read ()>>) #<GetBang: x230957>> #<Begin: (#<SetBang: x230957 #<Prim: read ()>>) #<GetBang: y330958>>)> #<GetBang: x230957>)>
+Entered RCO-exp Prim op es
+(#<Prim: + (#<Begin: (#<SetBang: y330958 #<Prim: read ()>>) #<GetBang: x230957>> #<Begin: (#<SetBang: x230957 #<Prim: read ()>>) #<GetBang: y330958>>)> #<GetBang: x230957>)
+atomic-front: ()
+Complex-back: (#<Prim: + (#<Begin: (#<SetBang: y330958 #<Prim: read ()>>) #<GetBang: x230957>> #<Begin: (#<SetBang: x230957 #<Prim: read ()>>) #<GetBang: y330958>>)> #<GetBang: x230957>)
+Split-atomic done
+Complex first and rest done
+Complex-first: #<Prim: + (#<Begin: (#<SetBang: y330958 #<Prim: read ()>>) #<GetBang: x230957>> #<Begin: (#<SetBang: x230957 #<Prim: read ()>>) #<GetBang: y330958>>)>
+Complex-rest: (#<GetBang: x230957>)
+rco-atom
+#<Prim: + (#<Begin: (#<SetBang: y330958 #<Prim: read ()>>) #<GetBang: x230957>> #<Begin: (#<SetBang: x230957 #<Prim: read ()>>) #<GetBang: y330958>>)>
+create-temp-expr:#<Prim: + (#<Begin: (#<SetBang: y330958 #<Prim: read ()>>) #<GetBang: x230957>> #<Begin: (#<SetBang: x230957 #<Prim: read ()>>) #<GetBang: y330958>>)>
+rco-exp
+#<Prim: + (#<Begin: (#<SetBang: y330958 #<Prim: read ()>>) #<GetBang: x230957>> #<Begin: (#<SetBang: x230957 #<Prim: read ()>>) #<GetBang: y330958>>)>
+Entered RCO-exp Prim op es
+(#<Begin: (#<SetBang: y330958 #<Prim: read ()>>) #<GetBang: x230957>> #<Begin: (#<SetBang: x230957 #<Prim: read ()>>) #<GetBang: y330958>>)
+atomic-front: ()
+Complex-back: (#<Begin: (#<SetBang: y330958 #<Prim: read ()>>) #<GetBang: x230957>> #<Begin: (#<SetBang: x230957 #<Prim: read ()>>) #<GetBang: y330958>>)
+Split-atomic done
+Complex first and rest done
+Complex-first: #<Begin: (#<SetBang: y330958 #<Prim: read ()>>) #<GetBang: x230957>>
+Complex-rest: (#<Begin: (#<SetBang: x230957 #<Prim: read ()>>) #<GetBang: y330958>>)
+rco-atom
+#<Begin: (#<SetBang: y330958 #<Prim: read ()>>) #<GetBang: x230957>>
+create-temp-expr:#<Begin: (#<SetBang: y330958 #<Prim: read ()>>) #<GetBang: x230957>>
+rco-exp
+#<Begin: (#<SetBang: y330958 #<Prim: read ()>>) #<GetBang: x230957>>
+rco-exp
+#<SetBang: y330958 #<Prim: read ()>>
+rco-exp
+#<Prim: read ()>
+Entered RCO-exp Prim op es
+()
+atomic-front: ()
+Complex-back: ()
+Split-atomic done
+rco-exp
+#<GetBang: x230957>
+GetBang x:#<GetBang: x230957>
+output :#<Var: x230957>
+#<Begin: (#<SetBang: y330958 #<Prim: read ()>>) #<Var: x230957>>
+rco-exp
+#<Begin: (#<SetBang: y330958 #<Prim: read ()>>) #<GetBang: x230957>>
+rco-exp
+#<SetBang: y330958 #<Prim: read ()>>
+rco-exp
+#<Prim: read ()>
+Entered RCO-exp Prim op es
+()
+atomic-front: ()
+Complex-back: ()
+Split-atomic done
+rco-exp
+#<GetBang: x230957>
+GetBang x:#<GetBang: x230957>
+output :#<Var: x230957>
+rco-atom done
+atm-exp: tmp30960
+bindings: (tmp30960 #<Begin: (#<SetBang: y330958 #<Prim: read ()>>) #<Var: x230957>>)
+rco-exp
+#<Prim: + (#<Var: tmp30960> #<Begin: (#<SetBang: x230957 #<Prim: read ()>>) #<GetBang: y330958>>)>
+Entered RCO-exp Prim op es
+(#<Var: tmp30960> #<Begin: (#<SetBang: x230957 #<Prim: read ()>>) #<GetBang: y330958>>)
+atomic-front: (#<Var: tmp30960>)
+Complex-back: (#<Begin: (#<SetBang: x230957 #<Prim: read ()>>) #<GetBang: y330958>>)
+Split-atomic done
+Complex first and rest done
+Complex-first: #<Begin: (#<SetBang: x230957 #<Prim: read ()>>) #<GetBang: y330958>>
+Complex-rest: ()
+rco-atom
+#<Begin: (#<SetBang: x230957 #<Prim: read ()>>) #<GetBang: y330958>>
+create-temp-expr:#<Begin: (#<SetBang: x230957 #<Prim: read ()>>) #<GetBang: y330958>>
+rco-exp
+#<Begin: (#<SetBang: x230957 #<Prim: read ()>>) #<GetBang: y330958>>
+rco-exp
+#<SetBang: x230957 #<Prim: read ()>>
+rco-exp
+#<Prim: read ()>
+Entered RCO-exp Prim op es
+()
+atomic-front: ()
+Complex-back: ()
+Split-atomic done
+rco-exp
+#<GetBang: y330958>
+GetBang x:#<GetBang: y330958>
+output :#<Var: y330958>
+#<Begin: (#<SetBang: x230957 #<Prim: read ()>>) #<Var: y330958>>
+rco-exp
+#<Begin: (#<SetBang: x230957 #<Prim: read ()>>) #<GetBang: y330958>>
+rco-exp
+#<SetBang: x230957 #<Prim: read ()>>
+rco-exp
+#<Prim: read ()>
+Entered RCO-exp Prim op es
+()
+atomic-front: ()
+Complex-back: ()
+Split-atomic done
+rco-exp
+#<GetBang: y330958>
+GetBang x:#<GetBang: y330958>
+output :#<Var: y330958>
+rco-atom done
+atm-exp: tmp30961
+bindings: (tmp30961 #<Begin: (#<SetBang: x230957 #<Prim: read ()>>) #<Var: y330958>>)
+rco-exp
+#<Prim: + (#<Var: tmp30960> #<Var: tmp30961>)>
+Entered RCO-exp Prim op es
+(#<Var: tmp30960> #<Var: tmp30961>)
+atomic-front: (#<Var: tmp30960> #<Var: tmp30961>)
+Complex-back: ()
+Split-atomic done
+#<Let: tmp30960 #<Begin: (#<SetBang: y330958 #<Prim: read ()>>) #<Var: x230957>> #<Let: tmp30961 #<Begin: (#<SetBang: x230957 #<Prim: read ()>>) #<Var: y330958>> #<Prim: + (#<Var: tmp30960> #<Var: tmp30961>)>>>
+rco-exp
+#<Prim: + (#<Begin: (#<SetBang: y330958 #<Prim: read ()>>) #<GetBang: x230957>> #<Begin: (#<SetBang: x230957 #<Prim: read ()>>) #<GetBang: y330958>>)>
+Entered RCO-exp Prim op es
+(#<Begin: (#<SetBang: y330958 #<Prim: read ()>>) #<GetBang: x230957>> #<Begin: (#<SetBang: x230957 #<Prim: read ()>>) #<GetBang: y330958>>)
+atomic-front: ()
+Complex-back: (#<Begin: (#<SetBang: y330958 #<Prim: read ()>>) #<GetBang: x230957>> #<Begin: (#<SetBang: x230957 #<Prim: read ()>>) #<GetBang: y330958>>)
+Split-atomic done
+Complex first and rest done
+Complex-first: #<Begin: (#<SetBang: y330958 #<Prim: read ()>>) #<GetBang: x230957>>
+Complex-rest: (#<Begin: (#<SetBang: x230957 #<Prim: read ()>>) #<GetBang: y330958>>)
+rco-atom
+#<Begin: (#<SetBang: y330958 #<Prim: read ()>>) #<GetBang: x230957>>
+create-temp-expr:#<Begin: (#<SetBang: y330958 #<Prim: read ()>>) #<GetBang: x230957>>
+rco-exp
+#<Begin: (#<SetBang: y330958 #<Prim: read ()>>) #<GetBang: x230957>>
+rco-exp
+#<SetBang: y330958 #<Prim: read ()>>
+rco-exp
+#<Prim: read ()>
+Entered RCO-exp Prim op es
+()
+atomic-front: ()
+Complex-back: ()
+Split-atomic done
+rco-exp
+#<GetBang: x230957>
+GetBang x:#<GetBang: x230957>
+output :#<Var: x230957>
+#<Begin: (#<SetBang: y330958 #<Prim: read ()>>) #<Var: x230957>>
+rco-exp
+#<Begin: (#<SetBang: y330958 #<Prim: read ()>>) #<GetBang: x230957>>
+rco-exp
+#<SetBang: y330958 #<Prim: read ()>>
+rco-exp
+#<Prim: read ()>
+Entered RCO-exp Prim op es
+()
+atomic-front: ()
+Complex-back: ()
+Split-atomic done
+rco-exp
+#<GetBang: x230957>
+GetBang x:#<GetBang: x230957>
+output :#<Var: x230957>
+rco-atom done
+atm-exp: tmp30962
+bindings: (tmp30962 #<Begin: (#<SetBang: y330958 #<Prim: read ()>>) #<Var: x230957>>)
+rco-exp
+#<Prim: + (#<Var: tmp30962> #<Begin: (#<SetBang: x230957 #<Prim: read ()>>) #<GetBang: y330958>>)>
+Entered RCO-exp Prim op es
+(#<Var: tmp30962> #<Begin: (#<SetBang: x230957 #<Prim: read ()>>) #<GetBang: y330958>>)
+atomic-front: (#<Var: tmp30962>)
+Complex-back: (#<Begin: (#<SetBang: x230957 #<Prim: read ()>>) #<GetBang: y330958>>)
+Split-atomic done
+Complex first and rest done
+Complex-first: #<Begin: (#<SetBang: x230957 #<Prim: read ()>>) #<GetBang: y330958>>
+Complex-rest: ()
+rco-atom
+#<Begin: (#<SetBang: x230957 #<Prim: read ()>>) #<GetBang: y330958>>
+create-temp-expr:#<Begin: (#<SetBang: x230957 #<Prim: read ()>>) #<GetBang: y330958>>
+rco-exp
+#<Begin: (#<SetBang: x230957 #<Prim: read ()>>) #<GetBang: y330958>>
+rco-exp
+#<SetBang: x230957 #<Prim: read ()>>
+rco-exp
+#<Prim: read ()>
+Entered RCO-exp Prim op es
+()
+atomic-front: ()
+Complex-back: ()
+Split-atomic done
+rco-exp
+#<GetBang: y330958>
+GetBang x:#<GetBang: y330958>
+output :#<Var: y330958>
+#<Begin: (#<SetBang: x230957 #<Prim: read ()>>) #<Var: y330958>>
+rco-exp
+#<Begin: (#<SetBang: x230957 #<Prim: read ()>>) #<GetBang: y330958>>
+rco-exp
+#<SetBang: x230957 #<Prim: read ()>>
+rco-exp
+#<Prim: read ()>
+Entered RCO-exp Prim op es
+()
+atomic-front: ()
+Complex-back: ()
+Split-atomic done
+rco-exp
+#<GetBang: y330958>
+GetBang x:#<GetBang: y330958>
+output :#<Var: y330958>
+rco-atom done
+atm-exp: tmp30963
+bindings: (tmp30963 #<Begin: (#<SetBang: x230957 #<Prim: read ()>>) #<Var: y330958>>)
+rco-exp
+#<Prim: + (#<Var: tmp30962> #<Var: tmp30963>)>
+Entered RCO-exp Prim op es
+(#<Var: tmp30962> #<Var: tmp30963>)
+atomic-front: (#<Var: tmp30962> #<Var: tmp30963>)
+Complex-back: ()
+Split-atomic done
+rco-atom done
+atm-exp: tmp30959
+bindings: (tmp30959 #<Let: tmp30962 #<Begin: (#<SetBang: y330958 #<Prim: read ()>>) #<Var: x230957>> #<Let: tmp30963 #<Begin: (#<SetBang: x230957 #<Prim: read ()>>) #<Var: y330958>> #<Prim: + (#<Var: tmp30962> #<Var: tmp30963>)>>>)
+rco-exp
+#<Prim: + (#<Var: tmp30959> #<GetBang: x230957>)>
+Entered RCO-exp Prim op es
+(#<Var: tmp30959> #<GetBang: x230957>)
+atomic-front: (#<Var: tmp30959>)
+Complex-back: (#<GetBang: x230957>)
+Split-atomic done
+Complex first and rest done
+Complex-first: #<GetBang: x230957>
+Complex-rest: ()
+rco-atom
+#<GetBang: x230957>
+rco-atom Get-Bang x:#<GetBang: x230957>
+create-temp-expr:#<GetBang: x230957>
+rco-exp
+#<GetBang: x230957>
+GetBang x:#<GetBang: x230957>
+output :#<Var: x230957>
+#<Var: x230957>
+rco-exp
+#<GetBang: x230957>
+GetBang x:#<GetBang: x230957>
+output :#<Var: x230957>
+tmp30964
+(tmp30964 #<Var: x230957>)
+completed rco-atom Get-Bang x
+rco-atom done
+atm-exp: tmp30964
+bindings: (tmp30964 #<Var: x230957>)
+rco-exp
+#<Prim: + (#<Var: tmp30959> #<Var: tmp30964>)>
+Entered RCO-exp Prim op es
+(#<Var: tmp30959> #<Var: tmp30964>)
+atomic-front: (#<Var: tmp30959> #<Var: tmp30964>)
+Complex-back: ()
+Split-atomic done
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x230957
+  (Int 10)
+  (Let
+   'y330958
+   (Int 0)
+   (Let
+    'tmp30959
+    (Let
+     'tmp30962
+     (Begin (list (SetBang 'y330958 (Prim 'read '()))) (Var 'x230957))
+     (Let
+      'tmp30963
+      (Begin (list (SetBang 'x230957 (Prim 'read '()))) (Var 'y330958))
+      (Prim '+ (list (Var 'tmp30962) (Var 'tmp30963)))))
+    (Let
+     'tmp30964
+     (Var 'x230957)
+     (Prim '+ (list (Var 'tmp30959) (Var 'tmp30964))))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x230957
+  (Int 10)
+  (Let
+   'y330958
+   (Int 0)
+   (Let
+    'tmp30959
+    (Let
+     'tmp30962
+     (Begin (list (SetBang 'y330958 (Prim 'read '()))) (Var 'x230957))
+     (Let
+      'tmp30963
+      (Begin (list (SetBang 'x230957 (Prim 'read '()))) (Var 'y330958))
+      (Prim '+ (list (Var 'tmp30962) (Var 'tmp30963)))))
+    (Let
+     'tmp30964
+     (Var 'x230957)
+     (Prim '+ (list (Var 'tmp30959) (Var 'tmp30964))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+13
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_2"
+
+expected-result:
+13
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let
+  'x
+  (Int 2)
+  (Prim '+ (list (Var 'x) (Begin (list (SetBang 'x (Int 40))) (Var 'x))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_3"
+
+expected-result:
+42
+
+
+running pass: shrink @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x
+  (Int 2)
+  (Prim '+ (list (Var 'x) (Begin (list (SetBang 'x (Int 40))) (Var 'x))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x
+  (Int 2)
+  (Prim '+ (list (Var 'x) (Begin (list (SetBang 'x (Int 40))) (Var 'x))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_3"
+
+expected-result:
+42
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x30965
+  (Int 2)
+  (Prim
+   '+
+   (list (Var 'x30965) (Begin (list (SetBang 'x30965 (Int 40))) (Var 'x30965))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x30965
+  (Int 2)
+  (Prim
+   '+
+   (list (Var 'x30965) (Begin (list (SetBang 'x30965 (Int 40))) (Var 'x30965))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_3"
+
+expected-result:
+42
+
+
+running pass: uncover get! @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x30965
+  (Int 2)
+  (Prim
+   '+
+   (list
+    (GetBang 'x30965)
+    (Begin (list (SetBang 'x30965 (Int 40))) (GetBang 'x30965))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x30965
+  (Int 2)
+  (Prim
+   '+
+   (list
+    (GetBang 'x30965)
+    (Begin (list (SetBang 'x30965 (Int 40))) (GetBang 'x30965))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_3"
+
+expected-result:
+42
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+rco-exp
+#<Let: x30965 #<Int: 2> #<Prim: + (#<GetBang: x30965> #<Begin: (#<SetBang: x30965 #<Int: 40>>) #<GetBang: x30965>>)>>
+rco-exp
+#<Int: 2>
+rco-exp
+#<Prim: + (#<GetBang: x30965> #<Begin: (#<SetBang: x30965 #<Int: 40>>) #<GetBang: x30965>>)>
+Entered RCO-exp Prim op es
+(#<GetBang: x30965> #<Begin: (#<SetBang: x30965 #<Int: 40>>) #<GetBang: x30965>>)
+atomic-front: ()
+Complex-back: (#<GetBang: x30965> #<Begin: (#<SetBang: x30965 #<Int: 40>>) #<GetBang: x30965>>)
+Split-atomic done
+Complex first and rest done
+Complex-first: #<GetBang: x30965>
+Complex-rest: (#<Begin: (#<SetBang: x30965 #<Int: 40>>) #<GetBang: x30965>>)
+rco-atom
+#<GetBang: x30965>
+rco-atom Get-Bang x:#<GetBang: x30965>
+create-temp-expr:#<GetBang: x30965>
+rco-exp
+#<GetBang: x30965>
+GetBang x:#<GetBang: x30965>
+output :#<Var: x30965>
+#<Var: x30965>
+rco-exp
+#<GetBang: x30965>
+GetBang x:#<GetBang: x30965>
+output :#<Var: x30965>
+tmp30966
+(tmp30966 #<Var: x30965>)
+completed rco-atom Get-Bang x
+rco-atom done
+atm-exp: tmp30966
+bindings: (tmp30966 #<Var: x30965>)
+rco-exp
+#<Prim: + (#<Var: tmp30966> #<Begin: (#<SetBang: x30965 #<Int: 40>>) #<GetBang: x30965>>)>
+Entered RCO-exp Prim op es
+(#<Var: tmp30966> #<Begin: (#<SetBang: x30965 #<Int: 40>>) #<GetBang: x30965>>)
+atomic-front: (#<Var: tmp30966>)
+Complex-back: (#<Begin: (#<SetBang: x30965 #<Int: 40>>) #<GetBang: x30965>>)
+Split-atomic done
+Complex first and rest done
+Complex-first: #<Begin: (#<SetBang: x30965 #<Int: 40>>) #<GetBang: x30965>>
+Complex-rest: ()
+rco-atom
+#<Begin: (#<SetBang: x30965 #<Int: 40>>) #<GetBang: x30965>>
+create-temp-expr:#<Begin: (#<SetBang: x30965 #<Int: 40>>) #<GetBang: x30965>>
+rco-exp
+#<Begin: (#<SetBang: x30965 #<Int: 40>>) #<GetBang: x30965>>
+rco-exp
+#<SetBang: x30965 #<Int: 40>>
+rco-exp
+#<Int: 40>
+rco-exp
+#<GetBang: x30965>
+GetBang x:#<GetBang: x30965>
+output :#<Var: x30965>
+#<Begin: (#<SetBang: x30965 #<Int: 40>>) #<Var: x30965>>
+rco-exp
+#<Begin: (#<SetBang: x30965 #<Int: 40>>) #<GetBang: x30965>>
+rco-exp
+#<SetBang: x30965 #<Int: 40>>
+rco-exp
+#<Int: 40>
+rco-exp
+#<GetBang: x30965>
+GetBang x:#<GetBang: x30965>
+output :#<Var: x30965>
+rco-atom done
+atm-exp: tmp30967
+bindings: (tmp30967 #<Begin: (#<SetBang: x30965 #<Int: 40>>) #<Var: x30965>>)
+rco-exp
+#<Prim: + (#<Var: tmp30966> #<Var: tmp30967>)>
+Entered RCO-exp Prim op es
+(#<Var: tmp30966> #<Var: tmp30967>)
+atomic-front: (#<Var: tmp30966> #<Var: tmp30967>)
+Complex-back: ()
+Split-atomic done
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x30965
+  (Int 2)
+  (Let
+   'tmp30966
+   (Var 'x30965)
+   (Let
+    'tmp30967
+    (Begin (list (SetBang 'x30965 (Int 40))) (Var 'x30965))
+    (Prim '+ (list (Var 'tmp30966) (Var 'tmp30967)))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x30965
+  (Int 2)
+  (Let
+   'tmp30966
+   (Var 'x30965)
+   (Let
+    'tmp30967
+    (Begin (list (SetBang 'x30965 (Int 40))) (Var 'x30965))
+    (Prim '+ (list (Var 'tmp30966) (Var 'tmp30967)))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_3"
+
+expected-result:
+42
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let
+  'x
+  (Int 0)
+  (Let
+   'y
+   (Int 10)
+   (Let
+    'result
+    (Int 0)
+    (Begin
+     (list
+      (WhileLoop
+       (Prim '<= (list (Var 'x) (Var 'y)))
+       (Begin
+        (list (SetBang 'result (Prim '+ (list (Var 'result) (Var 'x)))))
+        (SetBang 'x (Prim '+ (list (Var 'x) (Int 1)))))))
+     (Var 'result))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_4"
+
+expected-result:
+55
+
+
+running pass: shrink @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x
+  (Int 0)
+  (Let
+   'y
+   (Int 10)
+   (Let
+    'result
+    (Int 0)
+    (Begin
+     (list
+      (WhileLoop
+       (Prim '<= (list (Var 'x) (Var 'y)))
+       (Begin
+        (list (SetBang 'result (Prim '+ (list (Var 'result) (Var 'x)))))
+        (SetBang 'x (Prim '+ (list (Var 'x) (Int 1)))))))
+     (Var 'result))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x
+  (Int 0)
+  (Let
+   'y
+   (Int 10)
+   (Let
+    'result
+    (Int 0)
+    (Begin
+     (list
+      (WhileLoop
+       (Prim '<= (list (Var 'x) (Var 'y)))
+       (Begin
+        (list (SetBang 'result (Prim '+ (list (Var 'result) (Var 'x)))))
+        (SetBang 'x (Prim '+ (list (Var 'x) (Int 1)))))))
+     (Var 'result))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+55
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_4"
+
+expected-result:
+55
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x30968
+  (Int 0)
+  (Let
+   'y30969
+   (Int 10)
+   (Let
+    'result30970
+    (Int 0)
+    (Begin
+     (list
+      (WhileLoop
+       (Prim '<= (list (Var 'x30968) (Var 'y30969)))
+       (Begin
+        (list
+         (SetBang
+          'result30970
+          (Prim '+ (list (Var 'result30970) (Var 'x30968)))))
+        (SetBang 'x30968 (Prim '+ (list (Var 'x30968) (Int 1)))))))
+     (Var 'result30970))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x30968
+  (Int 0)
+  (Let
+   'y30969
+   (Int 10)
+   (Let
+    'result30970
+    (Int 0)
+    (Begin
+     (list
+      (WhileLoop
+       (Prim '<= (list (Var 'x30968) (Var 'y30969)))
+       (Begin
+        (list
+         (SetBang
+          'result30970
+          (Prim '+ (list (Var 'result30970) (Var 'x30968)))))
+        (SetBang 'x30968 (Prim '+ (list (Var 'x30968) (Int 1)))))))
+     (Var 'result30970))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+55
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_4"
+
+expected-result:
+55
+
+
+running pass: uncover get! @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x30968
+  (Int 0)
+  (Let
+   'y30969
+   (Int 10)
+   (Let
+    'result30970
+    (Int 0)
+    (Begin
+     (list
+      (WhileLoop
+       (Prim '<= (list (GetBang 'x30968) (Var 'y30969)))
+       (Begin
+        (list
+         (SetBang
+          'result30970
+          (Prim '+ (list (GetBang 'result30970) (GetBang 'x30968)))))
+        (SetBang 'x30968 (Prim '+ (list (GetBang 'x30968) (Int 1)))))))
+     (GetBang 'result30970))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x30968
+  (Int 0)
+  (Let
+   'y30969
+   (Int 10)
+   (Let
+    'result30970
+    (Int 0)
+    (Begin
+     (list
+      (WhileLoop
+       (Prim '<= (list (GetBang 'x30968) (Var 'y30969)))
+       (Begin
+        (list
+         (SetBang
+          'result30970
+          (Prim '+ (list (GetBang 'result30970) (GetBang 'x30968)))))
+        (SetBang 'x30968 (Prim '+ (list (GetBang 'x30968) (Int 1)))))))
+     (GetBang 'result30970))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+55
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_4"
+
+expected-result:
+55
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+rco-exp
+#<Let: x30968 #<Int: 0> #<Let: y30969 #<Int: 10> #<Let: result30970 #<Int: 0> #<Begin: (#<WhileLoop: #<Prim: <= (#<GetBang: x30968> #<Var: y30969>)> #<Begin: (#<SetBang: result30970 #<Prim: + (#<GetBang: result30970> #<GetBang: x30968>)>>) #<SetBang: x30968 #<Prim: + (#<GetBang: x30968> #<Int: 1>)>>>>) #<GetBang: result30970>>>>>
+rco-exp
+#<Int: 0>
+rco-exp
+#<Let: y30969 #<Int: 10> #<Let: result30970 #<Int: 0> #<Begin: (#<WhileLoop: #<Prim: <= (#<GetBang: x30968> #<Var: y30969>)> #<Begin: (#<SetBang: result30970 #<Prim: + (#<GetBang: result30970> #<GetBang: x30968>)>>) #<SetBang: x30968 #<Prim: + (#<GetBang: x30968> #<Int: 1>)>>>>) #<GetBang: result30970>>>>
+rco-exp
+#<Int: 10>
+rco-exp
+#<Let: result30970 #<Int: 0> #<Begin: (#<WhileLoop: #<Prim: <= (#<GetBang: x30968> #<Var: y30969>)> #<Begin: (#<SetBang: result30970 #<Prim: + (#<GetBang: result30970> #<GetBang: x30968>)>>) #<SetBang: x30968 #<Prim: + (#<GetBang: x30968> #<Int: 1>)>>>>) #<GetBang: result30970>>>
+rco-exp
+#<Int: 0>
+rco-exp
+#<Begin: (#<WhileLoop: #<Prim: <= (#<GetBang: x30968> #<Var: y30969>)> #<Begin: (#<SetBang: result30970 #<Prim: + (#<GetBang: result30970> #<GetBang: x30968>)>>) #<SetBang: x30968 #<Prim: + (#<GetBang: x30968> #<Int: 1>)>>>>) #<GetBang: result30970>>
+rco-exp
+#<WhileLoop: #<Prim: <= (#<GetBang: x30968> #<Var: y30969>)> #<Begin: (#<SetBang: result30970 #<Prim: + (#<GetBang: result30970> #<GetBang: x30968>)>>) #<SetBang: x30968 #<Prim: + (#<GetBang: x30968> #<Int: 1>)>>>>
+rco-exp
+#<Prim: <= (#<GetBang: x30968> #<Var: y30969>)>
+Entered RCO-exp Prim op es
+(#<GetBang: x30968> #<Var: y30969>)
+atomic-front: ()
+Complex-back: (#<GetBang: x30968> #<Var: y30969>)
+Split-atomic done
+Complex first and rest done
+Complex-first: #<GetBang: x30968>
+Complex-rest: (#<Var: y30969>)
+rco-atom
+#<GetBang: x30968>
+rco-atom Get-Bang x:#<GetBang: x30968>
+create-temp-expr:#<GetBang: x30968>
+rco-exp
+#<GetBang: x30968>
+GetBang x:#<GetBang: x30968>
+output :#<Var: x30968>
+#<Var: x30968>
+rco-exp
+#<GetBang: x30968>
+GetBang x:#<GetBang: x30968>
+output :#<Var: x30968>
+tmp30971
+(tmp30971 #<Var: x30968>)
+completed rco-atom Get-Bang x
+rco-atom done
+atm-exp: tmp30971
+bindings: (tmp30971 #<Var: x30968>)
+rco-exp
+#<Prim: <= (#<Var: tmp30971> #<Var: y30969>)>
+Entered RCO-exp Prim op es
+(#<Var: tmp30971> #<Var: y30969>)
+atomic-front: (#<Var: tmp30971> #<Var: y30969>)
+Complex-back: ()
+Split-atomic done
+rco-exp
+#<Begin: (#<SetBang: result30970 #<Prim: + (#<GetBang: result30970> #<GetBang: x30968>)>>) #<SetBang: x30968 #<Prim: + (#<GetBang: x30968> #<Int: 1>)>>>
+rco-exp
+#<SetBang: result30970 #<Prim: + (#<GetBang: result30970> #<GetBang: x30968>)>>
+rco-exp
+#<Prim: + (#<GetBang: result30970> #<GetBang: x30968>)>
+Entered RCO-exp Prim op es
+(#<GetBang: result30970> #<GetBang: x30968>)
+atomic-front: ()
+Complex-back: (#<GetBang: result30970> #<GetBang: x30968>)
+Split-atomic done
+Complex first and rest done
+Complex-first: #<GetBang: result30970>
+Complex-rest: (#<GetBang: x30968>)
+rco-atom
+#<GetBang: result30970>
+rco-atom Get-Bang x:#<GetBang: result30970>
+create-temp-expr:#<GetBang: result30970>
+rco-exp
+#<GetBang: result30970>
+GetBang x:#<GetBang: result30970>
+output :#<Var: result30970>
+#<Var: result30970>
+rco-exp
+#<GetBang: result30970>
+GetBang x:#<GetBang: result30970>
+output :#<Var: result30970>
+tmp30972
+(tmp30972 #<Var: result30970>)
+completed rco-atom Get-Bang x
+rco-atom done
+atm-exp: tmp30972
+bindings: (tmp30972 #<Var: result30970>)
+rco-exp
+#<Prim: + (#<Var: tmp30972> #<GetBang: x30968>)>
+Entered RCO-exp Prim op es
+(#<Var: tmp30972> #<GetBang: x30968>)
+atomic-front: (#<Var: tmp30972>)
+Complex-back: (#<GetBang: x30968>)
+Split-atomic done
+Complex first and rest done
+Complex-first: #<GetBang: x30968>
+Complex-rest: ()
+rco-atom
+#<GetBang: x30968>
+rco-atom Get-Bang x:#<GetBang: x30968>
+create-temp-expr:#<GetBang: x30968>
+rco-exp
+#<GetBang: x30968>
+GetBang x:#<GetBang: x30968>
+output :#<Var: x30968>
+#<Var: x30968>
+rco-exp
+#<GetBang: x30968>
+GetBang x:#<GetBang: x30968>
+output :#<Var: x30968>
+tmp30973
+(tmp30973 #<Var: x30968>)
+completed rco-atom Get-Bang x
+rco-atom done
+atm-exp: tmp30973
+bindings: (tmp30973 #<Var: x30968>)
+rco-exp
+#<Prim: + (#<Var: tmp30972> #<Var: tmp30973>)>
+Entered RCO-exp Prim op es
+(#<Var: tmp30972> #<Var: tmp30973>)
+atomic-front: (#<Var: tmp30972> #<Var: tmp30973>)
+Complex-back: ()
+Split-atomic done
+rco-exp
+#<SetBang: x30968 #<Prim: + (#<GetBang: x30968> #<Int: 1>)>>
+rco-exp
+#<Prim: + (#<GetBang: x30968> #<Int: 1>)>
+Entered RCO-exp Prim op es
+(#<GetBang: x30968> #<Int: 1>)
+atomic-front: ()
+Complex-back: (#<GetBang: x30968> #<Int: 1>)
+Split-atomic done
+Complex first and rest done
+Complex-first: #<GetBang: x30968>
+Complex-rest: (#<Int: 1>)
+rco-atom
+#<GetBang: x30968>
+rco-atom Get-Bang x:#<GetBang: x30968>
+create-temp-expr:#<GetBang: x30968>
+rco-exp
+#<GetBang: x30968>
+GetBang x:#<GetBang: x30968>
+output :#<Var: x30968>
+#<Var: x30968>
+rco-exp
+#<GetBang: x30968>
+GetBang x:#<GetBang: x30968>
+output :#<Var: x30968>
+tmp30974
+(tmp30974 #<Var: x30968>)
+completed rco-atom Get-Bang x
+rco-atom done
+atm-exp: tmp30974
+bindings: (tmp30974 #<Var: x30968>)
+rco-exp
+#<Prim: + (#<Var: tmp30974> #<Int: 1>)>
+Entered RCO-exp Prim op es
+(#<Var: tmp30974> #<Int: 1>)
+atomic-front: (#<Var: tmp30974> #<Int: 1>)
+Complex-back: ()
+Split-atomic done
+rco-exp
+#<GetBang: result30970>
+GetBang x:#<GetBang: result30970>
+output :#<Var: result30970>
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x30968
+  (Int 0)
+  (Let
+   'y30969
+   (Int 10)
+   (Let
+    'result30970
+    (Int 0)
+    (Begin
+     (list
+      (WhileLoop
+       (Let
+        'tmp30971
+        (Var 'x30968)
+        (Prim '<= (list (Var 'tmp30971) (Var 'y30969))))
+       (Begin
+        (list
+         (SetBang
+          'result30970
+          (Let
+           'tmp30972
+           (Var 'result30970)
+           (Let
+            'tmp30973
+            (Var 'x30968)
+            (Prim '+ (list (Var 'tmp30972) (Var 'tmp30973)))))))
+        (SetBang
+         'x30968
+         (Let 'tmp30974 (Var 'x30968) (Prim '+ (list (Var 'tmp30974) (Int 1))))))))
+     (Var 'result30970))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x30968
+  (Int 0)
+  (Let
+   'y30969
+   (Int 10)
+   (Let
+    'result30970
+    (Int 0)
+    (Begin
+     (list
+      (WhileLoop
+       (Let
+        'tmp30971
+        (Var 'x30968)
+        (Prim '<= (list (Var 'tmp30971) (Var 'y30969))))
+       (Begin
+        (list
+         (SetBang
+          'result30970
+          (Let
+           'tmp30972
+           (Var 'result30970)
+           (Let
+            'tmp30973
+            (Var 'x30968)
+            (Prim '+ (list (Var 'tmp30972) (Var 'tmp30973)))))))
+        (SetBang
+         'x30968
+         (Let 'tmp30974 (Var 'x30968) (Prim '+ (list (Var 'tmp30974) (Int 1))))))))
+     (Var 'result30970))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+55
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_4"
+
+expected-result:
+55
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let
+  'x
+  (Int 2)
+  (Let
+   'y
+   (Int 0)
+   (Prim
+    '+
+    (list
+     (Var 'y)
+     (Prim '+ (list (Var 'x) (Begin (list (SetBang 'x (Int 40))) (Var 'x)))))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_5"
+
+expected-result:
+42
+
+
+running pass: shrink @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x
+  (Int 2)
+  (Let
+   'y
+   (Int 0)
+   (Prim
+    '+
+    (list
+     (Var 'y)
+     (Prim '+ (list (Var 'x) (Begin (list (SetBang 'x (Int 40))) (Var 'x)))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x
+  (Int 2)
+  (Let
+   'y
+   (Int 0)
+   (Prim
+    '+
+    (list
+     (Var 'y)
+     (Prim '+ (list (Var 'x) (Begin (list (SetBang 'x (Int 40))) (Var 'x)))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_5"
+
+expected-result:
+42
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x30975
+  (Int 2)
+  (Let
+   'y30976
+   (Int 0)
+   (Prim
+    '+
+    (list
+     (Var 'y30976)
+     (Prim
+      '+
+      (list
+       (Var 'x30975)
+       (Begin (list (SetBang 'x30975 (Int 40))) (Var 'x30975)))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x30975
+  (Int 2)
+  (Let
+   'y30976
+   (Int 0)
+   (Prim
+    '+
+    (list
+     (Var 'y30976)
+     (Prim
+      '+
+      (list
+       (Var 'x30975)
+       (Begin (list (SetBang 'x30975 (Int 40))) (Var 'x30975)))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_5"
+
+expected-result:
+42
+
+
+running pass: uncover get! @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x30975
+  (Int 2)
+  (Let
+   'y30976
+   (Int 0)
+   (Prim
+    '+
+    (list
+     (Var 'y30976)
+     (Prim
+      '+
+      (list
+       (GetBang 'x30975)
+       (Begin (list (SetBang 'x30975 (Int 40))) (GetBang 'x30975)))))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x30975
+  (Int 2)
+  (Let
+   'y30976
+   (Int 0)
+   (Prim
+    '+
+    (list
+     (Var 'y30976)
+     (Prim
+      '+
+      (list
+       (GetBang 'x30975)
+       (Begin (list (SetBang 'x30975 (Int 40))) (GetBang 'x30975)))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_5"
+
+expected-result:
+42
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+rco-exp
+#<Let: x30975 #<Int: 2> #<Let: y30976 #<Int: 0> #<Prim: + (#<Var: y30976> #<Prim: + (#<GetBang: x30975> #<Begin: (#<SetBang: x30975 #<Int: 40>>) #<GetBang: x30975>>)>)>>>
+rco-exp
+#<Int: 2>
+rco-exp
+#<Let: y30976 #<Int: 0> #<Prim: + (#<Var: y30976> #<Prim: + (#<GetBang: x30975> #<Begin: (#<SetBang: x30975 #<Int: 40>>) #<GetBang: x30975>>)>)>>
+rco-exp
+#<Int: 0>
+rco-exp
+#<Prim: + (#<Var: y30976> #<Prim: + (#<GetBang: x30975> #<Begin: (#<SetBang: x30975 #<Int: 40>>) #<GetBang: x30975>>)>)>
+Entered RCO-exp Prim op es
+(#<Var: y30976> #<Prim: + (#<GetBang: x30975> #<Begin: (#<SetBang: x30975 #<Int: 40>>) #<GetBang: x30975>>)>)
+atomic-front: (#<Var: y30976>)
+Complex-back: (#<Prim: + (#<GetBang: x30975> #<Begin: (#<SetBang: x30975 #<Int: 40>>) #<GetBang: x30975>>)>)
+Split-atomic done
+Complex first and rest done
+Complex-first: #<Prim: + (#<GetBang: x30975> #<Begin: (#<SetBang: x30975 #<Int: 40>>) #<GetBang: x30975>>)>
+Complex-rest: ()
+rco-atom
+#<Prim: + (#<GetBang: x30975> #<Begin: (#<SetBang: x30975 #<Int: 40>>) #<GetBang: x30975>>)>
+create-temp-expr:#<Prim: + (#<GetBang: x30975> #<Begin: (#<SetBang: x30975 #<Int: 40>>) #<GetBang: x30975>>)>
+rco-exp
+#<Prim: + (#<GetBang: x30975> #<Begin: (#<SetBang: x30975 #<Int: 40>>) #<GetBang: x30975>>)>
+Entered RCO-exp Prim op es
+(#<GetBang: x30975> #<Begin: (#<SetBang: x30975 #<Int: 40>>) #<GetBang: x30975>>)
+atomic-front: ()
+Complex-back: (#<GetBang: x30975> #<Begin: (#<SetBang: x30975 #<Int: 40>>) #<GetBang: x30975>>)
+Split-atomic done
+Complex first and rest done
+Complex-first: #<GetBang: x30975>
+Complex-rest: (#<Begin: (#<SetBang: x30975 #<Int: 40>>) #<GetBang: x30975>>)
+rco-atom
+#<GetBang: x30975>
+rco-atom Get-Bang x:#<GetBang: x30975>
+create-temp-expr:#<GetBang: x30975>
+rco-exp
+#<GetBang: x30975>
+GetBang x:#<GetBang: x30975>
+output :#<Var: x30975>
+#<Var: x30975>
+rco-exp
+#<GetBang: x30975>
+GetBang x:#<GetBang: x30975>
+output :#<Var: x30975>
+tmp30978
+(tmp30978 #<Var: x30975>)
+completed rco-atom Get-Bang x
+rco-atom done
+atm-exp: tmp30978
+bindings: (tmp30978 #<Var: x30975>)
+rco-exp
+#<Prim: + (#<Var: tmp30978> #<Begin: (#<SetBang: x30975 #<Int: 40>>) #<GetBang: x30975>>)>
+Entered RCO-exp Prim op es
+(#<Var: tmp30978> #<Begin: (#<SetBang: x30975 #<Int: 40>>) #<GetBang: x30975>>)
+atomic-front: (#<Var: tmp30978>)
+Complex-back: (#<Begin: (#<SetBang: x30975 #<Int: 40>>) #<GetBang: x30975>>)
+Split-atomic done
+Complex first and rest done
+Complex-first: #<Begin: (#<SetBang: x30975 #<Int: 40>>) #<GetBang: x30975>>
+Complex-rest: ()
+rco-atom
+#<Begin: (#<SetBang: x30975 #<Int: 40>>) #<GetBang: x30975>>
+create-temp-expr:#<Begin: (#<SetBang: x30975 #<Int: 40>>) #<GetBang: x30975>>
+rco-exp
+#<Begin: (#<SetBang: x30975 #<Int: 40>>) #<GetBang: x30975>>
+rco-exp
+#<SetBang: x30975 #<Int: 40>>
+rco-exp
+#<Int: 40>
+rco-exp
+#<GetBang: x30975>
+GetBang x:#<GetBang: x30975>
+output :#<Var: x30975>
+#<Begin: (#<SetBang: x30975 #<Int: 40>>) #<Var: x30975>>
+rco-exp
+#<Begin: (#<SetBang: x30975 #<Int: 40>>) #<GetBang: x30975>>
+rco-exp
+#<SetBang: x30975 #<Int: 40>>
+rco-exp
+#<Int: 40>
+rco-exp
+#<GetBang: x30975>
+GetBang x:#<GetBang: x30975>
+output :#<Var: x30975>
+rco-atom done
+atm-exp: tmp30979
+bindings: (tmp30979 #<Begin: (#<SetBang: x30975 #<Int: 40>>) #<Var: x30975>>)
+rco-exp
+#<Prim: + (#<Var: tmp30978> #<Var: tmp30979>)>
+Entered RCO-exp Prim op es
+(#<Var: tmp30978> #<Var: tmp30979>)
+atomic-front: (#<Var: tmp30978> #<Var: tmp30979>)
+Complex-back: ()
+Split-atomic done
+#<Let: tmp30978 #<Var: x30975> #<Let: tmp30979 #<Begin: (#<SetBang: x30975 #<Int: 40>>) #<Var: x30975>> #<Prim: + (#<Var: tmp30978> #<Var: tmp30979>)>>>
+rco-exp
+#<Prim: + (#<GetBang: x30975> #<Begin: (#<SetBang: x30975 #<Int: 40>>) #<GetBang: x30975>>)>
+Entered RCO-exp Prim op es
+(#<GetBang: x30975> #<Begin: (#<SetBang: x30975 #<Int: 40>>) #<GetBang: x30975>>)
+atomic-front: ()
+Complex-back: (#<GetBang: x30975> #<Begin: (#<SetBang: x30975 #<Int: 40>>) #<GetBang: x30975>>)
+Split-atomic done
+Complex first and rest done
+Complex-first: #<GetBang: x30975>
+Complex-rest: (#<Begin: (#<SetBang: x30975 #<Int: 40>>) #<GetBang: x30975>>)
+rco-atom
+#<GetBang: x30975>
+rco-atom Get-Bang x:#<GetBang: x30975>
+create-temp-expr:#<GetBang: x30975>
+rco-exp
+#<GetBang: x30975>
+GetBang x:#<GetBang: x30975>
+output :#<Var: x30975>
+#<Var: x30975>
+rco-exp
+#<GetBang: x30975>
+GetBang x:#<GetBang: x30975>
+output :#<Var: x30975>
+tmp30980
+(tmp30980 #<Var: x30975>)
+completed rco-atom Get-Bang x
+rco-atom done
+atm-exp: tmp30980
+bindings: (tmp30980 #<Var: x30975>)
+rco-exp
+#<Prim: + (#<Var: tmp30980> #<Begin: (#<SetBang: x30975 #<Int: 40>>) #<GetBang: x30975>>)>
+Entered RCO-exp Prim op es
+(#<Var: tmp30980> #<Begin: (#<SetBang: x30975 #<Int: 40>>) #<GetBang: x30975>>)
+atomic-front: (#<Var: tmp30980>)
+Complex-back: (#<Begin: (#<SetBang: x30975 #<Int: 40>>) #<GetBang: x30975>>)
+Split-atomic done
+Complex first and rest done
+Complex-first: #<Begin: (#<SetBang: x30975 #<Int: 40>>) #<GetBang: x30975>>
+Complex-rest: ()
+rco-atom
+#<Begin: (#<SetBang: x30975 #<Int: 40>>) #<GetBang: x30975>>
+create-temp-expr:#<Begin: (#<SetBang: x30975 #<Int: 40>>) #<GetBang: x30975>>
+rco-exp
+#<Begin: (#<SetBang: x30975 #<Int: 40>>) #<GetBang: x30975>>
+rco-exp
+#<SetBang: x30975 #<Int: 40>>
+rco-exp
+#<Int: 40>
+rco-exp
+#<GetBang: x30975>
+GetBang x:#<GetBang: x30975>
+output :#<Var: x30975>
+#<Begin: (#<SetBang: x30975 #<Int: 40>>) #<Var: x30975>>
+rco-exp
+#<Begin: (#<SetBang: x30975 #<Int: 40>>) #<GetBang: x30975>>
+rco-exp
+#<SetBang: x30975 #<Int: 40>>
+rco-exp
+#<Int: 40>
+rco-exp
+#<GetBang: x30975>
+GetBang x:#<GetBang: x30975>
+output :#<Var: x30975>
+rco-atom done
+atm-exp: tmp30981
+bindings: (tmp30981 #<Begin: (#<SetBang: x30975 #<Int: 40>>) #<Var: x30975>>)
+rco-exp
+#<Prim: + (#<Var: tmp30980> #<Var: tmp30981>)>
+Entered RCO-exp Prim op es
+(#<Var: tmp30980> #<Var: tmp30981>)
+atomic-front: (#<Var: tmp30980> #<Var: tmp30981>)
+Complex-back: ()
+Split-atomic done
+rco-atom done
+atm-exp: tmp30977
+bindings: (tmp30977 #<Let: tmp30980 #<Var: x30975> #<Let: tmp30981 #<Begin: (#<SetBang: x30975 #<Int: 40>>) #<Var: x30975>> #<Prim: + (#<Var: tmp30980> #<Var: tmp30981>)>>>)
+rco-exp
+#<Prim: + (#<Var: y30976> #<Var: tmp30977>)>
+Entered RCO-exp Prim op es
+(#<Var: y30976> #<Var: tmp30977>)
+atomic-front: (#<Var: y30976> #<Var: tmp30977>)
+Complex-back: ()
+Split-atomic done
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x30975
+  (Int 2)
+  (Let
+   'y30976
+   (Int 0)
+   (Let
+    'tmp30977
+    (Let
+     'tmp30980
+     (Var 'x30975)
+     (Let
+      'tmp30981
+      (Begin (list (SetBang 'x30975 (Int 40))) (Var 'x30975))
+      (Prim '+ (list (Var 'tmp30980) (Var 'tmp30981)))))
+    (Prim '+ (list (Var 'y30976) (Var 'tmp30977)))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x30975
+  (Int 2)
+  (Let
+   'y30976
+   (Int 0)
+   (Let
+    'tmp30977
+    (Let
+     'tmp30980
+     (Var 'x30975)
+     (Let
+      'tmp30981
+      (Begin (list (SetBang 'x30975 (Int 40))) (Var 'x30975))
+      (Prim '+ (list (Var 'tmp30980) (Var 'tmp30981)))))
+    (Prim '+ (list (Var 'y30976) (Var 'tmp30977)))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_5"
+
+expected-result:
+42
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let
+  'x
+  (Int 2)
+  (Let
+   'y
+   (Int 0)
+   (Let
+    't1
+    (Var 'x)
+    (Let
+     't2
+     (Begin (list (SetBang 'x (Int 40))) (Var 'x))
+     (Let
+      't3
+      (Prim '+ (list (Var 't1) (Var 't2)))
+      (Prim '+ (list (Var 'y) (Var 't3)))))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_6"
+
+expected-result:
+42
+
+
+running pass: shrink @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x
+  (Int 2)
+  (Let
+   'y
+   (Int 0)
+   (Let
+    't1
+    (Var 'x)
+    (Let
+     't2
+     (Begin (list (SetBang 'x (Int 40))) (Var 'x))
+     (Let
+      't3
+      (Prim '+ (list (Var 't1) (Var 't2)))
+      (Prim '+ (list (Var 'y) (Var 't3)))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x
+  (Int 2)
+  (Let
+   'y
+   (Int 0)
+   (Let
+    't1
+    (Var 'x)
+    (Let
+     't2
+     (Begin (list (SetBang 'x (Int 40))) (Var 'x))
+     (Let
+      't3
+      (Prim '+ (list (Var 't1) (Var 't2)))
+      (Prim '+ (list (Var 'y) (Var 't3)))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_6"
+
+expected-result:
+42
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x30982
+  (Int 2)
+  (Let
+   'y30983
+   (Int 0)
+   (Let
+    't130984
+    (Var 'x30982)
+    (Let
+     't230985
+     (Begin (list (SetBang 'x30982 (Int 40))) (Var 'x30982))
+     (Let
+      't330986
+      (Prim '+ (list (Var 't130984) (Var 't230985)))
+      (Prim '+ (list (Var 'y30983) (Var 't330986)))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x30982
+  (Int 2)
+  (Let
+   'y30983
+   (Int 0)
+   (Let
+    't130984
+    (Var 'x30982)
+    (Let
+     't230985
+     (Begin (list (SetBang 'x30982 (Int 40))) (Var 'x30982))
+     (Let
+      't330986
+      (Prim '+ (list (Var 't130984) (Var 't230985)))
+      (Prim '+ (list (Var 'y30983) (Var 't330986)))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_6"
+
+expected-result:
+42
+
+
+running pass: uncover get! @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x30982
+  (Int 2)
+  (Let
+   'y30983
+   (Int 0)
+   (Let
+    't130984
+    (GetBang 'x30982)
+    (Let
+     't230985
+     (Begin (list (SetBang 'x30982 (Int 40))) (GetBang 'x30982))
+     (Let
+      't330986
+      (Prim '+ (list (Var 't130984) (Var 't230985)))
+      (Prim '+ (list (Var 'y30983) (Var 't330986)))))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x30982
+  (Int 2)
+  (Let
+   'y30983
+   (Int 0)
+   (Let
+    't130984
+    (GetBang 'x30982)
+    (Let
+     't230985
+     (Begin (list (SetBang 'x30982 (Int 40))) (GetBang 'x30982))
+     (Let
+      't330986
+      (Prim '+ (list (Var 't130984) (Var 't230985)))
+      (Prim '+ (list (Var 'y30983) (Var 't330986)))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_6"
+
+expected-result:
+42
+
+
+running pass: remove complex opera* @ utilities.rkt:2084
+
+rco-exp
+#<Let: x30982 #<Int: 2> #<Let: y30983 #<Int: 0> #<Let: t130984 #<GetBang: x30982> #<Let: t230985 #<Begin: (#<SetBang: x30982 #<Int: 40>>) #<GetBang: x30982>> #<Let: t330986 #<Prim: + (#<Var: t130984> #<Var: t230985>)> #<Prim: + (#<Var: y30983> #<Var: t330986>)>>>>>>
+rco-exp
+#<Int: 2>
+rco-exp
+#<Let: y30983 #<Int: 0> #<Let: t130984 #<GetBang: x30982> #<Let: t230985 #<Begin: (#<SetBang: x30982 #<Int: 40>>) #<GetBang: x30982>> #<Let: t330986 #<Prim: + (#<Var: t130984> #<Var: t230985>)> #<Prim: + (#<Var: y30983> #<Var: t330986>)>>>>>
+rco-exp
+#<Int: 0>
+rco-exp
+#<Let: t130984 #<GetBang: x30982> #<Let: t230985 #<Begin: (#<SetBang: x30982 #<Int: 40>>) #<GetBang: x30982>> #<Let: t330986 #<Prim: + (#<Var: t130984> #<Var: t230985>)> #<Prim: + (#<Var: y30983> #<Var: t330986>)>>>>
+rco-exp
+#<GetBang: x30982>
+GetBang x:#<GetBang: x30982>
+output :#<Var: x30982>
+rco-exp
+#<Let: t230985 #<Begin: (#<SetBang: x30982 #<Int: 40>>) #<GetBang: x30982>> #<Let: t330986 #<Prim: + (#<Var: t130984> #<Var: t230985>)> #<Prim: + (#<Var: y30983> #<Var: t330986>)>>>
+rco-exp
+#<Begin: (#<SetBang: x30982 #<Int: 40>>) #<GetBang: x30982>>
+rco-exp
+#<SetBang: x30982 #<Int: 40>>
+rco-exp
+#<Int: 40>
+rco-exp
+#<GetBang: x30982>
+GetBang x:#<GetBang: x30982>
+output :#<Var: x30982>
+rco-exp
+#<Let: t330986 #<Prim: + (#<Var: t130984> #<Var: t230985>)> #<Prim: + (#<Var: y30983> #<Var: t330986>)>>
+rco-exp
+#<Prim: + (#<Var: t130984> #<Var: t230985>)>
+Entered RCO-exp Prim op es
+(#<Var: t130984> #<Var: t230985>)
+atomic-front: (#<Var: t130984> #<Var: t230985>)
+Complex-back: ()
+Split-atomic done
+rco-exp
+#<Prim: + (#<Var: y30983> #<Var: t330986>)>
+Entered RCO-exp Prim op es
+(#<Var: y30983> #<Var: t330986>)
+atomic-front: (#<Var: y30983> #<Var: t330986>)
+Complex-back: ()
+Split-atomic done
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'x30982
+  (Int 2)
+  (Let
+   'y30983
+   (Int 0)
+   (Let
+    't130984
+    (Var 'x30982)
+    (Let
+     't230985
+     (Begin (list (SetBang 'x30982 (Int 40))) (Var 'x30982))
+     (Let
+      't330986
+      (Prim '+ (list (Var 't130984) (Var 't230985)))
+      (Prim '+ (list (Var 'y30983) (Var 't330986)))))))))
+
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'x30982
+  (Int 2)
+  (Let
+   'y30983
+   (Int 0)
+   (Let
+    't130984
+    (Var 'x30982)
+    (Let
+     't230985
+     (Begin (list (SetBang 'x30982 (Int 40))) (Var 'x30982))
+     (Let
+      't330986
+      (Prim '+ (list (Var 't130984) (Var 't230985)))
+      (Prim '+ (list (Var 'y30983) (Var 't330986)))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"while_test_6"
+
+expected-result:
+42
+
+
+90 success(es) 0 failure(s) 0 error(s) 90 test(s) run
+0

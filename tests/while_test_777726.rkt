@@ -1,0 +1,1 @@
+(if (eq? (and #t #t) (or #f #t)) 5 4)

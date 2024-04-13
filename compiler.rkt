@@ -1,11 +1,11 @@
 #lang racket
 (require racket/set racket/stream)
 (require racket/fixnum)
-(require "interp-Lint.rkt")
-(require "interp-Lvar.rkt")
-(require "interp-Cvar.rkt")
-(require "type-check-Lvar.rkt")
-(require "type-check-Cvar.rkt")
+; (require "interp-Lint.rkt")
+; (require "interp-Lvar.rkt")
+; (require "interp-Cvar.rkt")
+; (require "type-check-Lvar.rkt")
+; (require "type-check-Cvar.rkt")
 (require "utilities.rkt")
 (require "interp.rkt")
 (provide (all-defined-out))
@@ -20,21 +20,29 @@
 ;----------------------------------------------------------------
 ;Assignment 4 addition
 
-(require "interp-Lif.rkt")
-(require "interp-Cif.rkt")
-(require "type-check-Lif.rkt")
-(require "type-check-Cif.rkt")
+; (require "interp-Lif.rkt")
+; (require "interp-Cif.rkt")
+; (require "type-check-Lif.rkt")
+; (require "type-check-Cif.rkt")
 
 ;----------------------------------------------------------------
 ;Assignment 5 addition
-(require "interp-Lwhile.rkt")
-(require "interp-Cwhile.rkt")
-(require "type-check-Lwhile.rkt")
-(require "type-check-Cwhile.rkt")
+; (require "interp-Lwhile.rkt")
+; (require "interp-Cwhile.rkt")
+; (require "type-check-Lwhile.rkt")
+; (require "type-check-Cwhile.rkt")
 (require data/queue)
 ;----------------------------------------------------------------
+; Assignment 6 addition
+(require "interp-Lvec.rkt")
+; (require "interp-Lvec-prime.rkt")
+(require "interp-Cvec.rkt")
+(require "type-check-Cvec.rkt")
+(require "type-check-Lvec.rkt")
+;----------------------------------------------------------------
 
-;works fine, removes ands and ors and expands exactly, 4.2 done
+;----------------------------------------------------------------
+
 (define (shrink-expression expr)
   (match expr
     ;or e1 e2 -> if e1 then #t else e2
@@ -49,7 +57,8 @@
           (shrink-expression else-branch))]  
     [(SetBang var expr) (SetBang var (shrink-expression expr))]
     [(Begin es body) (Begin (map shrink-expression es) (shrink-expression body))]
-    [(WhileLoop cnd expr) (WhileLoop (shrink-expression cnd) (shrink-expression expr))]  
+    [(WhileLoop cnd expr) (WhileLoop (shrink-expression cnd) (shrink-expression expr))]
+    [(HasType expr type) (HasType (shrink-expression expr) type)]  
     [_ expr]))
 
 (define (shrink p)
@@ -65,6 +74,7 @@
 (define (uniquify-exp env)   
   (lambda (e)
     (match e
+      [(HasType expr type) (HasType ((uniquify-exp env) expr) type)]
       [(Var x) (Var (dict-ref env x))]
       [(Int n) (Int n)]
       [(Bool b) (Bool b)]
@@ -1174,18 +1184,26 @@
     ; ("patch_instructions",patch_instructions,interp-x86-1);interp-pseudo-x86-1)
     ; ("prelude-and-conclusion" ,prelude-and-conclusion ,interp-x86-1);interp-pseudo-x86-1)
     ;----------------------------------------------------------------
+
+    ;----------------------------------------------------------------
     ;Lwhile "compiler
-    ("shrink" ,shrink, interp-Lwhile,type-check-Lwhile)
-    ("uniquify" ,uniquify ,interp-Lwhile,type-check-Lwhile)
-    ("uncover get!" ,uncover-get!, interp-Lwhile)
-    ("remove complex opera*" ,remove-complex-opera* ,interp-Lwhile)
-    ("explicate control" ,explicate-control ,interp-Cwhile)
-    ("instruction selection" ,select-instructions ,#f)
-    ("uncover live" ,uncover_live ,#f)
-    ("build interference graph" ,build_interference ,#f)
-    ("allocate registers" ,allocate_registers ,#f)
-    ("patch instructions" ,patch_instructions ,#f)
-    ("prelude-and-conclusion" ,prelude-and-conclusion ,#f)
+    ; ("shrink" ,shrink, interp-Lwhile,type-check-Lwhile)
+    ; ("uniquify" ,uniquify ,interp-Lwhile,type-check-Lwhile)
+    ; ("uncover get!" ,uncover-get!, interp-Lwhile)
+    ; ("remove complex opera*" ,remove-complex-opera* ,interp-Lwhile)
+    ; ("explicate control" ,explicate-control ,interp-Cwhile)
+    ; ("instruction selection" ,select-instructions ,#f)
+    ; ("uncover live" ,uncover_live ,#f)
+    ; ("build interference graph" ,build_interference ,#f)
+    ; ("allocate registers" ,allocate_registers ,#f)
+    ; ("patch instructions" ,patch_instructions ,#f)
+    ; ("prelude-and-conclusion" ,prelude-and-conclusion ,#f)
+    ;----------------------------------------------------------------
+
+    ;----------------------------------------------------------------
+    ;Ltup 
+    ("shrink" ,shrink, interp-Lvec ,type-check-Lvec)
+    ("uniquify" ,uniquify ,interp-Lvec ,type-check-Lvec)
     ))
 ; ;---------------------------------------------------------------
 

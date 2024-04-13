@@ -19,3 +19,6 @@ compiled/
 # Dependency tracking files
 *.dep
 *.json
+
+random_g.rkt
+out/random_g/*

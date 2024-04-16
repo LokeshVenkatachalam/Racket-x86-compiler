@@ -530,8 +530,8 @@
 )
 
 (define (select-instructions-converter exp)
-  (displayln "select-instructions-converter function started\n")
-  (displayln exp)
+  ; (displayln "select-instructions-converter function started\n")
+  ; (displayln exp)
 
   (match exp
     [(Assign v exp)
@@ -622,8 +622,8 @@
 
 
 (define (select-instructions-tail tail seq)
-  (display "select-instructions-tail function started\n")
-  (display tail)
+  ; (display "select-instructions-tail function started\n")
+  ; (display tail)
   (match tail
     [(Return exp) (append seq  (select-instructions-converter (Assign (Reg 'rax) exp))  (list (Jmp 'conclusion)))]
     [(Goto label) (append seq (list (Jmp label)))]
@@ -1051,8 +1051,15 @@
                       void))]
                   [_ void])))]))))
 
+(define (add-tuple-edges G s1 locals-types)
+  (for ([u s1])
+    (cond
+      [(and (not (set-member? (set-union caller-save callee-save) u)) (Vector? (dict-ref locals-types u)))
+          (addEdge-!movq G (set (atomic-optimization u)) (set->list callee-save))])))
 
-(define (addEdges-InferenceGraph graphVar blocksVar)
+
+
+(define (addEdges-InferenceGraph graphVar blocksVar locals-type)
   (for/list  ([(labelVar blockVar) (in-dict blocksVar)])
     (cons labelVar
       (match blockVar
@@ -1087,8 +1094,14 @@
                         [ (Instr name args) 
                             (addEdge-!movq graphVar liveAfter-instr (readWriteSet instruction #f))
                         ]
-                        [ (Callq label num-args)
+                        [(Callq addr num-args)
+                            (addEdge-!movq graphVar liveAfter-instr (set->list (caller-save-for-alloc))) 
                             (addEdge-!movq graphVar liveAfter-instr (readWriteSet instruction #f))
+                            (add-tuple-edges graphVar liveAfter-instr locals-type)
+                        ]
+                        [(IndirectCallq addr num-args) 
+                            (addEdge-!movq graphVar liveAfter-instr (set->list (caller-save-for-alloc))) 
+                            (add-tuple-edges graphVar liveAfter-instr locals-type)
                         ]
                         [(Instr 'set _) '()]
                         [ _  
@@ -1111,15 +1124,16 @@
   (match p
     [(X86Program info blocks)
       (define interferenceGraph (unweighted-graph/undirected '()))
-      (set-clear! locals-types-Var)
-      ; (display "locals-types-Var:")
-      ; (displayln locals-types-Var)
-      (addVertices-InferenceGraph interferenceGraph blocks)
+      (add-vertices interferenceGraph (pairList->FirstSet (dict-ref info 'locals-types)))
+      ; (set-clear! locals-types-Var)
+      ; ; (display "locals-types-Var:")
+      ; ; (displayln locals-types-Var)
+      ; (addVertices-InferenceGraph interferenceGraph blocks)
       ; (display "locals-types-Var:")
       ; (displayln locals-types-Var)
       ;registers  from ./utilities.rkt -> A set of registers
       (add-vertices interferenceGraph registers)
-      (let (  [updatedBlocks (addEdges-InferenceGraph  interferenceGraph blocks)]
+      (let (  [updatedBlocks (addEdges-InferenceGraph  interferenceGraph blocks (dict-ref info 'locals-types))]
               [updatedInfo (dict-set info 'conflicts interferenceGraph)])
           ;  (display "locals-types-Var:")
           ;  (displayln locals-types-Var)
@@ -1424,6 +1438,9 @@
     ("remove complex opera*" ,remove-complex-opera* ,interp-Lvec-prime ,type-check-Lvec)
     ("explicate control" ,explicate-control ,interp-Cvec ,type-check-Cvec)
     ("instruction selection" ,select-instructions ,interp-pseudo-x86-2)
+    ("uncover live" ,uncover_live,interp-pseudo-x86-2)
+    ("build interference graph" ,build_interference,interp-pseudo-x86-2)
+
 
     ))
 ; ;---------------------------------------------------------------

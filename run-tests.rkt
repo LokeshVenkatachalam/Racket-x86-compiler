@@ -21,9 +21,9 @@
 (require "type-check-Cvec.rkt")
 (require "type-check-Lvec.rkt")
 ;----------------------------------------------------------------
-; (require "compiler.rkt")
+(require "compiler.rkt")
 ; (require "compiler-semi.rkt")
-(require "random_g.rkt")
+; (require "random_g.rkt")
 ; (require "LwhileCompile.rkt")
 
 (debug-level 1)

@@ -1,0 +1,89 @@
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program '() (Let 'v (Prim 'vector (list (Int 1) (Int 2))) (Int 42)))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"vectors_test_1"
+
+expected-result:
+42
+
+
+running pass: shrink @ utilities.rkt:2084
+
+#<Program: () #<Let: v #<Prim: vector (#<Int: 1> #<Int: 2>)> #<Int: 42>>>
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program '() (Let 'v (Prim 'vector (list (Int 1) (Int 2))) (Int 42)))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program '() (Let 'v (Prim 'vector (list (Int 1) (Int 2))) (Int 42)))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"vectors_test_1"
+
+expected-result:
+42
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+#<Program: () #<Let: v #<Prim: vector (#<Int: 1> #<Int: 2>)> #<Int: 42>>>
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program '() (Let 'v40947 (Prim 'vector (list (Int 1) (Int 2))) (Int 42)))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'v40947
+  (HasType (Prim 'vector (list (Int 1) (Int 2))) '(Vector Integer Integer))
+  (Int 42)))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"vectors_test_1"
+
+expected-result:
+42
+
+
+running pass: expose_allocation @ utilities.rkt:2084
+
+#<Program: () #<Let: v40947 #<HasType: #<Prim: vector (#<Int: 1> #<Int: 2>)> (Vector Integer Integer)> #<Int: 42>>>
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'v40947
+  (HasType (Prim 'vector (list (Int 1) (Int 2))) '(Vector Integer Integer))
+  (Int 42)))
+
+
+type checking... @ utilities.rkt:2089
+

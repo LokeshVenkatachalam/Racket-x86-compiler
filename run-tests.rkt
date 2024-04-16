@@ -56,4 +56,4 @@
 ;(compiler-tests "var" #f compiler-passes "var_test" (tests-for "var"))
 ; (compiler-tests "cond" type-check-Lif compiler-passes "cond_test" (tests-for "cond"))
 ; (compiler-tests "while" type-check-Lwhile compiler-passes "while_test" (tests-for "while"))
-; (compiler-tests "vectors" type-check-Lvec compiler-passes "vectors_test" (tests-for "vectors"))
+(compiler-tests "vectors" type-check-Lvec compiler-passes "vectors_test" (tests-for "vectors"))

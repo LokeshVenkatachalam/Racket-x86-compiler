@@ -1,0 +1,1829 @@
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program '() (Let 'v (Prim 'vector (list (Int 1) (Int 2))) (Int 42)))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"vectors_test_1"
+
+expected-result:
+42
+
+
+running pass: shrink @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program '() (Let 'v (Prim 'vector (list (Int 1) (Int 2))) (Int 42)))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program '() (Let 'v (Prim 'vector (list (Int 1) (Int 2))) (Int 42)))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"vectors_test_1"
+
+expected-result:
+42
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program '() (Let 'v40968 (Prim 'vector (list (Int 1) (Int 2))) (Int 42)))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'v40968
+  (HasType (Prim 'vector (list (Int 1) (Int 2))) '(Vector Integer Integer))
+  (Int 42)))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"vectors_test_1"
+
+expected-result:
+42
+
+
+running pass: expose_allocation @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'v40968
+  (Let
+   'vectorArg40969
+   (Int 1)
+   (Let
+    'vectorArg40970
+    (Int 2)
+    (Begin
+     (list
+      (If
+       (Prim
+        '<
+        (list
+         (Prim '+ (list (GlobalValue 'free_ptr) (Int 24)))
+         (GlobalValue 'fromspace_end)))
+       (Void)
+       (collect 24)))
+     (Let
+      'vector40971
+      (allocate 2 (Vector Integer Integer))
+      (Begin
+       (list
+        (Prim
+         'vector-set!
+         (list (Var 'vector40971) (Int 0) (Var 'vectorArg40969)))
+        (Prim
+         'vector-set!
+         (list (Var 'vector40971) (Int 1) (Var 'vectorArg40970))))
+       (Var 'vector40971))))))
+  (Int 42)))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'v40968
+  (Let
+   'vectorArg40969
+   (Int 1)
+   (Let
+    'vectorArg40970
+    (Int 2)
+    (Begin
+     (list
+      (If
+       (Prim
+        '<
+        (list
+         (Prim '+ (list (GlobalValue 'free_ptr) (Int 24)))
+         (GlobalValue 'fromspace_end)))
+       (Void)
+       (collect 24)))
+     (Let
+      'vector40971
+      (allocate 2 (Vector Integer Integer))
+      (Begin
+       (list
+        (Prim
+         'vector-set!
+         (list (Var 'vector40971) (Int 0) (Var 'vectorArg40969)))
+        (Prim
+         'vector-set!
+         (list (Var 'vector40971) (Int 1) (Var 'vectorArg40970))))
+       (Var 'vector40971))))))
+  (Int 42)))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"vectors_test_1"
+
+expected-result:
+42
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let
+  'v
+  (Prim 'vector (list (Int 20) (Int 22)))
+  (Prim
+   '+
+   (list
+    (Prim 'vector-ref (list (Var 'v) (Int 0)))
+    (Prim 'vector-ref (list (Var 'v) (Int 1)))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"vectors_test_2"
+
+expected-result:
+42
+
+
+running pass: shrink @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'v
+  (Prim 'vector (list (Int 20) (Int 22)))
+  (Prim
+   '+
+   (list
+    (Prim 'vector-ref (list (Var 'v) (Int 0)))
+    (Prim 'vector-ref (list (Var 'v) (Int 1)))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'v
+  (Prim 'vector (list (Int 20) (Int 22)))
+  (Prim
+   '+
+   (list
+    (Prim 'vector-ref (list (Var 'v) (Int 0)))
+    (Prim 'vector-ref (list (Var 'v) (Int 1)))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"vectors_test_2"
+
+expected-result:
+42
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'v40972
+  (Prim 'vector (list (Int 20) (Int 22)))
+  (Prim
+   '+
+   (list
+    (Prim 'vector-ref (list (Var 'v40972) (Int 0)))
+    (Prim 'vector-ref (list (Var 'v40972) (Int 1)))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'v40972
+  (HasType (Prim 'vector (list (Int 20) (Int 22))) '(Vector Integer Integer))
+  (Prim
+   '+
+   (list
+    (Prim 'vector-ref (list (Var 'v40972) (Int 0)))
+    (Prim 'vector-ref (list (Var 'v40972) (Int 1)))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"vectors_test_2"
+
+expected-result:
+42
+
+
+running pass: expose_allocation @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'v40972
+  (Let
+   'vectorArg40973
+   (Int 20)
+   (Let
+    'vectorArg40974
+    (Int 22)
+    (Begin
+     (list
+      (If
+       (Prim
+        '<
+        (list
+         (Prim '+ (list (GlobalValue 'free_ptr) (Int 24)))
+         (GlobalValue 'fromspace_end)))
+       (Void)
+       (collect 24)))
+     (Let
+      'vector40975
+      (allocate 2 (Vector Integer Integer))
+      (Begin
+       (list
+        (Prim
+         'vector-set!
+         (list (Var 'vector40975) (Int 0) (Var 'vectorArg40973)))
+        (Prim
+         'vector-set!
+         (list (Var 'vector40975) (Int 1) (Var 'vectorArg40974))))
+       (Var 'vector40975))))))
+  (Prim
+   '+
+   (list
+    (Prim 'vector-ref (list (Var 'v40972) (Int 0)))
+    (Prim 'vector-ref (list (Var 'v40972) (Int 1)))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'v40972
+  (Let
+   'vectorArg40973
+   (Int 20)
+   (Let
+    'vectorArg40974
+    (Int 22)
+    (Begin
+     (list
+      (If
+       (Prim
+        '<
+        (list
+         (Prim '+ (list (GlobalValue 'free_ptr) (Int 24)))
+         (GlobalValue 'fromspace_end)))
+       (Void)
+       (collect 24)))
+     (Let
+      'vector40975
+      (allocate 2 (Vector Integer Integer))
+      (Begin
+       (list
+        (Prim
+         'vector-set!
+         (list (Var 'vector40975) (Int 0) (Var 'vectorArg40973)))
+        (Prim
+         'vector-set!
+         (list (Var 'vector40975) (Int 1) (Var 'vectorArg40974))))
+       (Var 'vector40975))))))
+  (Prim
+   '+
+   (list
+    (Prim 'vector-ref (list (Var 'v40972) (Int 0)))
+    (Prim 'vector-ref (list (Var 'v40972) (Int 1)))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"vectors_test_2"
+
+expected-result:
+42
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let
+  't
+  (Prim 'vector (list (Int 40) (Bool #t) (Prim 'vector (list (Int 2)))))
+  (If
+   (Prim 'vector-ref (list (Var 't) (Int 1)))
+   (Prim
+    '+
+    (list
+     (Prim 'vector-ref (list (Var 't) (Int 0)))
+     (Prim
+      'vector-ref
+      (list (Prim 'vector-ref (list (Var 't) (Int 2))) (Int 0)))))
+   (Int 44))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"vectors_test_3"
+
+expected-result:
+42
+
+
+running pass: shrink @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  't
+  (Prim 'vector (list (Int 40) (Bool #t) (Prim 'vector (list (Int 2)))))
+  (If
+   (Prim 'vector-ref (list (Var 't) (Int 1)))
+   (Prim
+    '+
+    (list
+     (Prim 'vector-ref (list (Var 't) (Int 0)))
+     (Prim
+      'vector-ref
+      (list (Prim 'vector-ref (list (Var 't) (Int 2))) (Int 0)))))
+   (Int 44))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  't
+  (Prim 'vector (list (Int 40) (Bool #t) (Prim 'vector (list (Int 2)))))
+  (If
+   (Prim 'vector-ref (list (Var 't) (Int 1)))
+   (Prim
+    '+
+    (list
+     (Prim 'vector-ref (list (Var 't) (Int 0)))
+     (Prim
+      'vector-ref
+      (list (Prim 'vector-ref (list (Var 't) (Int 2))) (Int 0)))))
+   (Int 44))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"vectors_test_3"
+
+expected-result:
+42
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  't40976
+  (Prim 'vector (list (Int 40) (Bool #t) (Prim 'vector (list (Int 2)))))
+  (If
+   (Prim 'vector-ref (list (Var 't40976) (Int 1)))
+   (Prim
+    '+
+    (list
+     (Prim 'vector-ref (list (Var 't40976) (Int 0)))
+     (Prim
+      'vector-ref
+      (list (Prim 'vector-ref (list (Var 't40976) (Int 2))) (Int 0)))))
+   (Int 44))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  't40976
+  (HasType
+   (Prim
+    'vector
+    (list
+     (Int 40)
+     (Bool #t)
+     (HasType (Prim 'vector (list (Int 2))) '(Vector Integer))))
+   '(Vector Integer Boolean (Vector Integer)))
+  (If
+   (Prim 'vector-ref (list (Var 't40976) (Int 1)))
+   (Prim
+    '+
+    (list
+     (Prim 'vector-ref (list (Var 't40976) (Int 0)))
+     (Prim
+      'vector-ref
+      (list (Prim 'vector-ref (list (Var 't40976) (Int 2))) (Int 0)))))
+   (Int 44))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"vectors_test_3"
+
+expected-result:
+42
+
+
+running pass: expose_allocation @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  't40976
+  (Let
+   'vectorArg40979
+   (Int 40)
+   (Let
+    'vectorArg40980
+    (Bool #t)
+    (Let
+     'vectorArg40981
+     (Let
+      'vectorArg40977
+      (Int 2)
+      (Begin
+       (list
+        (If
+         (Prim
+          '<
+          (list
+           (Prim '+ (list (GlobalValue 'free_ptr) (Int 16)))
+           (GlobalValue 'fromspace_end)))
+         (Void)
+         (collect 16)))
+       (Let
+        'vector40978
+        (allocate 1 (Vector Integer))
+        (Begin
+         (list
+          (Prim
+           'vector-set!
+           (list (Var 'vector40978) (Int 0) (Var 'vectorArg40977))))
+         (Var 'vector40978)))))
+     (Begin
+      (list
+       (If
+        (Prim
+         '<
+         (list
+          (Prim '+ (list (GlobalValue 'free_ptr) (Int 32)))
+          (GlobalValue 'fromspace_end)))
+        (Void)
+        (collect 32)))
+      (Let
+       'vector40982
+       (allocate 3 (Vector Integer Boolean (Vector Integer)))
+       (Begin
+        (list
+         (Prim
+          'vector-set!
+          (list (Var 'vector40982) (Int 0) (Var 'vectorArg40979)))
+         (Prim
+          'vector-set!
+          (list (Var 'vector40982) (Int 1) (Var 'vectorArg40980)))
+         (Prim
+          'vector-set!
+          (list (Var 'vector40982) (Int 2) (Var 'vectorArg40981))))
+        (Var 'vector40982)))))))
+  (If
+   (Prim 'vector-ref (list (Var 't40976) (Int 1)))
+   (Prim
+    '+
+    (list
+     (Prim 'vector-ref (list (Var 't40976) (Int 0)))
+     (Prim
+      'vector-ref
+      (list (Prim 'vector-ref (list (Var 't40976) (Int 2))) (Int 0)))))
+   (Int 44))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  't40976
+  (Let
+   'vectorArg40979
+   (Int 40)
+   (Let
+    'vectorArg40980
+    (Bool #t)
+    (Let
+     'vectorArg40981
+     (Let
+      'vectorArg40977
+      (Int 2)
+      (Begin
+       (list
+        (If
+         (Prim
+          '<
+          (list
+           (Prim '+ (list (GlobalValue 'free_ptr) (Int 16)))
+           (GlobalValue 'fromspace_end)))
+         (Void)
+         (collect 16)))
+       (Let
+        'vector40978
+        (allocate 1 (Vector Integer))
+        (Begin
+         (list
+          (Prim
+           'vector-set!
+           (list (Var 'vector40978) (Int 0) (Var 'vectorArg40977))))
+         (Var 'vector40978)))))
+     (Begin
+      (list
+       (If
+        (Prim
+         '<
+         (list
+          (Prim '+ (list (GlobalValue 'free_ptr) (Int 32)))
+          (GlobalValue 'fromspace_end)))
+        (Void)
+        (collect 32)))
+      (Let
+       'vector40982
+       (allocate 3 (Vector Integer Boolean (Vector Integer)))
+       (Begin
+        (list
+         (Prim
+          'vector-set!
+          (list (Var 'vector40982) (Int 0) (Var 'vectorArg40979)))
+         (Prim
+          'vector-set!
+          (list (Var 'vector40982) (Int 1) (Var 'vectorArg40980)))
+         (Prim
+          'vector-set!
+          (list (Var 'vector40982) (Int 2) (Var 'vectorArg40981))))
+        (Var 'vector40982)))))))
+  (If
+   (Prim 'vector-ref (list (Var 't40976) (Int 1)))
+   (Prim
+    '+
+    (list
+     (Prim 'vector-ref (list (Var 't40976) (Int 0)))
+     (Prim
+      'vector-ref
+      (list (Prim 'vector-ref (list (Var 't40976) (Int 2))) (Int 0)))))
+   (Int 44))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"vectors_test_3"
+
+expected-result:
+42
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let
+  't1
+  (Prim 'vector (list (Int 3) (Int 7)))
+  (Let
+   't2
+   (Var 't1)
+   (Let
+    't3
+    (Prim 'vector (list (Int 3) (Int 7)))
+    (If
+     (Prim
+      'and
+      (list
+       (Prim 'eq? (list (Var 't1) (Var 't2)))
+       (Prim 'not (list (Prim 'eq? (list (Var 't1) (Var 't3)))))))
+     (Int 42)
+     (Int 0))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"vectors_test_4"
+
+expected-result:
+42
+
+
+running pass: shrink @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  't1
+  (Prim 'vector (list (Int 3) (Int 7)))
+  (Let
+   't2
+   (Var 't1)
+   (Let
+    't3
+    (Prim 'vector (list (Int 3) (Int 7)))
+    (If
+     (If
+      (Prim 'eq? (list (Var 't1) (Var 't2)))
+      (Prim 'not (list (Prim 'eq? (list (Var 't1) (Var 't3)))))
+      (Bool #f))
+     (Int 42)
+     (Int 0))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  't1
+  (Prim 'vector (list (Int 3) (Int 7)))
+  (Let
+   't2
+   (Var 't1)
+   (Let
+    't3
+    (Prim 'vector (list (Int 3) (Int 7)))
+    (If
+     (If
+      (Prim 'eq? (list (Var 't1) (Var 't2)))
+      (Prim 'not (list (Prim 'eq? (list (Var 't1) (Var 't3)))))
+      (Bool #f))
+     (Int 42)
+     (Int 0))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"vectors_test_4"
+
+expected-result:
+42
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  't140983
+  (Prim 'vector (list (Int 3) (Int 7)))
+  (Let
+   't240984
+   (Var 't140983)
+   (Let
+    't340985
+    (Prim 'vector (list (Int 3) (Int 7)))
+    (If
+     (If
+      (Prim 'eq? (list (Var 't140983) (Var 't240984)))
+      (Prim 'not (list (Prim 'eq? (list (Var 't140983) (Var 't340985)))))
+      (Bool #f))
+     (Int 42)
+     (Int 0))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  't140983
+  (HasType (Prim 'vector (list (Int 3) (Int 7))) '(Vector Integer Integer))
+  (Let
+   't240984
+   (Var 't140983)
+   (Let
+    't340985
+    (HasType (Prim 'vector (list (Int 3) (Int 7))) '(Vector Integer Integer))
+    (If
+     (If
+      (Prim 'eq? (list (Var 't140983) (Var 't240984)))
+      (Prim 'not (list (Prim 'eq? (list (Var 't140983) (Var 't340985)))))
+      (Bool #f))
+     (Int 42)
+     (Int 0))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"vectors_test_4"
+
+expected-result:
+42
+
+
+running pass: expose_allocation @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  't140983
+  (Let
+   'vectorArg40986
+   (Int 3)
+   (Let
+    'vectorArg40987
+    (Int 7)
+    (Begin
+     (list
+      (If
+       (Prim
+        '<
+        (list
+         (Prim '+ (list (GlobalValue 'free_ptr) (Int 24)))
+         (GlobalValue 'fromspace_end)))
+       (Void)
+       (collect 24)))
+     (Let
+      'vector40988
+      (allocate 2 (Vector Integer Integer))
+      (Begin
+       (list
+        (Prim
+         'vector-set!
+         (list (Var 'vector40988) (Int 0) (Var 'vectorArg40986)))
+        (Prim
+         'vector-set!
+         (list (Var 'vector40988) (Int 1) (Var 'vectorArg40987))))
+       (Var 'vector40988))))))
+  (Let
+   't240984
+   (Var 't140983)
+   (Let
+    't340985
+    (Let
+     'vectorArg40989
+     (Int 3)
+     (Let
+      'vectorArg40990
+      (Int 7)
+      (Begin
+       (list
+        (If
+         (Prim
+          '<
+          (list
+           (Prim '+ (list (GlobalValue 'free_ptr) (Int 24)))
+           (GlobalValue 'fromspace_end)))
+         (Void)
+         (collect 24)))
+       (Let
+        'vector40991
+        (allocate 2 (Vector Integer Integer))
+        (Begin
+         (list
+          (Prim
+           'vector-set!
+           (list (Var 'vector40991) (Int 0) (Var 'vectorArg40989)))
+          (Prim
+           'vector-set!
+           (list (Var 'vector40991) (Int 1) (Var 'vectorArg40990))))
+         (Var 'vector40991))))))
+    (If
+     (If
+      (Prim 'eq? (list (Var 't140983) (Var 't240984)))
+      (Prim 'not (list (Prim 'eq? (list (Var 't140983) (Var 't340985)))))
+      (Bool #f))
+     (Int 42)
+     (Int 0))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  't140983
+  (Let
+   'vectorArg40986
+   (Int 3)
+   (Let
+    'vectorArg40987
+    (Int 7)
+    (Begin
+     (list
+      (If
+       (Prim
+        '<
+        (list
+         (Prim '+ (list (GlobalValue 'free_ptr) (Int 24)))
+         (GlobalValue 'fromspace_end)))
+       (Void)
+       (collect 24)))
+     (Let
+      'vector40988
+      (allocate 2 (Vector Integer Integer))
+      (Begin
+       (list
+        (Prim
+         'vector-set!
+         (list (Var 'vector40988) (Int 0) (Var 'vectorArg40986)))
+        (Prim
+         'vector-set!
+         (list (Var 'vector40988) (Int 1) (Var 'vectorArg40987))))
+       (Var 'vector40988))))))
+  (Let
+   't240984
+   (Var 't140983)
+   (Let
+    't340985
+    (Let
+     'vectorArg40989
+     (Int 3)
+     (Let
+      'vectorArg40990
+      (Int 7)
+      (Begin
+       (list
+        (If
+         (Prim
+          '<
+          (list
+           (Prim '+ (list (GlobalValue 'free_ptr) (Int 24)))
+           (GlobalValue 'fromspace_end)))
+         (Void)
+         (collect 24)))
+       (Let
+        'vector40991
+        (allocate 2 (Vector Integer Integer))
+        (Begin
+         (list
+          (Prim
+           'vector-set!
+           (list (Var 'vector40991) (Int 0) (Var 'vectorArg40989)))
+          (Prim
+           'vector-set!
+           (list (Var 'vector40991) (Int 1) (Var 'vectorArg40990))))
+         (Var 'vector40991))))))
+    (If
+     (If
+      (Prim 'eq? (list (Var 't140983) (Var 't240984)))
+      (Prim 'not (list (Prim 'eq? (list (Var 't140983) (Var 't340985)))))
+      (Bool #f))
+     (Int 42)
+     (Int 0))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"vectors_test_4"
+
+expected-result:
+42
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let
+  't1
+  (Prim 'vector (list (Int 3) (Int 7)))
+  (Let
+   't2
+   (Var 't1)
+   (Let
+    '_
+    (Prim 'vector-set! (list (Var 't2) (Int 0) (Int 42)))
+    (Prim 'vector-ref (list (Var 't1) (Int 0)))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"vectors_test_5"
+
+expected-result:
+42
+
+
+running pass: shrink @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  't1
+  (Prim 'vector (list (Int 3) (Int 7)))
+  (Let
+   't2
+   (Var 't1)
+   (Let
+    '_
+    (Prim 'vector-set! (list (Var 't2) (Int 0) (Int 42)))
+    (Prim 'vector-ref (list (Var 't1) (Int 0)))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  't1
+  (Prim 'vector (list (Int 3) (Int 7)))
+  (Let
+   't2
+   (Var 't1)
+   (Let
+    '_
+    (Prim 'vector-set! (list (Var 't2) (Int 0) (Int 42)))
+    (Prim 'vector-ref (list (Var 't1) (Int 0)))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"vectors_test_5"
+
+expected-result:
+42
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  't140992
+  (Prim 'vector (list (Int 3) (Int 7)))
+  (Let
+   't240993
+   (Var 't140992)
+   (Let
+    '_40994
+    (Prim 'vector-set! (list (Var 't240993) (Int 0) (Int 42)))
+    (Prim 'vector-ref (list (Var 't140992) (Int 0)))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  't140992
+  (HasType (Prim 'vector (list (Int 3) (Int 7))) '(Vector Integer Integer))
+  (Let
+   't240993
+   (Var 't140992)
+   (Let
+    '_40994
+    (Prim 'vector-set! (list (Var 't240993) (Int 0) (Int 42)))
+    (Prim 'vector-ref (list (Var 't140992) (Int 0)))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"vectors_test_5"
+
+expected-result:
+42
+
+
+running pass: expose_allocation @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  't140992
+  (Let
+   'vectorArg40995
+   (Int 3)
+   (Let
+    'vectorArg40996
+    (Int 7)
+    (Begin
+     (list
+      (If
+       (Prim
+        '<
+        (list
+         (Prim '+ (list (GlobalValue 'free_ptr) (Int 24)))
+         (GlobalValue 'fromspace_end)))
+       (Void)
+       (collect 24)))
+     (Let
+      'vector40997
+      (allocate 2 (Vector Integer Integer))
+      (Begin
+       (list
+        (Prim
+         'vector-set!
+         (list (Var 'vector40997) (Int 0) (Var 'vectorArg40995)))
+        (Prim
+         'vector-set!
+         (list (Var 'vector40997) (Int 1) (Var 'vectorArg40996))))
+       (Var 'vector40997))))))
+  (Let
+   't240993
+   (Var 't140992)
+   (Let
+    '_40994
+    (Prim 'vector-set! (list (Var 't240993) (Int 0) (Int 42)))
+    (Prim 'vector-ref (list (Var 't140992) (Int 0)))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  't140992
+  (Let
+   'vectorArg40995
+   (Int 3)
+   (Let
+    'vectorArg40996
+    (Int 7)
+    (Begin
+     (list
+      (If
+       (Prim
+        '<
+        (list
+         (Prim '+ (list (GlobalValue 'free_ptr) (Int 24)))
+         (GlobalValue 'fromspace_end)))
+       (Void)
+       (collect 24)))
+     (Let
+      'vector40997
+      (allocate 2 (Vector Integer Integer))
+      (Begin
+       (list
+        (Prim
+         'vector-set!
+         (list (Var 'vector40997) (Int 0) (Var 'vectorArg40995)))
+        (Prim
+         'vector-set!
+         (list (Var 'vector40997) (Int 1) (Var 'vectorArg40996))))
+       (Var 'vector40997))))))
+  (Let
+   't240993
+   (Var 't140992)
+   (Let
+    '_40994
+    (Prim 'vector-set! (list (Var 't240993) (Int 0) (Int 42)))
+    (Prim 'vector-ref (list (Var 't140992) (Int 0)))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"vectors_test_5"
+
+expected-result:
+42
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Let
+  'v
+  (Prim 'vector (list (Prim 'vector (list (Int 44)))))
+  (Let
+   'x
+   (Let
+    'w
+    (Prim 'vector (list (Int 42)))
+    (Let '_ (Prim 'vector-set! (list (Var 'v) (Int 0) (Var 'w))) (Int 0)))
+   (Prim
+    '+
+    (list
+     (Var 'x)
+     (Prim
+      'vector-ref
+      (list (Prim 'vector-ref (list (Var 'v) (Int 0))) (Int 0))))))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"vectors_test_6"
+
+expected-result:
+42
+
+
+running pass: shrink @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'v
+  (Prim 'vector (list (Prim 'vector (list (Int 44)))))
+  (Let
+   'x
+   (Let
+    'w
+    (Prim 'vector (list (Int 42)))
+    (Let '_ (Prim 'vector-set! (list (Var 'v) (Int 0) (Var 'w))) (Int 0)))
+   (Prim
+    '+
+    (list
+     (Var 'x)
+     (Prim
+      'vector-ref
+      (list (Prim 'vector-ref (list (Var 'v) (Int 0))) (Int 0))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'v
+  (Prim 'vector (list (Prim 'vector (list (Int 44)))))
+  (Let
+   'x
+   (Let
+    'w
+    (Prim 'vector (list (Int 42)))
+    (Let '_ (Prim 'vector-set! (list (Var 'v) (Int 0) (Var 'w))) (Int 0)))
+   (Prim
+    '+
+    (list
+     (Var 'x)
+     (Prim
+      'vector-ref
+      (list (Prim 'vector-ref (list (Var 'v) (Int 0))) (Int 0))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"vectors_test_6"
+
+expected-result:
+42
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'v40998
+  (Prim 'vector (list (Prim 'vector (list (Int 44)))))
+  (Let
+   'x40999
+   (Let
+    'w41000
+    (Prim 'vector (list (Int 42)))
+    (Let
+     '_41001
+     (Prim 'vector-set! (list (Var 'v40998) (Int 0) (Var 'w41000)))
+     (Int 0)))
+   (Prim
+    '+
+    (list
+     (Var 'x40999)
+     (Prim
+      'vector-ref
+      (list (Prim 'vector-ref (list (Var 'v40998) (Int 0))) (Int 0))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'v40998
+  (HasType
+   (Prim
+    'vector
+    (list (HasType (Prim 'vector (list (Int 44))) '(Vector Integer))))
+   '(Vector (Vector Integer)))
+  (Let
+   'x40999
+   (Let
+    'w41000
+    (HasType (Prim 'vector (list (Int 42))) '(Vector Integer))
+    (Let
+     '_41001
+     (Prim 'vector-set! (list (Var 'v40998) (Int 0) (Var 'w41000)))
+     (Int 0)))
+   (Prim
+    '+
+    (list
+     (Var 'x40999)
+     (Prim
+      'vector-ref
+      (list (Prim 'vector-ref (list (Var 'v40998) (Int 0))) (Int 0))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"vectors_test_6"
+
+expected-result:
+42
+
+
+running pass: expose_allocation @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Let
+  'v40998
+  (Let
+   'vectorArg41004
+   (Let
+    'vectorArg41002
+    (Int 44)
+    (Begin
+     (list
+      (If
+       (Prim
+        '<
+        (list
+         (Prim '+ (list (GlobalValue 'free_ptr) (Int 16)))
+         (GlobalValue 'fromspace_end)))
+       (Void)
+       (collect 16)))
+     (Let
+      'vector41003
+      (allocate 1 (Vector Integer))
+      (Begin
+       (list
+        (Prim
+         'vector-set!
+         (list (Var 'vector41003) (Int 0) (Var 'vectorArg41002))))
+       (Var 'vector41003)))))
+   (Begin
+    (list
+     (If
+      (Prim
+       '<
+       (list
+        (Prim '+ (list (GlobalValue 'free_ptr) (Int 16)))
+        (GlobalValue 'fromspace_end)))
+      (Void)
+      (collect 16)))
+    (Let
+     'vector41005
+     (allocate 1 (Vector (Vector Integer)))
+     (Begin
+      (list
+       (Prim
+        'vector-set!
+        (list (Var 'vector41005) (Int 0) (Var 'vectorArg41004))))
+      (Var 'vector41005)))))
+  (Let
+   'x40999
+   (Let
+    'w41000
+    (Let
+     'vectorArg41006
+     (Int 42)
+     (Begin
+      (list
+       (If
+        (Prim
+         '<
+         (list
+          (Prim '+ (list (GlobalValue 'free_ptr) (Int 16)))
+          (GlobalValue 'fromspace_end)))
+        (Void)
+        (collect 16)))
+      (Let
+       'vector41007
+       (allocate 1 (Vector Integer))
+       (Begin
+        (list
+         (Prim
+          'vector-set!
+          (list (Var 'vector41007) (Int 0) (Var 'vectorArg41006))))
+        (Var 'vector41007)))))
+    (Let
+     '_41001
+     (Prim 'vector-set! (list (Var 'v40998) (Int 0) (Var 'w41000)))
+     (Int 0)))
+   (Prim
+    '+
+    (list
+     (Var 'x40999)
+     (Prim
+      'vector-ref
+      (list (Prim 'vector-ref (list (Var 'v40998) (Int 0))) (Int 0))))))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Let
+  'v40998
+  (Let
+   'vectorArg41004
+   (Let
+    'vectorArg41002
+    (Int 44)
+    (Begin
+     (list
+      (If
+       (Prim
+        '<
+        (list
+         (Prim '+ (list (GlobalValue 'free_ptr) (Int 16)))
+         (GlobalValue 'fromspace_end)))
+       (Void)
+       (collect 16)))
+     (Let
+      'vector41003
+      (allocate 1 (Vector Integer))
+      (Begin
+       (list
+        (Prim
+         'vector-set!
+         (list (Var 'vector41003) (Int 0) (Var 'vectorArg41002))))
+       (Var 'vector41003)))))
+   (Begin
+    (list
+     (If
+      (Prim
+       '<
+       (list
+        (Prim '+ (list (GlobalValue 'free_ptr) (Int 16)))
+        (GlobalValue 'fromspace_end)))
+      (Void)
+      (collect 16)))
+    (Let
+     'vector41005
+     (allocate 1 (Vector (Vector Integer)))
+     (Begin
+      (list
+       (Prim
+        'vector-set!
+        (list (Var 'vector41005) (Int 0) (Var 'vectorArg41004))))
+      (Var 'vector41005)))))
+  (Let
+   'x40999
+   (Let
+    'w41000
+    (Let
+     'vectorArg41006
+     (Int 42)
+     (Begin
+      (list
+       (If
+        (Prim
+         '<
+         (list
+          (Prim '+ (list (GlobalValue 'free_ptr) (Int 16)))
+          (GlobalValue 'fromspace_end)))
+        (Void)
+        (collect 16)))
+      (Let
+       'vector41007
+       (allocate 1 (Vector Integer))
+       (Begin
+        (list
+         (Prim
+          'vector-set!
+          (list (Var 'vector41007) (Int 0) (Var 'vectorArg41006))))
+        (Var 'vector41007)))))
+    (Let
+     '_41001
+     (Prim 'vector-set! (list (Var 'v40998) (Int 0) (Var 'w41000)))
+     (Int 0)))
+   (Prim
+    '+
+    (list
+     (Var 'x40999)
+     (Prim
+      'vector-ref
+      (list (Prim 'vector-ref (list (Var 'v40998) (Int 0))) (Int 0))))))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"vectors_test_6"
+
+expected-result:
+42
+
+
+type checker output: @ utilities.rkt:2054
+(strip-has-type tsexp):
+(Program
+ '()
+ (Prim
+  'vector-ref
+  (list
+   (Prim
+    'vector-ref
+    (list (Prim 'vector (list (Prim 'vector (list (Int 42))))) (Int 0)))
+   (Int 0))))
+
+
+testing @ utilities.rkt:2073
+test-name:
+"vectors_test_7"
+
+expected-result:
+42
+
+
+running pass: shrink @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Prim
+  'vector-ref
+  (list
+   (Prim
+    'vector-ref
+    (list (Prim 'vector (list (Prim 'vector (list (Int 42))))) (Int 0)))
+   (Int 0))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Prim
+  'vector-ref
+  (list
+   (Prim
+    'vector-ref
+    (list (Prim 'vector (list (Prim 'vector (list (Int 42))))) (Int 0)))
+   (Int 0))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"vectors_test_7"
+
+expected-result:
+42
+
+
+running pass: uniquify @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Prim
+  'vector-ref
+  (list
+   (Prim
+    'vector-ref
+    (list (Prim 'vector (list (Prim 'vector (list (Int 42))))) (Int 0)))
+   (Int 0))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Prim
+  'vector-ref
+  (list
+   (Prim
+    'vector-ref
+    (list
+     (HasType
+      (Prim
+       'vector
+       (list (HasType (Prim 'vector (list (Int 42))) '(Vector Integer))))
+      '(Vector (Vector Integer)))
+     (Int 0)))
+   (Int 0))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"vectors_test_7"
+
+expected-result:
+42
+
+
+running pass: expose_allocation @ utilities.rkt:2084
+
+pass output:  @ utilities.rkt:2087
+(strip-has-type new-p^):
+(Program
+ '()
+ (Prim
+  'vector-ref
+  (list
+   (Prim
+    'vector-ref
+    (list
+     (Let
+      'vectorArg41010
+      (Let
+       'vectorArg41008
+       (Int 42)
+       (Begin
+        (list
+         (If
+          (Prim
+           '<
+           (list
+            (Prim '+ (list (GlobalValue 'free_ptr) (Int 16)))
+            (GlobalValue 'fromspace_end)))
+          (Void)
+          (collect 16)))
+        (Let
+         'vector41009
+         (allocate 1 (Vector Integer))
+         (Begin
+          (list
+           (Prim
+            'vector-set!
+            (list (Var 'vector41009) (Int 0) (Var 'vectorArg41008))))
+          (Var 'vector41009)))))
+      (Begin
+       (list
+        (If
+         (Prim
+          '<
+          (list
+           (Prim '+ (list (GlobalValue 'free_ptr) (Int 16)))
+           (GlobalValue 'fromspace_end)))
+         (Void)
+         (collect 16)))
+       (Let
+        'vector41011
+        (allocate 1 (Vector (Vector Integer)))
+        (Begin
+         (list
+          (Prim
+           'vector-set!
+           (list (Var 'vector41011) (Int 0) (Var 'vectorArg41010))))
+         (Var 'vector41011)))))
+     (Int 0)))
+   (Int 0))))
+
+
+type checking... @ utilities.rkt:2089
+
+type-check output:  @ utilities.rkt:2092
+(strip-has-type new-p):
+(Program
+ '()
+ (Prim
+  'vector-ref
+  (list
+   (Prim
+    'vector-ref
+    (list
+     (Let
+      'vectorArg41010
+      (Let
+       'vectorArg41008
+       (Int 42)
+       (Begin
+        (list
+         (If
+          (Prim
+           '<
+           (list
+            (Prim '+ (list (GlobalValue 'free_ptr) (Int 16)))
+            (GlobalValue 'fromspace_end)))
+          (Void)
+          (collect 16)))
+        (Let
+         'vector41009
+         (allocate 1 (Vector Integer))
+         (Begin
+          (list
+           (Prim
+            'vector-set!
+            (list (Var 'vector41009) (Int 0) (Var 'vectorArg41008))))
+          (Var 'vector41009)))))
+      (Begin
+       (list
+        (If
+         (Prim
+          '<
+          (list
+           (Prim '+ (list (GlobalValue 'free_ptr) (Int 16)))
+           (GlobalValue 'fromspace_end)))
+         (Void)
+         (collect 16)))
+       (Let
+        'vector41011
+        (allocate 1 (Vector (Vector Integer)))
+        (Begin
+         (list
+          (Prim
+           'vector-set!
+           (list (Var 'vector41011) (Int 0) (Var 'vectorArg41010))))
+         (Var 'vector41011)))))
+     (Int 0)))
+   (Int 0))))
+
+
+output:  @ utilities.rkt:2099
+result:
+42
+
+
+testing @ utilities.rkt:2073
+test-name:
+"vectors_test_7"
+
+expected-result:
+42
+
+
+84 success(es) 0 failure(s) 0 error(s) 84 test(s) run
+0

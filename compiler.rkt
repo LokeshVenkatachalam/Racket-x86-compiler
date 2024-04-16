@@ -751,7 +751,12 @@
                                                 (Instr 'movq (list (Reg 'rsp) (Reg 'rbp)))) 
                                           callee-save-instructions 
                                           (list (Instr 'subq (list (Imm adjusted-stack-space) (Reg 'rsp)))
-                                                (Instr 'addq (list (Imm (round-16 (dict-ref info 'root-stack-space))) (Reg 'r15)))
+                                                (Instr 'movq (list (Imm 16384) (Reg 'rsi)))
+                                                (Instr 'movq (list (Imm 16384) (Reg 'rdi)))
+                                                (Callq 'initialize 2)
+                                                (Instr 'movq (list (Global 'rootstack_begin) (Reg 'r15)))
+                                                (Instr 'movq (list (Imm 0) (Deref 'r15 0)))
+                                                (Instr 'addq (list (Imm (round-16 (* 8 (dict-ref info 'num-root-spills )))) (Reg 'r15)))
                                                 (Jmp 'start)
                                           )
                                         ))))))
@@ -766,7 +771,7 @@
         )
         (list (cons 'conclusion (Block '() (append 
                                               (list (Instr 'addq (list (Imm stack-adjustment) (Reg 'rsp))))
-                                              (list (Instr 'subq (list (Imm (round-16 (dict-ref info 'root-stack-space))) (Reg 'r15))))
+                                              (list (Instr 'subq (list (Imm (round-16 (* 8 (dict-ref info 'num-root-spills)))) (Reg 'r15))))
                                               restore-callees
                                               (list (Instr 'popq (list (Reg 'rbp)))
                                                     (Retq)
@@ -1393,8 +1398,8 @@
         (* 8 (stackSpaceFind colorHash (pairList->FirstSet (dict-ref info 'locals-types)))))
       ; (define updatedInfo1 (dict-set updatedInfoUsedCallee 'stack-space updatedStackSpace))
       (define updatedInfo1 (dict-set updatedInfoUsedCallee 'offset offset))
-      (define updatedInfo2 (dict-set updatedInfo1 'root-stack-space (* root-stack-spills 8)))
-      (define updatedInfo3 (dict-set updatedInfo2 'stack-space (* stack-spills 8)))
+      (define updatedInfo2 (dict-set updatedInfo1 'num-root-spills  root-stack-spills))
+      (define updatedInfo3 (dict-set updatedInfo2 'stack-space updatedStackSpace))
       (X86Program updatedInfo3 updatedBlocks)
       ; (X86Program info updatedBlocks)
     ]))
@@ -1465,11 +1470,8 @@
     ("uncover live" ,uncover_live,interp-pseudo-x86-2)
     ("build interference graph" ,build_interference,interp-pseudo-x86-2)
     ("allocate registers" ,allocate_registers,interp-pseudo-x86-2)
-    ("patch instructions" ,patch_instructions,interp-pseudo-x86-2)
-    ("prelude-and-conclusion" ,prelude-and-conclusion ,interp-pseudo-x86-2)
-
-
-
+    ("patch instructions" ,patch_instructions,interp-x86-2)
+    ("prelude-and-conclusion" ,prelude-and-conclusion ,interp-x86-2)
     ))
 ; ;---------------------------------------------------------------
 

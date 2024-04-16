@@ -24,6 +24,7 @@
 ; (require "compiler.rkt")
 ; (require "compiler-semi.rkt")
 (require "random_g.rkt")
+; (require "LwhileCompile.rkt")
 
 (debug-level 1)
 ;; (AST-output-syntax 'concrete-syntax)
@@ -47,10 +48,12 @@
 ;(interp-tests "var" #f compiler-passes interp-Lvar "var_test" (tests-for "var"))
 ; the files are named cond_test_1.rkt, cond_test_2.rkt, etc.
 ; (interp-tests "cond" type-check-Lif compiler-passes interp-Lif "cond_test" (tests-for "cond"))
+; (interp-tests "while" type-check-Lwhile compiler-passes interp-Lwhile "while_test" (tests-for "while"))
 (interp-tests "vectors" type-check-Lvec compiler-passes interp-Lvec "vectors_test" (tests-for "vectors"))
 
 ;; Uncomment the following when all the passes are complete to
 ;; test the final x86 code.
 ;(compiler-tests "var" #f compiler-passes "var_test" (tests-for "var"))
 ; (compiler-tests "cond" type-check-Lif compiler-passes "cond_test" (tests-for "cond"))
+; (compiler-tests "while" type-check-Lwhile compiler-passes "while_test" (tests-for "while"))
 ; (compiler-tests "vectors" type-check-Lvec compiler-passes "vectors_test" (tests-for "vectors"))

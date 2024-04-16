@@ -35,7 +35,8 @@
 ;----------------------------------------------------------------
 ; Assignment 6 addition
 (require "interp-Lvec.rkt")
-; (require "interp-Lvec-prime.rkt")
+(require "interp-Lvec-prime.rkt")
+(require "interp-Lvecof-prime.rkt")
 (require "interp-Cvec.rkt")
 (require "type-check-Cvec.rkt")
 (require "type-check-Lvec.rkt")
@@ -62,6 +63,7 @@
     [_ expr]))
 
 (define (shrink p)
+  ; (displayln p)
   (match p
     [(Program info e) (Program info (shrink-expression e))]
     )
@@ -103,8 +105,129 @@
 
 ;; uniquify : Lvar -> Lvar
 (define (uniquify p)
+  ; (displayln p)
   (match p
     [(Program info e) (Program info ((uniquify-exp '()) e))]))
+
+;----------------------------------------------------------------
+; expose allocation pass:
+
+(define (set-allocation-values vars index vector-name) ; vector-name is actually (Var vector-name)
+  ; (displayln "Input to set-allocation-values")
+  ; (display "vars: ")
+  ; (displayln vars)
+  ; (display "index: ")
+  ; (displayln index)
+  ; (display "vector-name ")
+  ; (displayln vector-name)
+  (match vars
+    ['() '()]
+    [(list var rest-list ...)
+     (cons
+        (Prim 'vector-set! (list vector-name (Int index) (Var var))) ; vector-name is actually (Var vector-name)
+        (set-allocation-values rest-list (add1 index) vector-name)
+     )
+    ]
+  ))
+
+
+(define (add-lets exposed-args new-arg-vars output-rest-instr)
+  (match new-arg-vars
+    ['() output-rest-instr]
+    [(list cur-var rest-var ...)
+     (Let 
+        cur-var 
+        (car exposed-args)
+        (add-lets 
+          (cdr exposed-args) 
+          rest-var 
+          output-rest-instr
+        )
+      )]
+  ))
+(define (expose-allocation-vector expression)
+  ; (display "Input to expose-allocation-vector")
+  ; (displayln expression)
+  (match expression
+    [(HasType (Prim 'vector args) type)
+     (let* ([exposed-args (map expose-allocation-exp args)]
+            [new-arg-vars (for/list ([arg exposed-args]) (gensym 'vectorArg))]
+            [new-vector-name (gensym 'vector)]
+            [new-arg-length-bytes (* 8 (length exposed-args))]
+            [arg-vars-vals (set-allocation-values new-arg-vars 0 (Var new-vector-name))])
+            (define output 
+              (Begin
+                  ; Create and allocate space for the vector (# Check whether list needed here)
+                 (list (
+                          If 
+                          ( 
+                            Prim 
+                            '<
+                            (list
+                              ( 
+                                Prim 
+                                '+ 
+                                (list
+                                  (GlobalValue 'free_ptr)
+                                  (Int (+ 8 new-arg-length-bytes))
+                                )
+                              )
+                              (GlobalValue 'fromspace_end)
+                            )
+                          )
+                          (Void)
+                          (Collect (+ 8 new-arg-length-bytes))
+                        )
+                  )
+                  (Let new-vector-name (Allocate (length exposed-args) type)
+                      (Begin
+                        arg-vars-vals
+                        (Var new-vector-name)
+                      )
+                  )
+                )
+            )
+            (add-lets exposed-args new-arg-vars output)
+     )
+    ]
+  )
+)
+(define (expose-allocation-exp expression)   
+  (match expression
+    [(HasType (Prim op args) type) (expose-allocation-vector expression)] ;(HasType (Prim 'vector args) type)
+    [(HasType expr type) (HasType (expose-allocation-exp expr) type)]
+    [(Var x) expression]
+    [(Int n) expression]
+    [(Bool b) expression]
+    [(Void) expression]
+    [(Let x e body)
+     (Let x (expose-allocation-exp e) (expose-allocation-exp body))]
+    [(If condition then-branch else-branch)
+      (If 
+        (expose-allocation-exp condition) 
+        (expose-allocation-exp then-branch) 
+        (expose-allocation-exp else-branch)
+      )]
+    [(Prim op es)
+      (Prim op (for/list ([esp es]) (expose-allocation-exp esp)))]
+    [(Begin es body)
+      (Begin (map expose-allocation-exp es) (expose-allocation-exp body))]
+    [(SetBang var expr)
+      (SetBang var (expose-allocation-exp expr))]
+    [(WhileLoop cnd expr)
+      (WhileLoop (expose-allocation-exp cnd) (expose-allocation-exp expr))]
+    [_ expression]))
+
+(define (expose_allocation p)
+  ; (display "Input to expose_allocation:")
+  ; (displayln p)
+  (match p
+    [(Program info expr)
+    ;  (displayln (expose-allocation-exp expr))
+     (Program info (expose-allocation-exp expr))])
+  ; (displayln p)
+  ; p
+  )
 
 ;----------------------------------------------------------------
 
@@ -116,6 +239,7 @@
 (define (collect-set! e)
   (match e
     [(or (Var _) (Int _) (Bool _) (Void)) (set)]
+    [(or (Allocate _ _) (GlobalValue _) (Collect _)) (set)]
     [(Prim op args) 
      (foldr (lambda (arg acc) (set-union acc (collect-set! arg))) (set) args)]
     [(Let x e t) (set-union (collect-set! e) (collect-set! t))]
@@ -124,21 +248,23 @@
     [(SetBang var expr) (set-union (set var) (collect-set! expr))]
     [(Begin es e) 
      (foldr (lambda (expr acc) (set-union acc (collect-set! expr))) (collect-set! e) es)]
-    [(WhileLoop cnd e) (set-union (collect-set! cnd) (collect-set! e))]))
+    [(WhileLoop cnd e) (set-union (collect-set! cnd) (collect-set! e))]
+    [(HasType expr _) (collect-set! expr)]))
 
-(define (uncover-get!-exp set!-vars exp)
+(define (uncover-get!-exp set!-vars expr)
   (define (recurse e) (uncover-get!-exp set!-vars e))
-  (match exp
-    [(Var x) (if (set-member? set!-vars x) (GetBang x) exp)]
-    [(Int _) exp]
-    [(Bool _) exp]
-    [(Void) exp]
+  (match expr
+    [(Var x) (if (set-member? set!-vars x) (GetBang x) expr)]
+    [(or (Int _) (Bool _) (Void)) expr]
+    [(or (Allocate _ _) (GlobalValue _) (Collect _)) expr]
     [(Prim op args) (Prim op (map recurse args))]
     [(Let x e t) (Let x (recurse e) (recurse t))]
     [(If e1 e2 e3) (If (recurse e1) (recurse e2) (recurse e3))]
     [(SetBang x e) (SetBang x (recurse e))]
     [(Begin es e) (Begin (map recurse es) (recurse e))]
-    [(WhileLoop cnd e) (WhileLoop (recurse cnd) (recurse e))]))
+    [(WhileLoop cnd e) (WhileLoop (recurse cnd) (recurse e))]
+    [(HasType expr type) (HasType (recurse expr) type)]
+    ))
 
   
 (define (uncover-get! p)
@@ -169,6 +295,8 @@
      (list tmp-var (rco-exp ast)))))
 
 (define (rco-atom exp1) 
+  ; (display "rco-atm")
+  ; (displayln exp1)
   (match exp1
     [(Var x) (values (Var x) '())]
     [(Int n) (values (Int n) '())]
@@ -193,6 +321,7 @@
         (values val1 val2)
       )
     ]
+    [(or (Collect _) (Allocate _ _) (GlobalValue _)) (create-temp-expr exp1)] ;Ltup
     [_ (values exp1 '())]
   
   )
@@ -207,6 +336,7 @@
     [(Int n) exp1]
     [(Bool x) exp1]
     [(Void) exp1]
+    [(or (Collect _) (Allocate _ _) (GlobalValue _)) exp1] ;Ltup
     [(Let x e body) (Let x (rco-exp e) (rco-exp body))]
     [(If condition then-branch else-branch) (If (rco-exp condition) (rco-exp then-branch) (rco-exp else-branch))]
     [(Prim op es)
@@ -250,6 +380,8 @@
     [(Let y rhs body)
      (explicate_assign rhs y (explicate_effect body cont))]
     [(Prim 'read es) (Seq e cont)]
+    [(or (Collect _) (Allocate _ _) (GlobalValue _)) (Seq e cont)] ;Ltup
+    [(Prim 'vector-set! es) (Seq e cont)]  ;Ltup
     [(Prim op es) cont]
     [(If cnd thn els)
      (let ([cont-goto (create_block cont)])
@@ -284,6 +416,12 @@
     [(Prim op es) #:when (or (eq? op 'eq?) (eq? op '<) (eq? op '>) (eq? op '<=) (eq? op '>=))
     (IfStmt (Prim op es) (create_block thn)
                          (create_block els))]
+    [(Prim op args) #:when (eq? op 'vector-ref)
+        (define tmp-var (gensym "tmp"))
+        (explicate_assign cnd tmp-var 
+                          (IfStmt (Prim 'eq? (list (Var tmp-var) (Bool #t)))
+                                  (create_block thn)
+                                  (create_block els)))]
     [(Bool b) (if b thn els)]
     [(If cnd^ thn^ els^) (explicate_pred cnd^
                                         (explicate_pred thn^ thn els)
@@ -292,15 +430,17 @@
 
 (define (explicate_tail e)
   (match e
+    [(HasType expr t) (explicate_tail expr)]
     [(Var x) (Return (Var x))]
     [(Int n) (Return (Int n))]
     [(Bool b) (Return (Bool b))]
     [(Void) (Return (Void))]
+    [(or (Collect _) (Allocate _ _) (GlobalValue _)) (Seq e (Return (Void)))] ;Ltup
     [(Let x rhs body) (explicate_assign rhs x (explicate_tail body))]
     [(Prim op es) (Return (Prim op es))]
     [(If cnd thn els) (explicate_pred cnd 
                                     (explicate_tail thn) (explicate_tail els))]
-     [(Begin es body)  (let ([tailx (explicate_tail body)])
+    [(Begin es body)  (let ([tailx (explicate_tail body)])
         (foldr explicate_effect tailx es))]
     [(SetBang var rhs) (explicate_assign rhs var (Return (Void)))]
     [(WhileLoop cnd body)
@@ -334,6 +474,9 @@
        (Goto loop-label))]
     [(Begin es body) (let ([bodyx (explicate_assign body y cont)])
         (foldr explicate_effect bodyx es))]
+    [(Collect n) (Seq (Collect n) cont)] ;Ltup
+    [(GlobalValue v) (Seq (Assign (Var y) (GlobalValue v)) cont)] ;Ltup
+    [(Allocate n type) (Seq (Assign (Var y) (Allocate n type)) cont)] ;Ltup
     [else (error 'explicate_assign "unexpected expression")]))
 
 (define (explicate-control p)
@@ -346,73 +489,145 @@
 ; ----------------------------------------------------------------
 
 
+(define (Vector? v)
+  (match v 
+    [`(Vector ,vectorTypes ...) #t]
+    [_ #f]
+  )
+)
+
+(define (tag-generator type)
+  (match type 
+    [`(Vector ,vecTypes  ...) 
+      (define masked-value  
+          (let [(mask 0) (bit 1)]
+            (for ([t vecTypes])
+              (let [(tag (if (Vector? t) 1 0))]
+                (set! mask (bitwise-ior mask (* tag bit)))
+                (set! bit (arithmetic-shift bit 1))
+              )
+            )
+            mask
+          )
+      )
+      (bitwise-ior 1 (bitwise-ior (arithmetic-shift  masked-value 7) (arithmetic-shift (length vecTypes) 1)))
+    ]
+  )
+)
+
+
 ; ; select-instructions : Cvar -> x86var
 
 ; all cases exactly from textbook pg 31
-(define (atomic-optimization exp)
-  (match exp
+(define (atomic-optimization exp1)
+  (match exp1
     [(Var x) (Var x)]
     [(Int i) (Imm i)]
     [(Bool b) (Imm (if b 1 0))] ;basically bools are encoded as 1 or 0
-    )
+    [(Void) (Imm 0)]
+    [_ exp1] ;includes [(ByteReg r) (ByteReg r)] [(Reg r) (Reg r)]
   )
+)
 
 (define (select-instructions-converter exp)
-  ; (display "select-instructions-converter function started\n")
+  (displayln "select-instructions-converter function started\n")
+  (displayln exp)
+
   (match exp
     [(Assign v exp)
      (match exp
        [(? atomic? exp) (list (Instr 'movq (list (atomic-optimization exp) v)))]
-       [(Prim 'read '()) (list (Callq 'read_int 0) (Instr 'movq (list (Reg 'rax) v)))]
+
+       [(GlobalValue var) (list (Instr 'movq (list (Global var) v)))]
+
+       [(Allocate len type) 
+            (list 
+              (Instr 'movq (list (Global 'free_ptr) (Reg 'r11)))
+              (Instr 'addq (list (Imm (* 8 (add1 len))) (Global 'free_ptr)))
+              (Instr 'movq (list (Imm (tag-generator type)) (Deref 'r11 0)))
+              (Instr 'movq (list (Reg 'r11) (atomic-optimization v))))]
+       [(Prim 'read '())   
+            (list 
+              (Callq 'read_int 0) (Instr 'movq (list (Reg 'rax) v)))]
+       [(Prim 'vector-ref (list vector-name (Int idx)))
+            (list
+              (Instr 'movq (list (atomic-optimization vector-name) (Reg 'r11)))
+              (Instr 'movq (list (Deref 'r11 (* 8 (+ idx 1))) (atomic-optimization v))))] ;8*n+1
+
+       [(Prim 'vector-set! (list vector-name (Int idx) var))
+            (list
+              (Instr 'movq (list (atomic-optimization vector-name) (Reg 'r11)))
+              (Instr 'movq (list (atomic-optimization var) (Deref 'r11 (* 8 (+ idx 1))))) ;8*n+1
+              (Instr 'movq (list (Imm 0) (atomic-optimization v))))]
+
+       [(Prim 'vector-length (list vector-name))
+            (list
+              (Instr 'movq (list (atomic-optimization vector-name) (Reg 'r11)))
+              (Instr 'movq (list (Deref 'r11 0) (Reg 'rax)))
+              (Instr 'sarq (list (Reg 'rax)))
+              (Instr 'andq (list (Imm 63) (Reg 'rax)))
+              (Instr 'movq (list (Reg 'rax) (atomic-optimization v))))]
+
        [(Prim op (list v1 v2))
         (cond
          [(eq? op '+) (list
                        (Instr 'movq (list (atomic-optimization v1) (Reg 'rax)))
                        (Instr 'addq (list (atomic-optimization v2) (Reg 'rax)))
-                       (Instr 'movq (list (Reg 'rax) v)))]
+                       (Instr 'movq (list (Reg 'rax) (atomic-optimization v))))]
          [(eq? op '-) (list
                        (Instr 'movq (list (atomic-optimization v1) (Reg 'rax)))
                        (Instr 'subq (list (atomic-optimization v2) (Reg 'rax)))
-                       (Instr 'movq (list (Reg 'rax) v)))]
+                       (Instr 'movq (list (Reg 'rax) (atomic-optimization v))))]
          [(eq? op 'eq?) (list
                          (Instr 'cmpq (list (atomic-optimization v2) (atomic-optimization v1)))
                          (Instr 'set (list 'e (ByteReg 'al)))
-                         (Instr 'movzbq (list (ByteReg 'al) v)))]
+                         (Instr 'movzbq (list (ByteReg 'al) (atomic-optimization v))))]
          [(eq? op '<) (list
                        (Instr 'cmpq (list (atomic-optimization v2) (atomic-optimization v1)))
                        (Instr 'set (list 'l (ByteReg 'al)))
-                       (Instr 'movzbq (list (ByteReg 'al) v)))]
+                       (Instr 'movzbq (list (ByteReg 'al) (atomic-optimization v))))]
          [(eq? op '>) (list
                        (Instr 'cmpq (list (atomic-optimization v2) (atomic-optimization v1)))
                        (Instr 'set (list 'g (ByteReg 'al)))
-                       (Instr 'movzbq (list (ByteReg 'al) v)))]
+                       (Instr 'movzbq (list (ByteReg 'al) (atomic-optimization v))))]
          [(eq? op '<=) (list
                         (Instr 'cmpq (list (atomic-optimization v2) (atomic-optimization v1)))
                         (Instr 'set (list 'le (ByteReg 'al)))
-                        (Instr 'movzbq (list (ByteReg 'al) v)))]
+                        (Instr 'movzbq (list (ByteReg 'al) (atomic-optimization v))))]
          [(eq? op '>=) (list
                         (Instr 'cmpq (list (atomic-optimization v2) (atomic-optimization v1)))
                         (Instr 'set (list 'ge (ByteReg 'al)))
-                        (Instr 'movzbq (list (ByteReg 'al) v)))])]
+                        (Instr 'movzbq (list (ByteReg 'al) (atomic-optimization v))))])]
        [(Prim '- (list v1)) (list
-                             (Instr 'movq (list (atomic-optimization v1) v))
-                             (Instr 'negq (list v)))]
+                             (Instr 'movq (list (atomic-optimization v1) (atomic-optimization v)))
+                             (Instr 'negq (list (atomic-optimization v))))]
        [(Prim 'not (list v1)) (if (eq? v1 v)
                                   (list (Instr 'xorq (list (Imm 1) v)))
                                   (list
-                                   (Instr 'movq (list (atomic-optimization v1) v))
-                                   (Instr 'xorq (list (Imm 1) v))))])]
-    )
+                                   (Instr 'movq (list (atomic-optimization v1) (atomic-optimization v)))
+                                   (Instr 'xorq (list (Imm 1) (atomic-optimization v)))))]
+       
+      )]
+    [(Collect noBytes) (list (Instr 'movq (list (Reg 'r15) (Reg 'rdi)))
+                           (Instr 'movq (list (Imm noBytes) (Reg 'rsi)))
+                           (Callq 'collect 2))]
+    [(Prim 'vector-set! (list name (Int idx) x))
+        (list
+          (Instr 'movq (list (atomic-optimization name) (Reg 'r11)))
+          (Instr 'movq (list (atomic-optimization x) (Deref 'r11 (* 8 (add1 idx)))))
+        )]
+    [(Prim 'read '()) (list (Callq 'read_int 0))]
+  )
 )
 
 
 (define (select-instructions-tail tail seq)
-  ; (display "select-instructions-tail function started\n")
-  ; (display tail)
+  (display "select-instructions-tail function started\n")
+  (display tail)
   (match tail
     [(Return exp) (append seq  (select-instructions-converter (Assign (Reg 'rax) exp))  (list (Jmp 'conclusion)))]
     [(Goto label) (append seq (list (Jmp label)))]
-    [(IfStmt (Prim op (list v1 v2)) (Goto thn) (Goto els))
+    [(IfStmt (Prim op (list v1 v2)) (Goto thn) (Goto els)) #:when (or (eq? op 'eq?) (eq? op '<) (eq? op '>) (eq? op '<=) (eq? op '>=)) 
       ; (display "is inside\n")
       (let ([cmp-instr (Instr 'cmpq (list (atomic-optimization v2) (atomic-optimization v1)))])
         (append seq
@@ -1189,9 +1404,9 @@
     ;Lwhile "compiler
     ; ("shrink" ,shrink, interp-Lwhile,type-check-Lwhile)
     ; ("uniquify" ,uniquify ,interp-Lwhile,type-check-Lwhile)
-    ; ("uncover get!" ,uncover-get!, interp-Lwhile)
-    ; ("remove complex opera*" ,remove-complex-opera* ,interp-Lwhile)
-    ; ("explicate control" ,explicate-control ,interp-Cwhile)
+    ; ("uncover get!" ,uncover-get!, interp-Lwhile,type-check-Lwhile)
+    ; ("remove complex opera*" ,remove-complex-opera* ,interp-Lwhile,type-check-Lwhile)
+    ; ("explicate control" ,explicate-control ,interp-Cwhile,type-check-Cwhile)
     ; ("instruction selection" ,select-instructions ,#f)
     ; ("uncover live" ,uncover_live ,#f)
     ; ("build interference graph" ,build_interference ,#f)
@@ -1203,7 +1418,13 @@
     ;----------------------------------------------------------------
     ;Ltup 
     ("shrink" ,shrink, interp-Lvec ,type-check-Lvec)
-    ("uniquify" ,uniquify ,interp-Lvec ,type-check-Lvec)
+    ("uniquify" ,uniquify ,interp-Lvec ,type-check-Lvec-has-type);ype-check-Lvec);
+    ("expose_allocation",expose_allocation,interp-Lvecof-prime,type-check-Lvec)
+    ("uncover get!" ,uncover-get!, interp-Lvecof-prime ,type-check-Lvec)
+    ("remove complex opera*" ,remove-complex-opera* ,interp-Lvec-prime ,type-check-Lvec)
+    ("explicate control" ,explicate-control ,interp-Cvec ,type-check-Cvec)
+    ("instruction selection" ,select-instructions ,interp-pseudo-x86-2)
+
     ))
 ; ;---------------------------------------------------------------
 

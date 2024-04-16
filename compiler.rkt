@@ -786,6 +786,7 @@
 ; ; Assignment 4 
 
 (define (pairList->FirstSet listVar)
+  ; (println listVar)
   (cond
     [(empty? listVar) (set) ]
     [else (set-add (pairList->FirstSet (cdr listVar)) (car (car listVar)))]
@@ -1206,7 +1207,7 @@
 
 ; DSatur 
 
-(define (color_graph graphVar variablesVar )
+(define (color_graph graphVar variablesVar variablesVarFull)
   ;reg-colors from ./utilities.rkt -> Define register colors (List of Pairs)
   ;registers  from ./utilities.rkt -> A set of registers
   (define colorHash (listPairs->hashset (reg-colors) #f))
@@ -1264,6 +1265,23 @@
     )
   )  
 
+  (define stack-spills 0)
+  (define root-stack-spills 0)
+  (define offset (make-hash))
+  (define (is-var? r)(not (set-member? graphRegSet r)))
+  (for ([var variablesVarFull]) 
+    (cond
+      [(Vector? (car var)) 
+        (cond [(> root-stack-spills 10) (hash-set! offset (car var) root-stack-spills)])
+        (set! root-stack-spills (+ root-stack-spills 1))
+      ]
+      [(and (is-var? var) (not (Vector? var))) 
+        (cond [(> stack-spills 10) (hash-set! offset (car var) stack-spills)])
+        (set! stack-spills (+ stack-spills 1))
+      ]
+  ))
+
+
   ; Update the saturationSet and priorityQueue for Registers
   (for ([vertexVar graphRegSet])
     (updateNeighbours vertexVar (hash-ref colorHash vertexVar))
@@ -1295,7 +1313,7 @@
       [else colorHash]
     )
   )
-  (values (colorGraph) calleeSaveUsed)
+  (values (colorGraph) calleeSaveUsed stack-spills root-stack-spills offset)
 )
 
 
@@ -1359,19 +1377,23 @@
   (match p
     [(X86Program info blocks)
       (define-values 
-        (colorHash calleeSaveUsed) 
+        (colorHash calleeSaveUsed stack-spills root-stack-spills offset) 
         (color_graph 
           (dict-ref info 'conflicts) 
-          locals-types-Var
-          ; (pairList->FirstSet (dict-ref info 'locals-types))
+          ; locals-types-Var
+          (pairList->FirstSet (dict-ref info 'locals-types))
+          (dict-ref info 'locals-types)
         )
       )
       (define updatedInfoUsedCallee (dict-set info 'used_callee calleeSaveUsed))
       (define updatedBlocks (assignStackRegHomes colorHash blocks))
       (define updatedStackSpace 
-        (* 8 (stackSpaceFind colorHash locals-types-Var)))
-      (define updatedInfo (dict-set updatedInfoUsedCallee 'stack-space updatedStackSpace))
-      (X86Program updatedInfo updatedBlocks)
+        (* 8 (stackSpaceFind colorHash (pairList->FirstSet (dict-ref info 'locals-types)))))
+      ; (define updatedInfo1 (dict-set updatedInfoUsedCallee 'stack-space updatedStackSpace))
+      (define updatedInfo1 (dict-set updatedInfoUsedCallee 'offset offset))
+      (define updatedInfo2 (dict-set updatedInfo1 'root-stack-space (* root-stack-spills 8)))
+      (define updatedInfo3 (dict-set updatedInfo2 'stack-space (* stack-spills 8)))
+      (X86Program updatedInfo3 updatedBlocks)
       ; (X86Program info updatedBlocks)
     ]))
 
@@ -1440,6 +1462,9 @@
     ("instruction selection" ,select-instructions ,interp-pseudo-x86-2)
     ("uncover live" ,uncover_live,interp-pseudo-x86-2)
     ("build interference graph" ,build_interference,interp-pseudo-x86-2)
+    ("allocate registers" ,allocate_registers,interp-pseudo-x86-2)
+    ("patch instructions" ,patch_instructions,interp-pseudo-x86-2)
+
 
 
     ))

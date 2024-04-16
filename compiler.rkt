@@ -751,6 +751,7 @@
                                                 (Instr 'movq (list (Reg 'rsp) (Reg 'rbp)))) 
                                           callee-save-instructions 
                                           (list (Instr 'subq (list (Imm adjusted-stack-space) (Reg 'rsp)))
+                                                (Instr 'addq (list (Imm (round-16 (dict-ref info 'root-stack-space))) (Reg 'r15)))
                                                 (Jmp 'start)
                                           )
                                         ))))))
@@ -765,6 +766,7 @@
         )
         (list (cons 'conclusion (Block '() (append 
                                               (list (Instr 'addq (list (Imm stack-adjustment) (Reg 'rsp))))
+                                              (list (Instr 'subq (list (Imm (round-16 (dict-ref info 'root-stack-space))) (Reg 'r15))))
                                               restore-callees
                                               (list (Instr 'popq (list (Reg 'rbp)))
                                                     (Retq)
@@ -1464,6 +1466,7 @@
     ("build interference graph" ,build_interference,interp-pseudo-x86-2)
     ("allocate registers" ,allocate_registers,interp-pseudo-x86-2)
     ("patch instructions" ,patch_instructions,interp-pseudo-x86-2)
+    ("prelude-and-conclusion" ,prelude-and-conclusion ,interp-pseudo-x86-2)
 
 
 
